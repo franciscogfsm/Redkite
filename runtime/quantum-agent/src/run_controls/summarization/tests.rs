@@ -163,7 +163,7 @@ async fn explicit_token_threshold_compacts_only_the_selected_run() {
     let graph = Arc::new(
         build_agent(AgentBuild {
             model: Arc::new(CountingModel(calls.clone())),
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Test coordinator".into(),
             backend: Arc::new(StateBackend),
             subagents: vec![],
@@ -174,7 +174,7 @@ async fn explicit_token_threshold_compacts_only_the_selected_run() {
             sandbox_notification: None,
             model_override: None,
             run_controls: Some(Arc::new(RunControlsMiddleware::openai(
-                "decepticon".into(),
+                "redkite".into(),
                 OpenAiConfig::new("http://127.0.0.1:1/v1", "unused"),
             ))),
         })

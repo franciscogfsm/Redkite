@@ -38,7 +38,7 @@ pub struct OpplanStateMiddleware {
 impl Default for OpplanStateMiddleware {
     fn default() -> Self {
         Self {
-            max_rows: std::env::var("DECEPTICON_OPPLAN_MAX_ROWS")
+            max_rows: std::env::var("REDKITE_OPPLAN_MAX_ROWS")
                 .ok()
                 .and_then(|value| value.parse().ok())
                 .unwrap_or(40),

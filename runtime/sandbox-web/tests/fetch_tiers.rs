@@ -7,14 +7,14 @@ use std::time::Duration;
 
 mod support;
 
-use decepticon_sandbox_web::fetch_tiers::{FetchTiersOutcome, run_phase0_then_grid};
-use decepticon_sandbox_web::phase0::{
+use redkite_sandbox_web::fetch_tiers::{FetchTiersOutcome, run_phase0_then_grid};
+use redkite_sandbox_web::phase0::{
     HttpRequest, HttpResponse, Phase0Client, YtDlpError, YtDlpOutput, YtDlpRequest,
 };
-use decepticon_sandbox_web::reporting::ResponseUrl;
-use decepticon_sandbox_web::safety::{DnsResolver, SafetyPolicy};
-use decepticon_sandbox_web::scheduler::{CurlRequest, GridClient, GridOptions, GridResponse};
-use decepticon_sandbox_web::waf_detector::ProfileCatalog;
+use redkite_sandbox_web::reporting::ResponseUrl;
+use redkite_sandbox_web::safety::{DnsResolver, SafetyPolicy};
+use redkite_sandbox_web::scheduler::{CurlRequest, GridClient, GridOptions, GridResponse};
+use redkite_sandbox_web::waf_detector::ProfileCatalog;
 use serde_json::{Value, json};
 
 const PROFILES: &str = r#"

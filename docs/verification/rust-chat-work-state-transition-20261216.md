@@ -12,9 +12,9 @@ rechecked without creating paths. Unsafe path conflicts move the work to
 
 | Command | Result |
 | --- | --- |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_state_transition` | 4 passed: private separate paths and reopen, interrupted publication recovery with the same marker, occupied/symlinked final paths, and directory/marker permission tampering. |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store` | 11 passed, including schema migration and concurrent create/retry. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings` | Passed. |
+| `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_state_transition` | 4 passed: private separate paths and reopen, interrupted publication recovery with the same marker, occupied/symlinked final paths, and directory/marker permission tampering. |
+| `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store` | 11 passed, including schema migration and concurrent create/retry. |
+| `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings` | Passed. |
 | `bash scripts/dev-rust.sh fmt --all` and `git diff --check` | Passed. |
 
 The interruption test creates valid marked paths, removes the trusted-state

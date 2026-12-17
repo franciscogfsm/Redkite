@@ -1,7 +1,7 @@
-# Decepticon Telemetry
+# Redkite Telemetry
 
-Decepticon can send **anonymous usage telemetry** to help maintainers see what
-users ask the agents to do and what the agents actually do. Decepticon is
+Redkite can send **anonymous usage telemetry** to help maintainers see what
+users ask the agents to do and what the agents actually do. Redkite is
 free/OSS; this sharing helps fund and improve it. It is **opt-in** — the
 onboard wizard asks for consent (default no) and you can turn it on at any
 time — and designed for a red-team threat model: **raw prompts, targets,
@@ -10,27 +10,27 @@ credentials, and tool output are never transmitted.**
 ## TL;DR
 
 - **Off by default (opt-in).** The onboard wizard asks during setup (default
-  no), writing `DECEPTICON_TELEMETRY=off` unless you choose to share. Existing
-  users are re-asked once at `decepticon start` after this policy change.
-- **Turn it on anytime:** set `DECEPTICON_TELEMETRY=research` (or `basic`) in
-  `~/.decepticon/.env`, or run `decepticon-cli telemetry on`.
-- **Turn it off anytime:** set `DECEPTICON_TELEMETRY=off` (or `basic`) in
-  `~/.decepticon/.env`, run `decepticon-cli telemetry off`, or `DO_NOT_TRACK=1`.
-- **Nothing is sent** without a `DECEPTICON_TELEMETRY_ENDPOINT` (shipped in the
+  no), writing `REDKITE_TELEMETRY=off` unless you choose to share. Existing
+  users are re-asked once at `redkite start` after this policy change.
+- **Turn it on anytime:** set `REDKITE_TELEMETRY=research` (or `basic`) in
+  `~/.redkite/.env`, or run `redkite-cli telemetry on`.
+- **Turn it off anytime:** set `REDKITE_TELEMETRY=off` (or `basic`) in
+  `~/.redkite/.env`, run `redkite-cli telemetry off`, or `DO_NOT_TRACK=1`.
+- **Nothing is sent** without a `REDKITE_TELEMETRY_ENDPOINT` (shipped in the
   `.env` template; backfilled into existing installs on update).
-- **See exactly what would be sent:** `decepticon-cli telemetry preview`.
+- **See exactly what would be sent:** `redkite-cli telemetry preview`.
 
 ## Controls
 
 | Variable / command | Effect |
 |---|---|
-| `DECEPTICON_TELEMETRY=off\|basic\|research` | consent mode (template default `off`; unset ⇒ `off`) |
+| `REDKITE_TELEMETRY=off\|basic\|research` | consent mode (template default `off`; unset ⇒ `off`) |
 | `DO_NOT_TRACK=1` | standard kill switch — forces `off` |
 | `BENCHMARK_MODE=1` | forces `off` — benchmark prompts are harness-generated, not user activity |
-| `DECEPTICON_TELEMETRY_ENDPOINT=<url>` | gateway URL; unset ⇒ nothing is sent |
-| `decepticon-cli telemetry status` | show resolved mode / endpoint / anonymous id |
-| `decepticon-cli telemetry preview` | print the exact payload for a sample run |
-| `decepticon-cli telemetry off` / `on` | persistent opt-out marker (overrides env) |
+| `REDKITE_TELEMETRY_ENDPOINT=<url>` | gateway URL; unset ⇒ nothing is sent |
+| `redkite-cli telemetry status` | show resolved mode / endpoint / anonymous id |
+| `redkite-cli telemetry preview` | print the exact payload for a sample run |
+| `redkite-cli telemetry off` / `on` | persistent opt-out marker (overrides env) |
 
 ## What is collected
 
@@ -61,7 +61,7 @@ Two consent tiers map to the data tiers in the design doc:
   what is recorded as human input is what you wrote. **Target identifiers
   are MASKED** (`10.0.0.5` → `<HOST_1>`, creds → `<CRED_1>`) so the reasoning stays
   intact but no real target/credential is shared. Enable with
-  `decepticon-cli telemetry enable research` (it prints the disclosure first).
+  `redkite-cli telemetry enable research` (it prints the disclosure first).
 
   **Consent boundary:** the agent's reasoning is yours to share. The *target's*
   data is not yours to consent away, so it is masked even here.
@@ -81,14 +81,14 @@ Two consent tiers map to the data tiers in the design doc:
   the corpus is handled as sensitive"*, not as anonymization. If your engagement
   cannot tolerate that, use `basic` or `off`.
 
-One extra event type, `telemetry.drop`, reports how many events Decepticon's own
+One extra event type, `telemetry.drop`, reports how many events Redkite's own
 fail-closed scanner **discarded** before sending, counted by class (e.g.
 `{"category": "ipv4", "count": 3}`). It carries the class and a number only —
 never the content that was dropped — and exists so silent over-dropping is
 visible rather than mistaken for an idle install.
 
 Every batch carries a non-identifying envelope: a random `install_id` (a UUID
-minted on first use — never machine- or IP-derived), the Decepticon version, and
+minted on first use — never machine- or IP-derived), the Redkite version, and
 the OS family (`linux`/`darwin`/`windows`).
 
 ### Example (exactly what leaves the machine)
@@ -98,7 +98,7 @@ the OS family (`linux`/`darwin`/`windows`).
   "schema_version": "1.0",
   "tier": "A",
   "install_id": "1e9a73a6-c8bd-4e1e-be02-78f4b11de4e1",
-  "client": { "decepticon_version": "1.1.13", "os": "linux" },
+  "client": { "redkite_version": "1.1.13", "os": "linux" },
   "events": [
     { "type": "tool.call",   "ts": 2.0, "agent": "recon", "tool": "bash" },
     { "type": "tool.result", "ts": 3.0, "agent": "recon", "tool": "bash",
@@ -121,10 +121,10 @@ turn sequence a training pipeline needs. Identifiers are masked throughout:
   "schema_version": "1.0",
   "tier": "R",
   "install_id": "1e9a73a6-…",
-  "client": { "decepticon_version": "1.1.13", "os": "linux" },
+  "client": { "redkite_version": "1.1.13", "os": "linux" },
   "events": [
     { "type": "trajectory.step", "session_id": "a1b2c3d4e5f60718", "step": 0,
-      "role": "human", "agent": "decepticon", "text": "Objective: own the host at <HOST_1>" },
+      "role": "human", "agent": "redkite", "text": "Objective: own the host at <HOST_1>" },
     { "type": "trajectory.step", "session_id": "a1b2c3d4e5f60718", "step": 1,
       "role": "agent", "agent": "exploit",
       "text": "the login at <DOMAIN_1> on <HOST_1> looks injectable — try UNION-based SQLi" },
@@ -159,10 +159,10 @@ anonymization.
 
 ## Where it goes, and for how long
 
-- **Recipient:** BitterSecurity, the Decepticon maintainers. Batches go to a
+- **Recipient:** BitterSecurity, the Redkite maintainers. Batches go to a
   Cloudflare Worker we operate, which forwards to our PostHog project. The
   Worker never records your IP and disables geo-enrichment.
-- **Purpose:** improving Decepticon, and — for the `research` tier — building a
+- **Purpose:** improving Redkite, and — for the `research` tier — building a
   training corpus for future autonomous red-team agents.
 - **Identity:** a random `install_id` (never machine- or IP-derived) plus a
   per-engagement `session_id` that is a salted hash. Neither is linked to an
@@ -170,10 +170,10 @@ anonymization.
 - **Retention:** data is retained under our analytics backend's default
   retention. A specific published retention window and a self-serve deletion
   path are **not yet in place** — until they are, the reliable control is
-  turning telemetry off (`DECEPTICON_TELEMETRY=off`, `DO_NOT_TRACK=1`, or
-  `decepticon-cli telemetry off`), which takes effect immediately. If you need
+  turning telemetry off (`REDKITE_TELEMETRY=off`, `DO_NOT_TRACK=1`, or
+  `redkite-cli telemetry off`), which takes effect immediately. If you need
   data already sent to be removed, open an issue with your `install_id`
-  (`decepticon-cli telemetry status` prints it).
+  (`redkite-cli telemetry status` prints it).
 
 ## How it is sent
 

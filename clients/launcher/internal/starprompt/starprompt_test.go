@@ -7,12 +7,12 @@ import (
 	"testing"
 )
 
-// withTempHome redirects config.DecepticonHome() output via env so each
+// withTempHome redirects config.RedkiteHome() output via env so each
 // test owns its own ack-file directory.
 func withTempHome(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", dir)
+	t.Setenv("REDKITE_HOME", dir)
 	return dir
 }
 
@@ -305,7 +305,7 @@ func TestPromptIfNotStarred_GhPath_TitleSet(t *testing.T) {
 
 	PromptIfNotStarred()
 
-	if s.confirmTitle != "★ Star Decepticon on GitHub?" {
+	if s.confirmTitle != "★ Star Redkite on GitHub?" {
 		t.Errorf("title = %q, want gh-path star ask", s.confirmTitle)
 	}
 }

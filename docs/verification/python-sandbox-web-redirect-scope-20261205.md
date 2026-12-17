@@ -1,7 +1,7 @@
 # Public web boundary and Python redirect verification
 
-Proposed [PR #1233](https://github.com/BitterSecurity/Decepticon/pull/1233)
-builds on merged [#1232](https://github.com/BitterSecurity/Decepticon/pull/1232).
+Proposed [PR #1233](https://github.com/franciscogfsm/Redkite/pull/1233)
+builds on merged [#1232](https://github.com/franciscogfsm/Redkite/pull/1232).
 This work has not been released or deployed.
 
 ## Behavior under review
@@ -52,11 +52,11 @@ The affected command, run from the repository root:
 
 ```bash
 uv run --locked --extra openshell --with curl-cffi==0.15.0 pytest \
-  packages/decepticon/tests/unit/backends/test_openshell_web.py \
-  packages/decepticon/tests/unit/backends/test_openshell_local.py \
-  packages/decepticon/tests/unit/middleware/test_policy_compiler.py \
-  packages/decepticon/tests/unit/sandbox_web \
-  packages/decepticon/tests/unit/tools/web/test_search.py -q
+  packages/redkite/tests/unit/backends/test_openshell_web.py \
+  packages/redkite/tests/unit/backends/test_openshell_local.py \
+  packages/redkite/tests/unit/middleware/test_policy_compiler.py \
+  packages/redkite/tests/unit/sandbox_web \
+  packages/redkite/tests/unit/tools/web/test_search.py -q
 ```
 
 Result: **210 passed**, three existing import deprecation warnings, no skips.

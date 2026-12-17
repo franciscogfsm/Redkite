@@ -14,57 +14,57 @@
     },
     {
       "status": "M",
-      "path": "packages/decepticon-core/decepticon_core/types/engagement.py",
+      "path": "packages/redkite-core/redkite_core/types/engagement.py",
       "sha256": "87a14b795279d52dabc3f1d85f07e5eae966e0216a9a77ed799e5d6d248c4468"
     },
     {
       "status": "A",
-      "path": "packages/decepticon-core/tests/test_objective_lifecycle.py",
+      "path": "packages/redkite-core/tests/test_objective_lifecycle.py",
       "sha256": "2e0b148deb289f091f3770ad757d7ad0242fc516e0167171665c078d64b7f031"
     },
     {
       "status": "M",
-      "path": "packages/decepticon-core/tests/test_public_api_stability.py",
+      "path": "packages/redkite-core/tests/test_public_api_stability.py",
       "sha256": "280f528c3248fb0f20c79da3ae94284e9ade050e5fdf71bab80c5363235faadf"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/opplan.py",
+      "path": "packages/redkite/redkite/middleware/opplan.py",
       "sha256": "06ed5e4c26c5ca2600518ba5c582604e5a5619c86b5c07ebac5a8196029f9935"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/opplan_dispatch.py",
+      "path": "packages/redkite/redkite/middleware/opplan_dispatch.py",
       "sha256": "d8df7bea5ec522a980aecf57cb96f730c06949ffc395ee6a4c93af68403aaf25"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/search_policy.py",
+      "path": "packages/redkite/redkite/middleware/search_policy.py",
       "sha256": "1228d0d97d3c4fa399b2ba3a360675617429abbf1eb08027a8d3d6816580f630"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/search_tools.py",
+      "path": "packages/redkite/redkite/middleware/search_tools.py",
       "sha256": "2550e70f1b66c8190b2e04bb985b487dc924574a97cef53d5063f46d2e2017c9"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/workflow_opplan.py",
+      "path": "packages/redkite/redkite/middleware/workflow_opplan.py",
       "sha256": "08be334020c0c3bc59fe75bcfd29237cbc88c40541e87f55ba8c6df98521dd4a"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/tools/opplan.py",
+      "path": "packages/redkite/redkite/tools/opplan.py",
       "sha256": "a6cca8cb5b9de7d3807a1ee4b36d4fd5eef8519e1c83fc634c5496492dbe09fa"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/tools/opplan_graph.py",
+      "path": "packages/redkite/redkite/tools/opplan_graph.py",
       "sha256": "bfef801f963671931b928a5df1e1e47e4301d5d9b639c31133fe008b327bb77c"
     },
     {
       "status": "A",
-      "path": "packages/decepticon/tests/unit/workflows/test_objective_status_refusals.py",
+      "path": "packages/redkite/tests/unit/workflows/test_objective_status_refusals.py",
       "sha256": "2d21e6335c7ffde5d41fa82cf927cbdb6ec3ec6d56fdc81cfc897ba8b1701d76"
     }
   ],
@@ -99,7 +99,7 @@
     "sourceCommit": "6b7d15c88c704a4c017bd6650fa0479888e21a8b",
     "wheels": [
       {
-        "name": "decepticon",
+        "name": "redkite",
         "version": "0.0.0",
         "bytes": 3824399,
         "sha256": "c10e838015f23886cdea588d8977d651cda1283b496b4e6616995c2c96062b07",
@@ -107,7 +107,7 @@
         "recordVerified": true
       },
       {
-        "name": "decepticon-core",
+        "name": "redkite-core",
         "version": "0.0.0",
         "bytes": 378317,
         "sha256": "ac6a31dcccaecc06cf58ec97c22f3725ee970f902e6ed9621fb7d6c830ff31ce",
@@ -115,7 +115,7 @@
         "recordVerified": true
       },
       {
-        "name": "decepticon-sdk",
+        "name": "redkite-sdk",
         "version": "0.0.0",
         "bytes": 11211,
         "sha256": "2614d786704e626ac4912828e21159ee3c03faa6198f3bebfb92df2dd16c6075",

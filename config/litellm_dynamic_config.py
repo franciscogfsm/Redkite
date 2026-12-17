@@ -1,14 +1,14 @@
 """Dynamic LiteLLM config helpers for user-supplied model IDs.
 
-The checked-in ``config/litellm.yaml`` contains the default Decepticon routes.
-Operators can additionally set ``DECEPTICON_MODEL`` / per-role overrides to any
+The checked-in ``config/litellm.yaml`` contains the default Redkite routes.
+Operators can additionally set ``REDKITE_MODEL`` / per-role overrides to any
 LiteLLM model string (for example ``openrouter/anthropic/claude-3.7-sonnet`` or
 ``ollama_chat/qwen3-coder:30b``).  This module appends only those requested routes
 at container startup so the proxy accepts the same model names the agents use.
 
 For Ollama only the ``ollama_chat/`` provider is accepted — the legacy
 ``ollama/`` (``/api/generate``) lacks tool calling per LiteLLM's own
-``supports_function_calling`` check, and Decepticon agents always emit tool calls.
+``supports_function_calling`` check, and Redkite agents always emit tool calls.
 
 No secret values are read or logged here; generated routes reference environment
 variables using LiteLLM's ``os.environ/NAME`` syntax.
@@ -101,7 +101,7 @@ PROVIDER_API_KEY_ENV: dict[str, str] = {
     # Xiaomi MiMo Open Platform — OpenAI-compatible (/v1/chat/completions).
     # No native LiteLLM provider yet, so routes are registered under the
     # ``openai/`` provider with an api_base override; this entry lets
-    # operators set ``DECEPTICON_LITELLM_MODELS=xiaomi_mimo/<id>`` and
+    # operators set ``REDKITE_LITELLM_MODELS=xiaomi_mimo/<id>`` and
     # have validate_model_name() accept it — the actual route is built
     # by build_model_entry() below.
     "xiaomi_mimo": "XIAOMI_MIMO_API_KEY",
@@ -241,7 +241,7 @@ OPENAI_COMPAT_GATEWAYS: dict[str, tuple[str, str]] = {
 # value to pin routing and prompt cache. The proxy serves many concurrent
 # agents and has no conversation id to forward, so the hint is process-wide;
 # model-catalog/overlay.json carries the same literal for the static routes.
-OPENCODE_GO_SESSION_HEADERS: dict[str, str] = {"x-opencode-session": "decepticon"}
+OPENCODE_GO_SESSION_HEADERS: dict[str, str] = {"x-opencode-session": "redkite"}
 
 # Providers that accept SEVERAL key env-var names. Resolved at config-write
 # time, preferring the first var actually set in the environment (mirrors the
@@ -403,11 +403,11 @@ def _clean_model(value: str | None) -> str | None:
 
 
 def _looks_like_model_env_var(name: str) -> bool:
-    if name in {"DECEPTICON_MODEL", "DECEPTICON_MODEL_FALLBACK"}:
+    if name in {"REDKITE_MODEL", "REDKITE_MODEL_FALLBACK"}:
         return True
-    if not name.startswith("DECEPTICON_MODEL_"):
+    if not name.startswith("REDKITE_MODEL_"):
         return False
-    suffix = name.removeprefix("DECEPTICON_MODEL_")
+    suffix = name.removeprefix("REDKITE_MODEL_")
     return not suffix.endswith(_MODEL_CONTROL_SUFFIXES)
 
 
@@ -460,7 +460,7 @@ def _vllm_model_from_env(source: Mapping[str, str]) -> str | None:
     """Derive ``hosted_vllm/<model>`` from VLLM_API_BASE / VLLM_MODEL.
 
     The ``hosted_vllm`` provider already works through the generic
-    ``DECEPTICON_MODEL_<ROLE>=hosted_vllm/<model>`` path, but that requires
+    ``REDKITE_MODEL_<ROLE>=hosted_vllm/<model>`` path, but that requires
     knowing the prefix exists. This mirrors the ``OLLAMA_MODEL`` shortcut so
     self-hosting a model is symmetric with running one under Ollama: point at
     the server, name the model, done.
@@ -516,7 +516,7 @@ def _compat_gateway_models_from_env(source: Mapping[str, str]) -> set[str]:
     (real key) plus at least one of ``OPENAI_COMPAT_GATEWAY_MODEL`` /
     ``OPENAI_COMPAT_GATEWAY_MODEL_{HIGH,MID,LOW}``. DEFAULT OFF — unset
     env registers nothing. Mirrors the OLLAMA_MODEL / VLLM_MODEL shortcuts
-    so a key-only+base deployment gets proxy routes without DECEPTICON_MODEL*.
+    so a key-only+base deployment gets proxy routes without REDKITE_MODEL*.
     """
     base = _clean_model(source.get("OPENAI_COMPAT_GATEWAY_API_BASE"))
     key = (source.get("OPENAI_COMPAT_GATEWAY_API_KEY") or "").strip()
@@ -558,7 +558,7 @@ def _compat_gateway_models_from_env(source: Mapping[str, str]) -> set[str]:
 
 
 def collect_requested_models(env: Mapping[str, str] | None = None) -> set[str]:
-    """Collect model IDs requested through DECEPTICON_MODEL* env vars.
+    """Collect model IDs requested through REDKITE_MODEL* env vars.
 
     Also picks up the OSS-friendly ``OLLAMA_MODEL`` shortcut so a user
     can pull any local model and just point the launcher at it without
@@ -574,7 +574,7 @@ def collect_requested_models(env: Mapping[str, str] | None = None) -> set[str]:
         if model is not None:
             models.add(model)
 
-    models.update(_extra_models_from_env(source.get("DECEPTICON_LITELLM_MODELS")))
+    models.update(_extra_models_from_env(source.get("REDKITE_LITELLM_MODELS")))
 
     ollama_model = _ollama_model_from_env(source)
     if ollama_model is not None:
@@ -614,14 +614,14 @@ def validate_model_name(model_name: str) -> None:
     Rejects subscription / OAuth provider prefixes (``auth/*``, ``gemini-sub/*``,
     ``copilot/*``, ``grok-sub/*``, ``pplx-sub/*``) for the API-key registration
     path — those routes are added by ``_inject_subscription_routes`` when the
-    matching ``DECEPTICON_AUTH_*`` flag is set, with custom-provider dispatch
+    matching ``REDKITE_AUTH_*`` flag is set, with custom-provider dispatch
     in ``litellm_startup.py``. Trying to register them as API-key routes here
     would produce a phantom ``<PROVIDER>_API_KEY`` env-var lookup that never
     resolves.
 
     ``merge_dynamic_models`` skips this validation when the model is already
     present in the model_list, so a user setting
-    ``DECEPTICON_MODEL=auth/gpt-6-luna`` plus ``DECEPTICON_AUTH_CHATGPT=true``
+    ``REDKITE_MODEL=auth/gpt-6-luna`` plus ``REDKITE_AUTH_CHATGPT=true``
     is fine — the subscription path injected the route first and the requested
     model is satisfied.
     """
@@ -632,30 +632,30 @@ def validate_model_name(model_name: str) -> None:
         raise ValueError(
             f"{provider}/* routes are not allowed as dynamic API-key model "
             f"routes. Enable the matching subscription via "
-            f"DECEPTICON_AUTH_<provider>=true so the route is registered "
+            f"REDKITE_AUTH_<provider>=true so the route is registered "
             f"through litellm_startup.py's custom_provider_map instead."
         )
     if provider in _OAUTH_REJECTED_PROVIDERS:
         raise ValueError(
             f"{provider}/* uses interactive OAuth device-flow auth, not an "
             "API-key env var, so it cannot be registered as a dynamic model "
-            "route. It is not supported through DECEPTICON_LITELLM_MODELS."
+            "route. It is not supported through REDKITE_LITELLM_MODELS."
         )
     if provider == "ollama":
         # Legacy ``ollama/`` (/api/generate) lacks tool calling — fail
-        # closed since Decepticon agents always emit tool calls.
+        # closed since Redkite agents always emit tool calls.
         slug = model_name.split("/", 1)[1]
         raise ValueError(
             f"model {model_name!r} uses the legacy ollama/ provider, which "
             "routes to /api/generate and does not support tool/function "
-            "calling. Decepticon agents always emit tool calls — use "
+            "calling. Redkite agents always emit tool calls — use "
             f"ollama_chat/{slug} (routes to /api/chat) instead."
         )
     if provider not in ALLOWED_DYNAMIC_PROVIDERS:
         raise ValueError(
             f"unsupported model provider {provider!r} for {model_name!r}; "
             f"{len(ALLOWED_DYNAMIC_PROVIDERS)} providers are supported "
-            "(see the DECEPTICON_LITELLM_MODELS docs for the full list). "
+            "(see the REDKITE_LITELLM_MODELS docs for the full list). "
             "Use custom/<model> with CUSTOM_OPENAI_API_BASE for an "
             "OpenAI-compatible gateway that isn't listed."
         )
@@ -694,7 +694,7 @@ def build_model_entry(model_name: str) -> dict[str, Any]:
 
     if provider == "custom":
         # OpenAI-compatible endpoint with arbitrary model name.  Example:
-        #   DECEPTICON_MODEL=custom/qwen3-coder
+        #   REDKITE_MODEL=custom/qwen3-coder
         #   CUSTOM_OPENAI_API_BASE=https://gateway.example/v1
         actual_model = model_name.split("/", 1)[1]
         params: dict[str, Any] = {
@@ -814,7 +814,7 @@ def build_model_entry(model_name: str) -> dict[str, Any]:
             # The onboarding wizard (onboard.go) and setup docs write the
             # key as OLLAMA_CLOUD_API_KEY; the official Ollama convention is
             # OLLAMA_API_KEY. Accept either, preferring the namespaced
-            # _CLOUD_ form, so a user who followed `decepticon onboard`
+            # _CLOUD_ form, so a user who followed `redkite onboard`
             # authenticates instead of sending an empty Bearer token and
             # 401-ing on every turn — the "stuck in the Soundwave interview"
             # loop reported on Ollama Cloud.
@@ -871,7 +871,7 @@ def build_model_entry(model_name: str) -> dict[str, Any]:
 # (chatgpt, gemini-sub, copilot, grok-sub, pplx-sub) attempt OAuth
 # handshakes at startup when they see their routes. If the user hasn't
 # enabled the auth method, the handshake blocks → times out → container
-# becomes unhealthy. Gating on DECEPTICON_AUTH_* prevents that.
+# becomes unhealthy. Gating on REDKITE_AUTH_* prevents that.
 
 # Shadow pricing for subscription OAuth routes (USD per token, as of
 # 2026-05-14). These routes are paid via flat monthly subscriptions
@@ -919,7 +919,7 @@ def _with_shadow_pricing(route: dict[str, Any]) -> dict[str, Any]:
 
 _SUBSCRIPTION_ROUTES: dict[str, list[dict[str, Any]]] = {
     # env flag → model_list entries
-    "DECEPTICON_AUTH_CHATGPT": [
+    "REDKITE_AUTH_CHATGPT": [
         # User-facing model_name stays ``auth/gpt-*`` for consistency with
         # ``auth/claude-*``. The internal LiteLLM route uses the dedicated
         # ``codex-oauth`` custom provider plus the ``oauth-gpt-`` slug
@@ -973,7 +973,7 @@ _SUBSCRIPTION_ROUTES: dict[str, list[dict[str, Any]]] = {
             },
         },
     ],
-    "DECEPTICON_AUTH_GEMINI": [
+    "REDKITE_AUTH_GEMINI": [
         {
             "model_name": "gemini-sub/gemini-2.5-pro",
             "litellm_params": {"model": "gemini-sub/gemini-2.5-pro"},
@@ -983,7 +983,7 @@ _SUBSCRIPTION_ROUTES: dict[str, list[dict[str, Any]]] = {
             "litellm_params": {"model": "gemini-sub/gemini-2.5-flash"},
         },
     ],
-    "DECEPTICON_AUTH_COPILOT": [
+    "REDKITE_AUTH_COPILOT": [
         # GitHub Copilot retired gpt-4o / o1 / o3-mini on 2025-10-23.
         # Current Copilot model picker exposes (as of 2026-05-14):
         #   OpenAI:   gpt-5 mini, gpt-5.2, gpt-5.2-Codex, gpt-5.3-Codex,
@@ -1014,14 +1014,14 @@ _SUBSCRIPTION_ROUTES: dict[str, list[dict[str, Any]]] = {
         # sentinel is required to dodge the main.py:2561 short-circuit.
         # copilot_handler._upstream_model_slug strips ``oauth-`` before
         # posting to api.githubcopilot.com. Pick via
-        # ``DECEPTICON_MODEL_<ROLE>=copilot/gpt-5.3-codex`` for
+        # ``REDKITE_MODEL_<ROLE>=copilot/gpt-5.3-codex`` for
         # patcher / exploiter / contract_auditor.
         {
             "model_name": "copilot/gpt-5.3-codex",
             "litellm_params": {"model": "copilot/oauth-gpt-5.3-codex"},
         },
     ],
-    "DECEPTICON_AUTH_GROK": [
+    "REDKITE_AUTH_GROK": [
         # grok-3 / grok-3-mini retired by xAI on 2026-05-15. Replaced
         # with the current production lineup: grok-4.3 (flagship) and
         # grok-4-1-fast-reasoning (cost-efficient MID). Both slugs are
@@ -1035,7 +1035,7 @@ _SUBSCRIPTION_ROUTES: dict[str, list[dict[str, Any]]] = {
             "litellm_params": {"model": "grok-sub/grok-4-1-fast-reasoning"},
         },
     ],
-    "DECEPTICON_AUTH_PERPLEXITY": [
+    "REDKITE_AUTH_PERPLEXITY": [
         {"model_name": "pplx-sub/sonar-pro", "litellm_params": {"model": "pplx-sub/sonar-pro"}},
         {"model_name": "pplx-sub/sonar", "litellm_params": {"model": "pplx-sub/sonar"}},
     ],
@@ -1043,21 +1043,21 @@ _SUBSCRIPTION_ROUTES: dict[str, list[dict[str, Any]]] = {
 
 # Fallback entries for subscription routes — appended to litellm_settings.fallbacks
 _SUBSCRIPTION_FALLBACKS: dict[str, list[dict[str, list[str]]]] = {
-    "DECEPTICON_AUTH_CHATGPT": [
+    "REDKITE_AUTH_CHATGPT": [
         {"auth/gpt-6-astra": ["auth/gpt-6.1-sol"]},
         {"auth/gpt-6.1-sol": ["auth/gpt-6-luna"]},
     ],
-    "DECEPTICON_AUTH_GEMINI": [
+    "REDKITE_AUTH_GEMINI": [
         {"gemini-sub/gemini-2.5-pro": ["gemini-sub/gemini-2.5-flash"]},
     ],
-    "DECEPTICON_AUTH_COPILOT": [
+    "REDKITE_AUTH_COPILOT": [
         {"copilot/gpt-5.5": ["copilot/claude-sonnet-4-6"]},
         {"copilot/claude-sonnet-4-6": ["copilot/gpt-5.4-mini"]},
     ],
-    "DECEPTICON_AUTH_GROK": [
+    "REDKITE_AUTH_GROK": [
         {"grok-sub/grok-4.3": ["grok-sub/grok-4-1-fast-reasoning"]},
     ],
-    "DECEPTICON_AUTH_PERPLEXITY": [
+    "REDKITE_AUTH_PERPLEXITY": [
         {"pplx-sub/sonar-pro": ["pplx-sub/sonar"]},
     ],
 }
@@ -1072,7 +1072,7 @@ def _inject_subscription_routes(
 ) -> None:
     """Conditionally add subscription OAuth model routes and fallbacks.
 
-    Only registers routes for providers whose ``DECEPTICON_AUTH_*`` flag is
+    Only registers routes for providers whose ``REDKITE_AUTH_*`` flag is
     truthy.  This prevents LiteLLM's native OAuth providers from attempting
     device-code or session-token handshakes at startup when the user hasn't
     enabled the auth method.
@@ -1109,11 +1109,11 @@ def _inject_subscription_routes(
 
 
 def has_subscription_routes(env: Mapping[str, str] | None = None) -> bool:
-    """Return True if any DECEPTICON_AUTH_* flag enables a subscription route.
+    """Return True if any REDKITE_AUTH_* flag enables a subscription route.
 
     Used by ``litellm_startup.py`` to decide whether to regenerate the
-    LiteLLM config even when no ``DECEPTICON_MODEL*`` overrides are set —
-    a user who only enables ``DECEPTICON_AUTH_CHATGPT=true`` still needs
+    LiteLLM config even when no ``REDKITE_MODEL*`` overrides are set —
+    a user who only enables ``REDKITE_AUTH_CHATGPT=true`` still needs
     the corresponding ``auth/gpt-*`` model_list entries.
     """
     source = env if env is not None else os.environ

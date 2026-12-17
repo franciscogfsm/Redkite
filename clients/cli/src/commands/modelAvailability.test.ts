@@ -22,7 +22,7 @@ it("shows only configured routes and never includes credential text", () => {
 
 it("requires the OAuth opt-in and excludes placeholder keys", () => {
   expect(isConfiguredModel("auth/gpt-6.1-sol", {})).toBe(false);
-  expect(isConfiguredModel("auth/gpt-6.1-sol", { DECEPTICON_AUTH_CHATGPT: "true" })).toBe(true);
+  expect(isConfiguredModel("auth/gpt-6.1-sol", { REDKITE_AUTH_CHATGPT: "true" })).toBe(true);
   expect(isConfiguredModel("anthropic/claude-sonnet-4-6", { ANTHROPIC_API_KEY: "your-anthropic-key-here" })).toBe(false);
   expect(isConfiguredModel("anthropic/claude-sonnet-4-6", { ANTHROPIC_API_KEY: `sk-ant-${"example".repeat(5)}` })).toBe(false);
 });
@@ -30,7 +30,7 @@ it("requires the OAuth opt-in and excludes placeholder keys", () => {
 it("preserves locally configured Ollama and custom endpoint IDs", () => {
   const groups = configuredModelGroups(models, { OLLAMA_API_BASE: "http://localhost:11434", OLLAMA_MODEL: "qwen3-coder:30b",
     CUSTOM_OPENAI_API_BASE: "http://localhost:9000/v1", CUSTOM_OPENAI_API_KEY: "x".repeat(30),
-    DECEPTICON_LITELLM_MODELS: "custom/my-model" });
+    REDKITE_LITELLM_MODELS: "custom/my-model" });
   expect(groups.Local).toEqual(["ollama_chat/qwen3-coder:30b"]);
   expect(groups["Configured custom / local"]).toContain("custom/my-model");
 });
@@ -40,7 +40,7 @@ it("reads the mounted Compose config without returning keys in model choices", (
   const path = join(directory, ".env");
   const secret = `sk-ant-${"b".repeat(40)}`;
   writeFileSync(path, `ANTHROPIC_API_KEY=${secret}\n`);
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", path);
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", path);
   try {
     expect(configuredModelGroups(models, modelEnvironment()).Anthropic).toEqual(["anthropic/claude-sonnet-4-6"]);
   } finally { rmSync(directory, { recursive: true, force: true }); }

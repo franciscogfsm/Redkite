@@ -178,10 +178,10 @@ async fn priced_route_reads_real_mock_spend_and_blocks_at_cap() {
 #[tokio::test]
 #[ignore = "requires a running LiteLLM proxy with a priced budget-smoke route and recorded spend"]
 async fn live_litellm_spend_blocks_at_cap() {
-    let base = std::env::var("DECEPTICON_TEST_BUDGET_PROXY_URL")
-        .expect("set DECEPTICON_TEST_BUDGET_PROXY_URL to the isolated LiteLLM /v1 URL");
-    let key_file = std::env::var("DECEPTICON_TEST_BUDGET_PROXY_KEY_FILE")
-        .expect("set DECEPTICON_TEST_BUDGET_PROXY_KEY_FILE to its key file");
+    let base = std::env::var("REDKITE_TEST_BUDGET_PROXY_URL")
+        .expect("set REDKITE_TEST_BUDGET_PROXY_URL to the isolated LiteLLM /v1 URL");
+    let key_file = std::env::var("REDKITE_TEST_BUDGET_PROXY_KEY_FILE")
+        .expect("set REDKITE_TEST_BUDGET_PROXY_KEY_FILE to its key file");
     let source = ProxyBudgetClient::new(&base, key_file.into()).expect("budget source");
     let spend = (source.spend_reader())("engagement:default-engagement".into())
         .await

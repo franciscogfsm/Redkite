@@ -15,7 +15,7 @@ and marks collector skipped lines as degraded coverage.
 | --- | --- |
 | `bash scripts/dev-rust.sh build --locked --bin blue_observer` | Passed. |
 | `python3 -B tests/ci/verify_rust_blue_status.py -v` | 4 passed. Disposable loopback fixtures cover filtered status, skipped lines, single/both outages, invalid endpoints, redirect, oversized response, timeout, proxy trap and denied commands. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --bin blue_observer -- -D warnings` | Passed. |
+| `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --bin blue_observer -- -D warnings` | Passed. |
 | `bash scripts/dev-rust.sh fmt --all`, Ruff check/format and `git diff --check` | Passed after formatting. |
 
 Only local Linux fixture services were tested. No live AutoBot, sensor or

@@ -11,9 +11,9 @@ use serde_json::{Map, Value, json};
 use uuid::Uuid;
 
 pub const STATE_KEY: &str = "subagent_transcripts";
-const SESSION_KEY: &str = "_decepticon_subagent_session";
-const START_KEY: &str = "_decepticon_subagent_started_at";
-const SEEN_KEY: &str = "_decepticon_subagent_seen_messages";
+const SESSION_KEY: &str = "_redkite_subagent_session";
+const START_KEY: &str = "_redkite_subagent_started_at";
+const SEEN_KEY: &str = "_redkite_subagent_seen_messages";
 const TRUNCATION_MARKER: &str = "…[truncated]";
 
 fn transcript_channel() -> (String, StateKey) {
@@ -284,7 +284,7 @@ fn emit(ctx: &NodeCtx, persisted: &mut Vec<Value>, event: Value, tool_result: bo
         persisted.push(event);
         return;
     }
-    let cap = std::env::var("DECEPTICON_SUBAGENT_TRANSCRIPT_RESULT_CAP")
+    let cap = std::env::var("REDKITE_SUBAGENT_TRANSCRIPT_RESULT_CAP")
         .ok()
         .and_then(|raw| raw.parse::<i64>().ok())
         .unwrap_or(8000);

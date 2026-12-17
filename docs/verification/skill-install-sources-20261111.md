@@ -17,12 +17,12 @@ No package publication, serving catalog migration or production deployment.
 Use current source roots in `PYTHONPATH` and the existing read-only Python3.13
 test environment; do not synchronize or mutate another task's environment.
 
-- `python -m decepticon.skill_audit --mode strict`: 329 files, zero violations.
-- `pytest -q packages/decepticon/tests/unit/skill_audit packages/decepticon/tests/unit/capabilities packages/decepticon/tests/unit/tools/test_skills_loader.py`: 133 passed; three existing deprecation warnings.
-- Rebuilt the catalog with `python -m decepticon.skillogy.builder --frozen-built-at`, then `--check`: 2,140 nodes / 5,763 edges, exact match. Exactly the five skill node property lines change; identities/relationships stay intact.
+- `python -m redkite.skill_audit --mode strict`: 329 files, zero violations.
+- `pytest -q packages/redkite/tests/unit/skill_audit packages/redkite/tests/unit/capabilities packages/redkite/tests/unit/tools/test_skills_loader.py`: 133 passed; three existing deprecation warnings.
+- Rebuilt the catalog with `python -m redkite.skillogy.builder --frozen-built-at`, then `--check`: 2,140 nodes / 5,763 edges, exact match. Exactly the five skill node property lines change; identities/relationships stay intact.
 - Eight changed fenced examples pass Bash/Python syntax checks without executing installation, target scans or device commands. A broader syntax attempt also encountered an existing NetExec interactive-console transcript; this is not presented as executable Bash or a full corpus syntax pass.
 - Executed only the dependency-free offline parser: independently expected EUI/nonce/MIC values, four nonce boundaries (0,255,256,65535), seven invalid hex/length/MHDR cases pass.
-- Built an actual framework wheel with `uv build --package decepticon --wheel` (build-only Hatchling1.33.0 constraint). ZIP readback matches all five source skills and the rebuilt graph byte-for-byte. No reported unsafe install command remains in packaged Markdown/catalog text. The local sentinel0.0.0 wheel is a packaging check, not a published release or selected SaaS runtime.
+- Built an actual framework wheel with `uv build --package redkite --wheel` (build-only Hatchling1.33.0 constraint). ZIP readback matches all five source skills and the rebuilt graph byte-for-byte. No reported unsafe install command remains in packaged Markdown/catalog text. The local sentinel0.0.0 wheel is a packaging check, not a published release or selected SaaS runtime.
 - `git diff --check` passes. No assessment command, package installation from these instructions, credential read or external report was performed.
 
 Existing installed packages, images and loaded graph catalogs retain their old

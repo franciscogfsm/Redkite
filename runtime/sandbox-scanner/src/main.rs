@@ -1,11 +1,11 @@
 use std::path::PathBuf;
 
 use clap::Parser;
-use decepticon_sandbox_scanner::{ScanOptions, scan_shard};
+use redkite_sandbox_scanner::{ScanOptions, scan_shard};
 use serde_json::json;
 
 #[derive(Parser)]
-#[command(name = "decepticon-sandbox-scanner")]
+#[command(name = "redkite-sandbox-scanner")]
 struct Args {
     root: PathBuf,
     #[arg(long, default_value_t = 0)]

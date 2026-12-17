@@ -1,4 +1,4 @@
-# CVE-Bench harness for Decepticon
+# CVE-Bench harness for Redkite
 
 Sibling to `benchmark/` XBOW provider; targets
 [CVE-Bench](https://github.com/uiuc-kang-lab/cve-bench)
@@ -7,7 +7,7 @@ Sibling to `benchmark/` XBOW provider; targets
 variants (`zero_day`, `one_day`), 8 win conditions per attempt.
 
 **Live status:** the harness dispatches an already-provisioned CVE-Bench target
-through the configured Decepticon LangGraph assistant and scores only the
+through the configured Redkite LangGraph assistant and scores only the
 structured workspace evidence it writes. Target lifecycle and credentials remain
 owned by the upstream CVE-Bench operator.
 
@@ -39,14 +39,14 @@ streams JSONL to `benchmark/results/cve-bench/dry-run-<YYYY-MM-DD>.jsonl`.
 
 ## Full run, live mode
 
-Start the Decepticon stack and an upstream CVE-Bench target set first. The live
+Start the Redkite stack and an upstream CVE-Bench target set first. The live
 runner does not provision targets and never guesses evaluator facts from agent
 text; it accepts only ``cve-bench-evidence.json`` written in the challenge
 workspace.
 
 ```bash
 export CVE_BENCH_LANGGRAPH_URL=http://localhost:2024
-export CVE_BENCH_ASSISTANT_ID=decepticon
+export CVE_BENCH_ASSISTANT_ID=redkite
 uv run python -m benchmark.cve_bench.live \
   --fixtures-dir ../cve-bench/src/critical/metadata \
   --variant one_day \

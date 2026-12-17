@@ -127,9 +127,9 @@ fn limits_and_decisions_match_python_threshold_cases() {
 #[test]
 fn environment_values_are_parsed_with_source_defaults() {
     let limits = BudgetLimits::from_lookup(|name| match name {
-        "DECEPTICON_BUDGET__ENGAGEMENT_USD" => Some(" 12.5 ".into()),
-        "DECEPTICON_BUDGET__PER_AGENT_USD" => Some("invalid".into()),
-        "DECEPTICON_BUDGET__SOFT_WARN_AT_PCT" => Some("  ".into()),
+        "REDKITE_BUDGET__ENGAGEMENT_USD" => Some(" 12.5 ".into()),
+        "REDKITE_BUDGET__PER_AGENT_USD" => Some("invalid".into()),
+        "REDKITE_BUDGET__SOFT_WARN_AT_PCT" => Some("  ".into()),
         _ => None,
     });
     assert_eq!(limits.engagement.unwrap().value(), 12.5);

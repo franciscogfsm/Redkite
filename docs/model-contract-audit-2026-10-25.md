@@ -1,6 +1,6 @@
 # All configured model routes — 2026-10-25
 
-This extends [the Claude fix in #1088](https://github.com/BitterSecurity/Decepticon/pull/1088).
+This extends [the Claude fix in #1088](https://github.com/franciscogfsm/Redkite/pull/1088).
 The cutoff is **2026-10-25 23:59:59 KST / 14:59:59 UTC**. Baseline main is
 `6f7d0c5047a858e673b97dba6732ad70b1b80872`; the follow-up includes #1088's source.
 No model released after the cutoff is used to justify a change. Mutable provider
@@ -79,7 +79,7 @@ misrepresented as model maxima. Shared context is not a separate output budget.
 
 Defaults below a provider maximum are valid. These values are request defaults,
 not claims about maximum output across every provider, region or account tier.
-Positive `DECEPTICON_LLM_MAX_TOKENS` retains precedence, including above-limit
+Positive `REDKITE_LLM_MAX_TOKENS` retains precedence, including above-limit
 values explicitly requested by an operator. No route is silently renamed.
 
 The audit also confirmed that `ModelAssignment.max_tokens` was silently ignored
@@ -206,7 +206,7 @@ does not connect to the configured providers. The dated CSV is a fixed research
 snapshot, not an automatic claim about models added after the cutoff.
 
 The affected test commands are
-`PYTEST_XDIST_AUTO_NUM_WORKERS=2 uv run pytest packages/decepticon/tests/unit/llm -n 2 -q`,
+`PYTEST_XDIST_AUTO_NUM_WORKERS=2 uv run pytest packages/redkite/tests/unit/llm -n 2 -q`,
 `uv run model-catalog/generate.py --check` and
 `uv run model-catalog/test_catalog.py`. PR #1089 targets main to execute the
 repository's required CI/Security workflows, while retaining #1088 as its

@@ -1,6 +1,6 @@
 # Rust public-web OpenShell isolation — 2026-12-06
 
-The Python agent tools in `packages/decepticon/decepticon/tools/web/search.py`
+The Python agent tools in `packages/redkite/redkite/tools/web/search.py`
 use `backends/openshell_web.py`. That path creates a dedicated OpenShell
 public-web sandbox. Its policy permits public IPv4 HTTP(S) and the fixed DoH
 resolver, independent of engagement RoE. The previous experimental Rust
@@ -19,7 +19,7 @@ engagement Bash and filesystem tools remain RoE-bound.
 The repository pins OpenShell v0.1.11, the latest stable release checked on
 2026-12-06. Its native policy restricts network destinations by executable.
 The public-web rule allows only public IPv4 addresses on ports 80 and 443 for
-`/usr/local/bin/decepticon-sandbox-web`. It does not use the engagement RoE.
+`/usr/local/bin/redkite-sandbox-web`. It does not use the engagement RoE.
 The rule uses TLS pass-through, so OpenShell cannot inspect HTTP methods in
 HTTPS traffic. The fixed Rust CLI performs GET requests and checks each
 redirect destination. See the [OpenShell release](https://github.com/ai-openshell/openshell/releases/tag/v0.1.11)
@@ -44,13 +44,13 @@ task-local `libclang` to the host build. Its CLI fetched
 A DuckDuckGo search for `Rust programming language` returned 10 results with
 `https://rust-lang.org/` first. These two network calls ran on the host, so
 they do not prove OpenShell enforcement.
-Repeating both calls on the host with `DECEPTICON_MANAGED_SESSION=1` and
-`DECEPTICON_OPEN_WEB_SESSION=1` produced the same fetch result and 10 search
+Repeating both calls on the host with `REDKITE_MANAGED_SESSION=1` and
+`REDKITE_OPEN_WEB_SESSION=1` produced the same fetch result and 10 search
 hits through the managed-session DNS path. These markers alone do not create
 an OpenShell sandbox.
 The standalone CLI refused `http://127.0.0.1/` before a network connection;
 its trace recorded `ssrf_blocked:ip_blocked:127.0.0.1`.
-With `DECEPTICON_MANAGED_SESSION=1` but no public-web marker, the CLI exited
+With `REDKITE_MANAGED_SESSION=1` but no public-web marker, the CLI exited
 with status 2 before a request and reported that a public-web session is
 required.
 
@@ -61,7 +61,7 @@ binary and makes `/workspace` writable, matching the repository Dockerfile.
 The test fetched `https://example.com/`, searched DuckDuckGo, and refused
 `http://127.0.0.1/` inside that sandbox. The Rust host checked the effective
 policy and loaded acknowledgment around each Rust web CLI command. Gateway
-logs show the fixed `/usr/local/bin/decepticon-sandbox-web` argv for the fetch
+logs show the fixed `/usr/local/bin/redkite-sandbox-web` argv for the fetch
 and search executions. This proves the SDK and OpenShell path. The temporary
 image does not prove the final Dockerfile builds.
 
@@ -76,7 +76,7 @@ native process-specific network rule as the cause for this run.
 
 The first full sandbox image build exposed a missing `git` in the Rust build
 stage; the Dockerfile now installs it. GitHub's sandbox Docker build passed on
-PR head `dcc3cd8d` in [the Docker job](https://github.com/BitterSecurity/Decepticon/actions/runs/47658789610/job/146111345909).
+PR head `dcc3cd8d` in [the Docker job](https://github.com/franciscogfsm/Redkite/actions/runs/47658789610/job/146111345909).
 After merging the latest main, the Rust public-web tests passed 2/2, web graph
 tests passed 7/7, the public policy test passed 1/1, and Clippy for the runtime
 library and binaries passed with `-D warnings`. One live test remained ignored
@@ -167,7 +167,7 @@ All-targets Clippy with `-D warnings` exited 0. The Cargo commands used
 
 This branch still uses the mainline OpenShell v0.1.11 SDK and images. PR #1270
 proposes v0.1.12 but remains draft because the live Docker driver omits the
-workload-identity condition required by Rust admission. The final Decepticon
+workload-identity condition required by Rust admission. The final Redkite
 sandbox image and live public-web search/fetch were not rerun on this head.
 The default Compose service remains Python, and this is not a v3 release gate.
 
@@ -176,12 +176,12 @@ The default Compose service remains Python, and this is not a v3 release gate.
 The previous live test used a temporary image derived from the engagement
 sandbox. That kept the final-image gate open and coupled general web access to
 an image containing engagement tools. The current change builds
-`decepticon-public-web:local` from `runtime/sandbox-web` in
+`redkite-public-web:local` from `runtime/sandbox-web` in
 `containers/public-web.Dockerfile`. Its final stage contains the Rust web CLI,
 CA certificates and a nonroot workspace. The `openshell` Compose profile
 builds the image before starting the gateway. The Quantum server selects it
-independently from `DECEPTICON_OPENSHELL_IMAGE`; an explicit
-`DECEPTICON_PUBLIC_WEB_IMAGE` can replace it with a compatible image.
+independently from `REDKITE_OPENSHELL_IMAGE`; an explicit
+`REDKITE_PUBLIC_WEB_IMAGE` can replace it with a compatible image.
 The sandbox name now starts `dcptw-` and binds the policy, workspace, and
 selected image reference. This prevents an older `dcpt-*` public-web sandbox
 from the engagement image from being reused after the upgrade. The Rust host
@@ -196,7 +196,7 @@ fixed Rust CLI through OpenShell, public fetch and search, and private-address
 refusal. The earlier supervisor-log observation above applies to its earlier
 temporary image, not to this image.
 
-The current source built `decepticon-public-web:local` successfully through
+The current source built `redkite-public-web:local` successfully through
 the shared build slot. The resulting image ID was
 `sha256:f7b2f72849480ef877f3c6b7d09325fc0f94a5f990b467bc62a5b9315d9eb018`.
 Running its `--help` command without a network succeeded. Compose started the

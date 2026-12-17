@@ -1,6 +1,6 @@
 # Rust sandbox web reporting verification
 
-Source: `packages/decepticon/decepticon_sandbox/web/fetch_chain.py` at
+Source: `packages/redkite/redkite_sandbox/web/fetch_chain.py` at
 `7ca7dfb4`. This stacked unit adds only the pure reporting boundary to the
 standalone Rust crate. The Python fetch engine remains active.
 
@@ -33,14 +33,14 @@ suspect response precedence, 429/404/401, budget, exhaustion, empty responses,
 explicit null and missing response URLs on success and failure, R7 hints,
 first-five verdict truncation and Unicode content length. The fixture also
 projects a six-argument Python `Attempt` into its defaulted dictionary. Run it
-from the repository root with `python3` and `PYTHONPATH=packages/decepticon`. Its JSON
+from the repository root with `python3` and `PYTHONPATH=packages/redkite`. Its JSON
 output is checked into `runtime/sandbox-web/tests/fixtures/reporting.json` and
 compared to Rust output by the crate integration test. The Rust test also
 checks that each of the six constructor fields remains required.
 
 ## Local gate, 2026-12-05
 
-- `PYTHONPATH=packages/decepticon python3 runtime/sandbox-web/tests/generate_reporting_fixtures.py`:
+- `PYTHONPATH=packages/redkite python3 runtime/sandbox-web/tests/generate_reporting_fixtures.py`:
   16 cases generated from the Python source. A second generation was byte-identical
   to the checked-in fixture.
 - `cargo +1.100 fmt --manifest-path runtime/sandbox-web/Cargo.toml --check`

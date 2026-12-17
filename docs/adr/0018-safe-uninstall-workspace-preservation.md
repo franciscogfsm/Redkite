@@ -19,7 +19,7 @@ Abort on a cancelled preservation prompt, failed service stop, failed backup,
 or failed purge. Installation files and the launcher are removed only after
 that preparation succeeds.
 
-Expose `decepticon remove --yes --preserve-workspace` for explicit unattended
+Expose `redkite remove --yes --preserve-workspace` for explicit unattended
 workspace preservation. Existing `--yes` without the new flag retains its
 explicit deletion behavior. Refuse to overwrite an existing backup destination,
 including a dangling symlink.

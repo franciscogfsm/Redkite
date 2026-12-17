@@ -9,10 +9,10 @@ import { blueBookmarkScope, readBlueBookmarks, setBlueBookmark } from "./blueBoo
 let root: string;
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "blue-bookmarks-test-"));
-  vi.stubEnv("DECEPTICON_STATE_DIR", root);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "incident-review");
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", join(root, "workspace-a"));
-  vi.stubEnv("DECEPTICON_BLUE_WORKSPACE", "");
+  vi.stubEnv("REDKITE_STATE_DIR", root);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "incident-review");
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", join(root, "workspace-a"));
+  vi.stubEnv("REDKITE_BLUE_WORKSPACE", "");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -37,7 +37,7 @@ it.skipIf(process.platform === "win32")("saves only private IDs, persists across
 it.skipIf(process.platform === "win32")("isolates same-name workspaces and refuses a valid bookmark file copied across them", () => {
   const first = blueBookmarkScope()!;
   setBlueBookmark(first, "incident-a", true);
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", join(root, "workspace-b"));
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", join(root, "workspace-b"));
   const second = blueBookmarkScope()!;
   expect([...readBlueBookmarks(second)]).toEqual([]);
   setBlueBookmark(second, "incident-b", true);
@@ -48,7 +48,7 @@ it.skipIf(process.platform === "win32")("isolates same-name workspaces and refus
   expect(() => readBlueBookmarks(second)).toThrow("belongs to another workspace");
   expect(() => setBlueBookmark(second, "incident-b", true)).toThrow("it was not changed");
   expect(readFileSync(target, "utf8")).toBe(readFileSync(source, "utf8"));
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "different-engagement");
+  vi.stubEnv("REDKITE_ENGAGEMENT", "different-engagement");
   expect([...readBlueBookmarks(blueBookmarkScope()!)]).toEqual([]);
 });
 

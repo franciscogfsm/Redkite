@@ -59,7 +59,7 @@ const PULSE_COLORS = [...SHIMMER_COLORS].reverse();
 export const ActivityIndicator = React.memo(function ActivityIndicator({
   runState,
   streamStats,
-  assistantId = "decepticon",
+  assistantId = "redkite",
 }: ActivityIndicatorProps) {
   const isActive = runState === "streaming" || runState === "connecting";
   const { tick } = useSpinnerFrame(isActive);

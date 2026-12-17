@@ -1,14 +1,14 @@
 # Local finding evidence contract
 
-`decepticon.tools.reporting.evidence_contract` validates references in local
+`redkite.tools.reporting.evidence_contract` validates references in local
 finding/report documents. It accepts the existing `evidence_pointer` format and
 optional structured metadata adapted from the SaaS finding document model.
 
 Run against a local engagement workspace on Linux/WSL:
 
 ```sh
-DECEPTICON_SKIP_BOOT=1 python -m decepticon.tools.reporting.evidence_contract \
-  --root ~/.decepticon/workspace/example findings/FIND-001.md
+REDKITE_SKIP_BOOT=1 python -m redkite.tools.reporting.evidence_contract \
+  --root ~/.redkite/workspace/example findings/FIND-001.md
 ```
 
 The command prints JSON containing `valid`, `references`, and `errors`. Exit 0
@@ -89,7 +89,7 @@ the utility cannot determine whether other processes are running. Use Python
 Review only the workspace-relative files you intend to share:
 
 ```sh
-python3 scripts/evidence_pack.py review ~/.decepticon/workspace/example \
+python3 scripts/evidence_pack.py review ~/.redkite/workspace/example \
   findings/FIND-001.md findings/evidence/FIND-001-sanitized.txt \
   --workspace-stopped
 ```
@@ -114,7 +114,7 @@ can contain at most 256 selected files and 512 MiB of artifact data.
 If the selection is safe to share, pass the digest from the completed review:
 
 ```sh
-python3 scripts/evidence_pack.py export ~/.decepticon/workspace/example ./share.zip \
+python3 scripts/evidence_pack.py export ~/.redkite/workspace/example ./share.zip \
   findings/FIND-001.md findings/evidence/FIND-001-sanitized.txt \
   --workspace-stopped --accept-sha256 "$REVIEWED_SHA256"
 ```

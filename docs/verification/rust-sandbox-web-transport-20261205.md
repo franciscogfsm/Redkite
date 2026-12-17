@@ -1,7 +1,7 @@
 # Rust sandbox web transport verification
 
-Source baseline: Decepticon OSS `6b15092d`,
-`packages/decepticon/decepticon_sandbox/web/transport.py`. This proposed Rust
+Source baseline: Redkite OSS `6b15092d`,
+`packages/redkite/redkite_sandbox/web/transport.py`. This proposed Rust
 transport lives in `runtime/sandbox-web/src/transport.rs`. The active sandbox
 image still runs the Python engine.
 

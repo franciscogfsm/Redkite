@@ -16,11 +16,11 @@ it.each(["scoped", "foreign", "unavailable"])("reads %s session diagnostics over
     requests.push(`${request.method} ${request.url}`);
     response.setHeader("Content-Type", "application/json");
     if (scenario === "unavailable") { response.writeHead(403).end('{}'); return; }
-    if (request.url === "/_decepticon/bundles") {
+    if (request.url === "/_redkite/bundles") {
       response.end(JSON.stringify({ bundles: [{ name: "standard", enabled: true }, { name: "plugins", enabled: false }] })); return;
     }
     if (request.url === "/threads/t") {
-      response.end(JSON.stringify({ thread_id: "t", updated_at: "2026-10-24", metadata: { assistantId: "decepticon", engagement_name: scenario === "foreign" ? "other" : "test", workspace_path: root } })); return;
+      response.end(JSON.stringify({ thread_id: "t", updated_at: "2026-10-24", metadata: { assistantId: "redkite", engagement_name: scenario === "foreign" ? "other" : "test", workspace_path: root } })); return;
     }
     if (request.url === "/threads/t/state") {
       response.end(JSON.stringify({ values: { engagement_name: "test", workspace_path: root, plan_revision: 7,
@@ -34,9 +34,9 @@ it.each(["scoped", "foreign", "unavailable"])("reads %s session diagnostics over
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("Missing server port");
   vi.resetModules();
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
   try {
     const { readSessionDoctor } = await import("./sessionDoctor.js");
     const result = await readSessionDoctor("t");

@@ -15,7 +15,7 @@ COMPOSE = Path(__file__).resolve().parents[1] / "docker-compose.yml"
 def test_compose_image_versions(tmp_path: Path, version: str, expected: str) -> None:
     # Given no version marker, or an explicit channel/version pin.
     (tmp_path / ".env").write_text("", encoding="utf-8")
-    env = os.environ | {"DECEPTICON_VERSION": version}
+    env = os.environ | {"REDKITE_VERSION": version}
 
     # When Compose resolves the actual image references for every profile.
     completed = subprocess.run(
@@ -39,12 +39,12 @@ def test_compose_image_versions(tmp_path: Path, version: str, expected: str) -> 
         check=False,
     )
 
-    # Then every Decepticon image uses the selected tag.
+    # Then every Redkite image uses the selected tag.
     assert completed.returncode == 0, completed.stderr
     images = [
         image
         for image in completed.stdout.splitlines()
-        if image.startswith("ghcr.io/bittersecurity/decepticon-")
+        if image.startswith("ghcr.io/franciscogfsm/redkite-")
     ]
     assert len(images) == 8
     assert all(image.endswith(f":{expected}") for image in images), images

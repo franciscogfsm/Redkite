@@ -430,24 +430,24 @@ async fn canceling_negative_command_kills_the_same_session() {
     assert_cancel_kills_session(1).await;
 }
 
-/// Opt in with a running OpenShell gateway and a Decepticon sandbox image:
-/// DECEPTICON_OPENSHELL_ENDPOINT=http://127.0.0.1:8080 \
-/// DECEPTICON_OPENSHELL_IMAGE=decepticon-sandbox:current-source \
+/// Opt in with a running OpenShell gateway and a Redkite sandbox image:
+/// REDKITE_OPENSHELL_ENDPOINT=http://127.0.0.1:8080 \
+/// REDKITE_OPENSHELL_IMAGE=redkite-sandbox:current-source \
 /// cargo test --lib live_openshell_workspace_verifier -- --ignored
 ///
 /// The host fixture is temporary, so this tests admission and the private
 /// verifier path. The full admitted_tool host /workspace mapping requires a
-/// separate run inside the Decepticon container.
+/// separate run inside the Redkite container.
 #[tokio::test]
-#[ignore = "requires an OpenShell gateway and a Decepticon sandbox image"]
+#[ignore = "requires an OpenShell gateway and a Redkite sandbox image"]
 async fn live_openshell_workspace_verifier() {
     use std::collections::HashMap;
     use std::time::Duration;
 
-    let endpoint = std::env::var("DECEPTICON_OPENSHELL_ENDPOINT")
-        .expect("set DECEPTICON_OPENSHELL_ENDPOINT for the live OpenShell test");
-    let image = std::env::var("DECEPTICON_OPENSHELL_IMAGE")
-        .expect("set DECEPTICON_OPENSHELL_IMAGE for the live OpenShell test");
+    let endpoint = std::env::var("REDKITE_OPENSHELL_ENDPOINT")
+        .expect("set REDKITE_OPENSHELL_ENDPOINT for the live OpenShell test");
+    let image = std::env::var("REDKITE_OPENSHELL_IMAGE")
+        .expect("set REDKITE_OPENSHELL_IMAGE for the live OpenShell test");
     let gateway = if endpoint.contains("://") {
         endpoint
     } else {
@@ -465,7 +465,7 @@ async fn live_openshell_workspace_verifier() {
     .expect("approved TEST-NET RoE");
     let path = fixture.path().to_str().expect("UTF-8 host workspace");
     let options = PolicyOptions::from_values(&HashMap::from([(
-        "DECEPTICON_OSINT_EGRESS_HOSTS".into(),
+        "REDKITE_OSINT_EGRESS_HOSTS".into(),
         String::new(),
     )]))
     .expect("local policy options");

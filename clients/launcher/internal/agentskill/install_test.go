@@ -29,7 +29,7 @@ func TestInstallFromSourcePreservesAndBacksUpExistingSkill(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(paths) != 2 || paths[0] != filepath.Join(home, "custom-codex", "skills", "decepticon") || paths[1] != filepath.Join(home, ".claude", "skills", "decepticon") {
+	if len(paths) != 2 || paths[0] != filepath.Join(home, "custom-codex", "skills", "redkite") || paths[1] != filepath.Join(home, ".claude", "skills", "redkite") {
 		t.Fatalf("unexpected skill paths: %v", paths)
 	}
 	for _, path := range paths {
@@ -68,7 +68,7 @@ func TestFetchVerifiesReleaseManifest(t *testing.T) {
 	content := map[string][]byte{}
 	manifest := ""
 	for _, name := range files {
-		path := "skills/decepticon/" + name
+		path := "skills/redkite/" + name
 		content[path] = []byte("content of " + name)
 		digest := sha256.Sum256(content[path])
 		manifest += fmt.Sprintf("%s  %s\n", hex.EncodeToString(digest[:]), path)

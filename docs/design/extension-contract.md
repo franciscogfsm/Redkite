@@ -3,7 +3,7 @@
 A trusted library host may provision out-of-band authority (per-role model
 selection, approved external tools, dispatch observation) through the
 host-neutral [host integration seam](host-integration.md): the engine core
-consults a provider registered under the `decepticon.host_integration`
+consults a provider registered under the `redkite.host_integration`
 entry-point group, and the null default preserves the existing client contract
 when no host is present. Scope and tool approvals come from host-owned
 read-only custody, not graph input; policy validation does not acknowledge
@@ -20,9 +20,9 @@ records the rationale. Historical design notes do not override this guide.
 
 | Layer | Owns | Extension location |
 |---|---|---|
-| Capability core | Stable role, tool/environment contracts, scope limits, truthful evidence handling | `packages/decepticon/decepticon/agents/standard/` and `agents/prompts/standard/` |
-| Reusable knowledge | Technical methods, interpretation, schemas, templates and local diagnostic procedures | `packages/decepticon/decepticon/skills/**/SKILL.md` |
-| Business workflow | Purpose, process stages, role assignments, dependencies, acceptance artifacts and closure | `packages/decepticon/decepticon/workflows/catalog/<id>/WORKFLOW.md` |
+| Capability core | Stable role, tool/environment contracts, scope limits, truthful evidence handling | `packages/redkite/redkite/agents/standard/` and `agents/prompts/standard/` |
+| Reusable knowledge | Technical methods, interpretation, schemas, templates and local diagnostic procedures | `packages/redkite/redkite/skills/**/SKILL.md` |
+| Business workflow | Purpose, process stages, role assignments, dependencies, acceptance artifacts and closure | `packages/redkite/redkite/workflows/catalog/<id>/WORKFLOW.md` |
 | OPPLAN | Objective IDs, dependencies, revision, dispatch readiness, outcomes and evidence | Existing OPPLAN schemas, middleware and tools |
 | Client adapter | Operator interaction, authorized scope input, trusted workflow selection, thread/run lifecycle and presentation | CLI, web, API/library or downstream product integration |
 
@@ -40,7 +40,7 @@ The trusted caller selects a registered execution `workflow_id` and optional
 `workflow_version` in LangGraph `config.configurable`. The built-in execution
 catalogs are `red-team`, `bug-bounty`, `pentest` and `vulnerability-research`;
 `red-team` is the runtime default. Additional server-owned catalog roots use
-`DECEPTICON_WORKFLOW_DIR`. A chat message, retrieved document or arbitrary path
+`REDKITE_WORKFLOW_DIR`. A chat message, retrieved document or arbitrary path
 must never become a trusted selector.
 
 The runtime resolves the catalog, validates its frontmatter and DAG, and stores
@@ -120,13 +120,13 @@ Clients translate their launch context into trusted configuration and preserve
 selection on resume. They must distinguish the selected business workflow from
 mode, target scope, approval and tool permission. An API accepting client input
 must authenticate and validate that input before forwarding trusted selectors.
-CLI launch accepts `decepticon [start] --workflow <id> --workflow-version <version>`
-and `DECEPTICON_WORKFLOW_ID`/`DECEPTICON_WORKFLOW_VERSION`. Plan uses separate
-`DECEPTICON_PLANNING_WORKFLOW_ID`/`DECEPTICON_PLANNING_WORKFLOW_VERSION`; MCP start
+CLI launch accepts `redkite [start] --workflow <id> --workflow-version <version>`
+and `REDKITE_WORKFLOW_ID`/`REDKITE_WORKFLOW_VERSION`. Plan uses separate
+`REDKITE_PLANNING_WORKFLOW_ID`/`REDKITE_PLANNING_WORKFLOW_VERSION`; MCP start
 accepts optional `workflow_id`/`workflow_version` fields. A trusted registered
 `RoleSpec.purpose` distinguishes `execution` (default), `planning` and
 `observation`. Soundwave is planning and Blue is observation. Clients use the
-read-only `GET /_decepticon/roles/{role}/purpose` metadata rather than hardcoding
+read-only `GET /_redkite/roles/{role}/purpose` metadata rather than hardcoding
 one planner name; unknown roles default to execution, preserving the approval
 gate. Declaring a planning/observation role is a trusted plugin decision and must
 match its actual capabilities.
@@ -142,8 +142,8 @@ Use the [canonical SKILL.md schema](../skill-schema.md); do not copy a stale
 frontmatter table from an old design. Maintain unique names, descriptions,
 subdomain/trigger metadata and applicable attribution. `allowed-tools` metadata
 is not an authorization gate. Workflow metadata is separately validated by
-`workflows/models.py`; shared public types belong to `decepticon-core`, while
-runtime integration belongs to `decepticon`.
+`workflows/models.py`; shared public types belong to `redkite-core`, while
+runtime integration belongs to `redkite`.
 
 A Markdown edit changes source, not a running knowledge graph. Audit source,
 rebuild the Skillogy catalog with the pinned taxonomy inputs, inspect identities
@@ -182,8 +182,8 @@ a deployment and SaaS image versions are independent of OSS package versions.
 Useful focused commands from the repository root include:
 
 ```bash
-uv run python -m decepticon.skill_audit
-uv run pytest packages/decepticon/tests/unit/prompts packages/decepticon/tests/unit/workflows -q
+uv run python -m redkite.skill_audit
+uv run pytest packages/redkite/tests/unit/prompts packages/redkite/tests/unit/workflows -q
 ```
 
 Run the relevant client and dispatch tests as well as real surface scenarios for

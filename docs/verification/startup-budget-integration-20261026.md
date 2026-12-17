@@ -1,6 +1,6 @@
 # Startup budget integration — 2026-10-26
 
-PR [#1090](https://github.com/BitterSecurity/Decepticon/pull/1090) was reviewed against main `dd5b43c01bbc6ac09615a98444afcd2a4664480e` in an isolated worktree. The compatible correction aligns launcher and opscontrol Compose interpolation with the existing validated startup wait budget. Early readiness still succeeds immediately; retry limits and the overall wait remain intact. No data migration, model change, release tag or downstream version selection is included.
+PR [#1090](https://github.com/franciscogfsm/Redkite/pull/1090) was reviewed against main `dd5b43c01bbc6ac09615a98444afcd2a4664480e` in an isolated worktree. The compatible correction aligns launcher and opscontrol Compose interpolation with the existing validated startup wait budget. Early readiness still succeeds immediately; retry limits and the overall wait remain intact. No data migration, model change, release tag or downstream version selection is included.
 
 ## Verification
 

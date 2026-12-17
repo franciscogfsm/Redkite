@@ -20,7 +20,7 @@ it("reattaches to the same live SSE run once with its exact event cursor", async
   let reconnecting = 0;
   let recovered = 0;
   try {
-    const initial = client.runs.stream("t", "decepticon", { input: { messages: [] }, streamMode: ["values"], streamResumable: true, onDisconnect: "continue" });
+    const initial = client.runs.stream("t", "redkite", { input: { messages: [] }, streamMode: ["values"], streamResumable: true, onDisconnect: "continue" });
     const events = [];
     for await (const event of recoverStream(initial, { canReconnect: () => true,
       reconnect: lastEventId => client.runs.joinStream("t", "r", { lastEventId, cancelOnDisconnect: false }),

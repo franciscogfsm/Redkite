@@ -3,7 +3,7 @@ package engagement
 // Transcript access for detached engagements: resolve an engagement (or an
 // explicit thread id) to its LangGraph thread, then replay the conversation
 // transcript from the thread state — the same surface the MCP
-// `decepticon_transcript` tool reads, exposed to the host CLI.
+// `redkite_transcript` tool reads, exposed to the host CLI.
 
 import (
 	"context"
@@ -21,7 +21,7 @@ type TranscriptMessage struct {
 	Content string // best-effort text rendering of the message content
 }
 
-// ThreadState carries what `decepticon logs` replays and what later
+// ThreadState carries what `redkite logs` replays and what later
 // engagement-facing commands (doctor/cancel) need from the run.
 type ThreadState struct {
 	ThreadID        string

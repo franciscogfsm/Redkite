@@ -1,7 +1,7 @@
 # Rust artifact registry core verification
 
 Reference parity was measured on 2026-12-08 KST from the isolated
-`feat/quantum-artifact-registry-core` branch, initially based on Decepticon
+`feat/quantum-artifact-registry-core` branch, initially based on Redkite
 `main` `7dc600e21ab1c95def03165ef12342174da5e8f2`. Rust regression gates
 were repeated on 2026-12-12 KST after merging `main`
 `f5321cc2c64e706adbb51c4271e2e114a4109314` into the branch.
@@ -52,7 +52,7 @@ constraints, float formatting, and wide integer preservation.
 Using the shared build coordinator with Windows C: above the user's 5 GiB
 admission, `CARGO_INCREMENTAL=0` and `CARGO_BUILD_JOBS=2`:
 
-- `cargo +1.100 test --locked -p decepticon-quantum-runtime artifact::tests`
+- `cargo +1.100 test --locked -p redkite-quantum-runtime artifact::tests`
   passed all 10 artifact tests. The initial offline attempt stopped before
   compilation because `hashbrown 0.16.1` was absent locally; the online retry
   downloaded it and passed.

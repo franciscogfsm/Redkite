@@ -7,7 +7,7 @@ needs maintainer decisions per stage.
 
 Since #1144 the OpenShell provider is the only network-boundary
 authority. `HTTPTransportSandbox` (the plain HTTP wire to the sandbox
-daemon, `DECEPTICON_SANDBOX_PROVIDER=http`) has no kernel network
+daemon, `REDKITE_SANDBOX_PROVIDER=http`) has no kernel network
 boundary, so it cannot run engagement workloads — the RoE guard refuses
 gated tools on it. Its remaining roles are non-engagement contexts:
 tests, benchmarks, pre-scope file work.
@@ -33,7 +33,7 @@ tests, benchmarks, pre-scope file work.
    currently rides the HTTP sandbox; switch the harness to the default
    provider or a fake, measured separately.
 3. **Mark the escape hatch experimental/deprecated.** `.env.example`
-   + docs: `DECEPTICON_SANDBOX_PROVIDER=http` requires an explicit
+   + docs: `REDKITE_SANDBOX_PROVIDER=http` requires an explicit
    opt-in note that engagements are unsupported on it (the RoE guard
    already refuses gated tools).
 4. **Remove in the next Major (4.0.0).** Drop the provider value, the

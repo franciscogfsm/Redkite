@@ -76,7 +76,7 @@ impl DeliveryRegistry {
     }
 }
 
-/// Decepticon's background completion hook. A single instance can serve
+/// Redkite's background completion hook. A single instance can serve
 /// several engagements because each tick resolves the approved binding anew.
 pub struct SandboxNotificationMiddleware {
     resolve: ClientResolver,

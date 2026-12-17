@@ -259,7 +259,7 @@ COPY --from=obscura-build /out/ /usr/local/bin/
 # per-session RSS by ~60% vs the previous 50K.
 RUN echo "set-option -g history-limit 20000" > /root/.tmux.conf
 
-# Optional HTTP sandbox daemon — see decepticon_sandbox/server/.
+# Optional HTTP sandbox daemon — see redkite_sandbox/server/.
 #
 # The daemon is OFF by default. The existing dev / local-docker / GCE
 # Spot deployments use this image as before (host docker daemon
@@ -270,7 +270,7 @@ RUN echo "set-option -g history-limit 20000" > /root/.tmux.conf
 # instead of `docker exec`.
 #
 # Only `fastapi` + `uvicorn` + `deepagents` are pulled in here; the
-# heavier decepticon agent / LLM / langgraph SDKs are deliberately
+# heavier redkite agent / LLM / langgraph SDKs are deliberately
 # left out so the sandbox image doesn't bloat for the >95% of users
 # who never enable the daemon.
 # Preserve apt-owned packages without RECORD metadata, as in the web-engine layer below.
@@ -280,7 +280,7 @@ RUN pip3 install --break-system-packages --no-cache-dir --ignore-installed \
     "deepagents>=0.5.0"
 
 # ── Open-web acquisition engine (insane-search port, ADR-0010) ───────
-# decepticon_sandbox/web runs here, inside the dedicated OpenShell web
+# redkite_sandbox/web runs here, inside the dedicated OpenShell web
 # sandbox when called by the agent tools. Its public-address policy enforces
 # network egress. Python deps:
 #   * curl_cffi==0.15.0 — verified TLS-impersonation fetch tier with
@@ -306,7 +306,7 @@ RUN pip3 install --break-system-packages --no-cache-dir --ignore-installed \
 
 # Playwright browser tier — the engine's last escalation rung for JS/WAF
 # challenges (Cloudflare Turnstile, Akamai, DataDome) that the curl_cffi grid
-# can't clear. The node templates in `decepticon_sandbox/web/templates/` launch
+# can't clear. The node templates in `redkite_sandbox/web/templates/` launch
 # Chromium with the puppeteer-extra stealth stack; their npm deps are installed
 # LOCALLY in that dir AFTER the package is COPYed in (see below) — a global
 # install does not resolve the stealth plugin's nested evasion deps. node/npm
@@ -376,24 +376,24 @@ ENV GHIDRA_INSTALL_DIR=/opt/ghidra \
     GHIDRA_MCP_URL=http://127.0.0.1:8089 \
     JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 
-# Sandbox runtime: decepticon_sandbox (kernel / server / web / browser).
+# Sandbox runtime: redkite_sandbox (kernel / server / web / browser).
 # Agent-side code (backends, agents, middleware, tools) stays in the langgraph
-# image. The runtime never imports the management-side ``decepticon`` package.
+# image. The runtime never imports the management-side ``redkite`` package.
 #
-# It is installed root-owned under /usr/local/lib/decepticon-sandbox — inside the
+# It is installed root-owned under /usr/local/lib/redkite-sandbox — inside the
 # read-only /usr baseline of an admitted OpenShell runtime — and registered on
-# sys.path with a .pth file. ``python3 -I -m decepticon_sandbox.<module>`` then
+# sys.path with a .pth file. ``python3 -I -m redkite_sandbox.<module>`` then
 # resolves in every session (managed OpenShell sessions inherit no PYTHONPATH)
 # while workspace files cannot shadow it.
-COPY packages/decepticon/decepticon_sandbox /usr/local/lib/decepticon-sandbox/decepticon_sandbox
-RUN python3 -c "import pathlib, sysconfig; pathlib.Path(sysconfig.get_paths()['purelib'], 'decepticon-sandbox.pth').write_text('/usr/local/lib/decepticon-sandbox\n')" \
-    && python3 -I -c "import decepticon_sandbox.server, decepticon_sandbox.web, decepticon_sandbox.browser"
+COPY packages/redkite/redkite_sandbox /usr/local/lib/redkite-sandbox/redkite_sandbox
+RUN python3 -c "import pathlib, sysconfig; pathlib.Path(sysconfig.get_paths()['purelib'], 'redkite-sandbox.pth').write_text('/usr/local/lib/redkite-sandbox\n')" \
+    && python3 -I -c "import redkite_sandbox.server, redkite_sandbox.web, redkite_sandbox.browser"
 
 # Install the Playwright templates' node deps LOCALLY (in their own dir) so the
 # stealth plugin's full nested evasion tree (incl. user-preferences) resolves —
 # a global install + NODE_PATH does not. The executor shells `node` here, so node
 # resolves require() from templates/node_modules.
-RUN cd /usr/local/lib/decepticon-sandbox/decepticon_sandbox/web/templates \
+RUN cd /usr/local/lib/redkite-sandbox/redkite_sandbox/web/templates \
     && npm install --no-fund --no-audit --omit=optional \
     && npm cache clean --force
 
@@ -409,7 +409,7 @@ WORKDIR /workspace
 # langgraph container (see ``containers/langgraph.Dockerfile``), where
 # they are read in-process by ``FilesystemBackend`` via the
 # ``CompositeBackend`` route declared in
-# ``decepticon/backends/__init__.py:make_agent_backend``. Skills are
+# ``redkite/backends/__init__.py:make_agent_backend``. Skills are
 # read-only knowledge — they don't need the sandbox's isolated
 # execution environment, and avoiding the HTTP round-trip per skill
 # read saves agent-init latency.

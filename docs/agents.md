@@ -1,6 +1,6 @@
 # Agents
 
-Decepticon combines stable specialist capabilities with selected business workflows. Decepticon owns execution OPPLAN, Soundwave is an optional standalone planner, and the optional Vulnresearch plugin retains its separate legacy pipeline. Blue Cell investigates local sensor evidence; the broader Offensive Vaccine loop remains planned. See the [extension contract](design/extension-contract.md). Each agent starts with a **fresh context window** per objective — no accumulated noise, no context degradation. Findings persist to disk (`workspace/`) and the knowledge graph, not agent memory.
+Redkite combines stable specialist capabilities with selected business workflows. Redkite owns execution OPPLAN, Soundwave is an optional standalone planner, and the optional Vulnresearch plugin retains its separate legacy pipeline. Blue Cell investigates local sensor evidence; the broader Offensive Vaccine loop remains planned. See the [extension contract](design/extension-contract.md). Each agent starts with a **fresh context window** per objective — no accumulated noise, no context degradation. Findings persist to disk (`workspace/`) and the knowledge graph, not agent memory.
 
 ---
 
@@ -10,9 +10,9 @@ Decepticon combines stable specialist capabilities with selected business workfl
 
 | Agent | Role |
 |-------|------|
-| **Decepticon** | Main red-team orchestrator. Reads the OPPLAN, dispatches objectives to specialist sub-agents, and tracks status transitions. Sub-agents: `recon`, `exploit`, `postexploit`, `analyst`, `reverser`, `contract_auditor`, `cloud_hunter`, `ad_operator`, `phisher`, `mobile_operator`, `wireless_operator`, `osint_operator`, `iot_operator`, `ics_operator`, `forensicator`, `supply_chain_operator`, `finding_verifier`, `finding_reporter`. |
+| **Redkite** | Main red-team orchestrator. Reads the OPPLAN, dispatches objectives to specialist sub-agents, and tracks status transitions. Sub-agents: `recon`, `exploit`, `postexploit`, `analyst`, `reverser`, `contract_auditor`, `cloud_hunter`, `ad_operator`, `phisher`, `mobile_operator`, `wireless_operator`, `osint_operator`, `iot_operator`, `ics_operator`, `forensicator`, `supply_chain_operator`, `finding_verifier`, `finding_reporter`. |
 | **Vulnresearch** | Vulnerability research orchestrator — runs the five-stage pipeline (`scanner → detector → verifier → patcher → exploiter`) with state passed between stages exclusively through the knowledge graph. |
-| **Soundwave** | Engagement planner. Standalone graph (not a sub-agent of Decepticon). Uses an optional planning workflow to discuss and prepare seven documents alongside the operator-provisioned, read-only RoE. Publication does not switch to Red. The execution orchestrator builds OPPLAN. |
+| **Soundwave** | Engagement planner. Standalone graph (not a sub-agent of Redkite). Uses an optional planning workflow to discuss and prepare seven documents alongside the operator-provisioned, read-only RoE. Publication does not switch to Red. The execution orchestrator builds OPPLAN. |
 
 ### Additional standard and optional graphs
 
@@ -22,9 +22,9 @@ Decepticon combines stable specialist capabilities with selected business workfl
   equivalent negative controls. `finding_reporter` writes the canonical report
   after verification; it has no shell tool.
 - Blue mode selects the external AutoBot `autobot` graph when its package and
-  sensor are configured. It is not a built-in Decepticon blue_cell factory.
+  sensor are configured. It is not a built-in Redkite blue_cell factory.
 
-The current [graph registry](../packages/decepticon/decepticon/graph_registry.py)
+The current [graph registry](../packages/redkite/redkite/graph_registry.py)
 and package entry points define availability; a fixed historical agent count is
 not a discovery API.
 
@@ -88,7 +88,7 @@ This prevents context window bloat and token accumulation across a long engageme
 
 ## Middleware Stack
 
-Each agent assembles its middleware stack from a fixed set of named **slots** (`MiddlewareSlot`). The enum declaration order is the canonical assembly order — every factory walks the enum top-to-bottom and instantiates only the slots its role opts into via `SLOTS_PER_ROLE`. Plugins replace or disable slots by name (`PluginBundle.replaced_middleware` / `disabled_middleware`); slot definitions and the per-role mapping live in `decepticon_core.contracts.slots`, the langchain-bound factories in `decepticon.agents.middleware_slots`.
+Each agent assembles its middleware stack from a fixed set of named **slots** (`MiddlewareSlot`). The enum declaration order is the canonical assembly order — every factory walks the enum top-to-bottom and instantiates only the slots its role opts into via `SLOTS_PER_ROLE`. Plugins replace or disable slots by name (`PluginBundle.replaced_middleware` / `disabled_middleware`); slot definitions and the per-role mapping live in `redkite_core.contracts.slots`, the langchain-bound factories in `redkite.agents.middleware_slots`.
 
 ### Safety stack (every agent)
 
@@ -108,7 +108,7 @@ Bash-executing agents and the orchestrator additionally get:
 |------------|------|---------|
 | `EngagementContextMiddleware` | `engagement-context` | Injects engagement metadata (slug, workspace) and per-challenge state (target URL, tags, flag format, mission brief) into every model call. Carries RoE scope into tool calls — it is **safety-critical**. |
 | `SandboxNotificationMiddleware` | `sandbox-notification` | Tracks background-job completion and emits the CLI's `Background command` event. Bash agents only. |
-| `HITLApprovalMiddleware` | `hitl-approval` | Operator-approval gate for high-impact actions (credential dumping, destructive ops). **Opt-in** — skipped unless `DECEPTICON_HITL__ENABLED` is set to a truthy value (off by default so engagements don't freeze waiting on a human). |
+| `HITLApprovalMiddleware` | `hitl-approval` | Operator-approval gate for high-impact actions (credential dumping, destructive ops). **Opt-in** — skipped unless `REDKITE_HITL__ENABLED` is set to a truthy value (off by default so engagements don't freeze waiting on a human). |
 
 ### Framework middleware
 
@@ -116,7 +116,7 @@ Bash-executing agents and the orchestrator additionally get:
 |------------|------|---------|
 | `SkillsMiddleware` | `skills` | Loads `SKILL.md` frontmatter, filters by agent role, and injects matching skill descriptions into the system prompt. Full skill content is fetched on demand via the `load_skill` tool — `read_file` / `bash cat` **do not** resolve `/skills/*` (that tree is served in-process by a local `FilesystemBackend`, not the sandbox). |
 | `FilesystemMiddleware` | `filesystem` | Provides `read_file`, `write_file`, `edit_file`, `ls`, `glob`, `grep` tools backed by the sandbox filesystem. Execute is intentionally stripped — agents use the dedicated `bash` tool for command execution. |
-| `SubAgentMiddleware` | `subagent` | Allows orchestrators (Decepticon, Vulnresearch) to delegate objectives to specialist sub-agents via the `task()` tool. |
+| `SubAgentMiddleware` | `subagent` | Allows orchestrators (Redkite, Vulnresearch) to delegate objectives to specialist sub-agents via the `task()` tool. |
 | `OPPLANMiddleware` | `opplan` | Injects the current OPPLAN progress table into every LLM call and provides CRUD tools for objective management. |
 | `ModelOverrideMiddleware` | `model-override` | Session/per-objective model selection; included in the common tail slots. |
 | `ModelFallbackMiddleware` | `model-fallback` | Switches to a fallback model on provider outage, rate limit, or context overflow. Conditional — skipped when no fallback chain is configured. |
@@ -126,18 +126,18 @@ Bash-executing agents and the orchestrator additionally get:
 
 ### Safety-critical slots
 
-`SAFETY_CRITICAL_SLOTS` — `engagement-context`, `time-window`, `untrusted-output`, `prompt-injection-shield`, `sandbox-notification`, `opscontrol-notification`, `hitl-approval` — can only be replaced or disabled by a plugin when `DECEPTICON_ALLOW_SAFETY_OVERRIDES=1` is set in the environment. The gate is enforced by `build_middleware` in `decepticon.agents.build`; without it, an override raises `SafetyOverrideViolation`. Replacement is fine if the new middleware honours the same contract — the gate exists so an accidentally-installed plugin can't silently subvert the safety story.
+`SAFETY_CRITICAL_SLOTS` — `engagement-context`, `time-window`, `untrusted-output`, `prompt-injection-shield`, `sandbox-notification`, `opscontrol-notification`, `hitl-approval` — can only be replaced or disabled by a plugin when `REDKITE_ALLOW_SAFETY_OVERRIDES=1` is set in the environment. The gate is enforced by `build_middleware` in `redkite.agents.build`; without it, an override raises `SafetyOverrideViolation`. Replacement is fine if the new middleware honours the same contract — the gate exists so an accidentally-installed plugin can't silently subvert the safety story.
 
 ### Assembly and role differences
 
-The [slot map](../packages/decepticon-core/decepticon_core/contracts/slots.py)
-and [default factories](../packages/decepticon/decepticon/agents/middleware_slots.py)
+The [slot map](../packages/redkite-core/redkite_core/contracts/slots.py)
+and [default factories](../packages/redkite/redkite/agents/middleware_slots.py)
 are the current assembly contract. Older diagrams omitted KG, opscontrol
 notifications, proxy-key overrides and model overrides on specialists.
 
 | Role family | Distinct slots/behavior |
 | --- | --- |
-| Decepticon | Engagement context, subagent dispatch, OPPLAN, optional HITL and opscontrol notifications |
+| Redkite | Engagement context, subagent dispatch, OPPLAN, optional HITL and opscontrol notifications |
 | Bash specialists | Engagement context, sandbox notifications and optional HITL |
 | Analyst, AD Operator, Contract Auditor | Bash specialist stack plus conditional KG middleware |
 | Soundwave and finding reporter | Engagement context without bash/HITL/sandbox notifications |

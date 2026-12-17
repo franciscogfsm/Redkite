@@ -11,8 +11,8 @@ use super::admission::{VerifiedRuntime, check_approval_hash, verify_live_runtime
 use super::policy::compiled_to_proto;
 use super::roe::{WorkspacePolicy, sandbox_binding_digest, sandbox_name};
 
-const BINDING_LABEL: &str = "decepticon-binding";
-const DEFAULT_IMAGE: &str = "ghcr.io/bittersecurity/decepticon-sandbox:latest";
+const BINDING_LABEL: &str = "redkite-binding";
+const DEFAULT_IMAGE: &str = "ghcr.io/franciscogfsm/redkite-sandbox:latest";
 const RPC_TIMEOUT: Duration = Duration::from_secs(30);
 const READY_TIMEOUT: Duration = Duration::from_secs(120);
 const READY_POLL: Duration = Duration::from_millis(500);
@@ -183,7 +183,7 @@ mod tests {
             "dcpt-123",
             "default",
             "complete-binding-digest",
-            "registry.example/decepticon:tag",
+            "registry.example/redkite:tag",
             policy.clone(),
         )
         .expect("policy-bearing request");
@@ -197,7 +197,7 @@ mod tests {
         let spec = request.spec.expect("initial spec");
         assert_eq!(
             spec.template.expect("image").image,
-            "registry.example/decepticon:tag"
+            "registry.example/redkite:tag"
         );
         assert_eq!(spec.policy, Some(policy));
         assert!(

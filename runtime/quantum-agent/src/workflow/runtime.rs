@@ -219,7 +219,7 @@ impl Middleware for WorkflowMiddleware {
             let pin = serde_json::to_string(&snapshot)
                 .map_err(|error| workflow_error(error.to_string()))?;
             let mut updates = vec![(self.pin_key().into(), json!(pin))];
-            if self.role == "decepticon"
+            if self.role == "redkite"
                 && self.purpose == Purpose::Execution
                 && let Some(search_updates) =
                     crate::search::runtime::session_update(state, config, Some(&snapshot))?

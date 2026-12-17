@@ -27,7 +27,7 @@ pub(super) fn assert_runtime_binding(
     state: &Map<String, Value>,
     config: &Map<String, Value>,
 ) -> Result<(), Fail> {
-    let active = std::env::var("DECEPTICON_RUNTIME_ENGAGEMENT").unwrap_or_default();
+    let active = std::env::var("REDKITE_RUNTIME_ENGAGEMENT").unwrap_or_default();
     assert_binding(state, config, &active)
 }
 

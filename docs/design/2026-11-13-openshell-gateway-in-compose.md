@@ -25,7 +25,7 @@ langgraph ──gRPC (openshell SDK, mTLS+OIDC)──▶ openshell-gateway ─�
       [layer 1: already implemented]                        [layer 2: this proposal's decision]
 ```
 
-- **Layer 1 — Decepticon ↔ gateway: gRPC via the OpenShell SDK.** `openshell`
+- **Layer 1 — Redkite ↔ gateway: gRPC via the OpenShell SDK.** `openshell`
   0.1.6 `SandboxClient(endpoint=host:port)` speaks gRPC to the gateway with
   mTLS (transport identity) and optional OIDC (user identity).
   `openshell_local.py` already uses it to create sandboxes, apply the compiled
@@ -35,7 +35,7 @@ langgraph ──gRPC (openshell SDK, mTLS+OIDC)──▶ openshell-gateway ─�
 - **Layer 2 — gateway ↔ host Docker: the Docker API over `/var/run/docker.sock`
   (HTTP/REST, not gRPC).** The docker-driver gateway talks to the host Docker
   daemon to create sandbox containers. This is the only new privilege and the
-  subject of the security decision below. Decepticon itself never touches the
+  subject of the security decision below. Redkite itself never touches the
   Docker API.
 
 ## Invariant: the sandbox cannot reach the gateway
@@ -86,26 +86,26 @@ A new standing compose service plus wiring into `langgraph`:
     source/pinning.
   - Compute driver: a non-raw-socket option (see the driver table). Recommended
     first step: `docker` behind a socket proxy; target: external compute driver.
-  - Listens on the internal compose network (`decepticon-net`); not published to
+  - Listens on the internal compose network (`redkite-net`); not published to
     the host.
   - Generates / mounts its mTLS material to a shared volume.
 - **`langgraph` wiring**
-  - `DECEPTICON_OPENSHELL_ENDPOINT=openshell-gateway:<port>` (compose DNS), or a
+  - `REDKITE_OPENSHELL_ENDPOINT=openshell-gateway:<port>` (compose DNS), or a
     mounted `~/.config/openshell` so `SandboxClient.from_active_cluster()`
     resolves it.
   - Mount the gateway's client TLS material read-only.
   - `depends_on: openshell-gateway: condition: service_healthy`.
-- **Sandbox images.** The gateway creates sandboxes from the Decepticon sandbox
-  image (now carrying `decepticon_sandbox` + Obscura, #1181/#1176); the gateway
+- **Sandbox images.** The gateway creates sandboxes from the Redkite sandbox
+  image (now carrying `redkite_sandbox` + Obscura, #1181/#1176); the gateway
   must be able to pull/reference it.
 
-## Decepticon is driver-neutral
+## Redkite is driver-neutral
 
-The Decepticon side (the `openshell` SDK in `langgraph`) is a gRPC **client**:
+The Redkite side (the `openshell` SDK in `langgraph`) is a gRPC **client**:
 it hands the gateway a sandbox image + a compiled policy and asks for a sandbox.
 It has no Docker/containerd/CRI code. Which runtime actually builds the container
 is entirely the gateway's `compute_driver` setting. So switching drivers is a
-gateway-config change, not a Decepticon code change — there is nothing in the
+gateway-config change, not a Redkite code change — there is nothing in the
 app to "port from Docker to Podman".
 
 ## Compute driver: how layer 2 is built, ranked by host-socket exposure
@@ -305,7 +305,7 @@ daemon-flag caveat).
    sandbox image digest).
 3. **TLS lifecycle.** Gateway generates certs on first boot into a named volume
    vs certs baked at build. Rotation.
-4. **Opt-out.** Keep `DECEPTICON_SANDBOX_PROVIDER=docker` as the documented
+4. **Opt-out.** Keep `REDKITE_SANDBOX_PROVIDER=docker` as the documented
    non-engagement escape hatch (tests, pre-scope, resource-constrained hosts),
    with the standing gateway as the default. The boundary-less `docker` path
    still refuses nothing network-level, so it stays explicitly for

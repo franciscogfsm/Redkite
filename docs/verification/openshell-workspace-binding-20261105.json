@@ -26,7 +26,7 @@
   "meaningfulBaseline": "Five regressions fail before code correction; fixture lifecycle reuses same runtime for distinct colliding workspaces. No real gateway/tenant access performed.",
   "binding": {
     "locator": "dcpt- plus14base32 characters of combined identity SHA256;19characters/70locator bits",
-    "fullMetadata": "decepticon-binding label,52base32 characters/256bits",
+    "fullMetadata": "redkite-binding label,52base32 characters/256bits",
     "inputs": [
       "v1 domain-separated canonical JSON",
       "canonical absolute workspace path",
@@ -93,20 +93,20 @@
       "seconds": 7.026,
       "realInstalledWheel": true,
       "sourceModules": {
-        "decepticon/backends/openshell_local.py": "c97b287a4b0520b9f2f1cf3ca836a9a1c18108f0c66faa823cb1a06da5bc4cb7",
-        "decepticon/middleware/policy_compiler.py": "3d2fe8b6ba9879d8e70c92c4f0ab732162e118f5f0662f024f285a745c6fba71"
+        "redkite/backends/openshell_local.py": "c97b287a4b0520b9f2f1cf3ca836a9a1c18108f0c66faa823cb1a06da5bc4cb7",
+        "redkite/middleware/policy_compiler.py": "3d2fe8b6ba9879d8e70c92c4f0ab732162e118f5f0662f024f285a745c6fba71"
       },
       "artifacts": {
-        "decepticon-0.0.0-py3-none-any.whl": "ca0ddbad0113fa9d7ef93075603720506491051d01c99d4ebc89d0f19d63c86f",
-        "decepticon-0.0.0.tar.gz": "d3b2baeedc91ce6dedc5d4ac3cb89ca1529383d7163e1852b8fc868fae2b9719"
+        "redkite-0.0.0-py3-none-any.whl": "ca0ddbad0113fa9d7ef93075603720506491051d01c99d4ebc89d0f19d63c86f",
+        "redkite-0.0.0.tar.gz": "d3b2baeedc91ce6dedc5d4ac3cb89ca1529383d7163e1852b8fc868fae2b9719"
       },
       "kernelOrCustomerSandboxExecution": false,
       "published": false
     }
   },
   "sourceHashes": {
-    "packages/decepticon/decepticon/backends/openshell_local.py": "c97b287a4b0520b9f2f1cf3ca836a9a1c18108f0c66faa823cb1a06da5bc4cb7",
-    "packages/decepticon/decepticon/middleware/policy_compiler.py": "3d2fe8b6ba9879d8e70c92c4f0ab732162e118f5f0662f024f285a745c6fba71",
+    "packages/redkite/redkite/backends/openshell_local.py": "c97b287a4b0520b9f2f1cf3ca836a9a1c18108f0c66faa823cb1a06da5bc4cb7",
+    "packages/redkite/redkite/middleware/policy_compiler.py": "3d2fe8b6ba9879d8e70c92c4f0ab732162e118f5f0662f024f285a745c6fba71",
     "uv.lock": "f871950ab4e0b524969a33872d96da8c0bfc2c1a784c0922cc33ccaab82ef315"
   },
   "remaining": [
@@ -115,5 +115,5 @@
     "Existing background processes are not stopped by this admission refusal; trusted lifecycle controller owns cancellation and stop. No atomic exec/name-generation guarantee is claimed.",
     "Current main /opt daemon path packaging, VM load/memory/rollout, final active fault/clock, prod operator path/quota and standalone entitlement remain open."
   ],
-  "sourcePR": "https://github.com/BitterSecurity/Decepticon/pull/1161"
+  "sourcePR": "https://github.com/franciscogfsm/Redkite/pull/1161"
 }

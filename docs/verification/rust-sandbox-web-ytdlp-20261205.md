@@ -1,12 +1,12 @@
 # Rust sandbox web yt-dlp adapter verification
 
-Proposed PR: [#1234](https://github.com/BitterSecurity/Decepticon/pull/1234), based on `main` after merged [#1233](https://github.com/BitterSecurity/Decepticon/pull/1233). This change has not been merged, released or deployed.
+Proposed PR: [#1234](https://github.com/franciscogfsm/Redkite/pull/1234), based on `main` after merged [#1233](https://github.com/franciscogfsm/Redkite/pull/1233). This change has not been merged, released or deployed.
 
 ## Source behavior and boundary
 
-Python `decepticon_sandbox.web.phase0._youtube` checks the supplied RoE predicate and SSRF classifier before invoking `yt-dlp --dump-json --skip-download <url>`. It gives the process at least 60 seconds, captures text output, treats exit code zero with JSON-shaped stdout as success, and records missing binary and timeout errors. The existing Rust `phase0` route already reproduces those decisions with source-generated cases; its pooled client previously returned an unavailable error for every yt-dlp request.
+Python `redkite_sandbox.web.phase0._youtube` checks the supplied RoE predicate and SSRF classifier before invoking `yt-dlp --dump-json --skip-download <url>`. It gives the process at least 60 seconds, captures text output, treats exit code zero with JSON-shaped stdout as success, and records missing binary and timeout errors. The existing Rust `phase0` route already reproduces those decisions with source-generated cases; its pooled client previously returned an unavailable error for every yt-dlp request.
 
-The new pooled adapter applies the same entry checks before process creation. It starts yt-dlp only when `DECEPTICON_MANAGED_SESSION=1`, which the admitted OpenShell command sets, and refuses `DECEPTICON_OPEN_WEB_SESSION=1` before any subprocess. Public-web yt-dlp is disabled because its internal redirects cannot be checked. The process runner owns fixed arguments, captured stdout and stderr, timeout cancellation and UTF-8 decoding. The crate has no executable entry point yet. We kept the process runner in a private module rather than embedding process details in the Phase 0 router; the router continues to own route decisions, while the pooled adapter owns policy and process admission.
+The new pooled adapter applies the same entry checks before process creation. It starts yt-dlp only when `REDKITE_MANAGED_SESSION=1`, which the admitted OpenShell command sets, and refuses `REDKITE_OPEN_WEB_SESSION=1` before any subprocess. Public-web yt-dlp is disabled because its internal redirects cannot be checked. The process runner owns fixed arguments, captured stdout and stderr, timeout cancellation and UTF-8 decoding. The crate has no executable entry point yet. We kept the process runner in a private module rather than embedding process details in the Phase 0 router; the router continues to own route decisions, while the pooled adapter owns policy and process admission.
 
 Python can invoke yt-dlp outside an admitted session after its entry checks. Rust deliberately refuses that case because yt-dlp may follow redirects internally, and this adapter cannot inspect each hop. The marker is a routing condition, not proof of kernel admission. The caller must run in a real admitted OpenShell sandbox, whose network policy remains authoritative for the subprocess. Existing Docker packaging installs yt-dlp, but the active `/execute` web command still launches Python.
 
@@ -22,7 +22,7 @@ Cargo tests and Clippy ran through `/home/catow/.local/bin/with-build-slot` with
 ## Latest public-web restack, 2026-12-06
 
 Rebased the adapter on #1233's public-web boundary and added a refusal before
-yt-dlp process creation when `DECEPTICON_OPEN_WEB_SESSION=1`. The focused
+yt-dlp process creation when `REDKITE_OPEN_WEB_SESSION=1`. The focused
 integration test now checks that refusal when run under the public-web marker.
 Rust format and `git diff --check` passed. The required focused Cargo test was
 submitted through the shared build coordinator with a RAM-backed target, but
@@ -42,8 +42,8 @@ passed. The branch was then rebased onto the squash-merged #1233 commit on
 
 On the branch rebased to merged `main`, the all-target crate suite passed
 **85/85** and Clippy passed with `-D warnings`. The focused yt-dlp test passed
-**1/1** again with both `DECEPTICON_MANAGED_SESSION=1` and
-`DECEPTICON_OPEN_WEB_SESSION=1`, confirming the public-web refusal on the
+**1/1** again with both `REDKITE_MANAGED_SESSION=1` and
+`REDKITE_OPEN_WEB_SESSION=1`, confirming the public-web refusal on the
 current source. Cargo format and `git diff --check` passed. These commands
 used the shared build coordinator and existing local target; no new Docker
 image or live OpenShell admission was involved.

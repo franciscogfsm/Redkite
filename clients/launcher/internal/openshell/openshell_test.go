@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 var openshellEnvKeys = []string{
-	"DECEPTICON_OPENSHELL_ENDPOINT",
+	"REDKITE_OPENSHELL_ENDPOINT",
 	"OPENSHELL_COMPUTE_SOCK",
 	"OPENSHELL_PODMAN_SOCKET",
 	"OPENSHELL_GATEWAY_TOML",
@@ -51,7 +51,7 @@ func TestPrepareGatewayDocker(t *testing.T) {
 	}
 
 	want := map[string]string{
-		"DECEPTICON_OPENSHELL_ENDPOINT": "host.docker.internal:8080",
+		"REDKITE_OPENSHELL_ENDPOINT": "host.docker.internal:8080",
 		"OPENSHELL_COMPUTE_SOCK":        "/var/run/docker.sock",
 		"OPENSHELL_PODMAN_SOCKET":       "",
 		"OPENSHELL_GATEWAY_USER":        "0",
@@ -102,7 +102,7 @@ func TestPrepareGatewayPodman(t *testing.T) {
 
 	dataDir := filepath.Join(home, "openshell")
 	want := map[string]string{
-		"DECEPTICON_OPENSHELL_ENDPOINT": "host.containers.internal:8080",
+		"REDKITE_OPENSHELL_ENDPOINT": "host.containers.internal:8080",
 		"OPENSHELL_COMPUTE_SOCK":        sockPath,
 		"OPENSHELL_PODMAN_SOCKET":       sockPath,
 		"OPENSHELL_GATEWAY_USERNS":      "keep-id",

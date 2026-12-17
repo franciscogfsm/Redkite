@@ -26,10 +26,10 @@ Python Compose service keeps its root-run entrypoint path and `umask 0000`.
 
 ## Local checks
 
-- `cargo +1.100 test --locked -p decepticon-quantum-runtime --lib` passed 292
+- `cargo +1.100 test --locked -p redkite-quantum-runtime --lib` passed 292
   tests with one Docker-dependent test ignored. The focused `sandbox::` run
   passed 26 tests before the final binding test was added.
-- `cargo +1.100 clippy --locked -p decepticon-quantum-runtime --lib --bins -- -D warnings`
+- `cargo +1.100 clippy --locked -p redkite-quantum-runtime --lib --bins -- -D warnings`
   passed.
 - `cargo +1.100 fmt --all -- --check`, the entrypoint `bash -n` check, and
   `git diff --check` passed.
@@ -80,7 +80,7 @@ this is not a v3.0.0 release.
   head `8262e707`. The broader `sandbox::` suite passed 27/27.
 - The serial library suite passed 368 tests with six existing tests
   explicitly ignored. `cargo +1.100 clippy --locked -p
-  decepticon-quantum-runtime --lib --bins -- -D warnings` passed in 1m 37s.
+  redkite-quantum-runtime --lib --bins -- -D warnings` passed in 1m 37s.
   All Cargo commands used the shared build coordinator and a RAM target.
 - Later PR commits only updated this evidence; the Rust source, lockfile,
   and sandbox entrypoint are unchanged. C: fell to 5,313,736,704 bytes
@@ -98,7 +98,7 @@ be upgraded together. It also fixed Landlock best-effort failure reporting and
 seccomp startup behavior. This is a source update, not a live admission result;
 the Cargo lock refresh completed with six OpenShell crates moved to the
 release commit; locked offline metadata, Rustfmt and diff checks passed.
-After merging Decepticon main `88f75014`, a current-head focused
+After merging Redkite main `88f75014`, a current-head focused
 `scripts/dev-rust.sh --focused +1.100 check --locked --lib` completed in 2m 00s
 with the public Quantum Agent/Harness packages and OpenShell SDK at the
 v0.1.12 commit. It used the shared Cargo target and two build jobs. The
@@ -133,8 +133,8 @@ does not verify gateway providers, images, drivers, or external middleware.
 The current branch also passed the full locked library suite: 384 passed,
 0 failed, 6 existing environment-dependent ignores, in 3.06s of test
 execution after reuse of the shared target. `cargo +1.100 clippy --locked -p
-decepticon-quantum-runtime --lib --bins -- -D warnings` passed in 39.87s
-through the shared build slot. The final Decepticon sandbox image and live
+redkite-quantum-runtime --lib --bins -- -D warnings` passed in 39.87s
+through the shared build slot. The final Redkite sandbox image and live
 OpenShell admission remain unmeasured; the offline lint and Rust tests do not
 establish either property.
 
@@ -145,7 +145,7 @@ suite passed 27/27 tests through `scripts/dev-rust.sh`. The official v0.1.12
 gateway started in an isolated Compose project. Its health endpoint returned
 HTTP 200, and the version-matched CLI connected through a local bridge. The
 test sandbox used a small Debian fixture image with a numeric `1000:1000`
-user. It did not use the Decepticon production sandbox image.
+user. It did not use the Redkite production sandbox image.
 
 The gateway accepted the linted policy and reported a loaded policy version
 of 2. The effective policy contained `landlock.compatibility=hard_requirement`
@@ -216,7 +216,7 @@ UID:GID 1000:1000; `/tmp` writing worked and `/dev/shm` writing was denied.
 The first policy lacked read access for `/bin/sleep` and failed startup;
 the corrected fixture allowed root read access while keeping writes narrow.
 These observations exercise the stock Docker driver. At this point the Rust
-`verify_live_runtime` RPC test and final Decepticon sandbox image were still
+`verify_live_runtime` RPC test and final Redkite sandbox image were still
 pending. The gateway and fixture will be removed after those checks.
 
 The new ignored Rust test
@@ -227,7 +227,7 @@ gateway/driver version pair, verified that `WorkloadIdentity` was absent,
 confirmed the requested UID:GID and effective Landlock setting, and accepted
 the loaded policy and binding. This is the first live admission result for
 the stock v0.1.12 Docker fallback. At this stage it did not exercise the
-final Decepticon sandbox image or CLI/TUI.
+final Redkite sandbox image or CLI/TUI.
 
 On the same source, the locked serial all-targets Rust suite passed with
 **396 library tests, 0 failures and 10 ignored**, plus six checkpoint-audit,
@@ -239,7 +239,7 @@ workspace, binding, policy, and evidence fields now travel together in an
 unchanged. The locked serial all-targets suite passed again on this
 correction with **396 library tests, 0 failures and 10 ignored**, and
 all-targets Clippy then passed with `-D warnings`. The current-source
-Decepticon sandbox image was built and exercised afterward, as recorded below.
+Redkite sandbox image was built and exercised afterward, as recorded below.
 After merging current main `4c93349f2cca8f9a777b32faa9ae2641f492bde2`,
 the locked serial all-targets Rust suite passed again with 413 library cases
 including 10 ignored, plus binary and integration targets. All-targets Clippy
@@ -262,13 +262,13 @@ create command produced a `Completed` sandbox, which was deleted. Recreating
 it with the image's long-running default reached `Ready`, loaded policy
 version 1, retained the expected binding label, and reported no
 `WorkloadIdentity` condition. `sandbox exec` returned UID:GID 1000:1000,
-imported `decepticon_sandbox.server.managed_start`, wrote beneath
+imported `redkite_sandbox.server.managed_start`, wrote beneath
 `/workspace`, and received `Permission denied` for `/dev/shm`. This tests
-the current Decepticon sandbox image and native policy effect. The ignored
+the current Redkite sandbox image and native policy effect. The ignored
 Rust admission test against this final image passed **1/1** against the same
 Ready sandbox, gateway and binding. The live gateway was the official
 OpenShell v0.1.12 stock Docker driver. The test verified the exact driver
 fallback, requested UID:GID, effective hard Landlock policy, loaded revision
 and binding. It finished in 0.19 seconds with no failures. This establishes
-policy admission for the final image; the broader Decepticon CLI/TUI parity
+policy admission for the final image; the broader Redkite CLI/TUI parity
 gate remains separate from this PR.

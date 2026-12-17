@@ -8,12 +8,12 @@ The three handler tests now use `patch.dict("sys.modules", ...)` only while load
 
 | Check, 2026-12-17 | Result |
 | --- | --- |
-| `uv run --extra mcp pytest -q packages/decepticon/tests/unit/llm` on base | Collection failed: six errors, including missing `httpx.URL` and `httpx.HTTPStatusError`. |
+| `uv run --extra mcp pytest -q packages/redkite/tests/unit/llm` on base | Collection failed: six errors, including missing `httpx.URL` and `httpx.HTTPStatusError`. |
 | Same directory after the first two stub fixes | Collection failed: six errors; the cache dedup test still installed a global `httpx` stub. |
 | Same directory after all three stub fixes | Collection failed: two errors; Gemini could not import `http_client`, and the subsequent OAuth module was partial. |
 | Five directly affected test modules after all fixes | 76 passed, exit 0. |
 | Broader directory after all fixes | Printed `620 passed, 3 warnings in 20.41s`, but a Ctrl+C sent after the summary produced a KeyboardInterrupt trace. Exit status was not captured separately; treat this run as inconclusive. |
-| `timeout 120 uv run --extra mcp pytest -q packages/decepticon/tests/unit/llm` rerun | 871 passed, 3 deprecation warnings, exit 0 in 17.59s. The test directory collected and finished cleanly in one process. |
+| `timeout 120 uv run --extra mcp pytest -q packages/redkite/tests/unit/llm` rerun | 871 passed, 3 deprecation warnings, exit 0 in 17.59s. The test directory collected and finished cleanly in one process. |
 | `uv run ruff check` and `uv run ruff format --check` on the four changed Python tests | Passed; all four files already formatted. |
 | `git diff --check` | Passed. |
 

@@ -84,7 +84,7 @@ func (s *Store) Close() {
 
 func (s *Store) ensureSchema(ctx context.Context) error {
 	const ddl = `
-CREATE TABLE IF NOT EXISTS decepticon_asset_inventory (
+CREATE TABLE IF NOT EXISTS redkite_asset_inventory (
     zone       text        NOT NULL,
     host       text        NOT NULL,
     source     text        NOT NULL DEFAULT 'passive',
@@ -108,7 +108,7 @@ func (s *Store) Record(ctx context.Context, zone, source string, hosts []string)
 		source = "passive"
 	}
 	const q = `
-INSERT INTO decepticon_asset_inventory (zone, host, source)
+INSERT INTO redkite_asset_inventory (zone, host, source)
 VALUES ($1, $2, $3)
 ON CONFLICT (zone, host) DO UPDATE SET last_seen = now(), source = EXCLUDED.source`
 	for _, h := range hosts {
@@ -129,7 +129,7 @@ func (s *Store) Lookup(ctx context.Context, zone string) ([]string, error) {
 		return nil, nil
 	}
 	rows, err := s.pool.Query(ctx,
-		`SELECT host FROM decepticon_asset_inventory WHERE zone = $1 ORDER BY last_seen DESC`, zone)
+		`SELECT host FROM redkite_asset_inventory WHERE zone = $1 ORDER BY last_seen DESC`, zone)
 	if err != nil {
 		return nil, fmt.Errorf("lookup zone %q: %w", zone, err)
 	}

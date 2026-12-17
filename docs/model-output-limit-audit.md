@@ -28,7 +28,7 @@ Provider references, checked 2026-10-25:
 The reviewed high-output Claude versions remain explicit; Opus 4.6/4.7/4.8,
 Sonnet 4.6, current Fable/Opus/Sonnet 5-series and GPT-6 retain 128000. Namespace,
 dotted version, dated API/Vertex and Bedrock ID handling uses full version
-boundaries. Positive `DECEPTICON_LLM_MAX_TOKENS` remains an explicit override,
+boundaries. Positive `REDKITE_LLM_MAX_TOKENS` remains an explicit override,
 including values above the default; callers remain responsible for provider
 acceptance of an override. There is no silent clamping or route-admission change.
 

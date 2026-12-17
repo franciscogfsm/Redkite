@@ -23,9 +23,9 @@ func TestSystemdInstallRestartsActiveServiceForNewRunDir(t *testing.T) {
 	previous := systemctlBinary
 	systemctlBinary = stub
 	defer func() { systemctlBinary = previous }()
-	manager := &SystemdManager{UnitName: "decepticon-opscontrol"}
+	manager := &SystemdManager{UnitName: "redkite-opscontrol"}
 	if err := manager.Install(InstallSpec{
-		BinaryPath: "/bin/decepticon", HomePath: home, RunDir: filepath.Join(home, "new-run"),
+		BinaryPath: "/bin/redkite", HomePath: home, RunDir: filepath.Join(home, "new-run"),
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -33,21 +33,21 @@ func TestSystemdInstallRestartsActiveServiceForNewRunDir(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(log), "--user enable --now decepticon-opscontrol.service") ||
-		!strings.Contains(string(log), "--user restart decepticon-opscontrol.service") {
+	if !strings.Contains(string(log), "--user enable --now redkite-opscontrol.service") ||
+		!strings.Contains(string(log), "--user restart redkite-opscontrol.service") {
 		t.Fatalf("updated active service was not restarted: %s", log)
 	}
 }
 
 func TestManagedRunDirRenderedForSystemdAndLaunchd(t *testing.T) {
-	spec := InstallSpec{BinaryPath: "/bin/decepticon", HomePath: "/home/user/decepticon", RunDir: "/tmp/ops-run"}
-	unit := (&SystemdManager{UnitName: "decepticon-opscontrol"}).renderUnit(spec)
-	if !strings.Contains(unit, "Environment=DECEPTICON_OPSCONTROL_RUN_DIR=/tmp/ops-run") ||
-		!strings.Contains(unit, "ReadWritePaths=/home/user/decepticon /tmp/ops-run") {
+	spec := InstallSpec{BinaryPath: "/bin/redkite", HomePath: "/home/user/redkite", RunDir: "/tmp/ops-run"}
+	unit := (&SystemdManager{UnitName: "redkite-opscontrol"}).renderUnit(spec)
+	if !strings.Contains(unit, "Environment=REDKITE_OPSCONTROL_RUN_DIR=/tmp/ops-run") ||
+		!strings.Contains(unit, "ReadWritePaths=/home/user/redkite /tmp/ops-run") {
 		t.Fatal("systemd unit did not carry the selected writable run directory")
 	}
-	plist := (&LaunchdManager{Label: "red.decepticon.opscontrol"}).renderPlist(spec)
-	if !strings.Contains(plist, "<key>DECEPTICON_OPSCONTROL_RUN_DIR</key>") ||
+	plist := (&LaunchdManager{Label: "red.redkite.opscontrol"}).renderPlist(spec)
+	if !strings.Contains(plist, "<key>REDKITE_OPSCONTROL_RUN_DIR</key>") ||
 		!strings.Contains(plist, "<string>/tmp/ops-run</string>") {
 		t.Fatal("launchd plist did not carry the selected run directory")
 	}
@@ -56,8 +56,8 @@ func TestManagedRunDirRenderedForSystemdAndLaunchd(t *testing.T) {
 func TestManagedRunDirMismatchRequiresReinstall(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("DECEPTICON_OPSCONTROL_RUN_DIR", filepath.Join(home, "new-run"))
-	manager := &SystemdManager{UnitName: "decepticon-opscontrol"}
+	t.Setenv("REDKITE_OPSCONTROL_RUN_DIR", filepath.Join(home, "new-run"))
+	manager := &SystemdManager{UnitName: "redkite-opscontrol"}
 	unitPath, err := manager.unitPath()
 	if err != nil {
 		t.Fatal(err)
@@ -66,7 +66,7 @@ func TestManagedRunDirMismatchRequiresReinstall(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(unitPath, []byte(manager.renderUnit(InstallSpec{
-		BinaryPath: "/bin/decepticon", HomePath: home,
+		BinaryPath: "/bin/redkite", HomePath: home,
 	})), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func TestManagedRunDirMismatchRequiresReinstall(t *testing.T) {
 		t.Fatalf("old unit incorrectly matched new run dir: %v, %v", matches, err)
 	}
 	if err := os.WriteFile(unitPath, []byte(manager.renderUnit(InstallSpec{
-		BinaryPath: "/bin/decepticon", HomePath: home, RunDir: filepath.Join(home, "new-run"),
+		BinaryPath: "/bin/redkite", HomePath: home, RunDir: filepath.Join(home, "new-run"),
 	})), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -85,11 +85,11 @@ func TestManagedRunDirMismatchRequiresReinstall(t *testing.T) {
 
 // TestRemoveStaleDropIns_DeletesDeadBinaryOverride covers the v1.1.10
 // dogfood regression: a `systemctl edit` override from an earlier test
-// pinned ExecStart= to /tmp/decepticon-stop-v3 (since deleted), and
+// pinned ExecStart= to /tmp/redkite-stop-v3 (since deleted), and
 // the launcher kept silently re-using it on `install`.
 func TestRemoveStaleDropIns_DeletesDeadBinaryOverride(t *testing.T) {
 	tmp := t.TempDir()
-	dropInDir := filepath.Join(tmp, "decepticon-opscontrol.service.d")
+	dropInDir := filepath.Join(tmp, "redkite-opscontrol.service.d")
 	if err := os.MkdirAll(dropInDir, 0o755); err != nil {
 		t.Fatalf("mkdir drop-in: %v", err)
 	}
@@ -100,7 +100,7 @@ func TestRemoveStaleDropIns_DeletesDeadBinaryOverride(t *testing.T) {
 		t.Fatalf("write override: %v", err)
 	}
 
-	s := &SystemdManager{UnitName: "decepticon-opscontrol"}
+	s := &SystemdManager{UnitName: "redkite-opscontrol"}
 	if !s.removeStaleDropIns(dropInDir) {
 		t.Fatalf("expected stale drop-in removal, got false")
 	}
@@ -119,7 +119,7 @@ func TestRemoveStaleDropIns_DeletesDeadBinaryOverride(t *testing.T) {
 // tweaks) that points to a real binary must survive install.
 func TestRemoveStaleDropIns_KeepsLiveBinaryOverride(t *testing.T) {
 	tmp := t.TempDir()
-	dropInDir := filepath.Join(tmp, "decepticon-opscontrol.service.d")
+	dropInDir := filepath.Join(tmp, "redkite-opscontrol.service.d")
 	if err := os.MkdirAll(dropInDir, 0o755); err != nil {
 		t.Fatalf("mkdir drop-in: %v", err)
 	}
@@ -134,7 +134,7 @@ func TestRemoveStaleDropIns_KeepsLiveBinaryOverride(t *testing.T) {
 		t.Fatalf("write override: %v", err)
 	}
 
-	s := &SystemdManager{UnitName: "decepticon-opscontrol"}
+	s := &SystemdManager{UnitName: "redkite-opscontrol"}
 	if s.removeStaleDropIns(dropInDir) {
 		t.Fatalf("live drop-in should not be removed")
 	}
@@ -148,7 +148,7 @@ func TestRemoveStaleDropIns_KeepsLiveBinaryOverride(t *testing.T) {
 // or false-negative on operator overrides that use them.
 func TestRemoveStaleDropIns_AcceptsModifierPrefixes(t *testing.T) {
 	tmp := t.TempDir()
-	dropInDir := filepath.Join(tmp, "decepticon-opscontrol.service.d")
+	dropInDir := filepath.Join(tmp, "redkite-opscontrol.service.d")
 	if err := os.MkdirAll(dropInDir, 0o755); err != nil {
 		t.Fatalf("mkdir drop-in: %v", err)
 	}
@@ -161,7 +161,7 @@ func TestRemoveStaleDropIns_AcceptsModifierPrefixes(t *testing.T) {
 		}
 	}
 
-	s := &SystemdManager{UnitName: "decepticon-opscontrol"}
+	s := &SystemdManager{UnitName: "redkite-opscontrol"}
 	if !s.removeStaleDropIns(dropInDir) {
 		t.Fatalf("expected stale removal across modifier prefixes")
 	}
@@ -170,7 +170,7 @@ func TestRemoveStaleDropIns_AcceptsModifierPrefixes(t *testing.T) {
 // TestRemoveStaleDropIns_NoDirIsNoop guards against panic / error
 // when there's never been a drop-in (the common case on fresh installs).
 func TestRemoveStaleDropIns_NoDirIsNoop(t *testing.T) {
-	s := &SystemdManager{UnitName: "decepticon-opscontrol"}
+	s := &SystemdManager{UnitName: "redkite-opscontrol"}
 	if s.removeStaleDropIns(filepath.Join(t.TempDir(), "does-not-exist")) {
 		t.Fatalf("missing drop-in dir should not report removal")
 	}

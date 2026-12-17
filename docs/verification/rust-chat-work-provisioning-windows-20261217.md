@@ -17,7 +17,7 @@ passed and the work moved to `NeedsAttention`.
 
 The source worktree started from `main` `8d18e89c`. Native tests ran with
 Windows Cargo 1.100.1 through `with-build-slot` against
-`C:\Users\catow\AppData\Local\decepticon-quantum-target`.
+`C:\Users\catow\AppData\Local\redkite-quantum-target`.
 
 | Check | Result |
 | --- | --- |
@@ -25,9 +25,9 @@ Windows Cargo 1.100.1 through `with-build-slot` against
 | Native `--test work_store_private_windows` | 5 passed. |
 | Native `--test work_store` | 9 passed. |
 | Native `--lib work_store::provisioning::windows` | 2 passed: private path recovery and the no-replace rename primitive. The test build reported an unrelated dead-code warning for `references::fetch::Git::at`. |
-| Linux `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_state_transition` | 4 passed. |
-| Linux `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store` | 11 passed. |
-| Linux `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings` | Passed. |
+| Linux `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_state_transition` | 4 passed. |
+| Linux `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store` | 11 passed. |
+| Linux `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings` | Passed. |
 | Native Windows `cargo.exe +1.100 clippy --locked --lib -- -D warnings` through `with-build-slot` | Passed. |
 | `bash scripts/dev-rust.sh fmt --all -- --check` and `git diff --check` | Passed. |
 

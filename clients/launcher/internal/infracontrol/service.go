@@ -9,7 +9,7 @@ import (
 
 // ServiceManager abstracts the OS-native init system that owns the
 // opscontrol daemon's lifecycle in Alt A (ADR-0006 supervision
-// addendum). The launcher's `decepticon start` / `decepticon stop`
+// addendum). The launcher's `redkite start` / `redkite stop`
 // flows defer to whichever ServiceManager is active on the host;
 // when none is, they fall back to the pre-Alt-A pattern of spawning
 // the daemon as a launcher child.
@@ -23,7 +23,7 @@ import (
 //     systemd, Linux without per-user systemd)
 //
 // Every method is idempotent. Install on an already-installed unit
-// re-writes the unit file (so binary-path / DECEPTICON_HOME drift
+// re-writes the unit file (so binary-path / REDKITE_HOME drift
 // gets corrected on the next install run), then re-enables and
 // re-starts. Uninstall on a never-installed unit is a no-op.
 type ServiceManager interface {
@@ -63,22 +63,22 @@ type ServiceManager interface {
 }
 
 // InstallSpec carries every value the manager needs to template the
-// unit file. Built once by `decepticon infracontrol install` from the
+// unit file. Built once by `redkite infracontrol install` from the
 // launcher's resolved config (binary path via os.Executable(), home
-// path via config.DecepticonHome()).
+// path via config.RedkiteHome()).
 type InstallSpec struct {
-	// BinaryPath is the absolute path of the `decepticon` binary the
+	// BinaryPath is the absolute path of the `redkite` binary the
 	// service will exec. Resolved via os.Executable() so the service
 	// targets whichever copy the user just installed (homebrew, deb,
-	// /usr/local/bin/decepticon, ~/.local/bin/decepticon).
+	// /usr/local/bin/redkite, ~/.local/bin/redkite).
 	BinaryPath string
 
-	// HomePath is the absolute $DECEPTICON_HOME directory. Templated
+	// HomePath is the absolute $REDKITE_HOME directory. Templated
 	// into Environment= / EnvironmentVariables= so the daemon resolves
 	// the same socket path the launcher does.
 	HomePath string
 
-	// StackName is the DECEPTICON_STACK_NAME at install time (or
+	// StackName is the REDKITE_STACK_NAME at install time (or
 	// empty). Templated into the unit name + Environment so two
 	// stacks coexist without colliding socket paths or unit names.
 	StackName string
@@ -101,14 +101,14 @@ func ManagedRunDirMatches(manager ServiceManager) (bool, error) {
 		if err != nil {
 			return false, err
 		}
-		expected = "Environment=DECEPTICON_OPSCONTROL_RUN_DIR=" + override
+		expected = "Environment=REDKITE_OPSCONTROL_RUN_DIR=" + override
 	case *LaunchdManager:
 		var err error
 		path, err = m.plistPath()
 		if err != nil {
 			return false, err
 		}
-		expected = "<key>DECEPTICON_OPSCONTROL_RUN_DIR</key>\n        <string>" + override + "</string>"
+		expected = "<key>REDKITE_OPSCONTROL_RUN_DIR</key>\n        <string>" + override + "</string>"
 	default:
 		return false, errors.New("infracontrol: unknown managed service configuration")
 	}
@@ -152,7 +152,7 @@ func DetectServiceManager() ServiceManager {
 }
 
 // ErrNotInstalled is returned by Start when the unit is not present.
-var ErrNotInstalled = errors.New("infracontrol: service is not installed; run `decepticon infracontrol install` first")
+var ErrNotInstalled = errors.New("infracontrol: service is not installed; run `redkite infracontrol install` first")
 
 // noopManager is the fallback for environments without a recognized
 // init system. Every method is a benign no-op (or returns false) so

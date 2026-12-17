@@ -1,5 +1,5 @@
 [project]
-name = "decepticon-agent-parity-qualification"
+name = "redkite-agent-parity-qualification"
 version = "0.0.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -16,7 +16,7 @@ dependencies = [
 extend = "../../pyproject.toml"
 
 [tool.ruff.lint.per-file-ignores]
-# This isolated framework integration test is outside decepticon-core.
+# This isolated framework integration test is outside redkite-core.
 "case.py" = ["TID251"]
 "layers.py" = ["TID251"]
 "reference.py" = ["TID251"]

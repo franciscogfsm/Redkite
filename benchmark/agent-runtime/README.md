@@ -2,8 +2,8 @@
 
 Compare a handwritten Rust loop, Rig's real `AgentBuilder`, and the real
 `deepagents.create_deep_agent` using live `gpt-6.1-sol` calls. This is a small
-runtime experiment for the proposed Decepticon Rust port, not a framework
-maturity assessment or a measurement of the full Decepticon application.
+runtime experiment for the proposed Redkite Rust port, not a framework
+maturity assessment or a measurement of the full Redkite application.
 
 Each fresh process receives the same authored system prompt, marker and `echo`
 schema. The model selects the tool, the implementation executes it once, and a
@@ -38,7 +38,7 @@ From the repository root:
 
 ```bash
 uv sync --frozen --project benchmark/agent-runtime
-export CARGO_TARGET_DIR="${TMPDIR:-/tmp}/decepticon-agent-runtime-target"
+export CARGO_TARGET_DIR="${TMPDIR:-/tmp}/redkite-agent-runtime-target"
 bash /home/catow/.local/bin/with-build-slot cargo +1.97.1 build --locked --release \
   --manifest-path benchmark/agent-runtime/Cargo.toml --no-default-features --features native-case
 cp "$CARGO_TARGET_DIR/release/agent-case" "$CARGO_TARGET_DIR/native-case"
@@ -128,7 +128,7 @@ The connection probe and the initial Deep Agents preflight used
 three additional real requests. An exploratory nine-case run used another 18
 requests before the native Rust TLS features were aligned with Rig; it is
 excluded from the final comparison. Its raw evidence is preserved locally at
-`/home/catow/research/decepticon-agent-comparison-20261116/preliminary-http-only-native.json`.
+`/home/catow/research/redkite-agent-comparison-20261116/preliminary-http-only-native.json`.
 Including the final comparison, this work made 39 live model requests.
 
 The measurement harness also rejected an invalid tool surface with HTTP 502

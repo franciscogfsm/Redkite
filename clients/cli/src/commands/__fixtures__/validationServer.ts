@@ -11,7 +11,7 @@ export async function validationServer() {
     for await (const chunk of request) chunks.push(Buffer.from(chunk));
     const body = Buffer.concat(chunks);
     requests.push({ url: request.url || "", body, contentType: request.headers["content-type"] });
-    if (request.url !== "/_decepticon/roe/validate" || request.method !== "POST") { response.writeHead(404).end(); return; }
+    if (request.url !== "/_redkite/roe/validate" || request.method !== "POST") { response.writeHead(404).end(); return; }
     if (!body.equals(validRoe)) { response.writeHead(422).end(); return; }
     response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ sha256: createHash("sha256").update(body).digest("hex"), engagement_name: "ACME Corp External Assessment 2026-Q1" }));
   });

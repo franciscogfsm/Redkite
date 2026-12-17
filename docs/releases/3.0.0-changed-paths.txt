@@ -42,78 +42,78 @@ D	examples/blue-local-sensor/smoke_test.py
 D	examples/blue-local-sensor/target.py
 D	examples/blue-local-sensor/watch_smoke_test.py
 M	langgraph.json
-M	packages/decepticon-core/decepticon_core/types/roe.py
-M	packages/decepticon-core/tests/test_roe_builder.py
-M	packages/decepticon-core/tests/test_roe_wildcards.py
-M	packages/decepticon-core/tests/testdata/roe-target-vectors.json
-A	packages/decepticon-sdk/tests/test_core_sdk_contract.py
-M	packages/decepticon/decepticon/agents/__init__.py
-M	packages/decepticon/decepticon/agents/plugins/vulnresearch.py
-D	packages/decepticon/decepticon/agents/prompts/standard/blue_cell.md
-D	packages/decepticon/decepticon/agents/standard/blue_cell.py
-M	packages/decepticon/decepticon/agents/standard/decepticon.py
-M	packages/decepticon/decepticon/backends/factory.py
-M	packages/decepticon/decepticon/backends/http_sandbox.py
-A	packages/decepticon/decepticon/backends/openshell_sandbox.py
-D	packages/decepticon/decepticon/blue_cell/__init__.py
-D	packages/decepticon/decepticon/blue_cell/engagement_config.py
-D	packages/decepticon/decepticon/blue_cell/rule_match.py
-D	packages/decepticon/decepticon/blue_cell/sample_rules.jsonl
-D	packages/decepticon/decepticon/blue_cell/tap.py
-M	packages/decepticon/decepticon/cli/blue_engagement.py
-M	packages/decepticon/decepticon/cli/scan.py
-M	packages/decepticon/decepticon/graph_registry.py
-M	packages/decepticon/decepticon/mcp_server/tools_lifecycle.py
-M	packages/decepticon/decepticon/middleware/filesystem.py
-M	packages/decepticon/decepticon/middleware/notifications.py
-M	packages/decepticon/decepticon/passive_discovery.py
-M	packages/decepticon/decepticon/sandbox_server/app.py
-A	packages/decepticon/decepticon/sandbox_server/session_client.py
-M	packages/decepticon/decepticon/tools/bash/bash.py
-M	packages/decepticon/decepticon/tools/defense/blue_cell.py
-D	packages/decepticon/decepticon/tools/defense/blue_sensor.py
-M	packages/decepticon/decepticon/tools/filesystem.py
-M	packages/decepticon/decepticon/tools/research/bounty.py
-M	packages/decepticon/decepticon/tools/research/osint.py
-M	packages/decepticon/pyproject.toml
-D	packages/decepticon/tests/integration/kg/__init__.py
-A	packages/decepticon/tests/live/neo4j/__init__.py
-R065	packages/decepticon/tests/integration/kg/conftest.py	packages/decepticon/tests/live/neo4j/conftest.py
-R100	packages/decepticon/tests/integration/kg/test_kg_ingest_live.py	packages/decepticon/tests/live/neo4j/test_kg_ingest_live.py
-R100	packages/decepticon/tests/integration/kg/test_kg_live.py	packages/decepticon/tests/live/neo4j/test_kg_live.py
-R100	packages/decepticon/tests/integration/kg/test_kg_middleware_live.py	packages/decepticon/tests/live/neo4j/test_kg_middleware_live.py
-R100	packages/decepticon/tests/integration/kg/test_kg_summary_live.py	packages/decepticon/tests/live/neo4j/test_kg_summary_live.py
-R100	packages/decepticon/tests/integration/kg/test_kg_tools_live.py	packages/decepticon/tests/live/neo4j/test_kg_tools_live.py
-A	packages/decepticon/tests/live/openshell/Dockerfile
-A	packages/decepticon/tests/live/openshell/test_runtime.py
-D	packages/decepticon/tests/unit/agents/test_blue_cell_agent.py
-M	packages/decepticon/tests/unit/agents/test_build.py
-M	packages/decepticon/tests/unit/agents/test_registry_parity.py
-A	packages/decepticon/tests/unit/backends/test_openshell_sandbox.py
-M	packages/decepticon/tests/unit/benchmark/test_harness.py
-D	packages/decepticon/tests/unit/blue_cell/__init__.py
-D	packages/decepticon/tests/unit/blue_cell/test_blue_detectors.py
-D	packages/decepticon/tests/unit/blue_cell/test_blue_rules_file.py
-D	packages/decepticon/tests/unit/blue_cell/test_brief.py
-D	packages/decepticon/tests/unit/blue_cell/test_engagement_config.py
-D	packages/decepticon/tests/unit/blue_cell/test_resident_watch.py
-D	packages/decepticon/tests/unit/blue_cell/test_rule_match.py
-D	packages/decepticon/tests/unit/blue_cell/test_rule_match_internals.py
-D	packages/decepticon/tests/unit/blue_cell/test_rule_match_uppercase_selection.py
-D	packages/decepticon/tests/unit/blue_cell/test_scan.py
-D	packages/decepticon/tests/unit/blue_cell/test_sensor_normalization.py
-D	packages/decepticon/tests/unit/blue_cell/test_sensor_tools.py
-D	packages/decepticon/tests/unit/blue_cell/test_tap.py
-R065	packages/decepticon-sdk/tests/test_framework_import_smoke.py	packages/decepticon/tests/unit/contracts/test_framework_import_smoke.py
-M	packages/decepticon/tests/unit/middleware/test_filesystem.py
-M	packages/decepticon/tests/unit/middleware/test_notifications.py
-M	packages/decepticon/tests/unit/middleware/test_roe.py
-M	packages/decepticon/tests/unit/reporting/test_sarif_remote.py
-M	packages/decepticon/tests/unit/research/test_bounty_extended.py
-M	packages/decepticon/tests/unit/research/test_osint.py
-M	packages/decepticon/tests/unit/sandbox_kernel/test_ps1_marker_collision.py
-R100	packages/decepticon/tests/unit/backends/test_docker_sandbox_helpers.py	packages/decepticon/tests/unit/sandbox_kernel/test_tmux_helpers.py
-M	packages/decepticon/tests/unit/sandbox_kernel/test_tmux_lifecycle.py
-M	packages/decepticon/tests/unit/test_roe_materialization.py
+M	packages/redkite-core/redkite_core/types/roe.py
+M	packages/redkite-core/tests/test_roe_builder.py
+M	packages/redkite-core/tests/test_roe_wildcards.py
+M	packages/redkite-core/tests/testdata/roe-target-vectors.json
+A	packages/redkite-sdk/tests/test_core_sdk_contract.py
+M	packages/redkite/redkite/agents/__init__.py
+M	packages/redkite/redkite/agents/plugins/vulnresearch.py
+D	packages/redkite/redkite/agents/prompts/standard/blue_cell.md
+D	packages/redkite/redkite/agents/standard/blue_cell.py
+M	packages/redkite/redkite/agents/standard/redkite.py
+M	packages/redkite/redkite/backends/factory.py
+M	packages/redkite/redkite/backends/http_sandbox.py
+A	packages/redkite/redkite/backends/openshell_sandbox.py
+D	packages/redkite/redkite/blue_cell/__init__.py
+D	packages/redkite/redkite/blue_cell/engagement_config.py
+D	packages/redkite/redkite/blue_cell/rule_match.py
+D	packages/redkite/redkite/blue_cell/sample_rules.jsonl
+D	packages/redkite/redkite/blue_cell/tap.py
+M	packages/redkite/redkite/cli/blue_engagement.py
+M	packages/redkite/redkite/cli/scan.py
+M	packages/redkite/redkite/graph_registry.py
+M	packages/redkite/redkite/mcp_server/tools_lifecycle.py
+M	packages/redkite/redkite/middleware/filesystem.py
+M	packages/redkite/redkite/middleware/notifications.py
+M	packages/redkite/redkite/passive_discovery.py
+M	packages/redkite/redkite/sandbox_server/app.py
+A	packages/redkite/redkite/sandbox_server/session_client.py
+M	packages/redkite/redkite/tools/bash/bash.py
+M	packages/redkite/redkite/tools/defense/blue_cell.py
+D	packages/redkite/redkite/tools/defense/blue_sensor.py
+M	packages/redkite/redkite/tools/filesystem.py
+M	packages/redkite/redkite/tools/research/bounty.py
+M	packages/redkite/redkite/tools/research/osint.py
+M	packages/redkite/pyproject.toml
+D	packages/redkite/tests/integration/kg/__init__.py
+A	packages/redkite/tests/live/neo4j/__init__.py
+R065	packages/redkite/tests/integration/kg/conftest.py	packages/redkite/tests/live/neo4j/conftest.py
+R100	packages/redkite/tests/integration/kg/test_kg_ingest_live.py	packages/redkite/tests/live/neo4j/test_kg_ingest_live.py
+R100	packages/redkite/tests/integration/kg/test_kg_live.py	packages/redkite/tests/live/neo4j/test_kg_live.py
+R100	packages/redkite/tests/integration/kg/test_kg_middleware_live.py	packages/redkite/tests/live/neo4j/test_kg_middleware_live.py
+R100	packages/redkite/tests/integration/kg/test_kg_summary_live.py	packages/redkite/tests/live/neo4j/test_kg_summary_live.py
+R100	packages/redkite/tests/integration/kg/test_kg_tools_live.py	packages/redkite/tests/live/neo4j/test_kg_tools_live.py
+A	packages/redkite/tests/live/openshell/Dockerfile
+A	packages/redkite/tests/live/openshell/test_runtime.py
+D	packages/redkite/tests/unit/agents/test_blue_cell_agent.py
+M	packages/redkite/tests/unit/agents/test_build.py
+M	packages/redkite/tests/unit/agents/test_registry_parity.py
+A	packages/redkite/tests/unit/backends/test_openshell_sandbox.py
+M	packages/redkite/tests/unit/benchmark/test_harness.py
+D	packages/redkite/tests/unit/blue_cell/__init__.py
+D	packages/redkite/tests/unit/blue_cell/test_blue_detectors.py
+D	packages/redkite/tests/unit/blue_cell/test_blue_rules_file.py
+D	packages/redkite/tests/unit/blue_cell/test_brief.py
+D	packages/redkite/tests/unit/blue_cell/test_engagement_config.py
+D	packages/redkite/tests/unit/blue_cell/test_resident_watch.py
+D	packages/redkite/tests/unit/blue_cell/test_rule_match.py
+D	packages/redkite/tests/unit/blue_cell/test_rule_match_internals.py
+D	packages/redkite/tests/unit/blue_cell/test_rule_match_uppercase_selection.py
+D	packages/redkite/tests/unit/blue_cell/test_scan.py
+D	packages/redkite/tests/unit/blue_cell/test_sensor_normalization.py
+D	packages/redkite/tests/unit/blue_cell/test_sensor_tools.py
+D	packages/redkite/tests/unit/blue_cell/test_tap.py
+R065	packages/redkite-sdk/tests/test_framework_import_smoke.py	packages/redkite/tests/unit/contracts/test_framework_import_smoke.py
+M	packages/redkite/tests/unit/middleware/test_filesystem.py
+M	packages/redkite/tests/unit/middleware/test_notifications.py
+M	packages/redkite/tests/unit/middleware/test_roe.py
+M	packages/redkite/tests/unit/reporting/test_sarif_remote.py
+M	packages/redkite/tests/unit/research/test_bounty_extended.py
+M	packages/redkite/tests/unit/research/test_osint.py
+M	packages/redkite/tests/unit/sandbox_kernel/test_ps1_marker_collision.py
+R100	packages/redkite/tests/unit/backends/test_docker_sandbox_helpers.py	packages/redkite/tests/unit/sandbox_kernel/test_tmux_helpers.py
+M	packages/redkite/tests/unit/sandbox_kernel/test_tmux_lifecycle.py
+M	packages/redkite/tests/unit/test_roe_materialization.py
 M	pyproject.toml
 M	uv.lock

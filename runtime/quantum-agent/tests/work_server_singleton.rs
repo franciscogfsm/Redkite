@@ -6,7 +6,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use decepticon_quantum_runtime::work_store::WorkStore;
+use redkite_quantum_runtime::work_store::WorkStore;
 
 const SECRET: [u8; 32] = [0x57; 32];
 

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
 	"github.com/spf13/cobra"
 )
 
@@ -25,9 +25,9 @@ func runtimeControlsEnvironment(cmd *cobra.Command) (map[string]string, error) {
 	}
 	selected := map[string]string{}
 	for flag, key := range map[string]string{
-		"fallback-model": "DECEPTICON_LLM__FALLBACK_MODELS",
-		"effort":         "DECEPTICON_LLM__EFFORT",
-		"autocompact":    "DECEPTICON_LLM__AUTOCOMPACT",
+		"fallback-model": "REDKITE_LLM__FALLBACK_MODELS",
+		"effort":         "REDKITE_LLM__EFFORT",
+		"autocompact":    "REDKITE_LLM__AUTOCOMPACT",
 	} {
 		value := loaded[key]
 		if inherited, exists := os.LookupEnv(key); exists {
@@ -47,11 +47,11 @@ func runtimeControlsEnvironment(cmd *cobra.Command) (map[string]string, error) {
 			selected[key] = value
 		}
 	}
-	if raw, ok := selected["DECEPTICON_LLM__FALLBACK_MODELS"]; ok {
+	if raw, ok := selected["REDKITE_LLM__FALLBACK_MODELS"]; ok {
 		var models []string
 		switch raw {
 		case "auto", "null":
-			selected["DECEPTICON_LLM__FALLBACK_MODELS"] = "null"
+			selected["REDKITE_LLM__FALLBACK_MODELS"] = "null"
 		default:
 			if raw == "none" {
 				models = []string{}
@@ -78,22 +78,22 @@ func runtimeControlsEnvironment(cmd *cobra.Command) (map[string]string, error) {
 			if err != nil {
 				return nil, err
 			}
-			selected["DECEPTICON_LLM__FALLBACK_MODELS"] = string(encoded)
+			selected["REDKITE_LLM__FALLBACK_MODELS"] = string(encoded)
 		}
 	}
-	if effort, ok := selected["DECEPTICON_LLM__EFFORT"]; ok {
+	if effort, ok := selected["REDKITE_LLM__EFFORT"]; ok {
 		switch effort {
 		case "auto", "low", "medium", "high", "max":
 		default:
 			return nil, fmt.Errorf("effort must be auto, low, medium, high or max")
 		}
 	}
-	if compact, ok := selected["DECEPTICON_LLM__AUTOCOMPACT"]; ok && compact != "auto" {
+	if compact, ok := selected["REDKITE_LLM__AUTOCOMPACT"]; ok && compact != "auto" {
 		tokens, err := strconv.Atoi(compact)
 		if err != nil || !regexp.MustCompile(`^[0-9]+$`).MatchString(compact) || tokens < 1024 || tokens > 10000000 {
 			return nil, fmt.Errorf("autocompact must be auto or 1024–10000000 tokens")
 		}
-		selected["DECEPTICON_LLM__AUTOCOMPACT"] = strconv.Itoa(tokens)
+		selected["REDKITE_LLM__AUTOCOMPACT"] = strconv.Itoa(tokens)
 	}
 	return selected, nil
 }

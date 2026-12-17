@@ -16,7 +16,7 @@ use super::policy::{compiled_to_proto, effective_policy_matches};
 use super::roe::{WorkspacePolicy, sandbox_binding_digest, sandbox_name};
 use super::transport::{AdmissionReader, OpenShellAdmission, OpenShellTransport};
 
-const BINDING_LABEL: &str = "decepticon-binding";
+const BINDING_LABEL: &str = "redkite-binding";
 const RPC_TIMEOUT: Duration = Duration::from_secs(30);
 const ADMISSION_TTL: Duration = Duration::from_secs(3600);
 
@@ -863,12 +863,12 @@ mod tests {
     async fn stock_docker_gateway_admits_loaded_nonroot_policy() {
         use openshell_sdk::ClientConfig;
 
-        let endpoint = std::env::var("DECEPTICON_OPENSHELL_LIVE_ENDPOINT")
-            .expect("DECEPTICON_OPENSHELL_LIVE_ENDPOINT");
-        let name = std::env::var("DECEPTICON_OPENSHELL_LIVE_SANDBOX")
-            .expect("DECEPTICON_OPENSHELL_LIVE_SANDBOX");
-        let binding = std::env::var("DECEPTICON_OPENSHELL_LIVE_BINDING")
-            .expect("DECEPTICON_OPENSHELL_LIVE_BINDING");
+        let endpoint = std::env::var("REDKITE_OPENSHELL_LIVE_ENDPOINT")
+            .expect("REDKITE_OPENSHELL_LIVE_ENDPOINT");
+        let name = std::env::var("REDKITE_OPENSHELL_LIVE_SANDBOX")
+            .expect("REDKITE_OPENSHELL_LIVE_SANDBOX");
+        let binding = std::env::var("REDKITE_OPENSHELL_LIVE_BINDING")
+            .expect("REDKITE_OPENSHELL_LIVE_BINDING");
         let client = OpenShellClient::connect(ClientConfig::new(endpoint))
             .await
             .expect("live gateway");

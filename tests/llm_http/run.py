@@ -265,7 +265,7 @@ async def main() -> None:
             dummy = {
                 "Authorization": "Bearer replay-local",
                 "Accept": "text/event-stream",
-                "User-Agent": "decepticon-http-benchmark",
+                "User-Agent": "redkite-http-benchmark",
                 "Accept-Encoding": "identity",
             }
             for name in NAMES:

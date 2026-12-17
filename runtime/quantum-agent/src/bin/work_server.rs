@@ -6,7 +6,7 @@ use std::{
     path::PathBuf,
 };
 
-use decepticon_quantum_runtime::{work_service, work_store::WorkStore};
+use redkite_quantum_runtime::{work_service, work_store::WorkStore};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

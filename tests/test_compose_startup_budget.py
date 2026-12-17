@@ -43,9 +43,9 @@ def _rendered_services(tmp_path: Path, env: dict[str, str]) -> dict:
 @pytest.mark.parametrize("budget", [None, "", "600", "1200"])
 def test_health_startup_grace_respects_operator_budget(tmp_path: Path, budget: str | None) -> None:
     env = os.environ.copy()
-    env.pop("DECEPTICON_STARTUP_TIMEOUT_SECONDS", None)
+    env.pop("REDKITE_STARTUP_TIMEOUT_SECONDS", None)
     if budget is not None:
-        env["DECEPTICON_STARTUP_TIMEOUT_SECONDS"] = budget
+        env["REDKITE_STARTUP_TIMEOUT_SECONDS"] = budget
     services = _rendered_services(tmp_path, env)
     for name in ("litellm", "langgraph"):
         health = services[name]["healthcheck"]

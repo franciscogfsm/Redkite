@@ -3,7 +3,7 @@
 ## Boundary and candidates
 
 `work_server` opens the protected `WorkStore` before accepting requests. Two
-servers for the same canonical Decepticon home could otherwise both publish
+servers for the same canonical Redkite home could otherwise both publish
 work paths. The exclusive lease must be acquired before the listener announces
 its port and held until the process exits. SQLite still serializes its own
 transactions; it does not own this process-level invariant.

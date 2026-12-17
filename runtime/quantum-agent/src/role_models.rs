@@ -17,7 +17,7 @@ impl Profile {
             "eco" => Ok(Self::Eco),
             "max" => Ok(Self::Max),
             "test" => Ok(Self::Test),
-            _ => Err(format!("invalid DECEPTICON_MODEL_PROFILE: {value}")),
+            _ => Err(format!("invalid REDKITE_MODEL_PROFILE: {value}")),
         }
     }
 }
@@ -150,9 +150,9 @@ impl RoleModelCatalog {
         &self,
         env: &impl Fn(&str) -> Option<String>,
     ) -> Result<BTreeMap<String, RoleModelAssignment>, String> {
-        let forced = configured(env("DECEPTICON_FORCED_MODEL"))
-            .or_else(|| configured(env("DECEPTICON_DESKTOP_MODEL")))
-            .or_else(|| configured(env("DECEPTICON_QUANTUM_MODEL")));
+        let forced = configured(env("REDKITE_FORCED_MODEL"))
+            .or_else(|| configured(env("REDKITE_DESKTOP_MODEL")))
+            .or_else(|| configured(env("REDKITE_QUANTUM_MODEL")));
         if let Some(model) = forced {
             return Ok(self
                 .catalog
@@ -171,8 +171,8 @@ impl RoleModelCatalog {
                 .collect());
         }
         let profile =
-            Profile::parse(&env("DECEPTICON_MODEL_PROFILE").unwrap_or_else(|| "eco".into()))?;
-        let priority = match configured(env("DECEPTICON_AUTH_PRIORITY")) {
+            Profile::parse(&env("REDKITE_MODEL_PROFILE").unwrap_or_else(|| "eco".into()))?;
+        let priority = match configured(env("REDKITE_AUTH_PRIORITY")) {
             Some(raw) => raw
                 .split(',')
                 .map(|s| s.trim().to_ascii_lowercase())
@@ -184,7 +184,7 @@ impl RoleModelCatalog {
             .iter()
             .filter(|name| {
                 if !self.catalog.methods.contains_key(*name) {
-                    eprintln!("Ignoring unknown DECEPTICON_AUTH_PRIORITY method: {name}");
+                    eprintln!("Ignoring unknown REDKITE_AUTH_PRIORITY method: {name}");
                     return false;
                 }
                 self.method_configured(name, env)
@@ -202,7 +202,7 @@ impl RoleModelCatalog {
                 .filter_map(|name| self.model_for(name, tier, env))
                 .collect::<Vec<_>>();
             if let Some(model) = configured(env(&format!(
-                "DECEPTICON_MODEL_{}",
+                "REDKITE_MODEL_{}",
                 role.to_ascii_uppercase()
             ))) {
                 chain.retain(|item| item != &model);
@@ -210,7 +210,7 @@ impl RoleModelCatalog {
             }
             let Some(primary) = chain.first().cloned() else {
                 return Err(format!(
-                    "no configured model for role {role} ({tier}); set DECEPTICON_QUANTUM_MODEL or provide credentials through DECEPTICON_AUTH_PRIORITY"
+                    "no configured model for role {role} ({tier}); set REDKITE_QUANTUM_MODEL or provide credentials through REDKITE_AUTH_PRIORITY"
                 ));
             };
             assignments.insert(
@@ -383,27 +383,27 @@ mod tests {
     #[test]
     fn recorded_python_eco_priority_and_tier_fixture() {
         let env = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "anthropic_api,openai_api"),
+            ("REDKITE_AUTH_PRIORITY", "anthropic_api,openai_api"),
             ("ANTHROPIC_API_KEY", "sk-ant-123456789012345678901234"),
             ("OPENAI_API_KEY", "sk-123456789012345678901234"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
-        assert_eq!(result["decepticon"].primary, "anthropic/claude-opus-4-8");
-        assert_eq!(result["decepticon"].fallbacks, ["openai/gpt-5.5"]);
+        assert_eq!(result["redkite"].primary, "anthropic/claude-opus-4-8");
+        assert_eq!(result["redkite"].fallbacks, ["openai/gpt-5.5"]);
         assert_eq!(result["recon"].primary, "anthropic/claude-haiku-4-5");
         assert_eq!(result["recon"].fallbacks, ["openai/gpt-5-nano"]);
         assert_eq!(result["detector"].primary, "anthropic/claude-sonnet-5");
-        assert_eq!(result["decepticon"].temperature, 0.4);
+        assert_eq!(result["redkite"].temperature, 0.4);
     }
 
     #[test]
     fn profile_and_explicit_role_override_preserve_order() {
         let env = fixture(&[
-            ("DECEPTICON_MODEL_PROFILE", "max"),
-            ("DECEPTICON_AUTH_PRIORITY", "openai_api,anthropic_api"),
+            ("REDKITE_MODEL_PROFILE", "max"),
+            ("REDKITE_AUTH_PRIORITY", "openai_api,anthropic_api"),
             ("ANTHROPIC_API_KEY", "sk-ant-123456789012345678901234"),
             ("OPENAI_API_KEY", "sk-123456789012345678901234"),
-            ("DECEPTICON_MODEL_RECON", "my/recon-model"),
+            ("REDKITE_MODEL_RECON", "my/recon-model"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
         assert_eq!(result["recon"].primary, "my/recon-model");
@@ -417,12 +417,12 @@ mod tests {
     #[test]
     fn forced_model_has_no_unrelated_fallback() {
         let env = fixture(&[
-            ("DECEPTICON_QUANTUM_MODEL", "local/selected"),
-            ("DECEPTICON_MODEL_PROFILE", "invalid"),
+            ("REDKITE_QUANTUM_MODEL", "local/selected"),
+            ("REDKITE_MODEL_PROFILE", "invalid"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
-        assert_eq!(result["decepticon"].primary, "local/selected");
-        assert!(result["decepticon"].fallbacks.is_empty());
+        assert_eq!(result["redkite"].primary, "local/selected");
+        assert!(result["redkite"].fallbacks.is_empty());
     }
 
     #[test]
@@ -440,20 +440,20 @@ mod tests {
         let access = "AKIA1234567890123456";
         let secret = "1234567890123456789012345678901234567890";
         let aws_env = [
-            ("DECEPTICON_AUTH_PRIORITY", "bedrock_api"),
+            ("REDKITE_AUTH_PRIORITY", "bedrock_api"),
             ("AWS_ACCESS_KEY_ID", access),
             ("AWS_SECRET_ACCESS_KEY", secret),
         ];
         let aws = fixture(&aws_env);
         let selected = RoleModelCatalog::builtin().resolve(&aws).unwrap();
         assert_eq!(
-            selected["decepticon"].primary,
+            selected["redkite"].primary,
             "bedrock/anthropic.claude-opus-4-7"
         );
         assert!(
             RoleModelCatalog::builtin()
                 .resolve(&fixture(&[
-                    ("DECEPTICON_AUTH_PRIORITY", "bedrock_api"),
+                    ("REDKITE_AUTH_PRIORITY", "bedrock_api"),
                     ("AWS_ACCESS_KEY_ID", access)
                 ]))
                 .is_err()
@@ -464,14 +464,14 @@ mod tests {
         std::fs::write(&path, r#"{"type":"service_account"}"#).unwrap();
         let path_text = path.to_string_lossy().into_owned();
         let gcp_env = [
-            ("DECEPTICON_AUTH_PRIORITY", "vertex_api"),
+            ("REDKITE_AUTH_PRIORITY", "vertex_api"),
             ("GOOGLE_APPLICATION_CREDENTIALS", path_text.as_str()),
         ];
         let selected = RoleModelCatalog::builtin()
             .resolve(&fixture(&gcp_env))
             .unwrap();
         assert_eq!(
-            selected["decepticon"].primary,
+            selected["redkite"].primary,
             "vertex_ai/claude-opus-4-7@latest"
         );
         std::fs::write(&path, "not-json").unwrap();
@@ -489,16 +489,16 @@ mod tests {
             Some("COMPAT/Upper".into())
         );
         let env = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "openai_compat_gateway_api"),
+            ("REDKITE_AUTH_PRIORITY", "openai_compat_gateway_api"),
             ("OPENAI_COMPAT_GATEWAY_API_BASE", "http://localhost:4000/v1"),
             ("OPENAI_COMPAT_GATEWAY_API_KEY", "123456789012345678901234"),
             ("OPENAI_COMPAT_GATEWAY_MODEL_HIGH", "none"),
             ("OPENAI_COMPAT_GATEWAY_MODEL", "shared/model"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
-        assert_eq!(result["decepticon"].primary, "compat/shared/model");
+        assert_eq!(result["redkite"].primary, "compat/shared/model");
         let malformed = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "openai_compat_gateway_api"),
+            ("REDKITE_AUTH_PRIORITY", "openai_compat_gateway_api"),
             ("OPENAI_COMPAT_GATEWAY_API_BASE", "file:///tmp/models"),
             ("OPENAI_COMPAT_GATEWAY_API_KEY", "123456789012345678901234"),
             ("OPENAI_COMPAT_GATEWAY_MODEL", "shared/model"),

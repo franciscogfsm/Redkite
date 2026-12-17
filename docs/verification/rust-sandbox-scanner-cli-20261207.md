@@ -1,6 +1,6 @@
 # Rust sandbox scanner CLI prerequisite
 
-This unit ports `scan_shard` from `packages/decepticon/decepticon/tools/research/scanner_tools.py` into the standalone `runtime/sandbox-scanner` crate. The binary is intended to run inside an admitted OpenShell workload. It is not yet included in the sandbox image or called by the Quantum server, so the active Python scanner and user-facing CLI/TUI flows are unchanged. [Issue #1261](https://github.com/BitterSecurity/Decepticon/issues/1261) remains open.
+This unit ports `scan_shard` from `packages/redkite/redkite/tools/research/scanner_tools.py` into the standalone `runtime/sandbox-scanner` crate. The binary is intended to run inside an admitted OpenShell workload. It is not yet included in the sandbox image or called by the Quantum server, so the active Python scanner and user-facing CLI/TUI flows are unchanged. [Issue #1261](https://github.com/franciscogfsm/Redkite/issues/1261) remains open.
 
 ## Behavior contract
 
@@ -16,11 +16,11 @@ The Python source SHA-256 was `2f59d2633900169df39a243614521e3b35822ef83dc6582d3
 
 ## Local verification
 
-- `cargo +1.100 check --manifest-path runtime/sandbox-scanner/Cargo.toml --locked --lib --bin decepticon-sandbox-scanner`: passed.
+- `cargo +1.100 check --manifest-path runtime/sandbox-scanner/Cargo.toml --locked --lib --bin redkite-sandbox-scanner`: passed.
 - `cargo +1.100 test --manifest-path runtime/sandbox-scanner/Cargo.toml --locked --test cli`: eight passed, zero failed after an independent review found and prompted a fix for Python universal-newline normalization. Tests cover the actual binary output, four Python oracle envelopes, all twelve sink keys, six source keys, sharding cap order, symlink handling, invalid UTF-8, CR-only and CRLF files, and zero-limit JSON errors.
 - `cargo +1.100 clippy --manifest-path runtime/sandbox-scanner/Cargo.toml --locked --lib --tests -- -D warnings`: passed.
 - `cargo +1.100 fmt --manifest-path runtime/sandbox-scanner/Cargo.toml --all -- --check` and `git diff --check`: passed on the final source.
 
-All Cargo checks used `/home/catow/.local/bin/with-build-slot --focused` with `CARGO_TARGET_DIR=/dev/shm/decepticon-sandbox-scanner-target`, no debug info, and incremental compilation disabled. Windows C: had about 14 GiB free during these checks. No full Docker build ran because that was below the local 25 GiB admission.
+All Cargo checks used `/home/catow/.local/bin/with-build-slot --focused` with `CARGO_TARGET_DIR=/dev/shm/redkite-sandbox-scanner-target`, no debug info, and incremental compilation disabled. Windows C: had about 14 GiB free during these checks. No full Docker build ran because that was below the local 25 GiB admission.
 
 No production model call, OpenShell execution, sandbox image build, KG write, plugin graph registration, or CLI/TUI parity flow is claimed by this unit.

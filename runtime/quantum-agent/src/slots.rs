@@ -1,4 +1,4 @@
-//! Ordered middleware slot contract from `decepticon_core.contracts.slots`.
+//! Ordered middleware slot contract from `redkite_core.contracts.slots`.
 
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -53,7 +53,7 @@ mod tests {
         }
         assert!(
             contract
-                .for_role("decepticon")
+                .for_role("redkite")
                 .unwrap()
                 .contains(&"subagent".into())
         );

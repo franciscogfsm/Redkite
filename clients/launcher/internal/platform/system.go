@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strings"
 
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	containerruntime "github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 // osReleasePath is overridable in tests. The default reads the
@@ -22,7 +22,7 @@ var composeProbe = func(rt containerruntime.Runtime) bool {
 	return probe.Run() == nil
 }
 
-// SystemInfo is a one-shot snapshot of the host environment. `decepticon
+// SystemInfo is a one-shot snapshot of the host environment. `redkite
 // onboard` renders it so the user can confirm — before configuring any
 // credentials — that the machine they are on is actually able to run the
 // container stack, on whichever OS/architecture they happen to be using.
@@ -89,7 +89,7 @@ func (si SystemInfo) OSLabel() string {
 	}
 }
 
-// Ready reports whether the host can run the Decepticon stack right now
+// Ready reports whether the host can run the Redkite stack right now
 // (a usable engine and its Compose command are available).
 func (si SystemInfo) Ready() bool {
 	return si.RuntimeError == nil && si.Runtime.Bin != "" && si.ComposeAvailable
@@ -114,11 +114,11 @@ func (si SystemInfo) RuntimeHint() string {
 	if si.Runtime.Bin == "" {
 		switch si.OS {
 		case "windows":
-			return "Install Docker Desktop or Podman Desktop to run Decepticon."
+			return "Install Docker Desktop or Podman Desktop to run Redkite."
 		case "darwin":
-			return "Install Docker Desktop or Podman Desktop to run Decepticon."
+			return "Install Docker Desktop or Podman Desktop to run Redkite."
 		default:
-			return "Install Docker Engine, Podman, or nerdctl to run Decepticon."
+			return "Install Docker Engine, Podman, or nerdctl to run Redkite."
 		}
 	}
 	if !si.ComposeAvailable {

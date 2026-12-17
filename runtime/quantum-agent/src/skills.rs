@@ -1,4 +1,4 @@
-//! Decepticon's role-specific skill catalog and full-body loader over Harness skills state.
+//! Redkite's role-specific skill catalog and full-body loader over Harness skills state.
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
@@ -15,8 +15,8 @@ use quantum_agent_harness::quantum_agent::pycompat::py_repr;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
-const PROMPT: &str = include_str!("../decepticon_skills_prompt.txt");
-const TOOL_DESCRIPTION: &str = "Load a Decepticon skill file (full body, no line-limit truncation). Use this for skill markdown instead of read_file. skill_path may be an exact /skills/.../*.md path, a relative path under /skills/, or a unique skill slug. include_siblings lists sibling markdown files.";
+const PROMPT: &str = include_str!("../redkite_skills_prompt.txt");
+const TOOL_DESCRIPTION: &str = "Load a Redkite skill file (full body, no line-limit truncation). Use this for skill markdown instead of read_file. skill_path may be an exact /skills/.../*.md path, a relative path under /skills/, or a unique skill slug. include_siblings lists sibling markdown files.";
 
 #[derive(Deserialize)]
 struct SourceContract {
@@ -56,11 +56,11 @@ pub fn sources_for_role(role: &str) -> Result<Vec<String>, Fail> {
 }
 
 fn default_root() -> PathBuf {
-    std::env::var_os("DECEPTICON_SKILLS_ROOT")
+    std::env::var_os("REDKITE_SKILLS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
             Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../../packages/decepticon/decepticon/skills")
+                .join("../../packages/redkite/redkite/skills")
         })
 }
 
@@ -521,19 +521,19 @@ async fn load_skill(
     format!("{}\n", sections.join("\n").trim_end())
 }
 
-pub struct DecepticonSkillsMiddleware {
+pub struct RedkiteSkillsMiddleware {
     inner: SkillsMiddleware,
     sources: Vec<String>,
     loader: ToolRef,
 }
 
-impl DecepticonSkillsMiddleware {
+impl RedkiteSkillsMiddleware {
     pub fn for_role(backend: BackendRef, role: &str) -> Result<Self, Fail> {
         let root = default_root();
         if !root.is_dir() {
             return Err(Fail::Py(
                 "FileNotFoundError",
-                format!("Decepticon skills root does not exist: {}", root.display()),
+                format!("Redkite skills root does not exist: {}", root.display()),
             ));
         }
         let sources = sources_for_role(role)?;
@@ -606,9 +606,9 @@ impl DecepticonSkillsMiddleware {
     }
 }
 
-impl Middleware for DecepticonSkillsMiddleware {
+impl Middleware for RedkiteSkillsMiddleware {
     fn name(&self) -> String {
-        "DecepticonSkillsMiddleware".into()
+        "RedkiteSkillsMiddleware".into()
     }
     fn tools(&self) -> Vec<ToolRef> {
         vec![self.loader.clone()]

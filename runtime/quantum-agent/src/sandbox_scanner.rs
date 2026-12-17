@@ -10,7 +10,7 @@ use crate::sandbox::client::{SandboxDaemonClient, normalize_workspace};
 use crate::sandbox::local::LocalBindingResolver;
 use crate::sandbox::shell::shell_quote;
 
-const ENGINE: &str = "/usr/local/bin/decepticon-sandbox-scanner";
+const ENGINE: &str = "/usr/local/bin/redkite-sandbox-scanner";
 const DEFAULT_TIMEOUT: i64 = 120;
 
 type ClientResolver =
@@ -313,7 +313,7 @@ mod tests {
         assert_eq!(calls[0].2, 130.0);
         assert_eq!(
             calls[0].1["command"],
-            "/usr/local/bin/decepticon-sandbox-scanner '/workspace/eng/a'\"'\"'; touch /tmp/escaped; #' --shard-idx 0 --shard-total 1 --extensions 'py'\"'\"'; touch /tmp/escaped; #' --max-files 5000 --max-hits 400"
+            "/usr/local/bin/redkite-sandbox-scanner '/workspace/eng/a'\"'\"'; touch /tmp/escaped; #' --shard-idx 0 --shard-total 1 --extensions 'py'\"'\"'; touch /tmp/escaped; #' --max-files 5000 --max-hits 400"
         );
     }
 

@@ -78,7 +78,7 @@ The PR gate aggregate is `make quality` (`ci-lint` + `ci-test` + `quality-cli` +
 ## Composed stack
 
 `make smoke` builds the images and brings the stack up with `--wait`. On the base
-compose file the stack needs `DECEPTICON_SANDBOX_PROVIDER=docker`: the default
+compose file the stack needs `REDKITE_SANDBOX_PROVIDER=docker`: the default
 sandbox provider is `openshell`, whose gateway only exists under the `openshell`
 profile, so without the override `langgraph` exits at graph load with
 `OpenShell binding requires the run's workspace_path`. With that documented
@@ -96,7 +96,7 @@ Against that running stack:
   `low → opencode_go/deepseek-v4.1-flash`.
 
 A non-zero `x-litellm-response-cost` confirms that `model_info` gives LiteLLM
-non-zero token costs, so `DECEPTICON_BUDGET__*` can enforce a spend estimate.
+non-zero token costs, so `REDKITE_BUDGET__*` can enforce a spend estimate.
 The recorded live call used the then-current catalog rates. The revised two
 routes below use peak rates and can stop a budgeted run early.
 
@@ -106,7 +106,7 @@ The public [Go models API](https://opencode.ai/inference/go/v1/models) now
 publishes a 2x weekday UTC time multiplier for `deepseek-v4.1-flash`, and 2x
 input, output, and cache-read rates above 512,000 context tokens for
 `minimax-m3`. The fixed LiteLLM model_info rates initially recorded only
-their base prices, while Decepticon's budget middleware uses LiteLLM's
+their base prices, while Redkite's budget middleware uses LiteLLM's
 `/spend/tags` total. That could underestimate these requests by half.
 
 The catalog and both generated LiteLLM route lists now use the highest
@@ -122,7 +122,7 @@ affected catalog, model routing, auth, and budget suites passed `461` tests
 with three existing deprecation warnings. `generate.py --check`, Ruff, and
 diff checks passed.
 No live Go request was made for this correction. See
-[issue #1240](https://github.com/BitterSecurity/Decepticon/issues/1240).
+[issue #1240](https://github.com/franciscogfsm/Redkite/issues/1240).
 
 Failure paths were exercised as well: the upstream without the session header
 returns 400 `MissingSessionID`, and a proxy started without `OPENCODE_GO_API_KEY`
@@ -131,7 +131,7 @@ another model.
 
 ## Limits of this verification
 
-- The session header is one constant per proxy process (`decepticon`), not one
+- The session header is one constant per proxy process (`redkite`), not one
   per conversation: the proxy has no conversation id to forward. Rows in the Go
   plan's prompt-cache statistics are shared across concurrent engagements rather
   than attributed per session. Per-conversation ids would need a proxy

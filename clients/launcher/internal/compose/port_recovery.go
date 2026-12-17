@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
 // Only retry daemon-confirmed loopback TCP bind failures. Never stop the owner.

@@ -7,7 +7,7 @@ failed tool and agent messages now use a cross. Markdown and code highlighting
 use neutral ink. Raw tool output remains faithful to its source.
 
 On a separate WSL installation with synthetic service credentials, the real Go
-launcher displayed the new `example.com, 10.0.0.0/24, *.decepticon.red` target
+launcher displayed the new `example.com, 10.0.0.0/24, *.redkite.example` target
 placeholder. The engagement picker and creation form were checked at a desktop
 terminal size of 120 columns by 40 rows. Entering `example.com` queried the real
 public passive sources, returned 7 suggestions and reached the explicit scope

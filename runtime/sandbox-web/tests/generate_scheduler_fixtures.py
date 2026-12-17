@@ -5,9 +5,9 @@ import os
 import sys
 import types
 
-from decepticon_sandbox.web import fetch_chain
+from redkite_sandbox.web import fetch_chain
 
-transport = types.ModuleType("decepticon_sandbox.web.transport")
+transport = types.ModuleType("redkite_sandbox.web.transport")
 transport.pool_enabled = lambda: False
 transport.POOL = None
 transport._host_of = lambda _: ""

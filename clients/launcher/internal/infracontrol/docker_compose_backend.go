@@ -13,8 +13,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	containerruntime "github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 // DockerComposeBackend shells out to `docker compose` to fulfill the
@@ -25,7 +25,7 @@ import (
 type DockerComposeBackend struct {
 	// ComposeFile + EnvFile + (optional) extra files combine into the
 	// `-f`/`--env-file` prefix every compose call uses. Defaults from
-	// $DECEPTICON_HOME.
+	// $REDKITE_HOME.
 	ComposeFile string
 	EnvFile     string
 	ExtraFiles  []string
@@ -38,13 +38,13 @@ type DockerComposeBackend struct {
 }
 
 // NewDockerComposeBackend constructs a backend with the launcher's
-// standard $DECEPTICON_HOME paths.
+// standard $REDKITE_HOME paths.
 func NewDockerComposeBackend() (*DockerComposeBackend, error) {
 	rt, err := containerruntime.Detect()
 	if err != nil {
 		return nil, fmt.Errorf("select container runtime: %w", err)
 	}
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	return &DockerComposeBackend{
 		ComposeFile:        filepath.Join(home, "docker-compose.yml"),
 		EnvFile:            filepath.Join(home, ".env"),
@@ -56,7 +56,7 @@ func NewDockerComposeBackend() (*DockerComposeBackend, error) {
 func (b *DockerComposeBackend) Name() string { return "docker-compose" }
 
 // UserComposeOverrideFile returns the documented user override next to
-// the base compose file ($DECEPTICON_HOME/docker-compose.override.yml)
+// the base compose file ($REDKITE_HOME/docker-compose.override.yml)
 // when it exists. Passing an explicit `-f` disables Compose's own
 // override auto-discovery, so callers must list the file themselves or
 // user settings (for example sandbox network isolation) are silently
@@ -183,14 +183,14 @@ func engagementWorkspace(slug string) (string, error) {
 	} else if !os.IsNotExist(err) {
 		return "", fmt.Errorf("read engagement workspace choice: %w", err)
 	}
-	return validateEngagementWorkspace(slug, filepath.Join(config.DecepticonHome(), "workspace", slug), false)
+	return validateEngagementWorkspace(slug, filepath.Join(config.RedkiteHome(), "workspace", slug), false)
 }
 
 func validateEngagementWorkspace(slug, workspace string, recordedChoice bool) (string, error) {
 	if !filepath.IsAbs(workspace) {
 		return "", fmt.Errorf("engagement workspace must be absolute")
 	}
-	root, err := filepath.EvalSymlinks(config.DecepticonHome())
+	root, err := filepath.EvalSymlinks(config.RedkiteHome())
 	if err != nil {
 		return "", fmt.Errorf("resolve engagement home: %w", err)
 	}
@@ -224,9 +224,9 @@ func labeledComposeOverride(services []string, workload, engagement, runID strin
 	for _, service := range services {
 		override["services"][service] = map[string]map[string]string{
 			"labels": {
-				"decepticon.engagement": engagement,
-				"decepticon.run":        runID,
-				"decepticon.workload":   workload,
+				"redkite.engagement": engagement,
+				"redkite.run":        runID,
+				"redkite.workload":   workload,
 			},
 		}
 	}
@@ -234,7 +234,7 @@ func labeledComposeOverride(services []string, workload, engagement, runID strin
 	if err != nil {
 		return "", fmt.Errorf("encode workload labels: %w", err)
 	}
-	file, err := os.CreateTemp("", "decepticon-ops-labels-*.json")
+	file, err := os.CreateTemp("", "redkite-ops-labels-*.json")
 	if err != nil {
 		return "", fmt.Errorf("create workload label override: %w", err)
 	}
@@ -297,7 +297,7 @@ func (b *DockerComposeBackend) Start(ctx context.Context, workload, engagementID
 	)
 	cmd := b.command(ctx, args...)
 	if workspace != "" {
-		cmd.Env = append(cmd.Env, "DECEPTICON_ENGAGEMENT_WORKSPACE="+workspace)
+		cmd.Env = append(cmd.Env, "REDKITE_ENGAGEMENT_WORKSPACE="+workspace)
 	}
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -340,9 +340,9 @@ func (b *DockerComposeBackend) Stop(ctx context.Context, workload string) error 
 	run := value.(workloadRun)
 	filterArgs := []string{
 		"ps", "-aq",
-		"--filter", "label=decepticon.engagement=" + run.engagement,
-		"--filter", "label=decepticon.run=" + run.runID,
-		"--filter", "label=decepticon.workload=" + workload,
+		"--filter", "label=redkite.engagement=" + run.engagement,
+		"--filter", "label=redkite.run=" + run.runID,
+		"--filter", "label=redkite.workload=" + workload,
 	}
 	psCmd := b.engineCommand(ctx, filterArgs...)
 	out, err := psCmd.Output()

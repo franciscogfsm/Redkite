@@ -101,7 +101,7 @@ pub struct UntrustedOutputMiddleware {
 impl Default for UntrustedOutputMiddleware {
     fn default() -> Self {
         Self {
-            quarantine_path: std::env::var_os("DECEPTICON_QUARANTINE_LEDGER").map(PathBuf::from),
+            quarantine_path: std::env::var_os("REDKITE_QUARANTINE_LEDGER").map(PathBuf::from),
             max_body_chars: MAX_BODY_CHARS,
         }
     }

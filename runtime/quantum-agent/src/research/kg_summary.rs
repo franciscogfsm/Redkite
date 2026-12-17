@@ -133,10 +133,10 @@ impl KgSummaryStore {
                 .ok_or_else(|| format!("missing required {key}"))
         };
         let config = ConfigBuilder::default()
-            .uri(required("DECEPTICON_NEO4J_URI")?)
-            .user(required("DECEPTICON_NEO4J_USER")?)
-            .password(required("DECEPTICON_NEO4J_PASSWORD")?)
-            .db(std::env::var("DECEPTICON_NEO4J_DATABASE")
+            .uri(required("REDKITE_NEO4J_URI")?)
+            .user(required("REDKITE_NEO4J_USER")?)
+            .password(required("REDKITE_NEO4J_PASSWORD")?)
+            .db(std::env::var("REDKITE_NEO4J_DATABASE")
                 .ok()
                 .filter(|value| !value.trim().is_empty())
                 .unwrap_or_else(|| "neo4j".into()))
@@ -330,12 +330,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "requires DECEPTICON_KG_SUMMARY_LIVE_TEST=1 and disposable loopback Neo4j"]
+    #[ignore = "requires REDKITE_KG_SUMMARY_LIVE_TEST=1 and disposable loopback Neo4j"]
     async fn live_summary_is_scoped_and_matches_python_sections() {
-        if std::env::var("DECEPTICON_KG_SUMMARY_LIVE_TEST").as_deref() != Ok("1") {
+        if std::env::var("REDKITE_KG_SUMMARY_LIVE_TEST").as_deref() != Ok("1") {
             return;
         }
-        let uri = std::env::var("DECEPTICON_KG_SUMMARY_TEST_BOLT").expect("loopback Bolt URI");
+        let uri = std::env::var("REDKITE_KG_SUMMARY_TEST_BOLT").expect("loopback Bolt URI");
         let valid_loopback = ["bolt://127.0.0.1:", "bolt://localhost:"]
             .iter()
             .filter_map(|prefix| uri.strip_prefix(prefix))
@@ -344,7 +344,7 @@ mod tests {
             valid_loopback,
             "live test requires an exact loopback Bolt URI"
         );
-        let password = std::env::var("DECEPTICON_KG_SUMMARY_TEST_PASSWORD").expect("password");
+        let password = std::env::var("REDKITE_KG_SUMMARY_TEST_PASSWORD").expect("password");
         let config = ConfigBuilder::default()
             .uri(uri)
             .user("neo4j")

@@ -23,7 +23,7 @@ const structuredEnvelope = JSON.stringify({
   is_error: true,
   tool: "ops_start",
   cause: "opscontrol_unreachable: missing socket",
-  recovery: "bring it up via `decepticon start`",
+  recovery: "bring it up via `redkite start`",
 });
 
 function toolResultEvent(content: string): AgentEvent {

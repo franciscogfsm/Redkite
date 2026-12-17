@@ -18,9 +18,9 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
 # Copy workspace files (uv.lock included so the install is reproducible).
 # Phase 0 of the core/framework/sdk split (per docs/superpowers/specs/
 # 2026-05-23-core-framework-sdk-split-design.md) relocates the source
-# tree from decepticon/ at the repo root to packages/decepticon/decepticon/.
+# tree from redkite/ at the repo root to packages/redkite/redkite/.
 # COPY pulls the whole packages/ tree so the workspace resolver finds
-# all three members (decepticon-core, decepticon, decepticon-sdk).
+# all three members (redkite-core, redkite, redkite-sdk).
 COPY pyproject.toml langgraph.json README.md uv.lock ./
 COPY packages/ packages/
 
@@ -31,9 +31,9 @@ COPY packages/ packages/
 ARG VERSION=0.0.0
 RUN sed -i 's/^version = "[^"]*"/version = "'"$VERSION"'"/' \
         pyproject.toml \
-        packages/decepticon-core/pyproject.toml \
-        packages/decepticon/pyproject.toml \
-        packages/decepticon-sdk/pyproject.toml
+        packages/redkite-core/pyproject.toml \
+        packages/redkite/pyproject.toml \
+        packages/redkite-sdk/pyproject.toml
 
 RUN uv sync --no-dev --frozen --extra neo4j --extra mcp --extra openshell
 COPY scripts/verify_json_backend.py scripts/verify_json_backend.py

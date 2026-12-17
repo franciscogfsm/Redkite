@@ -46,7 +46,7 @@ it.each(["new", "plan"])("rejects unsupported arguments instead of dropping the 
 
 it("shows both workspace and process paths when the CLI is containerized", async () => {
   // Given a target workspace different from the CLI process directory
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", "/workspace/example");
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", "/workspace/example");
   const ctx = context();
   // When the operator checks the directory
   await findCommand("pwd")?.execute("", ctx);

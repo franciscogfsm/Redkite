@@ -49,7 +49,7 @@ Build slot acquired.
 #9 [ 4/18] RUN python /app/patch_responses_max_effort.py
 #9 DONE 0.5s
 
-#10 [ 5/18] RUN prisma_cli="$(find /root/.cache/prisma-python/binaries -path '*/node_modules/.bin/prisma' -print -quit)" &&     test -n "$prisma_cli" && test -x "$prisma_cli" &&     ln -s "$prisma_cli" /usr/local/bin/decepticon-prisma
+#10 [ 5/18] RUN prisma_cli="$(find /root/.cache/prisma-python/binaries -path '*/node_modules/.bin/prisma' -print -quit)" &&     test -n "$prisma_cli" && test -x "$prisma_cli" &&     ln -s "$prisma_cli" /usr/local/bin/redkite-prisma
 #10 DONE 0.5s
 
 #11 [ 6/18] COPY config/http_client.py /app/http_client.py

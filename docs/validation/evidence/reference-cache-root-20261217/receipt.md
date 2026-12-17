@@ -30,14 +30,14 @@ process-wide cache state or test scheduling.
 
 - `rustfmt --edition 2024` on the eight touched Rust files: exit 0.
 - `git diff --check`: exit 0.
-- Focused test command: `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime references:: --lib`.
+- Focused test command: `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime references:: --lib`.
   Initially exited 75 before Cargo ran: Windows C: 4.1 GiB free (5 GiB required),
   WSL 753.6 GiB free (20 GiB required). After measured C: recovery on December 17,
   the same command passed all 47 selected tests at head `27c021e8` (exit 0).
-- `bash scripts/dev-rust.sh test -p decepticon-quantum-runtime --all-targets`:
+- `bash scripts/dev-rust.sh test -p redkite-quantum-runtime --all-targets`:
   exit 0 at head `27c021e8` on December 17. This includes the parallel library
   suite and integration test binaries. Tests requiring external OpenShell, a live
   model provider, or a disposable Neo4j were ignored by their normal gates.
-- Hosted exact-head CI run [49887465485](https://github.com/BitterSecurity/Decepticon/actions/runs/49887465485)
+- Hosted exact-head CI run [49887465485](https://github.com/franciscogfsm/Redkite/actions/runs/49887465485)
   passed Rust fmt, check, test, and Clippy, plus the required CI OK status.
   The local and hosted results do not exercise a live OpenShell gateway.

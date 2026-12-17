@@ -101,7 +101,7 @@ Expected artifacts are not claims that anything has been created or removed.
 
 Only when producing or republishing a complete planning draft, require all eight
 files: the unchanged system `plan/roe.json` plus the seven owned documents above.
-Each must validate against its corresponding schema in `decepticon.core.schemas`
+Each must validate against its corresponding schema in `redkite.core.schemas`
 (`RoE` for `roe.json`). Check the following across the bundle:
 
 - Every planned target and CONOPS phase stays within RoE scope and restrictions.
@@ -137,7 +137,7 @@ only after the tool succeeds, and fix reported validation failures before retryi
 Say that the draft is ready for review and remains open for revision in Plan.
 The operator explicitly selects Red when ready; there is no automatic execution
 or reconnaissance handoff and no additional RoE signature requirement. In the
-OSS CLI, Red selection is `/agent decepticon`.
+OSS CLI, Red selection is `/agent redkite`.
 
 On a later request, discuss or revise the relevant part without restarting the
 whole intake. If publishing a revised complete draft, validate the full bundle

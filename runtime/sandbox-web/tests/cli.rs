@@ -7,10 +7,10 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 fn binary() -> Command {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_decepticon-sandbox-web"));
-    command.env_remove("DECEPTICON_OPEN_WEB_SESSION");
-    command.env_remove("DECEPTICON_MANAGED_SESSION");
-    command.env_remove("DECEPTICON_WORKSPACE_PATH");
+    let mut command = Command::new(env!("CARGO_BIN_EXE_redkite-sandbox-web"));
+    command.env_remove("REDKITE_OPEN_WEB_SESSION");
+    command.env_remove("REDKITE_MANAGED_SESSION");
+    command.env_remove("REDKITE_WORKSPACE_PATH");
     command.env_remove("INSANE_LEARN");
     command.env_remove("INSANE_LEARNED_PATH");
     command.env("INSANE_ALLOW_PRIVATE", "1");
@@ -179,7 +179,7 @@ fn invalid_provider_returns_json_failure_before_network() {
 #[test]
 fn managed_engagement_session_is_refused_before_network() {
     let output = binary()
-        .env("DECEPTICON_MANAGED_SESSION", "1")
+        .env("REDKITE_MANAGED_SESSION", "1")
         .args(["fetch", "http://127.0.0.1:9/", "--timeout", "1"])
         .output()
         .unwrap();
@@ -190,8 +190,8 @@ fn managed_engagement_session_is_refused_before_network() {
 #[test]
 fn managed_public_session_rejects_private_destination() {
     let output = binary()
-        .env("DECEPTICON_MANAGED_SESSION", "1")
-        .env("DECEPTICON_OPEN_WEB_SESSION", "1")
+        .env("REDKITE_MANAGED_SESSION", "1")
+        .env("REDKITE_OPEN_WEB_SESSION", "1")
         .args([
             "fetch",
             "http://127.0.0.1:9/",

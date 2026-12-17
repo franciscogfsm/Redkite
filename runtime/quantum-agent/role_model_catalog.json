@@ -1,5 +1,5 @@
 {
-  "source": "packages/decepticon-core/decepticon_core/types/llm.py + packages/decepticon/decepticon/llm/factory.py",
+  "source": "packages/redkite-core/redkite_core/types/llm.py + packages/redkite/redkite/llm/factory.py",
   "default_priority": [
     "anthropic_oauth",
     "anthropic_api",
@@ -70,7 +70,7 @@
         "low": "auth/claude-haiku-4-5"
       },
       "key_env": null,
-      "oauth_flag": "DECEPTICON_AUTH_CLAUDE_CODE",
+      "oauth_flag": "REDKITE_AUTH_CLAUDE_CODE",
       "prefixes": [],
       "oauth_paths": [
         [
@@ -132,7 +132,7 @@
         "low": "auth/gpt-6-luna"
       },
       "key_env": null,
-      "oauth_flag": "DECEPTICON_AUTH_CHATGPT",
+      "oauth_flag": "REDKITE_AUTH_CHATGPT",
       "prefixes": [],
       "oauth_paths": [
         [
@@ -148,7 +148,7 @@
         "mid": "gemini-sub/gemini-2.5-flash"
       },
       "key_env": null,
-      "oauth_flag": "DECEPTICON_AUTH_GEMINI",
+      "oauth_flag": "REDKITE_AUTH_GEMINI",
       "prefixes": [],
       "oauth_paths": [
         [
@@ -258,7 +258,7 @@
         "low": "copilot/gpt-5.4-mini"
       },
       "key_env": null,
-      "oauth_flag": "DECEPTICON_AUTH_COPILOT",
+      "oauth_flag": "REDKITE_AUTH_COPILOT",
       "prefixes": [],
       "oauth_paths": [
         [
@@ -277,7 +277,7 @@
         "mid": "grok-sub/grok-4-1-fast-reasoning"
       },
       "key_env": null,
-      "oauth_flag": "DECEPTICON_AUTH_GROK",
+      "oauth_flag": "REDKITE_AUTH_GROK",
       "prefixes": [],
       "oauth_paths": [
         [
@@ -296,7 +296,7 @@
         "mid": "pplx-sub/sonar"
       },
       "key_env": null,
-      "oauth_flag": "DECEPTICON_AUTH_PERPLEXITY",
+      "oauth_flag": "REDKITE_AUTH_PERPLEXITY",
       "prefixes": [],
       "oauth_paths": [
         [
@@ -667,7 +667,7 @@
     }
   },
   "roles": {
-    "decepticon": {
+    "redkite": {
       "tier": "high",
       "temperature": 0.4
     },

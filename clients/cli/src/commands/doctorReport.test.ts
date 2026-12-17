@@ -3,7 +3,7 @@ import { formatDoctorReport, type DoctorReportInput } from "./doctorReport.js";
 
 const base: DoctorReportInput = {
   version: "1.5.4",
-  assistantId: "decepticon",
+  assistantId: "redkite",
   runState: "idle",
   connection: "connected",
   authorizationConfirmed: false,
@@ -18,7 +18,7 @@ describe("formatDoctorReport", () => {
     expect(report).toContain("authorization not confirmed");
     expect(report).toContain("execution default (no pin) · planning default (no pin)");
     expect(report).toContain("no budget_warning event yet this run");
-    expect(report).toContain("decepticon doctor --deep");
+    expect(report).toContain("redkite doctor --deep");
   });
 
   it("renders scope, pins and budget when present", () => {

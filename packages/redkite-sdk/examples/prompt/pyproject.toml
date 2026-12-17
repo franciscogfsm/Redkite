@@ -1,0 +1,21 @@
+[project]
+name = "redkite-example-prompt"
+version = "0.0.1"
+description = "Redkite plugin scaffolded by redkite-sdk."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.13"
+
+dependencies = [
+    "redkite-sdk",
+]
+
+[project.entry-points."redkite.prompts"]
+redkite_example_prompt = "redkite_example_prompt"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redkite_example_prompt"]

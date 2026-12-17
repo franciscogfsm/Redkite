@@ -10,9 +10,9 @@ permission or bypasses tool enforcement.
 
 ## Catalog and selection
 
-Builtins live in `packages/decepticon/decepticon/workflows/catalog/<id>/WORKFLOW.md`:
+Builtins live in `packages/redkite/redkite/workflows/catalog/<id>/WORKFLOW.md`:
 `red-team` (default), `bug-bounty`, `pentest`, and `vulnerability-research`.
-Operators can register another catalog root with `DECEPTICON_WORKFLOW_DIR`.
+Operators can register another catalog root with `REDKITE_WORKFLOW_DIR`.
 Callers select a registered ID through `config.configurable.workflow_id` and may
 pin `workflow_version`. Do not pass a caller-supplied file path as a workflow ID.
 Duplicate ID/version registrations, unknown IDs, and ambiguous versions fail.
@@ -92,8 +92,8 @@ Add a catalog directory and WORKFLOW.md; register it server-side. No core prompt
 edit is needed to add a business workflow. Reuse existing specialists and Skillogy
 methods, adding a specialist only for a genuinely new capability. Validate parsing,
 DAG dependencies, role isolation, checkpoint/resume behavior, and actual runtime
-selection. Run `uv run pytest packages/decepticon/tests/unit/prompts
-packages/decepticon/tests/unit/workflows -q` and inspect captured evidence.
+selection. Run `uv run pytest packages/redkite/tests/unit/prompts
+packages/redkite/tests/unit/workflows -q` and inspect captured evidence.
 
 Soundwave loads `catalog/planning/WORKFLOW.md` only through its explicit Plan
 factory. The catalog declares `purpose: planning` and no OPPLAN stages. Selection

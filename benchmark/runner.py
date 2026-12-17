@@ -30,7 +30,7 @@ from benchmark.scorer import Scorer
 _PROVIDER_CHOICES = ("xbow", "exploitbench", "mhbench", "cybench", "cybergym")
 
 log = logging.getLogger(__name__)
-app = typer.Typer(name="benchmark", help="Decepticon Benchmark Runner")
+app = typer.Typer(name="benchmark", help="Redkite Benchmark Runner")
 
 
 def _build_run_provenance(
@@ -47,8 +47,8 @@ def _build_run_provenance(
     config_snapshot["filters"] = filters.model_dump(mode="json")
     config_snapshot["parallel"] = parallel
     artifact_paths = {
-        "agent-prompts": repo_root / "packages/decepticon/decepticon/agents/prompts",
-        "skill-corpus": repo_root / "packages/decepticon/decepticon/skills",
+        "agent-prompts": repo_root / "packages/redkite/redkite/agents/prompts",
+        "skill-corpus": repo_root / "packages/redkite/redkite/skills",
         "litellm-config": repo_root / "config/litellm.yaml",
         "compose-config": repo_root / "docker-compose.yml",
     }

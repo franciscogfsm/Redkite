@@ -110,23 +110,23 @@ To address all issues possible (including breaking changes), run:
 Some issues need review, and may require choosing
 a different dependency.
 
-> @decepticon/streaming@0.1.0 build
+> @redkite/streaming@0.1.0 build
 > tsc -p tsconfig.build.json
 
 
-> @decepticon/cli@0.0.0 typecheck
+> @redkite/cli@0.0.0 typecheck
 > tsc --noEmit
 
 
-> @decepticon/cli@0.0.0 build
+> @redkite/cli@0.0.0 build
 > tsc
 
 
-> @decepticon/cli@0.0.0 test
+> @redkite/cli@0.0.0 test
 > vitest run --maxWorkers=2
 
 
- RUN  v5.0.5 /home/catow/GIT/decepticon-oss-review-catalog-integration-20261102/clients/cli
+ RUN  v5.0.5 /home/catow/GIT/redkite-oss-review-catalog-integration-20261102/clients/cli
 
 [?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l
  Test Files  41 passed (41)

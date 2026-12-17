@@ -5,7 +5,7 @@ search_goal: verified-high
 description: Objective-led adversary simulation with authorized access paths and cleanup.
 stages:
   - id: scope
-    specialist: decepticon
+    specialist: redkite
     depends_on: []
     required_artifacts:
       - plan/mission.md
@@ -75,7 +75,7 @@ the search goal. Reuse recon and prior results to generate and test alternative
 hypotheses until independently verified High/Critical or a supported explicit
 stop. Keep mandatory mission/coverage separate from the severity threshold.
 
-## Agent: decepticon
+## Agent: redkite
 
 Use the injected artifact-search-v2 runtime contract. After each task return,
 inspect prior HYP/AP/PATH documents and reviewed research facts, revise the OPPLAN

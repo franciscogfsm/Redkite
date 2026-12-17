@@ -214,7 +214,7 @@ def test_tampered_pinned_snapshot_fails_before_generation(tmp_path: Path) -> Non
     policy_path.write_text(json.dumps(policy))
     catalog_path = tmp_path / "model-catalog/catalog.json"
     lock = {
-        "repository": "https://github.com/BitterSecurity/Decepticon.git",
+        "repository": "https://github.com/franciscogfsm/Redkite.git",
         "commit": "0" * 40,
         "sha256": hashlib.sha256(catalog_path.read_bytes()).hexdigest(),
         "path": "model-catalog/catalog.json",

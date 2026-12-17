@@ -17,10 +17,10 @@ from harbor.models.trajectories import (
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from pydantic import TypeAdapter
 
-from decepticon import __version__
-from decepticon.tools.bash import BASH_TOOLS
+from redkite import __version__
+from redkite.tools.bash import BASH_TOOLS
 
-AGENT_NAME = "decepticon-bash"
+AGENT_NAME = "redkite-bash"
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,7 +125,7 @@ def write_atif_trajectory(
             model_name=model_name,
             tool_definitions=_tool_definitions(),
             extra={
-                "tool_surface": "decepticon.tools.bash.BASH_TOOLS",
+                "tool_surface": "redkite.tools.bash.BASH_TOOLS",
                 "reasoning_effort": metrics.reasoning_effort,
             },
         ),

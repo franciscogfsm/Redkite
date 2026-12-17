@@ -1,5 +1,5 @@
 // Package migrate runs idempotent, ordered upgrade steps at
-// `decepticon start` so that already-onboarded users — who never re-run
+// `redkite start` so that already-onboarded users — who never re-run
 // the onboard wizard (cmd/start.go only invokes it when .env is absent) —
 // still pick up config keys and policy changes introduced by later
 // releases.
@@ -30,12 +30,12 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
 // ackFileName is the JSON record of interactive migrations the user has
-// already been through, stored inside DECEPTICON_HOME.
+// already been through, stored inside REDKITE_HOME.
 const ackFileName = ".migrations.json"
 
 // Ctx is the shared state threaded through every step.
@@ -71,7 +71,7 @@ var (
 // registered steps. env is the already-loaded .env map; steps may mutate
 // it so the rest of `start` sees post-migration values.
 func RunAll(env map[string]string) {
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	c := &Ctx{
 		EnvPath: config.EnvPath(),
 		Env:     env,

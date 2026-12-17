@@ -2,11 +2,11 @@
 
 ## Scope
 
-Issue [#1319](https://github.com/BitterSecurity/Decepticon/issues/1319): Docker
+Issue [#1319](https://github.com/franciscogfsm/Redkite/issues/1319): Docker
 Compose interprets Windows `NUL` as an undefined named volume when an optional
 host credential file is absent. Contributor PR
-[#1320](https://github.com/BitterSecurity/Decepticon/pull/1320) replaced it with
-an empty file under `DECEPTICON_HOME`; the original `os.WriteFile` call could
+[#1320](https://github.com/franciscogfsm/Redkite/pull/1320) replaced it with
+an empty file under `REDKITE_HOME`; the original `os.WriteFile` call could
 truncate a pre-existing file or follow a symbolic link. The reviewed fix
 creates the placeholder exclusively, reuses only an existing zero-byte regular
 file, and returns an error for a nonempty file or link. POSIX still uses
@@ -17,7 +17,7 @@ file, and returns an error for a nonempty file or link. POSIX still uses
 - A minimal Compose render with `CODEX_AUTH_VOLUME=NUL` failed with
   `service "app" refers to undefined volume NUL: invalid compose project`.
 - A synthetic Windows absolute source path rendered as a bind mount. On the
-  actual Decepticon `docker-compose.yml`, both optional credential mounts in
+  actual Redkite `docker-compose.yml`, both optional credential mounts in
   `litellm` and `langgraph` rendered as bind sources with that path. This used
   the local Linux Docker Compose parser; a native Windows Compose invocation
   is still to be measured. The temporary `.env.example` symlink was removed.

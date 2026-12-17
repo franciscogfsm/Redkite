@@ -1,10 +1,10 @@
-//! Populate Decepticon's local reference cache on operator request.
+//! Populate Redkite's local reference cache on operator request.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use decepticon_quantum_runtime::references::hydrate;
+use redkite_quantum_runtime::references::hydrate;
 use serde_json::json;
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -19,7 +19,7 @@ fn usage() -> &'static str {
     "Usage: references_hydrate [--root PATH] [--slug SLUG]... [--json]\n\
      Fetch or update the seven indexed public reference repositories.\n\
      With no --slug, hydrate all seven. Cache root defaults to\n\
-     DECEPTICON_REFERENCES_ROOT or ~/.decepticon/references."
+     REDKITE_REFERENCES_ROOT or ~/.redkite/references."
 }
 
 fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Args, String> {

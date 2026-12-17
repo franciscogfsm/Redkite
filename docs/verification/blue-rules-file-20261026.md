@@ -5,7 +5,7 @@ pieces of Blue target configuration that Red already had as engagement setup:
 
 1. **Operator detection rules file** — `BLUE_RULES_FILE` loads a jsonl rule set
    into the Blue monitor in the same OSS bootstrap / Sigma-ish subset that
-   `decepticon.blue_cell.rule_match` accepts (`match` dict or
+   `redkite.blue_cell.rule_match` accepts (`match` dict or
    `selections`+`condition`, `re:` prefixed regexes, case-insensitive
    substrings, dotted fields). The matcher sees the event with `uri`
    URL-decoded and `request_body` set to the stored body (capped at 2 MiB).
@@ -24,7 +24,7 @@ pieces of Blue target configuration that Red already had as engagement setup:
 
 ## Verification
 
-- New unit tests `packages/decepticon/tests/unit/blue_cell/test_blue_rules_file.py`
+- New unit tests `packages/redkite/tests/unit/blue_cell/test_blue_rules_file.py`
   (10): loader shapes, loud failure on malformed/invalid rules (bad JSON,
   missing id, unknown level, match+selections conflict, condition referencing
   an unknown selection), file-rule detection on uri/decoded-uri/message/body,

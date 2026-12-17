@@ -58,8 +58,8 @@
       "installedFrameworkFromActualWheel": true,
       "changedModuleBytesMatchSource": true,
       "artifacts": {
-        "decepticon-0.0.0-py3-none-any.whl": "a65a0f7292e148fb47bdafdc74fe553e32ff40390ec5ef06600f8c7b6b8aa088",
-        "decepticon-0.0.0.tar.gz": "ea08714af28d4e74690deb7a7cad92cdedd11ce9478067c47eafaa87aee7cae7",
+        "redkite-0.0.0-py3-none-any.whl": "a65a0f7292e148fb47bdafdc74fe553e32ff40390ec5ef06600f8c7b6b8aa088",
+        "redkite-0.0.0.tar.gz": "ea08714af28d4e74690deb7a7cad92cdedd11ce9478067c47eafaa87aee7cae7",
         ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
       },
       "sourceModuleSha256": "22899675f4574487a780eca5dcae054ddbd0db46616d41cd54c48beb6c673563",
@@ -85,8 +85,8 @@
           "--extra",
           "mcp",
           "pytest",
-          "packages/decepticon/tests/unit/backends/test_openshell_sdk_admission.py",
-          "packages/decepticon/tests/unit/backends/test_http_transport.py",
+          "packages/redkite/tests/unit/backends/test_openshell_sdk_admission.py",
+          "packages/redkite/tests/unit/backends/test_http_transport.py",
           "-q"
         ],
         "exitCode": 0
@@ -113,8 +113,8 @@
           "--extra",
           "openshell",
           "pytest",
-          "packages/decepticon/tests/unit/backends",
-          "packages/decepticon/tests/unit/middleware/test_policy_compiler.py",
+          "packages/redkite/tests/unit/backends",
+          "packages/redkite/tests/unit/middleware/test_policy_compiler.py",
           "-q"
         ],
         "exitCode": 0
@@ -148,8 +148,8 @@
     }
   },
   "sourceHashes": {
-    "packages/decepticon/decepticon/backends/openshell_local.py": "22899675f4574487a780eca5dcae054ddbd0db46616d41cd54c48beb6c673563",
-    "packages/decepticon/tests/unit/backends/test_openshell_sdk_admission.py": "deeb2c2ea09a24b9f1f9c0e87bcb13595fe5fdf2e5abf6b17c6c74ed6fc181c0",
+    "packages/redkite/redkite/backends/openshell_local.py": "22899675f4574487a780eca5dcae054ddbd0db46616d41cd54c48beb6c673563",
+    "packages/redkite/tests/unit/backends/test_openshell_sdk_admission.py": "deeb2c2ea09a24b9f1f9c0e87bcb13595fe5fdf2e5abf6b17c6c74ed6fc181c0",
     "uv.lock": "f871950ab4e0b524969a33872d96da8c0bfc2c1a784c0922cc33ccaab82ef315"
   },
   "remaining": [
@@ -159,5 +159,5 @@
     "Separate deterministic workspace-name collision reproduced for two synthetic paths; must be fixed before multi-tenant adoption.",
     "VM rollout timeout/memory attribution, final active-run fault/clock, production operator path/quota and standalone entitlement remain open."
   ],
-  "sourcePR": "https://github.com/BitterSecurity/Decepticon/pull/1160"
+  "sourcePR": "https://github.com/franciscogfsm/Redkite/pull/1160"
 }

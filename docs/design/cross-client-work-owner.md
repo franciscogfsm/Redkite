@@ -8,10 +8,10 @@ It does not claim that the clients share a Work yet.
 
 The current Go launcher starts the Python LangGraph service by default. The
 CLI sends its chat through the LangGraph SDK and records a thread ID. The
-desktop preview in [#1525](https://github.com/BitterSecurity/Decepticon/pull/1525)
+desktop preview in [#1525](https://github.com/franciscogfsm/Redkite/pull/1525)
 instead owns a `work_server` child through Tauri, sends a private secret over
 stdin, and stores a Work ID in the Rust `WorkStore`. The tool-free Quantum
-intake runner in [#1526](https://github.com/BitterSecurity/Decepticon/pull/1526)
+intake runner in [#1526](https://github.com/franciscogfsm/Redkite/pull/1526)
 operates on that saved Work timeline.
 
 Those are separate identities and state owners. A CLI thread ID cannot stand
@@ -19,7 +19,7 @@ for a Work ID. Starting a second `work_server` for the same home fails its
 exclusive [server lease](chat-work-single-instance.md). Sending an unscoped
 engagement to Python Soundwave Plan also fails before its first model call:
 the real OpenShell backend requires a published `plan/roe.json`. The
-launcher change in [#1571](https://github.com/BitterSecurity/Decepticon/pull/1571)
+launcher change in [#1571](https://github.com/franciscogfsm/Redkite/pull/1571)
 therefore remains a draft until the launcher can hand the user to Work intake.
 
 ## Choose one local service owner
@@ -39,7 +39,7 @@ approved RoE or an admitted run. A model response is never an operator action.
 
 The existing loopback HTTP token is a child bootstrap secret, not a discovery
 credential. Keep it private to the service launcher. Give each canonical,
-protected Decepticon home one attach endpoint. On Unix, place a Unix domain
+protected Redkite home one attach endpoint. On Unix, place a Unix domain
 socket in a mode-0700 directory under that home and check peer credentials.
 On Windows, derive a named pipe name from the canonical home and current user
 SID, then restrict its ACL to that SID. The attach endpoint must reject a

@@ -33,7 +33,7 @@ const CATALOG_PAGE_SIZE = 100;
 const CATALOG_TIMEOUT_MS = 10_000;
 
 function apiBase(): string {
-  return process.env.DECEPTICON_API_URL || "http://localhost:2024";
+  return process.env.REDKITE_API_URL || "http://localhost:2024";
 }
 
 /**
@@ -107,7 +107,7 @@ const agent: Command = {
     // Clear
     if (arg === "clear" || arg === "off" || arg === "none") {
       const prev = getAssistantOverride();
-      const initial = process.env.DECEPTICON_ASSISTANT_ID || "decepticon";
+      const initial = process.env.REDKITE_ASSISTANT_ID || "redkite";
       try {
         if (ctx.selectAssistant && !(await ctx.selectAssistant(initial))) {
           return;

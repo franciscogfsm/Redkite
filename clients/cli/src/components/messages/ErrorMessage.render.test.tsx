@@ -10,7 +10,7 @@ describe("ErrorMessage — real Ink rendering", () => {
       is_error: true,
       tool: "Bash",
       cause: "sandbox HTTP daemon not responding",
-      recovery: "Run decepticon doctor --deep to diagnose",
+      recovery: "Run redkite doctor --deep to diagnose",
     });
     const rendered = render(
       <ScreenProvider value="prompt">
@@ -20,7 +20,7 @@ describe("ErrorMessage — real Ink rendering", () => {
     const frame = rendered.lastFrame() ?? "";
     expect(frame).toContain("[Bash]");
     expect(frame).toContain("sandbox HTTP daemon not responding");
-    expect(frame).toContain("Recovery: Run decepticon doctor --deep");
+    expect(frame).toContain("Recovery: Run redkite doctor --deep");
     expect(frame).toContain("esc to dismiss");
     rendered.unmount();
   });

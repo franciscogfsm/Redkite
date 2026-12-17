@@ -35,13 +35,13 @@ expected = ["success and skipped remain accepted", "abandoned and all other non-
 [[gates]]
 id = "proxy-key-static"
 kind = "static"
-argv = [".venv/bin/ruff", "check", "packages/decepticon/decepticon/middleware/proxy_key_override.py", "packages/decepticon/tests/unit/middleware/test_proxy_key_transport.py", "tests/ci/verify_proxy_key_transport.py"]
+argv = [".venv/bin/ruff", "check", "packages/redkite/redkite/middleware/proxy_key_override.py", "packages/redkite/tests/unit/middleware/test_proxy_key_transport.py", "tests/ci/verify_proxy_key_transport.py"]
 timeout_seconds = 30
 
 [[gates]]
 id = "proxy-key-format"
 kind = "static"
-argv = [".venv/bin/ruff", "format", "--check", "packages/decepticon/decepticon/middleware/proxy_key_override.py", "packages/decepticon/tests/unit/middleware/test_proxy_key_transport.py", "tests/ci/verify_proxy_key_transport.py"]
+argv = [".venv/bin/ruff", "format", "--check", "packages/redkite/redkite/middleware/proxy_key_override.py", "packages/redkite/tests/unit/middleware/test_proxy_key_transport.py", "tests/ci/verify_proxy_key_transport.py"]
 timeout_seconds = 30
 
 [[gates]]

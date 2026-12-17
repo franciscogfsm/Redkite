@@ -5,7 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 from types import SimpleNamespace
 
-from decepticon_sandbox.web.fetch_chain import (
+from redkite_sandbox.web.fetch_chain import (
     Attempt,
     _build_result,
     _format_summary,

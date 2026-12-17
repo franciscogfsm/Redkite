@@ -1,7 +1,7 @@
 # Rust operator RoE preflight
 
 The existing CLI sends the original RoE JSON bytes to
-`POST /_decepticon/roe/validate` and checks that the server returns their
+`POST /_redkite/roe/validate` and checks that the server returns their
 SHA-256 digest. The Python route validates the human-readable document without
 writing a workspace or approving a target. The Rust route preserves that
 client contract: it limits the body to 1 MiB, checks the required document

@@ -11,7 +11,7 @@ engagement commands against that host.
 | `web_search(query, provider="duckduckgo")` | Return ranked URLs, titles, and snippets from an allowlisted provider. |
 | `web_fetch(url, selector="", device="auto")` | Read one public HTTP(S) URL and validate the returned content. |
 
-The management process invokes a fixed `decepticon_sandbox.web` command in a
+The management process invokes a fixed `redkite_sandbox.web` command in a
 **dedicated OpenShell web sandbox**. The agent does not receive a shell in that
 sandbox. Its policy permits public IPv4 destinations on ports 80 and 443; the
 fixed web command sends GET requests. Private, loopback, link-local, cloud metadata, carrier NAT, and

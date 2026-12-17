@@ -1,12 +1,12 @@
 # Rust Quantum local CLI verification
 
-Original source base: Decepticon OSS `57e6788cc10915cdccad9acf0f2129d212ef71b5`.
+Original source base: Redkite OSS `57e6788cc10915cdccad9acf0f2129d212ef71b5`.
 Current PR base: `b76905a7b7354edd855f0cbcbd277e386234c1d8`.
 Task branch: `feat/quantum-local-cli`.
 
 ## Scope and choice
 
-The binary lives in the existing `decepticon-quantum-runtime` crate. It reuses
+The binary lives in the existing `redkite-quantum-runtime` crate. It reuses
 the crate's HTTP and JSON dependencies and the already implemented read-only
 operator endpoints. A separate crate would own no distinct domain state and
 would add a package/release boundary. The CLI accepts only an explicit HTTP
@@ -22,9 +22,9 @@ its chosen server process and enforce its own authorization policy.
 
 ## Local measurements
 
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --bin quantum_local` exited 0. Four tests passed, zero failed. The tests covered the actual Quantum operator router on a loopback listener, unsupported schema, missing inventory capability and non-loopback argument rejection.
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test quantum_local_cli` exited 0. Two tests passed, zero failed. The integration test launched the compiled CLI executable twice against a real Axum Quantum operator router and observed JSON protocol and bundle inventory output. A separate process invocation rejected a public DNS endpoint before network access.
-- `cargo +1.100 fmt --all -- --check` exited 0. `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --bin quantum_local --test quantum_local_cli -- -D warnings` exited 0 with no diagnostics.
+- `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --bin quantum_local` exited 0. Four tests passed, zero failed. The tests covered the actual Quantum operator router on a loopback listener, unsupported schema, missing inventory capability and non-loopback argument rejection.
+- `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test quantum_local_cli` exited 0. Two tests passed, zero failed. The integration test launched the compiled CLI executable twice against a real Axum Quantum operator router and observed JSON protocol and bundle inventory output. A separate process invocation rejected a public DNS endpoint before network access.
+- `cargo +1.100 fmt --all -- --check` exited 0. `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --bin quantum_local --test quantum_local_cli -- -D warnings` exited 0 with no diagnostics.
 
 These are local results. No GitHub Actions result, installed desktop package,
 running engagement, or Rust session lifecycle validation is claimed here.
@@ -43,7 +43,7 @@ PR #1329 and its history correction in #1330. This branch was rebased onto
 `b76905a7` with the merged changelog entries preserved. Against the original
 reviewed commit, the runtime/test diff is only the removed module comment.
 On the rebased branch, the updated `scripts/dev-rust.sh --focused test -p
-decepticon-quantum-runtime --bin quantum_local --test quantum_local_cli`
+redkite-quantum-runtime --bin quantum_local --test quantum_local_cli`
 exited 0 with 4 unit and 2 spawned-binary tests passing. The matching focused
 Clippy command with `-D warnings` exited 0, and Cargo format and diff checks
 exited 0.

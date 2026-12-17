@@ -132,7 +132,7 @@ async fn run(root: &std::path::Path, reference: &str) -> Value {
     ));
     let graph = build_agent(AgentBuild {
         model: Arc::new(FactModel(AtomicUsize::new(0), reference.into())),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend,
         subagents: vec![],

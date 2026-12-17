@@ -104,7 +104,7 @@ async fn graph_pins_selected_workflow_outside_external_input() {
         create_quantum_agent(
             model,
             AgentOpts {
-                middleware: vec![Arc::new(WorkflowMiddleware::bundled("decepticon").unwrap())],
+                middleware: vec![Arc::new(WorkflowMiddleware::bundled("redkite").unwrap())],
                 ..Default::default()
             },
         )
@@ -157,7 +157,7 @@ async fn legacy_opplan_checkpoint_receives_policy_only_pin() {
             AgentOpts {
                 middleware: vec![
                     Arc::new(LegacySeed),
-                    Arc::new(WorkflowMiddleware::bundled("decepticon").unwrap()),
+                    Arc::new(WorkflowMiddleware::bundled("redkite").unwrap()),
                 ],
                 ..Default::default()
             },
@@ -322,7 +322,7 @@ async fn resumed_parent_passes_its_pinned_workflow_to_specialist() {
             Arc::new(ParentModel(AtomicUsize::new(0))),
             AgentOpts {
                 middleware: vec![
-                    Arc::new(WorkflowMiddleware::bundled("decepticon").unwrap()),
+                    Arc::new(WorkflowMiddleware::bundled("redkite").unwrap()),
                     Arc::new(SubAgentMiddleware {
                         subagents: vec![specialist],
                         private_keys: vec![],

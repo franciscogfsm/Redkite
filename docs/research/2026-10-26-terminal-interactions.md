@@ -4,7 +4,7 @@ Investigated on 2026-10-26 KST against merged OSS source and the actually instal
 
 ## Evidence and comparison
 
-The existing Decepticon Ink application already provided a keyboard-driven text UI. Its main chat used append-only `Static` output plus a moving composer, without mouse packet decoding or hit testing. Calling that a TUI did not establish the direct manipulation and stable layout the operator expected.
+The existing Redkite Ink application already provided a keyboard-driven text UI. Its main chat used append-only `Static` output plus a moving composer, without mouse packet decoding or hit testing. Calling that a TUI did not establish the direct manipulation and stable layout the operator expected.
 
 | Primary reference | Observed contract | Decision |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ No decompiled proprietary implementation was used. Public documentation describe
 
 ## Use
 
-On interactive terminals the conversation opens fullscreen. `decepticon --no-alt-screen` selects native scrollback, and `--no-mouse` disables capture. Installation environment options are `DECEPTICON_TUI=inline|fullscreen` and `DECEPTICON_MOUSE=0|1`; explicit launcher flags take priority. In-session `/tui inline|fullscreen` and `/mouse on|off` change the current presentation without discarding conversation state.
+On interactive terminals the conversation opens fullscreen. `redkite --no-alt-screen` selects native scrollback, and `--no-mouse` disables capture. Installation environment options are `REDKITE_TUI=inline|fullscreen` and `REDKITE_MOUSE=0|1`; explicit launcher flags take priority. In-session `/tui inline|fullscreen` and `/mouse on|off` change the current presentation without discarding conversation state.
 
 `/resume` opens saved sessions for the current engagement. Search and click/Enter to restore, then send a message to continue. `/sessions all` and `/sessions legacy` retain their explicit broader views; workspace validation still applies. For a paused current conversation, send a follow-up. `/answer` reopens its pending question. Changing terminal mode is independent of Red/Plan/Blue mode.
 

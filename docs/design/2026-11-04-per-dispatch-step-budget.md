@@ -10,7 +10,7 @@ The orchestrator cannot tune a dispatched subagent's step budget. The deepagents
 rejects unknown keys (`_reject_unknown_keys`), so a dispatch cannot carry a
 `recursion_limit`. Budgets are fixed at build/registration time: each agent
 module hardcodes `_RECURSION_LIMIT` (unified at 2000 by #1150), and the main
-agent reads the operator's `DECEPTICON_RECURSION_LIMIT`.
+agent reads the operator's `REDKITE_RECURSION_LIMIT`.
 
 Operators asked for per-objective headroom (a deep-research objective needs more
 steps than a quick verification probe); models asked for it by burning the cap on
@@ -33,8 +33,8 @@ worst objective.
 
 Two operator-owned values, one model-visible argument:
 
-- `DECEPTICON_RECURSION_LIMIT` — unchanged: the default budget for every agent.
-- `DECEPTICON_RECURSION_CEILING` — new: the hard maximum any dispatch may
+- `REDKITE_RECURSION_LIMIT` — unchanged: the default budget for every agent.
+- `REDKITE_RECURSION_CEILING` — new: the hard maximum any dispatch may
   request (default: the default budget, i.e. no headroom unless the operator
   opens it).
 
@@ -48,7 +48,7 @@ Validation and clamping (server-side, in the dispatch middleware — never
 client-computed):
 
 ```
-step_budget = clamp(step_budget, floor=25, ceiling=DECEPTICON_RECURSION_CEILING)
+step_budget = clamp(step_budget, floor=25, ceiling=REDKITE_RECURSION_CEILING)
 ```
 
 - Absent `step_budget` → the registered per-agent budget (today's behavior,
@@ -64,7 +64,7 @@ step_budget = clamp(step_budget, floor=25, ceiling=DECEPTICON_RECURSION_CEILING)
 
 - `clients/` is unaffected. The change is daemon-side:
   1. Extend the dispatch schema where deepagents' `SubAgentMiddleware` mounts
-     the `task` tool. deepagents owns `TaskToolSchema`; decepticon subclasses
+     the `task` tool. deepagents owns `TaskToolSchema`; redkite subclasses
      the middleware (or wraps the tool) to add the optional field — the
      subclass keeps `_reject_unknown_keys` semantics for everything else.
   2. Clamp in the dispatch node, not the tool parse, so the ceiling is read
@@ -86,6 +86,6 @@ step_budget = clamp(step_budget, floor=25, ceiling=DECEPTICON_RECURSION_CEILING)
 - The clamp is applied in the dispatch middleware, which runs under the
   trusted runtime — agent state cannot reach it.
 - The ceiling is operator env, read at dispatch time; changing it requires a
-  daemon restart like every other `DECEPTICON_*` knob.
+  daemon restart like every other `REDKITE_*` knob.
 - A clamped dispatch emits an audit event (the existing system-event channel),
   so budget escalation attempts are visible in the engagement ledger.

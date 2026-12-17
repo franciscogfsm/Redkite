@@ -2,7 +2,7 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use decepticon_sandbox_scanner::{ScanOptions, scan_shard};
+use redkite_sandbox_scanner::{ScanOptions, scan_shard};
 use serde_json::{Value, json};
 use tempfile::TempDir;
 
@@ -165,7 +165,7 @@ fn ignores_directory_symlinks_but_follows_file_symlinks_like_os_walk() {
 #[test]
 fn cli_emits_json_and_rejects_zero_resource_limits() {
     let root = corpus();
-    let binary = env!("CARGO_BIN_EXE_decepticon-sandbox-scanner");
+    let binary = env!("CARGO_BIN_EXE_redkite-sandbox-scanner");
     let good = Command::new(binary).arg(root.path()).output().unwrap();
     assert!(good.status.success());
     let body: Value = serde_json::from_slice(&good.stdout).unwrap();

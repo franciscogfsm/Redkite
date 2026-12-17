@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   snapshot:
-    if: github.repository == 'BitterSecurity/Decepticon' && github.ref == 'refs/heads/main'
+    if: github.repository == 'franciscogfsm/Redkite' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

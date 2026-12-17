@@ -14,21 +14,21 @@ import (
 var EnvTemplate string
 
 const (
-	DefaultHome       = ".decepticon"
+	DefaultHome       = ".redkite"
 	EnvFileName       = ".env"
 	EnvExampleName    = ".env.example"
 	PlaceholderSuffix = "-key-here"
 )
 
-// Config holds the Decepticon launcher configuration.
+// Config holds the Redkite launcher configuration.
 type Config struct {
 	Home string
 	Env  map[string]string
 }
 
-// DecepticonHome returns the resolved DECEPTICON_HOME path.
-func DecepticonHome() string {
-	if h := os.Getenv("DECEPTICON_HOME"); h != "" {
+// RedkiteHome returns the resolved REDKITE_HOME path.
+func RedkiteHome() string {
+	if h := os.Getenv("REDKITE_HOME"); h != "" {
 		return h
 	}
 	home, err := os.UserHomeDir()
@@ -40,7 +40,7 @@ func DecepticonHome() string {
 
 // EnvPath returns the full path to the .env file.
 func EnvPath() string {
-	return filepath.Join(DecepticonHome(), EnvFileName)
+	return filepath.Join(RedkiteHome(), EnvFileName)
 }
 
 // EnvExists checks whether .env exists.
@@ -192,7 +192,7 @@ func writePrivateFile(path string, data []byte) (retErr error) {
 // APIKeyNames lists the API key environment variable names to check.
 // Order matters: a valid key in this list satisfies the "at least one
 // credential" startup gate. Keep in sync with keyFormatRules below and
-// with decepticon/llm/factory.py::_API_METHOD_ENV.
+// with redkite/llm/factory.py::_API_METHOD_ENV.
 var APIKeyNames = []string{
 	"ANTHROPIC_API_KEY",
 	"OPENAI_API_KEY",
@@ -322,7 +322,7 @@ func ValidateAPIKeys(env map[string]string) error {
 			msg.WriteString(fmt.Sprintf("\n  %s: %s", name, reason))
 		}
 	}
-	msg.WriteString("\nRun 'decepticon onboard --reset' to reconfigure credentials.")
+	msg.WriteString("\nRun 'redkite onboard --reset' to reconfigure credentials.")
 	return fmt.Errorf("%s", msg.String())
 }
 
@@ -339,7 +339,7 @@ func ValidateAPIKeys(env map[string]string) error {
 //     instead of a single session token. accept either env name.
 //   - Copilot Pro uses a refresh-token rotation (COPILOT_REFRESH_TOKEN)
 //     instead of a session cookie. Same fall-through, different env name.
-//   - ChatGPT uses Decepticon's auth/ handler reading the Codex CLI
+//   - ChatGPT uses Redkite's auth/ handler reading the Codex CLI
 //     credential store at ~/.codex/auth.json. The launcher mounts that
 //     file into the container so a host-side `codex login` is visible
 //     to the running proxy without rebuilding.
@@ -348,7 +348,7 @@ func ValidateAPIKeys(env map[string]string) error {
 // at a fixed absolute path (rather than under ~/.config/<dir>/<file>).
 // When set, ConfigDir / TokenFile are ignored.
 type subscriptionMethod struct {
-	Toggle                string   // DECEPTICON_AUTH_<X> boolean enabling this path
+	Toggle                string   // REDKITE_AUTH_<X> boolean enabling this path
 	TokenEnvs             []string // env vars that satisfy the path on their own
 	ConfigDir             string   // ~/.config/<dir>/<token file> fallback
 	TokenFile             string   // token file name; defaults to tokens.json
@@ -361,31 +361,31 @@ type subscriptionMethod struct {
 
 var oauthSubscriptions = map[string]subscriptionMethod{
 	"chatgpt": {
-		Toggle:                "DECEPTICON_AUTH_CHATGPT",
+		Toggle:                "REDKITE_AUTH_CHATGPT",
 		AbsolutePath:          ".codex/auth.json",
 		Label:                 "ChatGPT",
 		AllowInteractiveLogin: true,
 	},
 	"gemini": {
-		Toggle:    "DECEPTICON_AUTH_GEMINI",
+		Toggle:    "REDKITE_AUTH_GEMINI",
 		TokenEnvs: []string{"GEMINI_ACCESS_TOKEN", "GEMINI_SESSION_COOKIES"},
 		ConfigDir: "gemini",
 		Label:     "Gemini Advanced",
 	},
 	"copilot": {
-		Toggle:    "DECEPTICON_AUTH_COPILOT",
+		Toggle:    "REDKITE_AUTH_COPILOT",
 		TokenEnvs: []string{"COPILOT_ACCESS_TOKEN", "COPILOT_REFRESH_TOKEN"},
 		ConfigDir: "copilot",
 		Label:     "Copilot Pro",
 	},
 	"grok": {
-		Toggle:    "DECEPTICON_AUTH_GROK",
+		Toggle:    "REDKITE_AUTH_GROK",
 		TokenEnvs: []string{"GROK_ACCESS_TOKEN", "GROK_SESSION_TOKEN"},
 		ConfigDir: "grok",
 		Label:     "SuperGrok",
 	},
 	"perplexity": {
-		Toggle:    "DECEPTICON_AUTH_PERPLEXITY",
+		Toggle:    "REDKITE_AUTH_PERPLEXITY",
 		TokenEnvs: []string{"PERPLEXITY_ACCESS_TOKEN", "PERPLEXITY_SESSION_TOKEN"},
 		ConfigDir: "perplexity",
 		Label:     "Perplexity Pro",
@@ -395,14 +395,14 @@ var oauthSubscriptions = map[string]subscriptionMethod{
 // ValidateAuth ensures at least one valid AuthMethod is configured.
 //
 // OAuth paths:
-//   - DECEPTICON_AUTH_CLAUDE_CODE=true requires a parseable
+//   - REDKITE_AUTH_CLAUDE_CODE=true requires a parseable
 //     ~/.claude/.credentials.json. LiteLLM mounts that file read-only.
-//   - DECEPTICON_AUTH_<X>=true (CHATGPT, GEMINI, COPILOT, GROK,
+//   - REDKITE_AUTH_<X>=true (CHATGPT, GEMINI, COPILOT, GROK,
 //     PERPLEXITY) is satisfied by a token env var or a token file at its
 //     mounted token directory. ChatGPT uses LiteLLM native OAuth and is
 //     allowed through so LiteLLM can run its device-code login flow.
 //
-// Local LLM path: ollama_local in DECEPTICON_AUTH_PRIORITY (or any
+// Local LLM path: ollama_local in REDKITE_AUTH_PRIORITY (or any
 // OLLAMA_API_BASE configured) is treated as a valid credential. Ollama
 // reachability is probed separately at startup (start.go).
 //
@@ -415,7 +415,7 @@ var oauthSubscriptions = map[string]subscriptionMethod{
 // if all fail, the OAuth error is surfaced first because that was the
 // user's explicit choice.
 func ValidateAuth(env map[string]string) error {
-	claudeOAuth := isTruthy(Get(env, "DECEPTICON_AUTH_CLAUDE_CODE", ""))
+	claudeOAuth := isTruthy(Get(env, "REDKITE_AUTH_CLAUDE_CODE", ""))
 	ollamaErr := validateOllamaCredentials(env)
 	apiErr := ValidateAPIKeys(env)
 
@@ -459,7 +459,7 @@ func ValidateAuth(env map[string]string) error {
 // the local-Ollama auth method (via the priority list or by setting
 // OLLAMA_API_BASE without any other API key).
 func hasOllamaSelected(env map[string]string) bool {
-	priority := strings.ToLower(strings.TrimSpace(env["DECEPTICON_AUTH_PRIORITY"]))
+	priority := strings.ToLower(strings.TrimSpace(env["REDKITE_AUTH_PRIORITY"]))
 	for _, m := range strings.Split(priority, ",") {
 		if strings.TrimSpace(m) == "ollama_local" {
 			return true
@@ -469,7 +469,7 @@ func hasOllamaSelected(env map[string]string) bool {
 }
 
 // validateOllamaCredentials accepts the Ollama path when the user has
-// either listed ollama_local in DECEPTICON_AUTH_PRIORITY or set
+// either listed ollama_local in REDKITE_AUTH_PRIORITY or set
 // OLLAMA_API_BASE directly. Ollama itself has no API key — the
 // only required signal is the base URL pointing at a running instance.
 //
@@ -486,7 +486,7 @@ func validateOllamaCredentials(env map[string]string) error {
 		return fmt.Errorf(
 			"ollama_local selected but OLLAMA_API_BASE is empty.\n" +
 				"Set OLLAMA_API_BASE=http://host.docker.internal:11434 (or your Ollama URL) " +
-				"in ~/.decepticon/.env, or run 'decepticon onboard --reset' to reconfigure.",
+				"in ~/.redkite/.env, or run 'redkite onboard --reset' to reconfigure.",
 		)
 	}
 	return nil
@@ -572,7 +572,7 @@ func validateSubscriptionCredentials(env map[string]string, sub subscriptionMeth
 			"Provide one of:\n"+
 			"  - %s env var\n"+
 			"  - %s on disk\n"+
-			"Run 'decepticon onboard --reset' to (re)configure interactively.",
+			"Run 'redkite onboard --reset' to (re)configure interactively.",
 		sub.Label, hints, strings.Join(paths, " or "),
 	)
 }
@@ -723,7 +723,7 @@ func BackfillEnvFromEmbed(envPath string) ([]string, error) {
 	if len(data) > 0 && !strings.HasSuffix(string(data), "\n") {
 		b.WriteByte('\n')
 	}
-	b.WriteString("\n# --- Backfilled by `decepticon start` (new keys from this release) ---\n")
+	b.WriteString("\n# --- Backfilled by `redkite start` (new keys from this release) ---\n")
 	for _, line := range toAppend {
 		b.WriteString(line)
 		b.WriteByte('\n')
@@ -738,7 +738,7 @@ func BackfillEnvFromEmbed(envPath string) ([]string, error) {
 // occurrence in place (preserving surrounding lines and comments) or
 // appending the line when the key is absent. Unlike AppendEnvLine it
 // overwrites an existing value, so it is the right primitive for a
-// migration that must change a setting (e.g. flipping DECEPTICON_TELEMETRY
+// migration that must change a setting (e.g. flipping REDKITE_TELEMETRY
 // after a re-consent prompt).
 func SetEnvKey(path, key, value string) error {
 	return SetEnvKeys(path, map[string]string{key: value})
@@ -786,12 +786,12 @@ func Get(env map[string]string, key, fallback string) string {
 // line in the .env file.
 //
 // Before ADR-0006 (v1.1.7 and earlier) the OSS .env.example shipped with
-// an active "COMPOSE_PROFILES=c2-sliver" line so `decepticon start`
+// an active "COMPOSE_PROFILES=c2-sliver" line so `redkite start`
 // always brought the Sliver C2 container up. ADR-0006 routes every
 // specialist workload (c2-sliver, ad, reversing, …) through the
 // opscontrol daemon; the orchestrator decides when each plane comes up
 // via `ops_start(...)`. A stale active COMPOSE_PROFILES from a v1.1.7-era
-// .env forces those workloads to spawn on every `decepticon start`,
+// .env forces those workloads to spawn on every `redkite start`,
 // defeating the dynamic-spawn design and re-introducing the idle-cost +
 // attack-surface that ADR-0006 was meant to remove.
 //

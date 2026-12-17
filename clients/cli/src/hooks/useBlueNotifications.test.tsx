@@ -8,7 +8,7 @@ import { formatBlueNotification, useBlueNotifications } from "./useBlueNotificat
 
 describe("Blue Cell chat notifications", () => {
   let stateDir: string;
-  beforeEach(() => { stateDir = mkdtempSync(join(tmpdir(), "blue-cursor-test-")); vi.stubEnv("DECEPTICON_STATE_DIR", stateDir); });
+  beforeEach(() => { stateDir = mkdtempSync(join(tmpdir(), "blue-cursor-test-")); vi.stubEnv("REDKITE_STATE_DIR", stateDir); });
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     vi.useRealTimers();
@@ -234,7 +234,7 @@ describe("Blue Cell chat notifications", () => {
   });
   it("uses the configured Korean language and falls back to English", () => {
     const notice = { seq: 1, kind: "assessment" as const, payload: { id: "incident-ko" } };
-    vi.stubEnv("DECEPTICON_LANGUAGE", "ko");
+    vi.stubEnv("REDKITE_LANGUAGE", "ko");
     expect(formatBlueNotification(notice)).toContain("평가가 준비되었습니다");
     expect(formatBlueNotification(notice)).toContain("incident-ko");
     expect(formatBlueNotification(notice, "unknown")).toContain("assessment ready");

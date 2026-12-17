@@ -11,7 +11,7 @@ use quantum_agent_sdk::{ApiKey, Client, Command, Thread, ThreadStatus, get_clien
 use serde_json::{Value, json};
 
 const PAGE: usize = 100;
-const PAUSE_KIND: &str = "decepticon.time_window";
+const PAUSE_KIND: &str = "redkite.time_window";
 
 #[derive(Clone, Debug)]
 struct PausedRun {
@@ -142,7 +142,7 @@ enum Mode {
 fn cli_args(args: impl IntoIterator<Item = String>) -> Result<Cli, String> {
     let mut args = args.into_iter();
     let mut cli = Cli {
-        url: std::env::var("DECEPTICON_API_URL").unwrap_or_else(|_| "http://localhost:2024".into()),
+        url: std::env::var("REDKITE_API_URL").unwrap_or_else(|_| "http://localhost:2024".into()),
         mode: Mode::Once,
         interval: Duration::from_secs(30),
     };

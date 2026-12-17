@@ -52,7 +52,7 @@ The implementation paths that constrain a replacement are:
 
 | Path or symbol | Observed contract |
 | --- | --- |
-| `agents/standard/decepticon.py`, `agents/build.py` | `create_agent`, compiled subagents, named tool composition, plugin overrides and middleware order |
+| `agents/standard/redkite.py`, `agents/build.py` | `create_agent`, compiled subagents, named tool composition, plugin overrides and middleware order |
 | `middleware/search_runtime.py`, `artifacts/` | The default orchestrator receives search/artifact completion rules; this is not merely a ReAct tool loop |
 | `middleware/opplan_dispatch.py`, `tools/opplan*.py` | Objective ownership, current revision, dependency readiness and evidence checked before dispatch |
 | `middleware/workflow.py`, `workflows/models.py` | Full immutable workflow source/hash, purpose separation, role-scoped compilation and conflicting-pin rejection |
@@ -62,11 +62,11 @@ The implementation paths that constrain a replacement are:
 | `backends/providers.py`, `policy_compiler.py`, `openshell_local.py` | OpenShell is default; trusted admission binds approved bytes, effective policy and workspace identity |
 | `middleware/roe.py` | Deprecated pass-through; historical command pacing and the old guardrail are not current enforcement |
 | `middleware/time_window.py`, `step_budget.py`, `runtime/engagement_schedule.py` | Time windows, turn-scoped step limits, campaign versus fresh-thread scheduling |
-| `decepticon_sandbox/kernel/`, `server/` | tmux markers, auto-background, job generations, log offsets, bounded bridge and root-published RoE handling |
-| `decepticon_sdk/host.py`, core `contracts/host_integration.py` | Python callable/object-based public host and plugin contracts; not a portable wire ABI |
+| `redkite_sandbox/kernel/`, `server/` | tmux markers, auto-background, job generations, log offsets, bounded bridge and root-published RoE handling |
+| `redkite_sdk/host.py`, core `contracts/host_integration.py` | Python callable/object-based public host and plugin contracts; not a portable wire ABI |
 | `middleware/kg_internal/store.py`, `tools/research/_state.py` | Current knowledge persistence and legacy adapter use scoped Neo4j operations; the old JSON-default design note is not the current implementation |
 
-Paths in this table are relative to `packages/decepticon/decepticon/` unless
+Paths in this table are relative to `packages/redkite/redkite/` unless
 qualified otherwise. Older comments still mention retired nftables guards,
 historical role counts, and old workflow locations. Port the current call path,
 not every comment literally. For example, `parallel_dispatch.py` existing in the
@@ -92,10 +92,10 @@ An agent can have a filesystem-shaped tool interface, a file-based knowledge
 repository, and a transactional execution database at the same time. The
 interface the model sees does not identify the persistence implementation.
 
-| System | What the primary material actually establishes | Consequence for Decepticon |
+| System | What the primary material actually establishes | Consequence for Redkite |
 | --- | --- | --- |
 | Anthropic context engineering | File references, targeted search and notes support progressive context loading; this is a context-management pattern, not a specification for crash-safe execution storage. [Engineering article](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Keep path-based navigation and external artifacts; do not infer that notes can replace execution checkpoints. |
-| Deep Agents | The same filesystem tools can route to thread state, local files, persistent stores or sandboxes. [Backend documentation](https://docs.langchain.com/oss/python/deepagents/backends) | Decepticon already has a hybrid abstraction; Rust need not expose SQL to the model. |
+| Deep Agents | The same filesystem tools can route to thread state, local files, persistent stores or sandboxes. [Backend documentation](https://docs.langchain.com/oss/python/deepagents/backends) | Redkite already has a hybrid abstraction; Rust need not expose SQL to the model. |
 | LangGraph | Checkpointers preserve thread execution state; stores preserve application data across threads. [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Conversation history, long-term knowledge and suspended execution have different lifecycles. |
 | Pi | Released source documentation describes JSONL sessions with `id`/`parentId` branching and retained compaction history. [Session format](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/session-format.md) | A file log can implement rich sessions; SQL is not inherently required for branching. Multi-resource transactions and recovery remain a separate engineering obligation. |
 | OpenClaw Memory Core | Current documentation describes files plus SQLite, with provenance stored outside model-written prose and different rules for curated and episodic memory. [Architecture](https://docs.openclaw.ai/concepts/memory-architecture) | Inspectable Markdown and protected provenance fit together; calling all SQLite state a disposable search cache would miss authority metadata. |
@@ -118,7 +118,7 @@ revision checks, recovery and indexing; those costs belong in its comparison.
 
 ## Rust framework maturity: evidence rather than feature counts
 
-The comparison baseline is the capabilities Decepticon actually obtains from
+The comparison baseline is the capabilities Redkite actually obtains from
 its pinned LangChain/LangGraph/Deep Agents stack, not an assertion that its
 current stack has no defects. `1.0` tags, stars and “production-ready” website
 language do not prove equivalent maturity.
@@ -139,14 +139,14 @@ is not a migration implementation. [Guide](https://rig.rs/docs/concepts/runs),
 
 No candidate was built, exercised against real models or subjected to process
 crash tests here. Their upstream tests were read, not run. No candidate can yet
-be described as proven equivalent to the installed Decepticon stack. The first
+be described as proven equivalent to the installed Redkite stack. The first
 evaluation should cover Rig and Goose, with ADK-Rust evaluated for graph fit.
 This order is a design recommendation, not a measured ranking.
 
 If none qualifies, a bounded Rust-native framework is a valid fallback. It
 must meet the same acceptance gates; custom code does not inherit maturity
 from Tokio, SQLite, or the fact that it compiles. General provider plumbing and
-protocol implementations can still be reused without delegating Decepticon's
+protocol implementations can still be reused without delegating Redkite's
 authority or lifecycle to them.
 
 ## Evidence and limits

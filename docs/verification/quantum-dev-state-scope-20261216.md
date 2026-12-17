@@ -2,7 +2,7 @@
 
 ## Affected path
 
-When the Quantum server has no `DECEPTICON_OPENSHELL_ENDPOINT`, it uses a
+When the Quantum server has no `REDKITE_OPENSHELL_ENDPOINT`, it uses a
 checkpoint-backed `StateBackend`. Before this change, the server passed that
 backend to graphs without the engagement path adapter. A synthetic loopback
 Quantum API run on the separate #1309 artifact branch, with
@@ -39,7 +39,7 @@ exercise OpenShell.
   build slot.
 
 The affected commands use `bash scripts/dev-rust.sh --focused test -p
-decepticon-quantum-runtime --bin server <test-name>`. A first attempt returned
+redkite-quantum-runtime --bin server <test-name>`. A first attempt returned
 75 because Windows C: was below the shared build coordinator's 5 GiB minimum.
 No Cargo command bypassed the coordinator.
 
@@ -52,10 +52,10 @@ was used and its contents were not printed. No OpenShell endpoint was set.
 `file_path=/workspace/plan/note.txt` for each run:
 
 - A thread with `workspace_path=/workspace/a` completed. `GET /threads/{id}/state`
-  showed `/workspace/.decepticon-dev-state/a6040713.../plan/note.txt`.
+  showed `/workspace/.redkite-dev-state/a6040713.../plan/note.txt`.
 - A second thread with `workspace_path=/workspace/a/b` completed with the
   same virtual file path. Its state used a distinct
-  `/workspace/.decepticon-dev-state/21236624.../plan/note.txt` key.
+  `/workspace/.redkite-dev-state/21236624.../plan/note.txt` key.
 - A thread with no `workspace_path` received `No engagement workspace is set`
   from `write_file`; its state had no file keys.
 

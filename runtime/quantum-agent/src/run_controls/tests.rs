@@ -84,7 +84,7 @@ fn graph_with_factory(
     factory: ModelFactory,
     defaults: Vec<String>,
 ) -> Graph {
-    let mut middleware = RunControlsMiddleware::with_factory("decepticon".into(), factory);
+    let mut middleware = RunControlsMiddleware::with_factory("redkite".into(), factory);
     middleware.default_fallbacks = defaults;
     build_agent(AgentBuild {
         model: Arc::new(ScriptedModel {
@@ -92,7 +92,7 @@ fn graph_with_factory(
             error: Some(error),
             seen,
         }),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Test coordinator".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![],
@@ -177,7 +177,7 @@ async fn runtime_status_precedes_each_model_attempt_and_preserves_fallback_count
             .collect::<Vec<_>>(),
         ["runtime_status", "runtime_status", "model_fallback_engaged"]
     );
-    assert_eq!(relevant[0]["agent"], "decepticon");
+    assert_eq!(relevant[0]["agent"], "redkite");
     assert_eq!(relevant[0]["model"], "primary");
     assert_eq!(relevant[0]["effort"], "high");
     assert_eq!(relevant[0]["autocompact"], 100_000);

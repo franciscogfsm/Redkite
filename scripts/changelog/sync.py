@@ -106,7 +106,7 @@ def generate(text: str, rows: list[dict[str, Any]]) -> Changes:
         number = int(row["number"])
         if number in known or skips_changelog(row):
             continue
-        if row["url"] != f"https://github.com/BitterSecurity/Decepticon/pull/{number}":
+        if row["url"] != f"https://github.com/franciscogfsm/Redkite/pull/{number}":
             raise ValueError(f"unexpected PR URL for #{number}")
         title = " ".join(row["title"].split())
         if not title:
@@ -127,7 +127,7 @@ def generate(text: str, rows: list[dict[str, Any]]) -> Changes:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", default="BitterSecurity/Decepticon")
+    parser.add_argument("--repo", default="franciscogfsm/Redkite")
     parser.add_argument("--input", type=Path, help="local JSON fixture instead of GitHub")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="report pending PRs without writing")

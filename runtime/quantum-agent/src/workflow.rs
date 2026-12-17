@@ -133,7 +133,7 @@ pub struct WorkflowDocument {
 impl WorkflowDocument {
     pub fn compile(&self, role: &str) -> Result<String, String> {
         let mut metadata = self.metadata.clone();
-        if role != "decepticon" {
+        if role != "redkite" {
             metadata.stages.retain(|stage| stage.allows(role));
         }
         let contract = serde_json::to_string(&metadata).map_err(|error| error.to_string())?;

@@ -53,13 +53,13 @@ func destinations(client string) ([]string, error) {
 	}
 	switch client {
 	case "codex":
-		return []string{filepath.Join(codeHome, "skills", "decepticon")}, nil
+		return []string{filepath.Join(codeHome, "skills", "redkite")}, nil
 	case "claude":
-		return []string{filepath.Join(home, ".claude", "skills", "decepticon")}, nil
+		return []string{filepath.Join(home, ".claude", "skills", "redkite")}, nil
 	case "both":
 		return []string{
-			filepath.Join(codeHome, "skills", "decepticon"),
-			filepath.Join(home, ".claude", "skills", "decepticon"),
+			filepath.Join(codeHome, "skills", "redkite"),
+			filepath.Join(home, ".claude", "skills", "redkite"),
 		}, nil
 	default:
 		return nil, fmt.Errorf("client must be codex, claude, or both")
@@ -84,8 +84,8 @@ func load(ctx context.Context, options Options) (map[string][]byte, error) {
 	}
 	client := &http.Client{Timeout: 20 * time.Second}
 	return fetch(ctx, client, version,
-		"https://raw.githubusercontent.com/BitterSecurity/Decepticon",
-		"https://github.com/BitterSecurity/Decepticon/releases/download")
+		"https://raw.githubusercontent.com/franciscogfsm/Redkite",
+		"https://github.com/franciscogfsm/Redkite/releases/download")
 }
 
 func fetch(ctx context.Context, client *http.Client, version, rawBase, releaseBase string) (map[string][]byte, error) {
@@ -103,7 +103,7 @@ func fetch(ctx context.Context, client *http.Client, version, rawBase, releaseBa
 	}
 	bundle := make(map[string][]byte, len(files))
 	for _, name := range files {
-		path := "skills/decepticon/" + name
+		path := "skills/redkite/" + name
 		digest, ok := want[path]
 		if !ok {
 			return nil, fmt.Errorf("skill checksums missing %s", path)
@@ -170,7 +170,7 @@ func write(destination string, bundle map[string][]byte, force bool) error {
 	if err := os.MkdirAll(parent, 0o755); err != nil {
 		return err
 	}
-	stage, err := os.MkdirTemp(parent, ".decepticon-skill-")
+	stage, err := os.MkdirTemp(parent, ".redkite-skill-")
 	if err != nil {
 		return err
 	}

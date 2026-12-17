@@ -14,17 +14,17 @@ change does not publish Windows work paths or grant intake or execution.
 
 ## Local verification
 
-Source worktree: `decepticon-chat-work-windows-private-state-v2` based on
+Source worktree: `redkite-chat-work-windows-private-state-v2` based on
 `main` `99c16dbe`. Native Cargo target:
-`C:\Users\catow\AppData\Local\decepticon-quantum-target`.
+`C:\Users\catow\AppData\Local\redkite-quantum-target`.
 
 | Check | Result |
 | --- | --- |
-| Linux `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store` | 11 passed. |
+| Linux `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store` | 11 passed. |
 | Native Windows `cargo.exe +1.100 test --locked --test work_store_private_windows -- --nocapture` through `with-build-slot` | 5 passed, including ACL and hardlink checks. |
 | Native Windows `cargo.exe +1.100 test --locked --test work_store -- --nocapture` through `with-build-slot` | 9 passed, including migration and concurrent open. |
 | Native Windows `cargo.exe +1.100 test --locked --lib work_store:: -- --nocapture` through `with-build-slot` | Compiled; 0 matched the filter because work store tests now live in integration test files. It reported an unrelated `references::fetch::Git::at` dead-code warning. |
-| Linux `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings` | Passed. |
+| Linux `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings` | Passed. |
 | Native Windows `cargo.exe +1.100 clippy --locked --lib -- -D warnings` through `with-build-slot` | Passed. |
 | `bash scripts/dev-rust.sh fmt --all -- --check` and `git diff --check` | Passed. |
 

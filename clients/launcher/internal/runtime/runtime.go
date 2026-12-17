@@ -4,7 +4,7 @@
 // use the engine executable even when Compose is supplied by a wrapper.
 //
 // Selection order (first hit wins):
-//  1. $DECEPTICON_CONTAINER_RUNTIME explicit override ("docker", "podman", "nerdctl")
+//  1. $REDKITE_CONTAINER_RUNTIME explicit override ("docker", "podman", "nerdctl")
 //  2. `docker` on $PATH and `docker info` succeeds (real Docker, Lima/Colima/Rancher Desktop docker shim)
 //  3. `podman` on $PATH and `podman info` succeeds (rootless or rootful Podman 4+)
 //  4. `nerdctl` on $PATH and `nerdctl info` succeeds (containerd-native)
@@ -64,7 +64,7 @@ func Detect() (Runtime, error) {
 // DetectContext bounds the engine and provider probes by the caller's deadline.
 func DetectContext(ctx context.Context) (Runtime, error) {
 	// 1. Explicit override
-	if forced := strings.ToLower(strings.TrimSpace(os.Getenv("DECEPTICON_CONTAINER_RUNTIME"))); forced != "" {
+	if forced := strings.ToLower(strings.TrimSpace(os.Getenv("REDKITE_CONTAINER_RUNTIME"))); forced != "" {
 		switch forced {
 		case "docker", "podman", "nerdctl":
 			r, err := probe(ctx, forced)
@@ -72,11 +72,11 @@ func DetectContext(ctx context.Context) (Runtime, error) {
 				if ctxErr := ctx.Err(); ctxErr != nil {
 					return Runtime{}, ctxErr
 				}
-				return Runtime{}, fmt.Errorf("DECEPTICON_CONTAINER_RUNTIME=%s requested but unusable: %w", forced, err)
+				return Runtime{}, fmt.Errorf("REDKITE_CONTAINER_RUNTIME=%s requested but unusable: %w", forced, err)
 			}
 			return r, nil
 		default:
-			return Runtime{}, fmt.Errorf("DECEPTICON_CONTAINER_RUNTIME=%q is not one of docker|podman|nerdctl", forced)
+			return Runtime{}, fmt.Errorf("REDKITE_CONTAINER_RUNTIME=%q is not one of docker|podman|nerdctl", forced)
 		}
 	}
 
@@ -173,7 +173,7 @@ func podmanSocket() string {
 		return "/run/podman/podman.sock"
 	}
 	// macOS Podman Desktop uses a different path; user can override via
-	// DECEPTICON_DOCKER_HOST if needed.
+	// REDKITE_DOCKER_HOST if needed.
 	return ""
 }
 
@@ -261,7 +261,7 @@ func (r Runtime) Apply(env []string) []string {
 }
 
 // String renders a one-line diagnostic for the onboard System Check
-// panel and the `decepticon version` output.
+// panel and the `redkite version` output.
 func (r Runtime) String() string {
 	bits := []string{r.Name}
 	if r.Version != "" {

@@ -1,4 +1,4 @@
-// Package infracontrol exposes the `decepticon infracontrol` Cobra
+// Package infracontrol exposes the `redkite infracontrol` Cobra
 // command tree. The daemon's actual HTTP server + Backend live in
 // `internal/infracontrol`; this package wires them into the launcher
 // CLI so the same binary that onboards a user also runs the
@@ -7,7 +7,7 @@
 // ADR-0006 §1' specifies a host-binary daemon as the only process
 // that touches the docker socket. Embedding it in the launcher rather
 // than shipping a second binary keeps the OSS release matrix
-// unchanged (single `decepticon` artifact) and onboarding simple.
+// unchanged (single `redkite` artifact) and onboarding simple.
 package infracontrol
 
 import "github.com/spf13/cobra"

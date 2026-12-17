@@ -10,8 +10,8 @@ import (
 	"regexp"
 	"slices"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/infracontrol"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
 var missingNetwork = regexp.MustCompile(`(?m)^Error response from daemon: [^\r\n]*\bnetwork ([0-9a-f]{64}) (?:not found|does not exist)\r?$`)

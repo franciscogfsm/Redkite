@@ -10,7 +10,7 @@ Local checks on the task worktree:
 - Python CLI and MCP affected tests: 54 passed. Three existing deprecation
   warnings appeared.
 - TUI `useAgent` and `threadStore` tests: 91 passed after building the shared
-  streaming library. `npm run typecheck --workspace @decepticon/cli` passed.
+  streaming library. `npm run typecheck --workspace @redkite/cli` passed.
 - Ruff check and format check on the four changed Python source and test files
   passed.
 - The installed Python LangGraph SDK sent the exact metadata in one local

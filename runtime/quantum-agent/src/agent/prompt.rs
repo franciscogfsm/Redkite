@@ -20,7 +20,7 @@ fn role_fragment(role: &str) -> Option<&'static str> {
         "autohunt" => include_str!("../../assets/prompts/standard/autohunt.md"),
         "cloud_hunter" => include_str!("../../assets/prompts/standard/cloud_hunter.md"),
         "contract_auditor" => include_str!("../../assets/prompts/standard/contract_auditor.md"),
-        "decepticon" => include_str!("../../assets/prompts/standard/decepticon.md"),
+        "redkite" => include_str!("../../assets/prompts/standard/redkite.md"),
         "exploit" => include_str!("../../assets/prompts/standard/exploit.md"),
         "finding_reporter" => include_str!("../../assets/prompts/standard/finding_reporter.md"),
         "finding_verifier" => include_str!("../../assets/prompts/standard/finding_verifier.md"),
@@ -77,7 +77,7 @@ pub fn build_at(role: &str, bash: bool, now: DateTime<Utc>) -> Result<String, St
             OUTPUT_DISCIPLINE,
             ANALYST_MINDSET,
         ]);
-    } else if role == "decepticon" {
+    } else if role == "redkite" {
         sections.extend([
             FAITHFUL_REPORTING,
             FINDING_PROTOCOL,

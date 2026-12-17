@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/infracontrol"
+	containerruntime "github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 	"github.com/spf13/cobra"
 )
 
@@ -180,7 +180,7 @@ func printDoctorShare(cmd *cobra.Command, report doctorReport, rt containerrunti
 		return json.NewEncoder(cmd.OutOrStdout()).Encode(share)
 	}
 	var preview strings.Builder
-	fmt.Fprintf(&preview, "Decepticon support report (preview; nothing saved or uploaded)\nPlatform: %s\nLauncher: %s\nRuntime: %s (%s)\n", share.Platform, share.LauncherVersion, share.Runtime, share.RuntimeVersion)
+	fmt.Fprintf(&preview, "Redkite support report (preview; nothing saved or uploaded)\nPlatform: %s\nLauncher: %s\nRuntime: %s (%s)\n", share.Platform, share.LauncherVersion, share.Runtime, share.RuntimeVersion)
 	fmt.Fprintf(&preview, "Model configuration: %s; provider response: %s\n", share.ModelConfiguration, share.ProviderResponse)
 	for _, check := range share.Checks {
 		status := "ok"

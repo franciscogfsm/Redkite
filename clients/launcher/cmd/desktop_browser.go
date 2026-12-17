@@ -85,12 +85,12 @@ func writeDesktopBrowserOverlay(home, source, engagement, existing string) (stri
 		}
 		content = string(base)
 	}
-	for _, mount := range [][2]string{{path, "/run/decepticon/browser.json"}, {socket, "/run/decepticon/browser.sock"}} {
+	for _, mount := range [][2]string{{path, "/run/redkite/browser.json"}, {socket, "/run/redkite/browser.sock"}} {
 		sourceJSON, err := json.Marshal(mount[0])
 		if err != nil {
 			return "", err
 		}
-		if mount[1] == "/run/decepticon/browser.json" {
+		if mount[1] == "/run/redkite/browser.json" {
 			content += "    volumes:\n"
 		}
 		content += "      - type: bind\n        source: " + string(sourceJSON) + "\n        target: " + mount[1] + "\n        read_only: true\n"
@@ -136,7 +136,7 @@ func writeDesktopBrowserRegistrationsOverlay(home, source, existing string) (str
 	if err != nil {
 		return "", err
 	}
-	content += "    volumes:\n      - type: bind\n        source: " + string(sourceJSON) + "\n        target: /run/decepticon/browser-runs\n        read_only: true\n"
+	content += "    volumes:\n      - type: bind\n        source: " + string(sourceJSON) + "\n        target: /run/redkite/browser-runs\n        read_only: true\n"
 	file, err := os.CreateTemp(home, ".desktop-browser-*.yml")
 	if err != nil {
 		return "", err

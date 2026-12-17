@@ -52,7 +52,7 @@ existing sandbox-web Cargo target directory. The default Rust 1.89 attempt
 stopped before compilation because the crate requires 1.100. The first Rust
 1.100 native attempt lacked the extracted libclang environment; a later
 attempt found libclang but needed GCC's `stddef.h` include path. The passing
-run used the existing `/dev/shm/decepticon-wreq-build-deps` libraries with
+run used the existing `/dev/shm/redkite-wreq-build-deps` libraries with
 `LIBCLANG_PATH`, `LD_LIBRARY_PATH` and
 `BINDGEN_EXTRA_CLANG_ARGS=-I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/include/x86_64-linux-gnu`.
 

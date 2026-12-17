@@ -110,7 +110,7 @@ async fn launcher_context_hydrates_state_and_reaches_model_prompt() {
     let graph = Arc::new(
         build_agent(AgentBuild {
             model: Arc::new(CapturingModel(seen.clone())),
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Base coordinator".into(),
             backend: Arc::new(StateBackend),
             subagents: vec![],
@@ -158,7 +158,7 @@ async fn resumed_approval_follows_current_launcher_context() {
     let graph = Arc::new(
         build_agent(AgentBuild {
             model: Arc::new(GenericFakeChatModel::new([json!("ready"), json!("ready")])),
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Coordinator".into(),
             backend: Arc::new(StateBackend),
             subagents: vec![],

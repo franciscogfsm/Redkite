@@ -1,10 +1,10 @@
 # Quantum local protocol metadata
 
-The Rust Quantum server exposes `GET /_decepticon/local/protocol` for local
+The Rust Quantum server exposes `GET /_redkite/local/protocol` for local
 clients that need to choose a compatible read-only adapter. Schema version 1
 returns the runtime name `quantum-rust` and the implemented operator endpoints:
 `role-purpose`, `roe-validate`, `bundle-inventory`, and `roe-preflight`. These values describe this server's
-HTTP contract. They do not assert that a Decepticon engagement is running, that
+HTTP contract. They do not assert that a Redkite engagement is running, that
 the requester may read a thread, or that a Rust CLI/TUI is qualified.
 
 The response contains no credential, workspace path, engagement, thread or run
@@ -23,7 +23,7 @@ the advertised version.
 
 ## RoE preflight for local work
 
-`POST /_decepticon/roe/preflight` accepts at most 1 MiB of raw JSON. It reports
+`POST /_redkite/roe/preflight` accepts at most 1 MiB of raw JSON. It reports
 the SHA-256 of those exact bytes, a stable `engagement_name` slug, the input
 kind (`direct_machine` or `reviewed_operator`), normalized machine targets and
 exclusions, the number of authorized windows, and the current compiler's

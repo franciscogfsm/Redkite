@@ -8,23 +8,23 @@ import (
 )
 
 func TestDesktopTerminalRequiresCompleteNativeOwner(t *testing.T) {
-	for _, key := range []string{"DECEPTICON_DESKTOP_WORKSPACE_ID", "DECEPTICON_DESKTOP_ENGAGEMENT_ID", "DECEPTICON_DESKTOP_RUN_ID", "DECEPTICON_DESKTOP_TERMINAL_NONCE"} {
+	for _, key := range []string{"REDKITE_DESKTOP_WORKSPACE_ID", "REDKITE_DESKTOP_ENGAGEMENT_ID", "REDKITE_DESKTOP_RUN_ID", "REDKITE_DESKTOP_TERMINAL_NONCE"} {
 		t.Setenv(key, "")
 	}
 	if owner, err := desktopTerminalRequest(); err != nil || owner != nil {
 		t.Fatal("ordinary CLI must not register a terminal")
 	}
-	t.Setenv("DECEPTICON_DESKTOP_RUN_ID", strings.Repeat("a", 32))
+	t.Setenv("REDKITE_DESKTOP_RUN_ID", strings.Repeat("a", 32))
 	if _, err := desktopTerminalRequest(); err == nil {
 		t.Fatal("partial owner accepted")
 	}
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE_ID", strings.Repeat("b", 32))
-	t.Setenv("DECEPTICON_DESKTOP_ENGAGEMENT_ID", strings.Repeat("c", 32))
-	t.Setenv("DECEPTICON_DESKTOP_TERMINAL_NONCE", strings.Repeat("d", 64))
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE_ID", strings.Repeat("b", 32))
+	t.Setenv("REDKITE_DESKTOP_ENGAGEMENT_ID", strings.Repeat("c", 32))
+	t.Setenv("REDKITE_DESKTOP_TERMINAL_NONCE", strings.Repeat("d", 64))
 	if _, err := desktopTerminalRequest(); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("DECEPTICON_DESKTOP_TERMINAL_NONCE", strings.Repeat("d", 63)+"\n")
+	t.Setenv("REDKITE_DESKTOP_TERMINAL_NONCE", strings.Repeat("d", 63)+"\n")
 	if _, err := desktopTerminalRequest(); err == nil {
 		t.Fatal("malformed nonce accepted")
 	}
@@ -55,7 +55,7 @@ func TestDesktopTerminalOverlayPreservesPolicyAndOwnsSandbox(t *testing.T) {
 		t.Fatal("terminal labels changed policy ownership")
 	}
 	for key, value := range owner.labels() {
-		if !strings.Contains(parts[1], "io.decepticon.desktop."+key+": \""+value+"\"") {
+		if !strings.Contains(parts[1], "io.redkite.desktop."+key+": \""+value+"\"") {
 			t.Fatal("missing native owner label", key)
 		}
 	}
@@ -83,13 +83,13 @@ func TestDesktopTerminalMeasuresTmuxStatusHeight(t *testing.T) {
 }
 
 func TestDesktopPinnedAgentImageCannotInjectComposeConfiguration(t *testing.T) {
-	for _, value := range []string{"arbitrary:latest", "decepticon-desktop-agent:sha-" + strings.Repeat("a", 39), "decepticon-desktop-agent:sha-" + strings.Repeat("a", 40) + "\n  web:"} {
-		t.Setenv("DECEPTICON_DESKTOP_AGENT_IMAGE", value)
+	for _, value := range []string{"arbitrary:latest", "redkite-desktop-agent:sha-" + strings.Repeat("a", 39), "redkite-desktop-agent:sha-" + strings.Repeat("a", 40) + "\n  web:"} {
+		t.Setenv("REDKITE_DESKTOP_AGENT_IMAGE", value)
 		if _, err := writeDesktopRuntimeOverlay(t.TempDir(), &desktopModelRuntime{provider: "ollama", model: "ollama_chat/fixture"}); err == nil {
 			t.Fatal("invalid pinned image accepted", value)
 		}
 	}
-	t.Setenv("DECEPTICON_DESKTOP_AGENT_IMAGE", "decepticon-desktop-agent:sha-"+strings.Repeat("a", 40))
+	t.Setenv("REDKITE_DESKTOP_AGENT_IMAGE", "redkite-desktop-agent:sha-"+strings.Repeat("a", 40))
 	path, err := writeDesktopRuntimeOverlay(t.TempDir(), &desktopModelRuntime{provider: "ollama", model: "ollama_chat/fixture"})
 	if err != nil {
 		t.Fatal(err)
@@ -99,22 +99,22 @@ func TestDesktopPinnedAgentImageCannotInjectComposeConfiguration(t *testing.T) {
 		t.Fatal(err)
 	}
 	parts := strings.Split(string(data), "  langgraph:\n")
-	if len(parts) != 2 || strings.Contains(parts[0], "image:") || !strings.Contains(parts[1], "    image: decepticon-desktop-agent:sha-") {
+	if len(parts) != 2 || strings.Contains(parts[0], "image:") || !strings.Contains(parts[1], "    image: redkite-desktop-agent:sha-") {
 		t.Fatal("native image must belong only to the agent service")
 	}
 }
 
 func TestDesktopOllamaRelayRejectsNonPrivateOrMalformedEndpoints(t *testing.T) {
-	t.Setenv("DECEPTICON_DESKTOP_PROVIDER", "ollama")
-	t.Setenv("DECEPTICON_DESKTOP_MODEL", "ollama_chat/fixture")
-	t.Setenv("DECEPTICON_DESKTOP_API_KEY", "")
+	t.Setenv("REDKITE_DESKTOP_PROVIDER", "ollama")
+	t.Setenv("REDKITE_DESKTOP_MODEL", "ollama_chat/fixture")
+	t.Setenv("REDKITE_DESKTOP_API_KEY", "")
 	for _, base := range []string{"https://172.17.0.1:1234", "http://8.8.8.8:1234", "http://user@172.17.0.1:1234", "http://172.17.0.1:1234/evil", "http://172.17.0.1:1234?x=1", "http://172.17.0.1:99999"} {
-		t.Setenv("DECEPTICON_DESKTOP_OLLAMA_BASE", base)
+		t.Setenv("REDKITE_DESKTOP_OLLAMA_BASE", base)
 		if _, err := parseDesktopRuntime(true); err == nil {
 			t.Fatal("invalid relay accepted", base)
 		}
 	}
-	t.Setenv("DECEPTICON_DESKTOP_OLLAMA_BASE", "http://172.17.0.1:43123")
+	t.Setenv("REDKITE_DESKTOP_OLLAMA_BASE", "http://172.17.0.1:43123")
 	selected, err := parseDesktopRuntime(true)
 	if err != nil {
 		t.Fatal(err)

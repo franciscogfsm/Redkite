@@ -1,6 +1,6 @@
 # Rust development builds
 
-Run these commands from the Decepticon task worktree. The wrapper runs Cargo in
+Run these commands from the Redkite task worktree. The wrapper runs Cargo in
 `runtime/quantum-agent`; specify the required toolchain and lockfile as usual:
 
 ```bash
@@ -11,7 +11,7 @@ scripts/dev-rust.sh +1.100 clippy --locked --all-targets -- -D warnings
 ```
 
 `--print-target-dir` prints the effective cache path without building or
-creating it. The default is `decepticon-cargo-target` inside the Git common
+creating it. The default is `redkite-cargo-target` inside the Git common
 directory, so task worktrees of one clone share dependency and local-crate
 artifacts. Cargo can mistake another worktree's local crate for a fresh build
 when this worktree's source timestamps are older. For compilation commands,
@@ -42,7 +42,7 @@ cold build slower. Shared target locks can also make concurrent builds wait.
 The cache itself still grows with dependencies, features, profiles and compiler
 versions; monitor free space before full builds. Every compilation command
 rebuilds the local crate, including repeat checks in the same worktree. In a
-current Decepticon measurement this cost 26–72 seconds for focused check,
+current Redkite measurement this cost 26–72 seconds for focused check,
 test, and Clippy runs. The release profile is not changed by these defaults.
 
 On WSL 2, check the host drive with `df -h /mnt/c` before a build. `df -h /`
@@ -53,7 +53,7 @@ reconfiguring that disk requires separate machine-level coordination and is
 outside this wrapper.
 
 When `$HOME/.local/bin/with-build-slot` exists, the wrapper uses it for the
-machine's disk admission and build serialization. `DECEPTICON_BUILD_SLOT` can
+machine's disk admission and build serialization. `REDKITE_BUILD_SLOT` can
 point to another local coordinator. Without either, a Git-common file lock
 keeps source refresh and compilation together. `--focused` is for the
 coordinator's limited `check`, `test`, or `clippy` commands; full suites use

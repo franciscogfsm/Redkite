@@ -19,7 +19,7 @@ describe("authoritative role purpose", () => {
       // Then known purposes are returned and unknown/unavailable contracts refuse execution.
       if (purpose === "unknown" || purpose === "unavailable") await expect(result).rejects.toThrow();
       else await expect(result).resolves.toBe(purpose);
-      expect(paths).toEqual(["/_decepticon/roles/plugin%2Frole/purpose"]);
+      expect(paths).toEqual(["/_redkite/roles/plugin%2Frole/purpose"]);
     } finally { server.closeAllConnections(); await new Promise<void>((resolve) => server.close(() => resolve())); }
   });
 });

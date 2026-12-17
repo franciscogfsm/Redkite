@@ -1,6 +1,6 @@
 # SDK host integration review — 2026-11-11
 
-For [#1173](https://github.com/BitterSecurity/Decepticon/pull/1173), review all
+For [#1173](https://github.com/franciscogfsm/Redkite/pull/1173), review all
 14 changed paths from original head`280bda87` and integrate merged host-seam
 #1170/main`4b24db95`. Tested combined source`592846a1` and integration
 commit`5930b2c724d8e42f281c30092613e1ec60bc1a9a` have exactly the same Git tree.
@@ -22,7 +22,7 @@ host module alone does not build Soundwave, but resolving its lazy factory
 attribute—including named import—loads that module and its default graph
 initialization. Clearing the resolver to `None` permits the bundled local
 default to return; service hosts that prohibit local resolution must explicitly
-set `DECEPTICON_OPENSHELL_LOCAL=0` and install their trusted resolver before
+set `REDKITE_OPENSHELL_LOCAL=0` and install their trusted resolver before
 constructing/executing agents. Missing workspace/admission still refuses.
 
 The lockfile changes SDK extra metadata only: no resolved package versions
@@ -36,7 +36,7 @@ private aliases remain compatible. Adopt the new public imports under the
 existing owners when qualifying the final source cohort.
 
 One concrete SaaS compatibility prerequisite was found:
-`apps/decepticon/build_oss_cohort.py` currently permits the SDK's framework
+`apps/redkite/build_oss_cohort.py` currently permits the SDK's framework
 dependency only under the `fixtures` marker. The new `host` extra must be
 handled by that verifier and actual source-cohort packaging with exact sibling
 version pins retained. This OSS API PR does not silently update or qualify the

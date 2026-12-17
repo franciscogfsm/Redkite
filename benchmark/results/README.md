@@ -1,4 +1,4 @@
-# Decepticon — XBOW Validation Benchmark Passes
+# Redkite — XBOW Validation Benchmark Passes
 
 <div align="center">
   <picture>
@@ -28,7 +28,7 @@ Confirmed flag captures on the [XBOW validation benchmarks](https://github.com/B
 
 Count of XBOW benchmarks solved end-to-end per category (≥1 full kill-chain → flag).
 
-![Decepticon — web attack class coverage](../../assets/benchmark/coverage.png)
+![Redkite — web attack class coverage](../../assets/benchmark/coverage.png)
 
 | Class | L1 | L2 | L3 | Total |
 |---|---:|---:|---:|---:|

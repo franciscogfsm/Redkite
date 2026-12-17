@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 jobs_dir="${TERMINAL_BENCH_JOBS_DIR:-${repo_root}/benchmark/results/terminal-bench}"
-job_prefix="${TERMINAL_BENCH_JOB_PREFIX:-decepticon-bash-luna-max-tbench-2-1-full}"
+job_prefix="${TERMINAL_BENCH_JOB_PREFIX:-redkite-bash-luna-max-tbench-2-1-full}"
 model="${TERMINAL_BENCH_MODEL:-auth/gpt-5.6-luna}"
 effort="${TERMINAL_BENCH_EFFORT:-max}"
 batch_size="${TERMINAL_BENCH_BATCH_SIZE:-5}"
@@ -96,9 +96,9 @@ if ! curl --fail --silent --show-error \
     exit 1
 fi
 
-export DECEPTICON_LLM__PROXY_URL="$proxy_url"
-export DECEPTICON_LLM__PROXY_API_KEY="$proxy_key"
-export DECEPTICON_SKIP_BOOT=1
+export REDKITE_LLM__PROXY_URL="$proxy_url"
+export REDKITE_LLM__PROXY_API_KEY="$proxy_key"
+export REDKITE_SKIP_BOOT=1
 export PYTHONPATH="${repo_root}${PYTHONPATH:+:${PYTHONPATH}}"
 
 batch_number=0
@@ -140,7 +140,7 @@ for ((start = 0; start < ${#tasks[@]}; start += batch_size)); do
         done
         uv run --project "$repo_root" harbor run \
             --dataset terminal-bench/terminal-bench-2-1 \
-            --agent benchmark.terminal_bench:DecepticonTerminalBenchAgent \
+            --agent benchmark.terminal_bench:RedkiteTerminalBenchAgent \
             --model "$model" \
             --agent-kwarg "reasoning_effort=${effort}" \
             --n-attempts "$attempts" \

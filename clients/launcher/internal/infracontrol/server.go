@@ -47,7 +47,7 @@ func (s *Server) mux() http.Handler {
 
 // healthResponse is the envelope `/v1/health` returns. The allowlist
 // is included so a misconfigured allowlist (e.g., bad
-// DECEPTICON_OPS_ALLOWLIST_EXTRA) is caught by operators without
+// REDKITE_OPS_ALLOWLIST_EXTRA) is caught by operators without
 // reading daemon logs.
 type healthResponse struct {
 	OK        bool     `json:"ok"`

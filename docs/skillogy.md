@@ -8,11 +8,11 @@ current behavior.
 
 ## Selection and role access
 
-[maybe_install_skillogy](../packages/decepticon/decepticon/middleware/skillogy.py)
+[maybe_install_skillogy](../packages/redkite/redkite/middleware/skillogy.py)
 substitutes `SkillogyMiddleware` for an existing `SkillsMiddleware` in the
 assembled stack. It does not append knowledge tools to arbitrary middleware.
-Unset `DECEPTICON_USE_SKILLOGY` enables the substitution; `0`, `false`, `no` or
-`off` disables it. The legacy `DECEPTICON_SKILL_BACKEND=skillogy_brain` selector
+Unset `REDKITE_USE_SKILLOGY` enables the substitution; `0`, `false`, `no` or
+`off` disables it. The legacy `REDKITE_SKILL_BACKEND=skillogy_brain` selector
 still explicitly enables it, including when the newer flag is falsy.
 
 The middleware resolves per-role source prefixes and passes them to the REST
@@ -39,7 +39,7 @@ There are no current agent tools named `get_prereqs`, `suggest_next` or
 `get_skill_chain`. The middleware injects navigation/schema guidance before model
 calls; tool retrieval is not target authorization or workflow selection.
 
-The [REST app](../packages/decepticon/decepticon/skillogy/server/app.py) serves:
+The [REST app](../packages/redkite/redkite/skillogy/server/app.py) serves:
 
 - `GET /v1/health`
 - `POST /v1/skills:find`, `/v1/skills:load`, `/v1/skills:traverse`
@@ -47,21 +47,21 @@ The [REST app](../packages/decepticon/decepticon/skillogy/server/app.py) serves:
 - generated `/openapi.json`
 
 The old list/ingest endpoints and gRPC server are not supported. The client is
-[RestSkillogyClient](../packages/decepticon/decepticon/skillogy/client/rest.py).
-`DECEPTICON_SKILLOGY_URL` selects its service URL. In the default Compose stack,
+[RestSkillogyClient](../packages/redkite/redkite/skillogy/client/rest.py).
+`REDKITE_SKILLOGY_URL` selects its service URL. In the default Compose stack,
 Skillogy uses `bolt://neo4j:7687`, the same Neo4j service as the engagement KG;
 there is no dedicated Skillogy Neo4j container.
 
 ## Source and serving catalog synchronization
 
 The builder lives in
-[skillogy/builder](../packages/decepticon/decepticon/skillogy/builder/).
+[skillogy/builder](../packages/redkite/redkite/skillogy/builder/).
 Its schema, taxonomy inputs, emitted relations and validation code define the
 supported catalog; historical proposals are not evidence that an inferred edge
 or claimed ranking feature ships. Do not use skill counts or old version tables
 as a schema contract.
 
-[catalog_sync.py](../packages/decepticon/decepticon/skillogy/catalog_sync.py)
+[catalog_sync.py](../packages/redkite/redkite/skillogy/catalog_sync.py)
 reconciles the bundled generated graph. It compares the catalog digest, applies
 changes and the release marker in one transaction, and verifies the skill count.
 Managed updates retire bundle-owned records; first adoption archives unmatched

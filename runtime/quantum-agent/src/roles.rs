@@ -223,7 +223,7 @@ pub fn compile_standard_subagents(
     mut compile: impl FnMut(&SubagentSpec) -> Result<Graph, Fail>,
 ) -> Result<Vec<CompiledSubAgent>, Fail> {
     let roster = builtin_roster();
-    for_parent(&roster.specs, "decepticon", &["standard"])
+    for_parent(&roster.specs, "redkite", &["standard"])
         .into_iter()
         .map(|spec| {
             let graph = compile(spec)?;
@@ -254,11 +254,11 @@ mod tests {
             .map(String::as_str)
             .collect();
         let roster = builtin_roster();
-        let mut actual: BTreeSet<_> = for_parent(&roster.specs, "decepticon", &["standard"])
+        let mut actual: BTreeSet<_> = for_parent(&roster.specs, "redkite", &["standard"])
             .into_iter()
             .map(|spec| spec.name.as_str())
             .collect();
-        actual.extend(["decepticon", "soundwave", "autohunt"]);
+        actual.extend(["redkite", "soundwave", "autohunt"]);
         assert_eq!(actual, expected);
     }
 
@@ -266,7 +266,7 @@ mod tests {
     fn builtins_match_python_entry_point_counts_and_dispatch_order() {
         let roster = builtin_roster();
         assert_eq!(roster.specs.len(), 23);
-        let standard = for_parent(&roster.specs, "decepticon", &["standard"]);
+        let standard = for_parent(&roster.specs, "redkite", &["standard"]);
         assert_eq!(standard.len(), 18);
         let names: Vec<_> = standard.iter().map(|spec| spec.name.as_str()).collect();
         assert_eq!(
@@ -298,7 +298,7 @@ mod tests {
             plugin_names,
             ["scanner", "detector", "verifier", "patcher", "exploiter"]
         );
-        assert!(for_parent(&roster.specs, "decepticon", &["plugins"]).is_empty());
+        assert!(for_parent(&roster.specs, "redkite", &["plugins"]).is_empty());
     }
 
     #[test]
@@ -307,13 +307,13 @@ mod tests {
         specs.push(SubagentSpec {
             name: "custom".into(),
             description: "External specialist".into(),
-            parent_agents: vec!["decepticon".into()],
+            parent_agents: vec!["redkite".into()],
             bundle: Some("vendor".into()),
             priority: 10,
         });
-        let standard = for_parent(&specs, "decepticon", &["standard"]);
+        let standard = for_parent(&specs, "redkite", &["standard"]);
         assert!(!standard.iter().any(|spec| spec.name == "custom"));
-        let all = for_parent(&specs, "decepticon", &[]);
+        let all = for_parent(&specs, "redkite", &[]);
         assert_eq!(all[0].name, "custom");
         assert_eq!(all[1].name, "recon");
     }
@@ -321,13 +321,13 @@ mod tests {
     #[test]
     fn standard_role_graph_and_bash_selection_match_python_factories() {
         let roster = builtin_roster();
-        let standard = for_parent(&roster.specs, "decepticon", &["standard"]);
+        let standard = for_parent(&roster.specs, "redkite", &["standard"]);
         assert_eq!(
             standard.iter().filter(|spec| has_bash(&spec.name)).count(),
             17
         );
         assert!(!has_bash("finding_reporter"));
-        assert!(!has_bash("decepticon"));
+        assert!(!has_bash("redkite"));
         assert_eq!(graph_role("finding_verifier"), "verifier");
         assert_eq!(graph_role("autohunt"), "soundwave");
         assert_eq!(graph_role("recon"), "recon");
@@ -366,7 +366,7 @@ mod tests {
             );
             assert_eq!(names.iter().filter(|name| **name == "web_fetch").count(), 1);
         }
-        for role in ["exploit", "finding_reporter", "decepticon"] {
+        for role in ["exploit", "finding_reporter", "redkite"] {
             let selected = standard_tools(role, &[], &web_tools, &[], &backend);
             assert!(
                 selected
@@ -438,7 +438,7 @@ mod tests {
                 "{role}"
             );
         }
-        for role in ["recon", "finding_reporter", "decepticon"] {
+        for role in ["recon", "finding_reporter", "redkite"] {
             assert!(
                 standard_tools(role, &[], &[], &[], &backend)
                     .iter()
@@ -463,7 +463,7 @@ mod tests {
                 "{role}"
             );
         }
-        for role in ["recon", "finding_reporter", "decepticon"] {
+        for role in ["recon", "finding_reporter", "redkite"] {
             assert!(
                 standard_tools(role, &[], &[], &[], &backend)
                     .iter()

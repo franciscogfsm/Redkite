@@ -36,7 +36,7 @@ prevents an agent from creating unbounded graph tokens or schema objects.
 
 ## Local checks
 
-The existing `/dev/shm/decepticon-scanner-ranker-target` and shared build
+The existing `/dev/shm/redkite-scanner-ranker-target` and shared build
 coordinator were used while C: free was above the focused 10 GiB threshold.
 
 | Check | Result |
@@ -51,7 +51,7 @@ coordinator were used while C: free was above the focused 10 GiB threshold.
 
 An isolated cached `neo4j:5.26.28-community` container used loopback Bolt
 port 17688, 2 GiB memory limit, and disposable tmpfs data/logs. The opt-in
-test requires `DECEPTICON_KG_RECORD_LIVE_TEST=1` and an exact loopback Bolt
+test requires `REDKITE_KG_RECORD_LIVE_TEST=1` and an exact loopback Bolt
 URI. It passed three times: on a fresh database, on the same database with
 existing Rust constraints, and on a fresh database after applying the Python
 V001 migration. The last run confirmed the original `host_key_engagement`

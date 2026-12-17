@@ -8,12 +8,12 @@ usage() {
 
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || usage
 if [[ ! -f "$repo_root/runtime/quantum-agent/Cargo.toml" ]]; then
-    printf 'Run this script from a Decepticon worktree.\n' >&2
+    printf 'Run this script from a Redkite worktree.\n' >&2
     exit 2
 fi
 
 git_common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
-export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$git_common_dir/decepticon-cargo-target}
+export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$git_common_dir/redkite-cargo-target}
 
 if [[ ${1:-} == --print-target-dir ]]; then
     [[ $# -eq 1 ]] || usage
@@ -45,9 +45,9 @@ esac
 # A shared Cargo target can treat another worktree's local crate as fresh when
 # its source has an older timestamp. Refresh sources only inside the build lock.
 cargo_exec=$repo_root/scripts/cargo
-export DECEPTICON_RUST_SOURCE_ROOT=$repo_root/runtime/quantum-agent
+export REDKITE_RUST_SOURCE_ROOT=$repo_root/runtime/quantum-agent
 
-slot=${DECEPTICON_BUILD_SLOT:-}
+slot=${REDKITE_BUILD_SLOT:-}
 if [[ -z $slot && -x ${HOME:-}/.local/bin/with-build-slot ]]; then
     slot=${HOME}/.local/bin/with-build-slot
 fi
@@ -63,10 +63,10 @@ if [[ -n $slot ]]; then
 fi
 
 if command -v flock >/dev/null 2>&1; then
-    exec flock -x "$git_common_dir/decepticon-cargo-run.lock" "$cargo_exec" "$@"
+    exec flock -x "$git_common_dir/redkite-cargo-run.lock" "$cargo_exec" "$@"
 fi
 if command -v lockf >/dev/null 2>&1; then
-    exec lockf -k "$git_common_dir/decepticon-cargo-run.lock" "$cargo_exec" "$@"
+    exec lockf -k "$git_common_dir/redkite-cargo-run.lock" "$cargo_exec" "$@"
 fi
 
 printf 'A shared Cargo target needs a build slot, flock, or lockf.\n' >&2

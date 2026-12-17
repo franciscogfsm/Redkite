@@ -1,6 +1,6 @@
 # Objective lifecycle integration review — 2026-11-11
 
-For [#1174](https://github.com/BitterSecurity/Decepticon/pull/1174), review
+For [#1174](https://github.com/franciscogfsm/Redkite/pull/1174), review
 original head`9f35a68b` against current main, then combine #1170 and #1173.
 Tested source`0d253a95` and integration commit`6b7d15c88c704a4c017bd6650fa0479888e21a8b`
 have the same Git tree. The actual #1173 merge is main`16c6b66d`.

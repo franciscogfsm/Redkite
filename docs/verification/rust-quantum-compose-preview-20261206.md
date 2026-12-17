@@ -6,13 +6,13 @@ Python sidecar. The default `docker-compose.yml` remains the installed Python
 stack. This is an integration path for local measurements, not the v3.0.0
 cutover.
 
-The overlay forwards `DECEPTICON_BROWSER_PROVIDER` to the Rust server using
+The overlay forwards `REDKITE_BROWSER_PROVIDER` to the Rust server using
 the base service's `obscura` default and preserving an explicit `none`. The
 browser tool implementation is still on a separate unmerged branch, so this
 Compose check establishes environment forwarding, not a working browser flow.
 
 The overlay also passes the existing `neo4j` service's Bolt URL, user, and
-password to the Rust server, retains only the management `decepticon-net`
+password to the Rust server, retains only the management `redkite-net`
 network, and waits for Neo4j health. This is needed by the Rust OSINT `kg_*`
 tools being ported separately. The rendered configuration alone does not
 prove a live KG tool call, and the new environment variables have not been
@@ -33,9 +33,9 @@ credentials, a non-default `LITELLM_MASTER_KEY`, and a non-default
 the host account that owns the engagement workspace and OpsControl socket:
 
 ```sh
-export DECEPTICON_QUANTUM_UID="$(id -u)"
-export DECEPTICON_QUANTUM_GID="$(id -g)"
-export DECEPTICON_QUANTUM_MODEL=anthropic/claude-sonnet-4-6
+export REDKITE_QUANTUM_UID="$(id -u)"
+export REDKITE_QUANTUM_GID="$(id -g)"
+export REDKITE_QUANTUM_MODEL=anthropic/claude-sonnet-4-6
 docker compose -f docker-compose.yml -f docker-compose.quantum.yml \
   --env-file .env build langgraph
 docker compose -f docker-compose.yml -f docker-compose.quantum.yml \
@@ -45,9 +45,9 @@ docker compose -f docker-compose.yml -f docker-compose.quantum.yml \
 ```
 
 For a Codex login instead of an Anthropic API key, set
-`DECEPTICON_AUTH_CHATGPT=true` in `.env`, export
+`REDKITE_AUTH_CHATGPT=true` in `.env`, export
 `CODEX_AUTH_VOLUME="$HOME/.codex/auth.json"`, and select
-`DECEPTICON_QUANTUM_MODEL=auth/gpt-6.1-sol`. The file must contain a valid
+`REDKITE_QUANTUM_MODEL=auth/gpt-6.1-sol`. The file must contain a valid
 login. The base Compose file mounts it into LiteLLM, whose startup registers
 the `auth/gpt-6.1-sol` route when that flag is enabled. This route has not yet
 completed a live Rust agent run in this preview.
@@ -66,14 +66,14 @@ checkpoints.
 
 The preview uses the existing LiteLLM service at `http://litellm:4000/v1`.
 Compose sources the key from `.env` and mounts it at
-`/run/secrets/decepticon_litellm_key`; the Rust model reads that file path.
+`/run/secrets/redkite_litellm_key`; the Rust model reads that file path.
 The overlay replaces the inherited Python service's environment, `env_file`,
 mounts, networks, and dependencies using Compose `!override`. Provider keys
 and the LiteLLM master key are absent from the Rust server environment; the
 model key is available through the file secret only. This overlay requires a
 Docker Compose implementation that supports `!override` (tested with v5.3.1).
 The server checks that the secret is readable and, when mounted, that
-`/var/run/decepticon-ops.sock` is a readable and writable Unix socket before
+`/var/run/redkite-ops.sock` is a readable and writable Unix socket before
 starting. It rejects UID 0. The explicit UID/GID lets a Linux host user read
 a mode-0600 socket owned by that account. The launcher still
 uses the Python stack by default; its generated OpsControl overlay mounts into
@@ -101,7 +101,7 @@ has not been built.
 
 - `docker compose -f docker-compose.yml -f docker-compose.quantum.yml --env-file .env config --quiet` passed with a temporary copy of `.env.example`, explicit host UID/GID and a listed model alias. The temporary file was removed. The rendered service used `containers/quantum-agent.Dockerfile`, the Rust server and resumer commands, a single shell command argument, and a file secret sourced from `LITELLM_MASTER_KEY`.
 - With the shell variable `LITELLM_MASTER_KEY` unset and a throwaway Compose `.env`, a Debian container running as UID 10001 read the expected test key from `/run/secrets/model_key`. No key value was logged. The throwaway container and network were removed.
-- A pre-existing local image `quantum-decepticon-registry-smoke:20261206` ran through the preview overlay as UID 1000 with a Compose secret and required model settings. `docker compose up -d --no-build --wait langgraph` reported `running healthy` after the Rust `/ok` healthcheck. The container and network were removed. No model completion was requested in this smoke check.
+- A pre-existing local image `quantum-redkite-registry-smoke:20261206` ran through the preview overlay as UID 1000 with a Compose secret and required model settings. `docker compose up -d --no-build --wait langgraph` reported `running healthy` after the Rust `/ok` healthcheck. The container and network were removed. No model completion was requested in this smoke check.
 - The updated overlay parses with the dedicated PostgreSQL service, private
   network, named volume, health dependency, and single-instance Quantum API
   environment.
@@ -115,12 +115,12 @@ has not been built.
 - Rendered Compose v5.3.1 JSON with an ignored local `.env` passed an assertion
   that the Rust server has no inherited `env_file`, provider-key environment
   names, Python credential mounts, `sandbox-net`, or Python `sandbox`/`neo4j`
-  dependencies. It has one `/workspace` mount, `decepticon-net`, and only
+  dependencies. It has one `/workspace` mount, `redkite-net`, and only
   `litellm` and `quantum-postgres` health dependencies. The resumer has no
   inherited Python environment and no API-server healthcheck.
-- A disposable project `decepticon-quantum-compose1260` started PostgreSQL
+- A disposable project `redkite-quantum-compose1260` started PostgreSQL
   17-alpine and the Rust server as UID:GID 1000:1000, with a pre-existing
-  locally verified image `quantum-decepticon-verifier-live:20261207`. The
+  locally verified image `quantum-redkite-verifier-live:20261207`. The
   database and `/ok` were healthy. Runtime inspection found only `/workspace`
   mounted into the server, no provider-key environment variables, and a
   readable model-key file secret. A test-only Compose override attached the
@@ -148,14 +148,14 @@ has not been built.
   it did not rebuild the Rust image or repeat the provider-backed run.
 - Docker Compose v5.3.1 rendered the current overlay twice with a temporary,
   ignored copy of `.env.example`, UID/GID `1000:1000`, and synthetic model
-  settings. With `DECEPTICON_BROWSER_PROVIDER` unset, the Rust service's
+  settings. With `REDKITE_BROWSER_PROVIDER` unset, the Rust service's
   rendered value was `obscura`; with it set to `none`, the value was `none`.
   Both renderings had no inherited `SANDBOX_URL`, LiteLLM master key in the
   Rust environment, or inherited `env_file`. The temporary `.env` was removed.
   No image, browser, or OpenShell execution was performed for this check.
 - After adding Neo4j forwarding, Docker Compose v5.3.1 rendered the overlay
   with synthetic settings. The Rust server received the expected Bolt URL,
-  username, and password, remained only on `decepticon-net`, and added a
+  username, and password, remained only on `redkite-net`, and added a
   `neo4j: service_healthy` dependency alongside LiteLLM and Quantum PostgreSQL.
   This is a Compose configuration check, not a Neo4j tool execution.
 - After merging main `77981e7c` into this draft branch, a fresh Compose render
@@ -223,7 +223,7 @@ the proposed preview entry and newer merged entries were both retained, while
 the already merged #1323 cache entry was taken from main. Rustfmt and a fresh
 Compose v5.3.1 render passed with synthetic model settings and UID:GID
 `1000:1000`. The rendered Rust server received the explicit
-`DECEPTICON_PUBLIC_WEB_IMAGE` override, selected model alias, and healthy
+`REDKITE_PUBLIC_WEB_IMAGE` override, selected model alias, and healthy
 Quantum PostgreSQL dependency without inheriting the Python `env_file`.
 
 The preview Dockerfile now uses named BuildKit caches for the Cargo registry,
@@ -233,7 +233,7 @@ without accumulating a new target tree in every Docker image layer.
 
 The shared build slot completed a Docker Compose build from this merged source
 with the preview Dockerfile. The first image
-`decepticon-quantum-agent:local` had ID
+`redkite-quantum-agent:local` had ID
 `sha256:2743618fdbc305388de2fc7779c8590edb3c1b3f38d994380d046966ddd1d8d3`,
 an inspect size of 56,835,766 bytes, and default UID 10001. This was a local
 build, not a published release image. After adding the Cargo Git cache mount,
@@ -254,7 +254,7 @@ in 0.067 seconds with a human message and `I can respond.` The mock endpoint
 received a `POST /v1/chat/completions` and returned HTTP 200. This smoke used
 no private provider credentials or OpenShell workload.
 
-The isolated Compose project `decepticon-q1260-live` started the Rust server,
+The isolated Compose project `redkite-q1260-live` started the Rust server,
 Rust resumer, LiteLLM, PostgreSQL, Neo4j, and OpenShell gateway. The server
 and both databases were healthy. The resumer's one-shot `--list` returned
 `[]` against that server.
@@ -275,7 +275,7 @@ The `recon` assistant used `load_skill` and `web_search` in a benign
 provider-backed run. The latter returned an `https://www.example.com/` result
 for the general query `Example Domain`; the run returned HTTP 200 in 13.59
 seconds. The OpenShell public-web workload ran as UID:GID 1000:1000 with the
-dedicated `decepticon-public-web:local` image and loaded policy. This measured
+dedicated `redkite-public-web:local` image and loaded policy. This measured
 general web search without an engagement RoE target on the current Compose
 stack. The coordinator itself does not expose `web_search`; it delegates that
 tool to specialist assistants such as `recon`.

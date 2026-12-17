@@ -600,9 +600,9 @@ async fn live_openshell_ingests_seven_mib_nmap_artifact() {
     use crate::sandbox::roe::{PolicyOptions, read_workspace_policy, sandbox_name};
 
     let endpoint =
-        std::env::var("DECEPTICON_OPENSHELL_ENDPOINT").expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        std::env::var("REDKITE_OPENSHELL_ENDPOINT").expect("set REDKITE_OPENSHELL_ENDPOINT");
     let image =
-        std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+        std::env::var("REDKITE_OPENSHELL_IMAGE").expect("set REDKITE_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect to isolated OpenShell gateway");
@@ -615,7 +615,7 @@ async fn live_openshell_ingests_seven_mib_nmap_artifact() {
     .expect("synthetic TEST-NET RoE");
     let path = fixture.path().to_str().expect("UTF-8 workspace path");
     let options = PolicyOptions::from_values(&HashMap::from([(
-        "DECEPTICON_OSINT_EGRESS_HOSTS".into(),
+        "REDKITE_OSINT_EGRESS_HOSTS".into(),
         String::new(),
     )]))
     .expect("local policy options");

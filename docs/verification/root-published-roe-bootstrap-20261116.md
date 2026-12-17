@@ -1,6 +1,6 @@
 # Root-published RoE context bootstrap verification
 
-Source: [PR #1200](https://github.com/BitterSecurity/Decepticon/pull/1200); not released.
+Source: [PR #1200](https://github.com/franciscogfsm/Redkite/pull/1200); not released.
 
 A trusted host may publish `plan/roe.json` as root-owned `0444` in a root-owned
 sticky planning directory before admitting a workload. `managed_start` previously
@@ -41,7 +41,7 @@ Reproduce dependency setup using the unchanged workspace lock:
 `uv sync --frozen --all-packages --group dev --extra openshell --extra mcp --extra neo4j`.
 Run the startup/filesystem suites, full non-live suite and required lint gate.
 In an owned Linux root environment, the real UID tests require only the standard
-library: `python3 -m unittest discover -s packages/decepticon/tests/unit/sandbox_server -p test_managed_start_root.py`.
+library: `python3 -m unittest discover -s packages/redkite/tests/unit/sandbox_server -p test_managed_start_root.py`.
 They fork their own UID1500 children and use no provider key or outbound target.
 
 The initial consumer environment lacked optional full-suite dependencies and did

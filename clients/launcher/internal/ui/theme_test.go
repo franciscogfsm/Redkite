@@ -28,7 +28,7 @@ func TestHumanOutputPreservesNewlinesWithoutColorOrPadding(t *testing.T) {
 // light-ramp option text lands on the real dark canvas and disappears.
 func TestSelectedOptionCarriesOwnBackground(t *testing.T) {
 	for _, dark := range []bool{true, false} {
-		th := DecepticonTheme(dark)
+		th := RedkiteTheme(dark)
 		if _, _, _, a := th.Focused.SelectedOption.GetBackground().RGBA(); a == 0 {
 			t.Fatalf("dark=%v: SelectedOption has no background; active row can render invisibly when canvas detection flips", dark)
 		}

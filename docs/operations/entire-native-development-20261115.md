@@ -147,7 +147,7 @@ unnecessary for this config-only change; no application code is modified.
 
 Setup review is tracked in [Trail 2](https://entire.com/gh/bittersecurity/-/trails/2).
 
-The Trail created [GitHub PR #1198](https://github.com/BitterSecurity/Decepticon/pull/1198)
+The Trail created [GitHub PR #1198](https://github.com/franciscogfsm/Redkite/pull/1198)
 automatically when its branch was linked. Source pushes through Entire were
 observed at the same GitHub branch commit. No review protections were changed.
 
@@ -162,7 +162,7 @@ Graph queries and linked-worktree cache use pass. Codex still requires approval
 of the seven project hooks through `/hooks` on this machine; no approval hashes
 were copied. Live OSS capture remains unqualified until that user action.
 
-This review supersedes [the earlier setup draft #1197](https://github.com/BitterSecurity/Decepticon/pull/1197);
+This review supersedes [the earlier setup draft #1197](https://github.com/franciscogfsm/Redkite/pull/1197);
 its source branch and worktree are preserved, with no claim that it merged.
 
 The operator now starts plain `codex` with duplicate legacy global handlers
@@ -208,7 +208,7 @@ proposed tree. JSON/TOML parsing and shell syntax for every generated command
 are rechecked. Automatic public checkpoint pushing, telemetry and Brain egress
 remain disabled; no private SaaS session or transcript is attached/published.
 
-`/home/catow/GIT/decepticon_new` remains the canonical OSS checkout. The separate
-`/home/catow/GIT/entire/Decepticon` is the configured local-tool validation clone;
+`/home/catow/GIT/redkite_new` remains the canonical OSS checkout. The separate
+`/home/catow/GIT/entire/Redkite` is the configured local-tool validation clone;
 this qualification neither moves the canonical repository nor overwrites its
 existing dirty work. No application code, package version or deployment changes.

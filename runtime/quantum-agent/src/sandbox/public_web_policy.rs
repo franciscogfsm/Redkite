@@ -93,7 +93,7 @@ pub fn compile() -> PublicWebPolicy {
                     {"allowed_ips": allowed_ips, "ports": [80, 443], "tls": "skip"},
                     {"host": "cloudflare-dns.com", "allowed_ips": allowed_ips, "ports": [80, 443], "tls": "skip"}
                 ],
-                "binaries": [{"path": "/usr/local/bin/decepticon-sandbox-web"}]
+                "binaries": [{"path": "/usr/local/bin/redkite-sandbox-web"}]
             }
         }
     });
@@ -122,7 +122,7 @@ pub fn compile() -> PublicWebPolicy {
                 name: "public-web-read".into(),
                 endpoints,
                 binaries: vec![NetworkBinary {
-                    path: "/usr/local/bin/decepticon-sandbox-web".into(),
+                    path: "/usr/local/bin/redkite-sandbox-web".into(),
                 }],
             },
         )]),
@@ -147,7 +147,7 @@ mod tests {
             serde_json::from_str(include_str!("../../fixtures/public_web_policy.json")).unwrap();
         let mut expected = python_policy;
         expected["network_policies"]["public_web"]["binaries"] =
-            serde_json::json!([{"path": "/usr/local/bin/decepticon-sandbox-web"}]);
+            serde_json::json!([{"path": "/usr/local/bin/redkite-sandbox-web"}]);
         assert_eq!(compiled.document, expected);
         assert_eq!(
             compiled.document["network_policies"]["public_web"]["endpoints"][0]["allowed_ips"],

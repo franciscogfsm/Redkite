@@ -10,13 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	internal "github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	internal "github.com/franciscogfsm/Redkite/clients/launcher/internal/infracontrol"
 )
 
 // composeOverlayBody is the docker-compose overlay that bind-mounts
 // the opscontrol UDS into the langgraph container. It is
-// LAUNCHER-OWNED: written by EnsureRunning on every `decepticon start`,
+// LAUNCHER-OWNED: written by EnsureRunning on every `redkite start`,
 // never shipped via the release manifest, never hand-edited. Keeping
 // it embedded in the launcher binary collapses the previous
 // "release.yml manifest must list every config file" failure mode
@@ -31,11 +31,11 @@ import (
 // forwarder gets a chance to start, so container creation fails with
 // "bind source path does not exist" on a cold boot (#972, #971).
 const composeOverlayBody = `# docker-compose.opscontrol.yml — LAUNCHER-MANAGED runtime overlay (ADR-0006).
-# Do NOT hand-edit. The launcher rewrites this file on every ` + "`decepticon start`" + `
+# Do NOT hand-edit. The launcher rewrites this file on every ` + "`redkite start`" + `
 # (cmd/infracontrol/supervisor.go:writeComposeOverlay) so any manual edits are
 # erased on the next boot.
 #
-# DECEPTICON_OPSCONTROL_SOCK_HOST is REQUIRED at compose interpolation
+# REDKITE_OPSCONTROL_SOCK_HOST is REQUIRED at compose interpolation
 # time. There is no '/dev/null' fallback: a missing socket path means
 # the daemon wiring is broken, and we'd rather fail at boot than mount
 # a character device into the container and surface ECONNREFUSED
@@ -46,20 +46,20 @@ const composeOverlayBody = `# docker-compose.opscontrol.yml — LAUNCHER-MANAGED
 services:
   langgraph:
     volumes:
-      - ${DECEPTICON_OPSCONTROL_SOCK_HOST}:/var/run/decepticon-ops.sock
+      - ${REDKITE_OPSCONTROL_SOCK_HOST}:/var/run/redkite-ops.sock
 `
 
 // writeComposeOverlay materializes the launcher-managed compose overlay
-// at $DECEPTICON_HOME/docker-compose.opscontrol.yml. Idempotent — same
+// at $REDKITE_HOME/docker-compose.opscontrol.yml. Idempotent — same
 // content every call. Removed the previous design where this file was
 // downloaded via the release manifest; that made every compose-overlay
 // change a forced point release with sync warnings.
 func writeComposeOverlay() error {
-	target := filepath.Join(config.DecepticonHome(), "docker-compose.opscontrol.yml")
+	target := filepath.Join(config.RedkiteHome(), "docker-compose.opscontrol.yml")
 	return os.WriteFile(target, []byte(composeOverlayBody), 0o644)
 }
 
-// EnsureRunning is the launcher-side entry point: `decepticon start`
+// EnsureRunning is the launcher-side entry point: `redkite start`
 // calls it before `compose up`. It returns the host socket path so
 // the caller can export it to docker compose (used by
 // docker-compose.opscontrol.yml).
@@ -75,7 +75,7 @@ func writeComposeOverlay() error {
 //     warming up).
 //
 //  2. **Managed-service-but-inactive**: the unit is installed but
-//     stopped (e.g., operator ran `decepticon infracontrol stop` by
+//     stopped (e.g., operator ran `redkite infracontrol stop` by
 //     hand). EnsureRunning asks the manager to start it.
 //
 //  3. **Launcher-spawn fallback**: no service manager is available
@@ -90,7 +90,7 @@ func EnsureRunning() (socketPath string, err error) {
 		return "", err
 	}
 	// Write the docker-compose overlay BEFORE the daemon starts; the
-	// compose layer in `decepticon start` calls baseArgs immediately
+	// compose layer in `redkite start` calls baseArgs immediately
 	// after, and baseArgs only attaches `-f docker-compose.opscontrol.yml`
 	// when the file exists on disk. Embedded body + idempotent write
 	// = the overlay is always current with the launcher binary.
@@ -111,7 +111,7 @@ func EnsureRunning() (socketPath string, err error) {
 				return "", err
 			}
 			if !matches {
-				return "", fmt.Errorf("infracontrol: managed service run directory differs from DECEPTICON_OPSCONTROL_RUN_DIR; run `decepticon infracontrol install` to update the service")
+				return "", fmt.Errorf("infracontrol: managed service run directory differs from REDKITE_OPSCONTROL_RUN_DIR; run `redkite infracontrol install` to update the service")
 			}
 			active, err := mgr.Active()
 			if err != nil {
@@ -124,13 +124,13 @@ func EnsureRunning() (socketPath string, err error) {
 			}
 			if err := waitForSocket(socketPath, 5*time.Second); err != nil {
 				return "", fmt.Errorf("infracontrol: managed service did not bind socket: %w "+
-					"(check `decepticon infracontrol status`)", err)
+					"(check `redkite infracontrol status`)", err)
 			}
 			return socketPath, nil
 		}
 		// Service manager is available but no unit installed yet —
 		// fall through to launcher-spawn. The user can opt into
-		// managed-service mode later with `decepticon infracontrol
+		// managed-service mode later with `redkite infracontrol
 		// install`.
 	}
 
@@ -139,12 +139,12 @@ func EnsureRunning() (socketPath string, err error) {
 	return ensureRunningLauncherSpawn(socketPath)
 }
 
-// Stop is called by `decepticon stop` AFTER `compose down`. In
+// Stop is called by `redkite stop` AFTER `compose down`. In
 // managed-service mode the daemon is intentionally NOT killed — it
-// lives across launcher sessions so `decepticon start` does not pay
+// lives across launcher sessions so `redkite start` does not pay
 // the daemon-warmup cost every time. Operators who want the daemon
-// down call `decepticon infracontrol stop` explicitly or run
-// `decepticon infracontrol uninstall`.
+// down call `redkite infracontrol stop` explicitly or run
+// `redkite infracontrol uninstall`.
 //
 // In launcher-spawn fallback mode Stop sends SIGTERM and waits up to
 // 5s for the daemon to exit, then unlinks the socket.
@@ -191,7 +191,7 @@ func ensureRunningLauncherSpawn(socketPath string) (string, error) {
 		cmd.Stderr = logf
 	}
 	setDetached(cmd)
-	cmd.Env = append(os.Environ(), "DECEPTICON_OPSCONTROL_CHILD=1")
+	cmd.Env = append(os.Environ(), "REDKITE_OPSCONTROL_CHILD=1")
 	if err := cmd.Start(); err != nil {
 		return "", fmt.Errorf("infracontrol: spawn daemon: %w", err)
 	}

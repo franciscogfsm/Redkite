@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func TestParsePsRows(t *testing.T) {

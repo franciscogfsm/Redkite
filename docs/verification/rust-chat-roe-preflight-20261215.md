@@ -1,6 +1,6 @@
 # Rust local RoE preflight, 2026-12-15
 
-This change adds a read-only `POST /_decepticon/roe/preflight` contract for the
+This change adds a read-only `POST /_redkite/roe/preflight` contract for the
 planned chat-first engagement service. It distinguishes the Go launcher's
 two-field direct machine RoE from a reviewed operator RoE. The latter must
 carry matching human and machine target sets after normalization. Both forms
@@ -13,7 +13,7 @@ midnight UTC immediately after the human end date because it is exclusive.
 The Go writer is pinned to the shared `go-direct-roe.json` fixture at a fixed
 time, and the Rust loopback test sends those exact bytes to the new route.
 
-The existing `POST /_decepticon/roe/validate` contract remains the CLI import
+The existing `POST /_redkite/roe/validate` contract remains the CLI import
 shape check. A successful response from that older route does not imply that a
 machine RoE is present. A direct Go document can pass the new preflight for
 legacy recognition, but it has no authorization reference and is not a new
@@ -25,9 +25,9 @@ create-only `plan/roe.json` before execution.
 
 | Command | Result |
 | --- | --- |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test operator_api` | 5 passed, 2 ignored Node.js live tests. The new loopback test covers both formats, raw-byte hashing, scope mismatch, missing or backwards windows, reviewed UTC date bounds, unsupported fields and missing machine scope. |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test operator_api live_cli_scope_import_uses_rust_roe_preflight -- --ignored` | Passed against Node.js v24.13.0 and the Rust loopback server. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings` | Passed. |
+| `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test operator_api` | 5 passed, 2 ignored Node.js live tests. The new loopback test covers both formats, raw-byte hashing, scope mismatch, missing or backwards windows, reviewed UTC date bounds, unsupported fields and missing machine scope. |
+| `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test operator_api live_cli_scope_import_uses_rust_roe_preflight -- --ignored` | Passed against Node.js v24.13.0 and the Rust loopback server. |
+| `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings` | Passed. |
 | `go test ./internal/engagement` from `clients/launcher` | Passed, including exact-byte comparison of Go output and the shared fixture. |
 | `bash scripts/dev-rust.sh fmt --all` and `git diff --check` | Passed. |
 

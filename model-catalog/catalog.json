@@ -1294,7 +1294,7 @@
         "model": "openai/anthropic/claude-opus-5",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1319,7 +1319,7 @@
         "model": "openai/openai/gpt-5.4",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1346,7 +1346,7 @@
         "model": "openai/google/gemini-3.7-flash",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1370,7 +1370,7 @@
         "model": "openai/moonshotai/kimi-k3",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1394,7 +1394,7 @@
         "model": "openai/anthropic/claude-sonnet-5",
         "api_base": "https://api.kilo.ai/api/gateway",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1419,7 +1419,7 @@
         "model": "openai/anthropic/claude-opus-5",
         "api_base": "https://api.kilo.ai/api/gateway",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1444,7 +1444,7 @@
         "model": "openai/anthropic/claude-haiku-4.5",
         "api_base": "https://api.kilo.ai/api/gateway",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1469,7 +1469,7 @@
         "model": "openai/openai/gpt-5.4",
         "api_base": "https://api.kilo.ai/api/gateway",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1493,7 +1493,7 @@
         "model": "openai/google/gemini-3.7-flash",
         "api_base": "https://api.kilo.ai/api/gateway",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1518,7 +1518,7 @@
         "model": "openai/moonshotai/kimi-k3",
         "api_base": "https://api.kilo.ai/api/gateway",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1543,7 +1543,7 @@
         "model": "openai/kimi-k3",
         "api_base": "https://opencode.ai/zen/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1567,7 +1567,7 @@
         "model": "openai/minimax-m3",
         "api_base": "https://opencode.ai/zen/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1591,7 +1591,7 @@
         "model": "openai/glm-5.3",
         "api_base": "https://opencode.ai/zen/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1615,7 +1615,7 @@
         "model": "openai/glm-5.3-flash",
         "api_base": "https://opencode.ai/zen/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1639,7 +1639,7 @@
         "model": "openai/deepseek-v4-pro",
         "api_base": "https://opencode.ai/zen/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1663,7 +1663,7 @@
         "model": "openai/deepseek-v4-flash",
         "api_base": "https://opencode.ai/zen/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1687,7 +1687,7 @@
         "model": "openai/kimi-k3",
         "api_base": "https://opencode.ai/inference/go/openai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1713,7 +1713,7 @@
         "model": "openai/glm-5.3",
         "api_base": "https://opencode.ai/inference/go/openai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1739,7 +1739,7 @@
         "model": "openai/deepseek-v4.1-flash",
         "api_base": "https://opencode.ai/inference/go/openai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1766,7 +1766,7 @@
         "model": "openai/minimax-m3",
         "api_base": "https://opencode.ai/inference/go/openai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1796,7 +1796,7 @@
         ],
         "api_base": "https://api.kimi.ai/coding/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1830,7 +1830,7 @@
         ],
         "api_base": "https://api.kimi.ai/coding/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1864,7 +1864,7 @@
         ],
         "api_base": "https://api.kimi.ai/coding/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1895,7 +1895,7 @@
         "model": "openai/kimi-for-coding-highspeed",
         "api_base": "https://api.kimi.ai/coding/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1920,7 +1920,7 @@
         "model": "openai/MiniMax-M3",
         "api_base": "https://api.minimax.io/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1945,7 +1945,7 @@
         "model": "openai/MiniMax-M2.7",
         "api_base": "https://api.minimax.io/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1970,7 +1970,7 @@
         "model": "openai/anthropic/claude-sonnet-5.5",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -1995,7 +1995,7 @@
         "model": "openai/openai/gpt-6.1-sol",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2045,7 +2045,7 @@
         "model": "openai/moonshotai/Kimi-K3-TEE",
         "api_base": "https://llm.chutes.ai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2069,7 +2069,7 @@
         "model": "openai/zai-org/GLM-5.2-TEE",
         "api_base": "https://llm.chutes.ai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2093,7 +2093,7 @@
         "model": "openai/deepseek-ai/DeepSeek-V4-Flash-0731-TEE",
         "api_base": "https://llm.chutes.ai/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2117,7 +2117,7 @@
         "model": "openai/hf:moonshotai/Kimi-K3",
         "api_base": "https://api.synthetic.new/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2141,7 +2141,7 @@
         "model": "openai/hf:deepseek-ai/DeepSeek-V4.1-Flash",
         "api_base": "https://api.synthetic.new/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2165,7 +2165,7 @@
         "model": "openai/hf:zai-org/GLM-5.3-Flash",
         "api_base": "https://api.synthetic.new/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2189,7 +2189,7 @@
         "model": "openai/kimi-k3",
         "api_base": "https://ollama.com/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2214,7 +2214,7 @@
         "model": "openai/glm-5.3",
         "api_base": "https://ollama.com/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2239,7 +2239,7 @@
         "model": "openai/deepseek-v4.1-flash",
         "api_base": "https://ollama.com/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -2264,7 +2264,7 @@
         "model": "openai/minimax-m3",
         "api_base": "https://ollama.com/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {
@@ -3186,7 +3186,7 @@
         "model": "openai/anthropic/claude-haiku-4.5",
         "api_base": "https://ai-gateway.vercel.sh/v1",
         "extra_headers": {
-          "User-Agent": "Decepticon/1.0"
+          "User-Agent": "Redkite/1.0"
         }
       },
       "info": {

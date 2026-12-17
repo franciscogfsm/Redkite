@@ -20,14 +20,14 @@ merged PR in a later dedicated sync PR.
 
 | Check | Result |
 | --- | --- |
-| Linux `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store --test work_service_local` | 13 store and 3 service tests passed. |
-| Linux `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --test work_store --test work_service_local -- -D warnings` | Passed. |
+| Linux `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store --test work_service_local` | 13 store and 3 service tests passed. |
+| Linux `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --test work_store --test work_service_local -- -D warnings` | Passed. |
 | Native Windows `cargo.exe +1.100 test --locked --test work_store --test work_service_local` through `with-build-slot` | 11 store and 3 service tests passed against the real Windows SQLite and loopback server. |
 | `cargo fmt --all`, `git diff --check` | Passed. |
 
-The native target was `C:\Users\catow\AppData\Local\decepticon-quantum-target`.
+The native target was `C:\Users\catow\AppData\Local\redkite-quantum-target`.
 The latest Windows test executables were retained under its
-`debug\build\decepticon-quantum-runtime\...\out` directory. The same path is
+`debug\build\redkite-quantum-runtime\...\out` directory. The same path is
 the native target selected for this task; no separate installer exists in this
 slice. The Windows command exited 0 after 1m 33s of compilation and ran both
 test binaries. Linux and Windows both exercised v1 database upgrade,

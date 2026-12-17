@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/engagement"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/engagement"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 	"github.com/spf13/cobra"
 )
 
@@ -14,13 +14,13 @@ import (
 // empty slug it lists the available engagements and asks the operator to
 // pick one.
 func resolveEngagementOrList(slug string) (string, error) {
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	entries, err := engagement.ScanEngagements(home)
 	if err != nil {
 		return "", fmt.Errorf("scan engagements: %w", err)
 	}
 	if len(entries) == 0 {
-		return "", fmt.Errorf("no engagements yet; run 'decepticon start' to create one")
+		return "", fmt.Errorf("no engagements yet; run 'redkite start' to create one")
 	}
 	if slug != "" {
 		for _, entry := range entries {
@@ -45,20 +45,20 @@ func engagementSlugs(entries []engagement.EngagementEntry) string {
 var attachCmd = &cobra.Command{
 	Use:   "attach <engagement-name>",
 	Short: "Open an existing engagement in the interactive CLI",
-	Long: `Start the Decepticon services (if needed) and open the interactive
+	Long: `Start the Redkite services (if needed) and open the interactive
 conversation CLI attached to an existing engagement workspace.
 
-This is the counterpart of 'decepticon start --background': background
+This is the counterpart of 'redkite start --background': background
 engagements are prepared without the CLI and attached here later. Supports
-the same --resume/--continue session selection as 'decepticon start'.`,
-	Example: `  decepticon attach my-engagement
-  decepticon attach my-engagement --continue
-  decepticon attach --resume=THREAD_ID my-engagement`,
+the same --resume/--continue session selection as 'redkite start'.`,
+	Example: `  redkite attach my-engagement
+  redkite attach my-engagement --continue
+  redkite attach --resume=THREAD_ID my-engagement`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		slug := strings.TrimSpace(args[0])
 		if slug == "" {
-			return fmt.Errorf("engagement name is required; run 'decepticon engagements' to list")
+			return fmt.Errorf("engagement name is required; run 'redkite engagements' to list")
 		}
 		if _, err := resolveEngagementOrList(slug); err != nil {
 			return err
@@ -71,18 +71,18 @@ the same --resume/--continue session selection as 'decepticon start'.`,
 var engagementsCmd = &cobra.Command{
 	Use:   "engagements",
 	Short: "List existing engagement workspaces",
-	Long: `List engagement workspaces under the Decepticon home, with their
+	Long: `List engagement workspaces under the Redkite home, with their
 Red-approval state (whether an approved scope is present). Run
-'decepticon attach <name>' to open one in the interactive CLI.`,
-	Example: "  decepticon engagements\n  decepticon attach my-engagement",
+'redkite attach <name>' to open one in the interactive CLI.`,
+	Example: "  redkite engagements\n  redkite attach my-engagement",
 	Args:    cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, _ []string) error {
-		entries, err := engagement.ScanEngagements(config.DecepticonHome())
+		entries, err := engagement.ScanEngagements(config.RedkiteHome())
 		if err != nil {
 			return fmt.Errorf("scan engagements: %w", err)
 		}
 		if len(entries) == 0 {
-			ui.DimText("No engagements yet — run 'decepticon start' to create one.")
+			ui.DimText("No engagements yet — run 'redkite start' to create one.")
 			return nil
 		}
 		for _, entry := range entries {

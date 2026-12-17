@@ -1,5 +1,5 @@
 {
-  "name": "decepticon",
+  "name": "redkite",
   "private": true,
   "workspaces": [
     "clients/*",

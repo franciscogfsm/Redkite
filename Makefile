@@ -1,4 +1,4 @@
-# Decepticon — Pre-release Verification & Development
+# Redkite — Pre-release Verification & Development
 #
 # Purpose: dogfood and validate the OSS release flow before tagging. Every
 # Docker target builds from the local checkout (never pulls from GHCR), so
@@ -22,32 +22,32 @@ COMPOSE_DEV   := docker compose -f docker-compose.yml -f docker-compose.dev.yml
 COMPOSE_WATCH := docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.watch.yml
 PROFILES_ALL  := --profile cli --profile c2-sliver
 
-# Dogfood: isolated $DECEPTICON_HOME so the launcher can onboard, write .env,
-# and stand up the stack without touching the user's real ~/.decepticon. The
+# Dogfood: isolated $REDKITE_HOME so the launcher can onboard, write .env,
+# and stand up the stack without touching the user's real ~/.redkite. The
 # launcher resolves all relative paths against the compose file's directory,
 # so docker-compose.yml + config/ + containers/ + .env.example are symlinked
 # back to the repo. workspace/ stays a real directory (engagement bind mount).
 DOGFOOD_HOME  := $(CURDIR)/.dogfood
-LAUNCHER_BIN  := clients/launcher/bin/decepticon
+LAUNCHER_BIN  := clients/launcher/bin/redkite
 
 # Match the launcher's explicit Compose project without interpolating the
 # environment-controlled stack/project name into Make's shell source.
 define CLEAN_LAUNCHER_STACK
-	@stack="$${DECEPTICON_STACK_NAME:-}"; project="$${DECEPTICON_COMPOSE_PROJECT:-}"; \
-	case "$$stack" in *[!a-z0-9-]* ) echo "invalid DECEPTICON_STACK_NAME: $$stack" >&2; exit 2;; esac; \
-	if [ -z "$$project" ]; then project="decepticon$${stack:+-$$stack}"; fi; \
-	case "$$project" in ""|[!a-z0-9]*|*[!a-z0-9_-]* ) echo "invalid DECEPTICON_COMPOSE_PROJECT: $$project" >&2; exit 2;; esac; \
+	@stack="$${REDKITE_STACK_NAME:-}"; project="$${REDKITE_COMPOSE_PROJECT:-}"; \
+	case "$$stack" in *[!a-z0-9-]* ) echo "invalid REDKITE_STACK_NAME: $$stack" >&2; exit 2;; esac; \
+	if [ -z "$$project" ]; then project="redkite$${stack:+-$$stack}"; fi; \
+	case "$$project" in ""|[!a-z0-9]*|*[!a-z0-9_-]* ) echo "invalid REDKITE_COMPOSE_PROJECT: $$project" >&2; exit 2;; esac; \
 	docker compose -p "$$project" $(PROFILES_ALL) down --volumes --remove-orphans 2>/dev/null; true
 endef
 
 # docker compose cannot expand ~ inside compose-file defaults, so resolve it
 # here before any subprocess inherits the env.
-export DECEPTICON_HOME ?= $(HOME)/.decepticon
+export REDKITE_HOME ?= $(HOME)/.redkite
 
 # Mirror the launcher's start.go credential mount logic so `make dev` (and any
 # other target that calls `docker compose`) populates the litellm container's
 # Claude Code + Codex CLI OAuth tokens without requiring users to run
-# `decepticon onboard`. Existence check at make-time: real file when host has
+# `redkite onboard`. Existence check at make-time: real file when host has
 # tokens, /dev/null otherwise so docker doesn't synthesize a bind directory.
 export CLAUDE_CREDENTIALS_VOLUME ?= $(shell test -f $(HOME)/.claude/.credentials.json && echo $(HOME)/.claude/.credentials.json || echo /dev/null)
 export CODEX_AUTH_VOLUME ?= $(shell test -f $(HOME)/.codex/auth.json && echo $(HOME)/.codex/auth.json || echo /dev/null)
@@ -64,7 +64,7 @@ export CODEX_AUTH_VOLUME ?= $(shell test -f $(HOME)/.codex/auth.json && echo $(H
 # ── Help (default target) ────────────────────────────────────────
 
 help:
-	@echo "Decepticon — Pre-release Verification & Development"
+	@echo "Redkite — Pre-release Verification & Development"
 	@echo ""
 	@echo "Pre-release verification (release readiness):"
 	@echo "  make dogfood      Full OSS UX (launcher → onboard → CLI) on local code"
@@ -117,28 +117,28 @@ dogfood: launcher
 	@ln -sfn $(CURDIR)/.env.example        $(DOGFOOD_HOME)/.env.example
 	@echo ""
 	@echo "[dogfood] Building images from local code (tag :dev)..."
-	DECEPTICON_VERSION=dev $(COMPOSE) --profile cli --profile openshell build
+	REDKITE_VERSION=dev $(COMPOSE) --profile cli --profile openshell build
 	@echo ""
-	@echo "[dogfood] Launching ./$(LAUNCHER_BIN) (DECEPTICON_HOME=$(DOGFOOD_HOME))"
+	@echo "[dogfood] Launching ./$(LAUNCHER_BIN) (REDKITE_HOME=$(DOGFOOD_HOME))"
 	@echo ""
-	DECEPTICON_VERSION=dev DECEPTICON_HOME=$(DOGFOOD_HOME) ./$(LAUNCHER_BIN)
+	REDKITE_VERSION=dev REDKITE_HOME=$(DOGFOOD_HOME) ./$(LAUNCHER_BIN)
 
 ## Build the Go launcher binary (version=dev, gates auto-update + config sync).
 launcher:
 	cd clients/launcher && go build \
-		-ldflags '-X github.com/BitterSecurity/Decepticon/clients/launcher/cmd.version=dev' \
-		-o bin/decepticon
+		-ldflags '-X github.com/franciscogfsm/Redkite/clients/launcher/cmd.version=dev' \
+		-o bin/redkite
 
 ## Compose-only smoke (no launcher, no onboard wizard) — fastest possible
 ## release-shape check. Replicates only the launcher's compose Up step:
-##   1. Down + purge volumes (parity with `decepticon remove`)
+##   1. Down + purge volumes (parity with `redkite remove`)
 ##   2. Build all images from local code (replaces `compose pull` from GHCR)
 ##   3. up -d --no-build --wait --wait-timeout  (identical to launcher Up)
-##   4. Health checks (identical to `decepticon health`)
+##   4. Health checks (identical to `redkite health`)
 ## Use dogfood for the full release flow; use smoke when the compose stack
 ## is the only thing you've changed.
 smoke:
-	@echo "=== Decepticon pre-release smoke (compose-only, no launcher) ==="
+	@echo "=== Redkite pre-release smoke (compose-only, no launcher) ==="
 	@echo ""
 	@echo "[1/4] Clean state (purging containers + volumes)..."
 	$(CLEAN_LAUNCHER_STACK)
@@ -149,7 +149,7 @@ smoke:
 	@echo ""
 	@echo "[3/4] Starting services (--no-build --wait, OSS launcher flow)..."
 	$(COMPOSE) --profile cli up -d --no-build --wait \
-		--wait-timeout $${DECEPTICON_STARTUP_TIMEOUT_SECONDS:-600}
+		--wait-timeout $${REDKITE_STARTUP_TIMEOUT_SECONDS:-600}
 	@echo ""
 	@echo "[4/4] Health checks..."
 	@$(MAKE) -s health
@@ -175,7 +175,7 @@ ifeq ($(ENGINE),podman)
 	systemctl --user start podman.socket 2>/dev/null || true; \
 	sock="$${XDG_RUNTIME_DIR}/podman/podman.sock"; \
 	[ -S "$$sock" ] || { echo "podman user socket not found at $$sock (systemctl --user start podman.socket)"; exit 1; }; \
-	data="$${OPENSHELL_DATA_DIR:-$$HOME/.decepticon/openshell}"; \
+	data="$${OPENSHELL_DATA_DIR:-$$HOME/.redkite/openshell}"; \
 	mkdir -p "$$data/tls"; \
 	sed "s#@DATA@#$$data#g" containers/openshell/gateway.podman.toml > "$$data/gateway.toml"; \
 	echo "[openshell] ENGINE=podman  socket=$$sock  data=$$data"; \
@@ -186,11 +186,11 @@ ifeq ($(ENGINE),podman)
 	OPENSHELL_GATEWAY_USER="$$(id -u):$$(id -g)" \
 	OPENSHELL_GATEWAY_USERNS="keep-id" \
 	OPENSHELL_DATA_DIR="$$data" \
-	DECEPTICON_OPENSHELL_ENDPOINT="host.containers.internal:8080" \
+	REDKITE_OPENSHELL_ENDPOINT="host.containers.internal:8080" \
 	$(COMPOSE) --profile openshell up -d
 else
 	@echo "[openshell] ENGINE=docker  (gateway holds the Docker socket — run the daemon rootless or use ENGINE=podman; see docs/deploy/openshell-gateway.md)"
-	DECEPTICON_OPENSHELL_ENDPOINT="host.docker.internal:8080" \
+	REDKITE_OPENSHELL_ENDPOINT="host.docker.internal:8080" \
 	$(COMPOSE) --profile openshell up -d
 
 endif
@@ -213,9 +213,9 @@ dev:
 ## Ctrl-C tears both down cleanly.
 cli-dev: infra
 	@$(COMPOSE_WATCH) watch --no-up --quiet langgraph &
-	npm run build --workspace=@decepticon/streaming
+	npm run build --workspace=@redkite/streaming
 	cd clients/cli && npm run build
-	cd clients/cli && (npm run dev & DECEPTICON_API_URL=$${DECEPTICON_API_URL:-http://localhost:2024} node --watch dist/index.js & wait)
+	cd clients/cli && (npm run dev & REDKITE_API_URL=$${REDKITE_API_URL:-http://localhost:2024} node --watch dist/index.js & wait)
 
 # Internal: bring up backend infra (built from local code).
 # Chains the dev override so local-dev workflows (cli-dev) pick up
@@ -264,12 +264,12 @@ ci-test:
 ## SKILL.md schema validator (warn mode — Phase 0). Exit 0 even if violations found.
 .PHONY: audit-skills
 audit-skills:
-	uv run python -m decepticon.skill_audit --mode warn
+	uv run python -m redkite.skill_audit --mode warn
 
 ## SKILL.md schema validator (strict mode — post-Phase-0 CI gate). Exit 1 on any violation.
 .PHONY: audit-skills-strict
 audit-skills-strict:
-	uv run python -m decepticon.skill_audit --mode strict
+	uv run python -m redkite.skill_audit --mode strict
 
 ## Download and verify the immutable MITRE STIX bundle required by the
 ## Skillogy graph builder. The builder itself remains offline-only.
@@ -278,16 +278,16 @@ bootstrap-skill-graph:
 	uv run python scripts/bootstrap_skillogy_stix.py
 
 ## Skill graph builder (Phase 1a) — compile SKILL.md + seeds + MITRE STIX
-## into packages/decepticon/decepticon/skills/.graph/skills.cypher.
+## into packages/redkite/redkite/skills/.graph/skills.cypher.
 .PHONY: build-skill-graph
 build-skill-graph: bootstrap-skill-graph
-	uv run python -m decepticon.skillogy.builder --frozen-built-at
+	uv run python -m redkite.skillogy.builder --frozen-built-at
 
 ## CI gate — assert the checked-in skills.cypher matches what the
 ## builder produces from the current SKILL.md + seed YAML + pinned STIX.
 .PHONY: check-skill-graph
 check-skill-graph: bootstrap-skill-graph
-	uv run python -m decepticon.skillogy.builder --frozen-built-at --check
+	uv run python -m redkite.skillogy.builder --frozen-built-at --check
 
 ## main-push lane: slow included, coverage 60% gate (ratcheted from 35% in #380).
 ci-test-coverage:
@@ -307,10 +307,10 @@ quality-cli: node-install
 	npm audit --audit-level=high
 	# streaming workspace must be built first — its package.json main
 	# resolves to dist/, which cli's typecheck + build consume.
-	npm run build --workspace=@decepticon/streaming
-	npm run typecheck --workspace=@decepticon/cli
-	npm run build --workspace=@decepticon/cli
-	npm run test --workspace=@decepticon/cli -- $(CLI_TEST_ARGS)
+	npm run build --workspace=@redkite/streaming
+	npm run typecheck --workspace=@redkite/cli
+	npm run build --workspace=@redkite/cli
+	npm run test --workspace=@redkite/cli -- $(CLI_TEST_ARGS)
 
 # The optional Worker has a separate lockfile; the root workspace audit cannot see it.
 .PHONY: telemetry-install telemetry-check telemetry-build quality-telemetry
@@ -351,11 +351,11 @@ status:
 logs:
 	$(COMPOSE) logs -f $(or $(SVC),langgraph)
 
-## Health checks: KG backend + Neo4j (parity with `decepticon health`).
+## Health checks: KG backend + Neo4j (parity with `redkite health`).
 health:
-	@$(COMPOSE) exec -T langgraph python -m decepticon.tools.research.health >/dev/null 2>&1 \
+	@$(COMPOSE) exec -T langgraph python -m redkite.tools.research.health >/dev/null 2>&1 \
 		&& echo "kg:    OK" || (echo "kg:    FAIL" && exit 1)
-	@$(COMPOSE) exec -T neo4j cypher-shell -u neo4j -p "$${NEO4J_PASSWORD:-decepticon-graph}" "RETURN 1 AS ok;" >/dev/null 2>&1 \
+	@$(COMPOSE) exec -T neo4j cypher-shell -u neo4j -p "$${NEO4J_PASSWORD:-redkite-graph}" "RETURN 1 AS ok;" >/dev/null 2>&1 \
 		&& echo "neo4j: OK" || (echo "neo4j: FAIL" && exit 1)
 
 ## Full teardown: containers + volumes + .dogfood/. Destructive — also
@@ -374,9 +374,9 @@ clean:
 ## to run while a stack is up: docker rmi skips images still in use.
 .PHONY: clean-dev-images
 clean-dev-images:
-	@echo "[clean-dev-images] Removing :dev-tagged decepticon images..."
+	@echo "[clean-dev-images] Removing :dev-tagged redkite images..."
 	@docker images --format '{{.Repository}}:{{.Tag}}' \
-		| grep -E '^ghcr\.io/bittersecurity/decepticon-[a-z-]+:dev$$' \
+		| grep -E '^ghcr\.io/bittersecurity/redkite-[a-z-]+:dev$$' \
 		| xargs -r -n1 docker rmi 2>/dev/null || true
 	@docker image prune -f
 	@echo "[clean-dev-images] OK — run 'make dogfood' or 'make smoke' to rebuild :dev"
@@ -398,7 +398,7 @@ node-install:
 ## valid OAuth access token (token TTL ~8h ≫ cycle duration ~30m).
 recreate-litellm:
 	@$(COMPOSE) up -d --no-build --force-recreate litellm
-	@docker exec decepticon$${DECEPTICON_STACK_NAME:+-$${DECEPTICON_STACK_NAME}}-litellm sh -c 'test -s /root/.claude/.credentials.json' \
+	@docker exec redkite$${REDKITE_STACK_NAME:+-$${REDKITE_STACK_NAME}}-litellm sh -c 'test -s /root/.claude/.credentials.json' \
 		&& echo "recreate-litellm: creds mount OK" \
 		|| (echo "recreate-litellm: creds mount EMPTY — onboard first" && exit 1)
 
@@ -410,9 +410,9 @@ TERMINAL_BENCH_MODEL ?= auth/gpt-5.6-luna
 TERMINAL_BENCH_EFFORT ?= max
 
 terminal-bench:
-	DECEPTICON_SKIP_BOOT=1 PYTHONPATH="$(CURDIR)$${PYTHONPATH:+:$${PYTHONPATH}}" \
+	REDKITE_SKIP_BOOT=1 PYTHONPATH="$(CURDIR)$${PYTHONPATH:+:$${PYTHONPATH}}" \
 	uv run harbor run --dataset terminal-bench/terminal-bench-2-1 \
-		--agent benchmark.terminal_bench:DecepticonTerminalBenchAgent \
+		--agent benchmark.terminal_bench:RedkiteTerminalBenchAgent \
 		--model "$(TERMINAL_BENCH_MODEL)" \
 		--agent-kwarg "reasoning_effort=$(TERMINAL_BENCH_EFFORT)" \
 		--jobs-dir benchmark/results/terminal-bench $(ARGS)
@@ -431,10 +431,10 @@ cve-bench-dry:
 # Local integration uses owned fixtures; live suites require explicit resources.
 .PHONY: test-unit test-integration test-live
 test-unit:
-	uv run pytest packages/decepticon-core/tests packages/decepticon/tests/unit packages/decepticon-sdk/tests -m "not slow" $(ARGS)
+	uv run pytest packages/redkite-core/tests packages/redkite/tests/unit packages/redkite-sdk/tests -m "not slow" $(ARGS)
 
 test-integration:
-	uv run pytest packages/decepticon/tests/integration $(ARGS)
+	uv run pytest packages/redkite/tests/integration $(ARGS)
 
 test-live:
-	uv run pytest --live packages/decepticon/tests/live $(ARGS)
+	uv run pytest --live packages/redkite/tests/live $(ARGS)

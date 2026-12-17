@@ -6,19 +6,19 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 // Exercise the actual subprocess environment and arguments without starting
 // services: both must agree even when the operator supplies an invalid value.
 func TestStartupBudgetHelperProcess(t *testing.T) {
-	if os.Getenv("DECEPTICON_TEST_STARTUP_HELPER") != "1" {
+	if os.Getenv("REDKITE_TEST_STARTUP_HELPER") != "1" {
 		return
 	}
 	args := os.Args[slices.Index(os.Args, "--")+1:]
-	want := os.Getenv("DECEPTICON_TEST_STARTUP_EXPECTED")
+	want := os.Getenv("REDKITE_TEST_STARTUP_EXPECTED")
 	index := slices.Index(args, "--wait-timeout")
-	if index < 0 || index+1 >= len(args) || args[index+1] != want || os.Getenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS") != want {
+	if index < 0 || index+1 >= len(args) || args[index+1] != want || os.Getenv("REDKITE_STARTUP_TIMEOUT_SECONDS") != want {
 		fmt.Fprintln(os.Stderr, "startup arguments and Compose interpolation budget disagree")
 		os.Exit(2)
 	}
@@ -36,9 +36,9 @@ func TestUpForwardsValidatedStartupBudget(t *testing.T) {
 				if input == "1200" || input == "001200" {
 					want = "1200"
 				}
-				t.Setenv("DECEPTICON_TEST_STARTUP_HELPER", "1")
-				t.Setenv("DECEPTICON_TEST_STARTUP_EXPECTED", want)
-				t.Setenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS", input)
+				t.Setenv("REDKITE_TEST_STARTUP_HELPER", "1")
+				t.Setenv("REDKITE_TEST_STARTUP_EXPECTED", want)
+				t.Setenv("REDKITE_STARTUP_TIMEOUT_SECONDS", input)
 				c := &Compose{Home: t.TempDir(), Runtime: runtime.Runtime{
 					Name: "test", Bin: os.Args[0], ComposeArgs: []string{"-test.run=TestStartupBudgetHelperProcess", "--"},
 				}}

@@ -33,22 +33,22 @@ func TestDiscoverScopeFiltersToTargetZone(t *testing.T) {
 			// crt.sh packs several SANs per certificate, newline-separated.
 			w.Header().Set("Content-Type", "application/json")
 			_, _ = w.Write([]byte(`[
-				{"name_value": "app.decepticon.red\nwww.decepticon.red"},
-				{"name_value": "*.staging.decepticon.red"},
-				{"name_value": "notdecepticon.red"},
-				{"name_value": "decepticon.red.evil.com"},
+				{"name_value": "app.redkite.example\nwww.redkite.example"},
+				{"name_value": "*.staging.redkite.example"},
+				{"name_value": "notredkite.example"},
+				{"name_value": "redkite.example.evil.com"},
 				{"name_value": "unrelated.example.org"}
 			]`))
 		},
 		func(w http.ResponseWriter, _ *http.Request) {
 			// HackerTarget replies with `host,ip` CSV.
-			_, _ = w.Write([]byte("api.decepticon.red,203.0.113.10\nvpn.decepticon.red,203.0.113.11\n"))
+			_, _ = w.Write([]byte("api.redkite.example,203.0.113.10\nvpn.redkite.example,203.0.113.11\n"))
 		},
 	)
 
-	discovery := DiscoverScope("decepticon.red", 5*time.Second)
+	discovery := DiscoverScope("redkite.example", 5*time.Second)
 
-	want := []string{"app.decepticon.red", "www.decepticon.red", "*.staging.decepticon.red", "api.decepticon.red", "vpn.decepticon.red", "*.decepticon.red"}
+	want := []string{"app.redkite.example", "www.redkite.example", "*.staging.redkite.example", "api.redkite.example", "vpn.redkite.example", "*.redkite.example"}
 	if got := strings.Join(discovery.Recommended, "|"); got != strings.Join(want, "|") {
 		t.Fatalf("recommendations = %q, want %q", got, strings.Join(want, "|"))
 	}
@@ -73,11 +73,11 @@ func TestDiscoverScopeSoftFailsPerSource(t *testing.T) {
 		},
 	)
 
-	discovery := DiscoverScope("decepticon.red", 5*time.Second)
+	discovery := DiscoverScope("redkite.example", 5*time.Second)
 
 	// Both sources failed: only the mechanical *.apex suggestion remains
 	// (it needs no network), plus the per-source fallback notes.
-	want := []string{"*.decepticon.red"}
+	want := []string{"*.redkite.example"}
 	if got := strings.Join(discovery.Recommended, "|"); got != strings.Join(want, "|") {
 		t.Fatalf("recommendations = %q, want %q", got, strings.Join(want, "|"))
 	}
@@ -92,18 +92,18 @@ func TestDiscoverScopeSoftFailsPerSource(t *testing.T) {
 func TestDiscoverScopeKeepsPartialResultsWhenOneSourceFails(t *testing.T) {
 	withTestSources(t,
 		func(w http.ResponseWriter, _ *http.Request) {
-			_, _ = w.Write([]byte(`[{"name_value": "ct.decepticon.red"}]`))
+			_, _ = w.Write([]byte(`[{"name_value": "ct.redkite.example"}]`))
 		},
 		func(w http.ResponseWriter, _ *http.Request) {
 			w.WriteHeader(http.StatusTooManyRequests)
 		},
 	)
 
-	discovery := DiscoverScope("decepticon.red", 5*time.Second)
+	discovery := DiscoverScope("redkite.example", 5*time.Second)
 
 	// CT results survive the DNS source's rate limit; the mechanical
 	// *.apex glob is always offered for an apex target.
-	want := []string{"ct.decepticon.red", "*.decepticon.red"}
+	want := []string{"ct.redkite.example", "*.redkite.example"}
 	if got := strings.Join(discovery.Recommended, "|"); got != strings.Join(want, "|") {
 		t.Fatalf("recommendations = %q, want %q", got, strings.Join(want, "|"))
 	}
@@ -116,17 +116,17 @@ func TestDiscoverScopeRespectsTimeout(t *testing.T) {
 	withTestSources(t,
 		func(w http.ResponseWriter, _ *http.Request) {
 			time.Sleep(3 * time.Second) // exceeds the discovery budget below
-			_, _ = w.Write([]byte(`[{"name_value": "late.decepticon.red"}]`))
+			_, _ = w.Write([]byte(`[{"name_value": "late.redkite.example"}]`))
 		},
 		func(w http.ResponseWriter, _ *http.Request) {
 			time.Sleep(3 * time.Second)
-			_, _ = w.Write([]byte("late.decepticon.red,203.0.113.9\n"))
+			_, _ = w.Write([]byte("late.redkite.example,203.0.113.9\n"))
 		},
 	)
 
-	discovery := DiscoverScope("decepticon.red", 500*time.Millisecond)
+	discovery := DiscoverScope("redkite.example", 500*time.Millisecond)
 
-	want := []string{"*.decepticon.red"}
+	want := []string{"*.redkite.example"}
 	if got := strings.Join(discovery.Recommended, "|"); got != strings.Join(want, "|") {
 		t.Fatalf("timed-out sources must not contribute hosts, got %q", got)
 	}
@@ -141,11 +141,11 @@ func TestInZoneAnchorsOnLabelBoundary(t *testing.T) {
 		zone  string
 		match bool
 	}{
-		{"decepticon.red", "decepticon.red", true},
-		{"app.decepticon.red", "decepticon.red", true},
-		{"notdecepticon.red", "decepticon.red", false},
-		{"decepticon.red.evil.com", "decepticon.red", false},
-		{"DECEPTICON.RED.", "decepticon.red", true},
+		{"redkite.example", "redkite.example", true},
+		{"app.redkite.example", "redkite.example", true},
+		{"notredkite.example", "redkite.example", false},
+		{"redkite.example.evil.com", "redkite.example", false},
+		{"REDKITE.EXAMPLE.", "redkite.example", true},
 	}
 	for _, tc := range cases {
 		if got := inZone(tc.host, tc.zone); got != tc.match {
@@ -168,12 +168,12 @@ func TestDiscoveryZonePicksFirstPlainHostname(t *testing.T) {
 		targets []string
 		zone    string
 	}{
-		{[]string{"decepticon.red"}, "decepticon.red"},
-		{[]string{"10.0.0.0/24", "app.decepticon.red"}, "app.decepticon.red"},
-		{[]string{"*.decepticon.red", "vpn.decepticon.red"}, "vpn.decepticon.red"},
-		{[]string{"app.decepticon.red", "10.0.0.5"}, "app.decepticon.red"},
+		{[]string{"redkite.example"}, "redkite.example"},
+		{[]string{"10.0.0.0/24", "app.redkite.example"}, "app.redkite.example"},
+		{[]string{"*.redkite.example", "vpn.redkite.example"}, "vpn.redkite.example"},
+		{[]string{"app.redkite.example", "10.0.0.5"}, "app.redkite.example"},
 		{[]string{"10.0.0.0/24", "203.0.113.7"}, ""}, // no hostname → no discovery
-		{[]string{"*.decepticon.red"}, ""},           // glob already covers the zone
+		{[]string{"*.redkite.example"}, ""},           // glob already covers the zone
 	}
 	for _, tc := range cases {
 		if got := discoveryZone(tc.targets); got != tc.zone {
@@ -194,11 +194,11 @@ func TestDiscoveryStartsDNSBeforeCTFinishes(t *testing.T) {
 		},
 		func(w http.ResponseWriter, _ *http.Request) {
 			close(dnsStarted)
-			_, _ = w.Write([]byte("api.decepticon.red,203.0.113.10\n"))
+			_, _ = w.Write([]byte("api.redkite.example,203.0.113.10\n"))
 		},
 	)
-	discovery := DiscoverScope("decepticon.red", time.Second)
-	if !containsString(discovery.Recommended, "api.decepticon.red") {
+	discovery := DiscoverScope("redkite.example", time.Second)
+	if !containsString(discovery.Recommended, "api.redkite.example") {
 		t.Fatalf("slow CT starved DNS: %+v", discovery)
 	}
 	if len(discovery.Notes) != 1 || discovery.Notes[0] != "CT logs unavailable" {

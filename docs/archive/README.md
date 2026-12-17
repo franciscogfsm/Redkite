@@ -14,4 +14,4 @@ not current setup or contribution procedures. Start from the
 | [Red-team infrastructure](architecture/red-team-infrastructure.md) | Five-agent mandatory planning sequence and docker-exec | [Extension contract](../design/extension-contract.md) |
 | [Pre-publication PyPI strategy](pypi-distribution-strategy.md) | Wheels are not published yet | [Release policy](../../RELEASE.md) |
 | [Security PR narrative](security/sisyphus-pr.md) | Audit/warn modes and completed Vaccine loop | [RoE enforcement](../security/roe-machine-enforcement.md) |
-| [Blue telemetry design, 2026-10-04](blue-cell-telemetry-20261004.md) | Sensor implementation is bundled in Decepticon | [AutoBot integration](../features/blue-cell.md) |
+| [Blue telemetry design, 2026-10-04](blue-cell-telemetry-20261004.md) | Sensor implementation is bundled in Redkite | [AutoBot integration](../features/blue-cell.md) |

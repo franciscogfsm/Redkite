@@ -1,4 +1,4 @@
-use decepticon_quantum_runtime::operator_api;
+use redkite_quantum_runtime::operator_api;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use tokio::process::Command;
@@ -6,19 +6,19 @@ use tokio::process::Command;
 const ROE_FIXTURE: &[u8] =
     include_bytes!("../../../clients/cli/src/commands/__fixtures__/roe.json");
 const GO_DIRECT_ROE_FIXTURE: &[u8] =
-    include_bytes!("../../../packages/decepticon-core/tests/testdata/go-direct-roe.json");
+    include_bytes!("../../../packages/redkite-core/tests/testdata/go-direct-roe.json");
 const MAX_ROE_BYTES: usize = 1_048_576;
 
 #[tokio::test]
 #[ignore = "requires Node.js 24 for the actual TypeScript CLI commands"]
 async fn live_cli_plugins_reads_rust_inventory() {
-    let roster = decepticon_quantum_runtime::roles::builtin_roster();
-    let standard = std::iter::once("decepticon".to_owned())
+    let roster = redkite_quantum_runtime::roles::builtin_roster();
+    let standard = std::iter::once("redkite".to_owned())
         .chain(["soundwave", "autohunt"].map(str::to_owned))
         .chain(
-            decepticon_quantum_runtime::roles::for_parent(
+            redkite_quantum_runtime::roles::for_parent(
                 &roster.specs,
-                "decepticon",
+                "redkite",
                 &["standard"],
             )
             .into_iter()
@@ -73,8 +73,8 @@ async fn live_cli_plugins_reads_rust_inventory() {
             process.stdout.write(JSON.stringify({ list, blocked, doctor: doctor.bundles }));
         "#)
         .current_dir(repository)
-        .env("DECEPTICON_API_URL", format!("http://{address}"))
-        .env("DECEPTICON_WORKSPACE_PATH", workspace.path())
+        .env("REDKITE_API_URL", format!("http://{address}"))
+        .env("REDKITE_WORKSPACE_PATH", workspace.path())
         .output()
         .await
         .unwrap();
@@ -89,13 +89,13 @@ async fn live_cli_plugins_reads_rust_inventory() {
 
 #[tokio::test]
 async fn bundle_inventory_reflects_the_registered_graphs() {
-    let roster = decepticon_quantum_runtime::roles::builtin_roster();
-    let standard: Vec<String> = std::iter::once("decepticon".to_owned())
+    let roster = redkite_quantum_runtime::roles::builtin_roster();
+    let standard: Vec<String> = std::iter::once("redkite".to_owned())
         .chain(["soundwave", "autohunt"].map(str::to_owned))
         .chain(
-            decepticon_quantum_runtime::roles::for_parent(
+            redkite_quantum_runtime::roles::for_parent(
                 &roster.specs,
-                "decepticon",
+                "redkite",
                 &["standard"],
             )
             .into_iter()
@@ -119,7 +119,7 @@ async fn bundle_inventory_reflects_the_registered_graphs() {
     });
     let client = reqwest::Client::new();
     let response = client
-        .get(format!("http://{address}/_decepticon/bundles"))
+        .get(format!("http://{address}/_redkite/bundles"))
         .send()
         .await
         .unwrap();
@@ -152,7 +152,7 @@ async fn bundle_inventory_reflects_the_registered_graphs() {
             .unwrap();
     });
     let actual = client
-        .get(format!("http://{address}/_decepticon/bundles"))
+        .get(format!("http://{address}/_redkite/bundles"))
         .send()
         .await
         .unwrap()
@@ -184,7 +184,7 @@ async fn bundle_inventory_reflects_the_registered_graphs() {
         .unwrap();
     });
     let actual = client
-        .get(format!("http://{address}/_decepticon/bundles"))
+        .get(format!("http://{address}/_redkite/bundles"))
         .send()
         .await
         .unwrap()
@@ -206,7 +206,7 @@ async fn roe_preflight_reconciles_direct_and_reviewed_documents() {
             .unwrap();
     });
     let client = reqwest::Client::new();
-    let url = format!("http://{address}/_decepticon/roe/preflight");
+    let url = format!("http://{address}/_redkite/roe/preflight");
     let direct: serde_json::Value = serde_json::from_slice(GO_DIRECT_ROE_FIXTURE).unwrap();
     let raw = GO_DIRECT_ROE_FIXTURE;
     let response = client.post(&url).body(raw).send().await.unwrap();
@@ -323,7 +323,7 @@ async fn local_protocol_reports_only_implemented_read_only_contracts() {
             .await
             .unwrap();
     });
-    let response = reqwest::get(format!("http://{address}/_decepticon/local/protocol"))
+    let response = reqwest::get(format!("http://{address}/_redkite/local/protocol"))
         .await
         .unwrap();
     assert_eq!(response.status(), reqwest::StatusCode::OK);
@@ -368,9 +368,9 @@ async fn live_cli_scope_import_uses_rust_roe_preflight() {
         .arg("-e")
         .arg("import { scope } from './clients/cli/src/commands/scope.ts'; const events = []; await scope.execute('import candidate.json --confirm', { addSystemEvent: value => events.push(value), clearEvents() {}, submit() {}, resume() {}, exit() {}, mutateWorkspace: async commit => { await commit(); return true; } }); if (events.at(-1) !== 'Scope imported to plan/roe.json. Red enforces this scope.') throw new Error(JSON.stringify(events));")
         .current_dir(repository)
-        .env("DECEPTICON_API_URL", format!("http://{address}"))
-        .env("DECEPTICON_ENGAGEMENT", "synthetic-local-test")
-        .env("DECEPTICON_WORKSPACE_PATH", workspace.path())
+        .env("REDKITE_API_URL", format!("http://{address}"))
+        .env("REDKITE_ENGAGEMENT", "synthetic-local-test")
+        .env("REDKITE_WORKSPACE_PATH", workspace.path())
         .output()
         .await
         .unwrap();
@@ -405,7 +405,7 @@ async fn role_purpose_route_matches_the_existing_client_contract() {
         ("unknown-plugin", "execution"),
     ] {
         let response = client
-            .get(format!("http://{address}/_decepticon/roles/{role}/purpose"))
+            .get(format!("http://{address}/_redkite/roles/{role}/purpose"))
             .send()
             .await
             .unwrap();
@@ -422,7 +422,7 @@ async fn role_purpose_route_matches_the_existing_client_contract() {
         "%C3%A9".to_owned(),
     ] {
         let response = client
-            .get(format!("http://{address}/_decepticon/roles/{role}/purpose"))
+            .get(format!("http://{address}/_redkite/roles/{role}/purpose"))
             .send()
             .await
             .unwrap();
@@ -441,7 +441,7 @@ async fn roe_preflight_matches_the_cli_validation_contract() {
             .unwrap();
     });
     let client = reqwest::Client::new();
-    let url = format!("http://{address}/_decepticon/roe/validate");
+    let url = format!("http://{address}/_redkite/roe/validate");
 
     let mut valid: serde_json::Value = serde_json::from_slice(ROE_FIXTURE).unwrap();
     valid["machine_enforcement"] = json!({"in_scope":["192.0.2.1/32"]});

@@ -174,7 +174,7 @@ async fn target_keys(client: &Client, base: &Url) -> Result<BTreeSet<String>, St
         Method::POST,
         base,
         "/assistants/search",
-        Some(json!({"graph_id":"decepticon", "limit":100})),
+        Some(json!({"graph_id":"redkite", "limit":100})),
         "Quantum assistant search",
     )
     .await?;
@@ -182,10 +182,10 @@ async fn target_keys(client: &Client, base: &Url) -> Result<BTreeSet<String>, St
         .as_array()
         .ok_or("Quantum assistant search returned the wrong shape")?
         .iter()
-        .filter(|assistant| assistant.get("graph_id").and_then(Value::as_str) == Some("decepticon"))
+        .filter(|assistant| assistant.get("graph_id").and_then(Value::as_str) == Some("redkite"))
         .collect();
     if matching.len() != 1 {
-        return Err("Quantum must expose exactly one decepticon assistant".into());
+        return Err("Quantum must expose exactly one redkite assistant".into());
     }
     let id = matching[0]
         .get("assistant_id")
@@ -343,7 +343,7 @@ fn session_scope(thread: &Value, state: &Value) -> Result<Option<SessionScope>, 
     let engagement = optional_binding(metadata, "engagement_name")?;
     let workspace = optional_binding(metadata, "workspace_path")?;
     let assistant = optional_binding(metadata, "assistantId")?;
-    let legacy_assistant = optional_binding(metadata, "decepticon_assistant")?;
+    let legacy_assistant = optional_binding(metadata, "redkite_assistant")?;
     // Before #1564 the CLI and MCP only passed scope when creating the run.
     // A partial application binding must not fall back to the run.
     if (engagement, workspace, assistant, legacy_assistant) == (None, None, None, None) {
@@ -359,7 +359,7 @@ fn session_scope(thread: &Value, state: &Value) -> Result<Option<SessionScope>, 
         ("engagement_name", Some(engagement)),
         ("workspace_path", Some(workspace)),
         ("assistantId", Some(assistant)),
-        ("decepticon_assistant", Some(assistant)),
+        ("redkite_assistant", Some(assistant)),
         ("title", title),
     ] {
         for source in [metadata, &state["values"], &state["metadata"]] {
@@ -447,7 +447,7 @@ fn run_scope(thread: &Value, state: &Value, run: &Value, run_id: Uuid) -> Option
                 return None;
             }
         }
-        for alias in ["assistantId", "decepticon_assistant"] {
+        for alias in ["assistantId", "redkite_assistant"] {
             if let Some(value) = source.get(alias)
                 && value.as_str() != Some(graph)
                 && saved_uuid(value) != Some(assistant)
@@ -520,7 +520,7 @@ fn readable_conversation(messages: &[Value]) -> bool {
         let Some(text) = message_has_text(message, role) else {
             return false;
         };
-        let internal = message["additional_kwargs"]["decepticon_internal"].as_bool() == Some(true);
+        let internal = message["additional_kwargs"]["redkite_internal"].as_bool() == Some(true);
         visible |= text && !internal && matches!(role, "user" | "assistant");
     }
     visible
@@ -713,7 +713,7 @@ mod tests {
             json!({
                 "thread_id": SESSION_ID, "status": "idle", "updated_at": "2026-12-08T00:00:00Z",
                 "metadata": {"engagement_name": "fixture engagement", "workspace_path": "/fixture",
-                             "assistantId": "decepticon", "title": "fixture title"}
+                             "assistantId": "redkite", "title": "fixture title"}
             }),
             json!({
                 "next": [], "tasks": [], "interrupts": [],
@@ -730,17 +730,17 @@ mod tests {
     // Before #1564 the CLI and MCP supplied scope to the run, not to threads.create.
     fn historical_fixture(assistant: &str) -> Fixture {
         let (mut thread, mut state, _) = saved_fixture();
-        thread["metadata"] = json!({"graph_id": "decepticon", "assistant_id": assistant});
+        thread["metadata"] = json!({"graph_id": "redkite", "assistant_id": assistant});
         let scope = json!({"engagement_name": "fixture engagement", "workspace_path": "/fixture"});
         let mut config = scope.clone();
-        config["graph_id"] = json!("decepticon");
+        config["graph_id"] = json!("redkite");
         config["assistant_id"] = json!(assistant);
         config["thread_id"] = json!(SESSION_ID);
         config["run_id"] = json!(RUN_ID);
         state["metadata"] = config.clone();
         let run = json!({
             "run_id": RUN_ID, "thread_id": SESSION_ID, "assistant_id": assistant, "status": "success",
-            "metadata": {"assistant_id": assistant, "graph_id": "decepticon"},
+            "metadata": {"assistant_id": assistant, "graph_id": "redkite"},
             "kwargs": {"input": scope, "config": {"configurable": config}}
         });
         (thread, state, Some(run))
@@ -863,7 +863,7 @@ mod tests {
         let mut target = legacy.clone();
         let metadata = target.0["metadata"].as_object_mut().unwrap();
         let assistant = metadata.remove("assistantId").unwrap();
-        metadata.insert("decepticon_assistant".into(), assistant);
+        metadata.insert("redkite_assistant".into(), assistant);
         target.0["updated_at"] = json!("2026-12-09T00:00:00Z");
         target.1["checkpoint"]["checkpoint_id"] = json!("checkpoint-2");
         target.1["checkpoint_id"] = json!("checkpoint-2");
@@ -880,7 +880,7 @@ mod tests {
     async fn saved_session_rejects_unbound_thread_metadata() {
         let bound = saved_fixture();
         let mut graph_only = bound.clone();
-        graph_only.0["metadata"] = json!({"graph_id": "decepticon"});
+        graph_only.0["metadata"] = json!({"graph_id": "redkite"});
         let mut empty_metadata = bound.clone();
         empty_metadata.0["metadata"] = json!({});
         let mut partial = historical_fixture(ASSISTANT_ID);
@@ -974,8 +974,8 @@ mod tests {
     async fn internal_messages_must_match_but_do_not_make_a_conversation_visible() {
         let mut saved = saved_fixture();
         saved.1["values"]["messages"] = json!([
-            {"type":"human","content":"hidden note","additional_kwargs":{"decepticon_internal":true}},
-            {"type":"ai","content":"reply","additional_kwargs":{"decepticon_internal":true}}
+            {"type":"human","content":"hidden note","additional_kwargs":{"redkite_internal":true}},
+            {"type":"ai","content":"reply","additional_kwargs":{"redkite_internal":true}}
         ]);
         let (result, _, _) = compare_fixtures(saved.clone(), saved.clone(), saved.clone()).await;
         assert_eq!(
@@ -983,7 +983,7 @@ mod tests {
             "saved session messages are empty or malformed"
         );
 
-        saved.1["values"]["messages"][1]["additional_kwargs"]["decepticon_internal"] = json!(false);
+        saved.1["values"]["messages"][1]["additional_kwargs"]["redkite_internal"] = json!(false);
         let (result, _, _) = compare_fixtures(saved.clone(), saved.clone(), saved.clone()).await;
         assert_eq!(result.unwrap()["saved_session_verified"], true);
 
@@ -1089,7 +1089,7 @@ mod tests {
             );
         }
         let mut fixture = saved_fixture();
-        fixture.0["metadata"]["decepticon_assistant"] = json!("autobot");
+        fixture.0["metadata"]["redkite_assistant"] = json!("autobot");
         let (result, _, _) = compare_fixtures(fixture.clone(), fixture.clone(), fixture).await;
         assert_eq!(
             result.unwrap_err(),
@@ -1174,7 +1174,7 @@ mod tests {
     async fn pages_all_threads_without_echoing_checkpoint_values() {
         async fn assistants() -> Json<Value> {
             Json(
-                json!([{"assistant_id":"12345678-0000-0000-0000-000000000000","graph_id":"decepticon"}]),
+                json!([{"assistant_id":"12345678-0000-0000-0000-000000000000","graph_id":"redkite"}]),
             )
         }
         async fn schema() -> Json<Value> {

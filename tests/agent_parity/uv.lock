@@ -299,7 +299,7 @@ wheels = [
 ]
 
 [[package]]
-name = "decepticon-agent-parity-qualification"
+name = "redkite-agent-parity-qualification"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

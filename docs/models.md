@@ -1,8 +1,8 @@
 # Models
 
-Decepticon routes every LLM call through a [LiteLLM](https://github.com/BerriAI/litellm) proxy that abstracts Anthropic, OpenAI, Google, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, **local Ollama**, **self-hosted vLLM**, plus six subscription OAuth handlers (Claude Code / ChatGPT / Gemini Advanced / Copilot Pro / SuperGrok / Perplexity Pro) behind a single endpoint. The model assigned to each agent — and the model that takes over when the primary fails — is computed at startup from your **credentials inventory** plus the active **profile**.
+Redkite routes every LLM call through a [LiteLLM](https://github.com/BerriAI/litellm) proxy that abstracts Anthropic, OpenAI, Google, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, **local Ollama**, **self-hosted vLLM**, plus six subscription OAuth handlers (Claude Code / ChatGPT / Gemini Advanced / Copilot Pro / SuperGrok / Perplexity Pro) behind a single endpoint. The model assigned to each agent — and the model that takes over when the primary fails — is computed at startup from your **credentials inventory** plus the active **profile**.
 
-You don't pick agent-by-agent models manually. You tell Decepticon which credentials you have, in what order of preference; it builds the chain.
+You don't pick agent-by-agent models manually. You tell Redkite which credentials you have, in what order of preference; it builds the chain.
 
 ---
 
@@ -14,9 +14,9 @@ Three orthogonal axes:
 |-------------|--------------------------------------------------------------------------------------------------------|--------------------------|
 | **Tier**    | `HIGH` / `MID` / `LOW`                                                                                 | Agent (e.g. orchestrator → HIGH, recon → LOW), overridable by profile |
 | **AuthMethod** | API: `anthropic_api` / `openai_api` / `google_api` / `minimax_api` / `deepseek_api` / `xai_api` / `mistral_api` / `openrouter_api` / `nvidia_api`<br/>OAuth: `anthropic_oauth` / `openai_oauth` / `google_oauth` / `copilot_oauth` / `grok_oauth` / `perplexity_oauth`<br/>Local: `ollama_local` | Your credentials inventory |
-| **Profile** | `eco` / `max` / `test`                                                                                 | `DECEPTICON_MODEL_PROFILE` |
+| **Profile** | `eco` / `max` / `test`                                                                                 | `REDKITE_MODEL_PROFILE` |
 
-For each agent, Decepticon resolves a tier (from the profile) and walks your AuthMethod priority list, emitting the model identifier that method provides at that tier. The first hit is the primary; **every remaining hit is queued as a fallback in priority order**. langchain's `ModelFallbackMiddleware` walks the queue on primary failure, trying each method in turn until one succeeds.
+For each agent, Redkite resolves a tier (from the profile) and walks your AuthMethod priority list, emitting the model identifier that method provides at that tier. The first hit is the primary; **every remaining hit is queued as a fallback in priority order**. langchain's `ModelFallbackMiddleware` walks the queue on primary failure, trying each method in turn until one succeeds.
 
 ### Tier × AuthMethod matrix
 
@@ -41,12 +41,12 @@ For each agent, Decepticon resolves a tier (from the profile) and walks your Aut
 
 `ollama_local` collapses across tiers — local GPUs typically run a single model — and the slug is whatever you pulled (e.g. `qwen3-coder:30b`). When a method has no model at the requested tier (MiniMax LOW, Mistral LOW, ...), the resolver skips it and continues with the next method in your priority list.
 
-The matrix above lists the primary tier-mapped providers. Decepticon resolves the same tier × AuthMethod chain for additional providers not shown above: managed cloud platforms (AWS Bedrock, GCP Vertex AI, Azure OpenAI), further direct APIs (Groq, Together, Fireworks, Cohere, Moonshot, Z.ai, DashScope, Cerebras, Xiaomi MiMo, Baidu Qianfan), multi-vendor gateways (GitHub Models, Hugging Face, OpenCode, Vercel AI Gateway, Cloudflare AI Gateway, Venice, NanoGPT, Synthetic, ZenMux), and local / self-hosted OpenAI-compatible servers (vLLM, Ollama Cloud, LM Studio, llama.cpp, and custom endpoints). `AuthMethod` and `METHOD_MODELS` in `packages/decepticon-core/decepticon_core/types/llm.py` are the authoritative source for the full provider list and each provider's tier→model mapping.
+The matrix above lists the primary tier-mapped providers. Redkite resolves the same tier × AuthMethod chain for additional providers not shown above: managed cloud platforms (AWS Bedrock, GCP Vertex AI, Azure OpenAI), further direct APIs (Groq, Together, Fireworks, Cohere, Moonshot, Z.ai, DashScope, Cerebras, Xiaomi MiMo, Baidu Qianfan), multi-vendor gateways (GitHub Models, Hugging Face, OpenCode, Vercel AI Gateway, Cloudflare AI Gateway, Venice, NanoGPT, Synthetic, ZenMux), and local / self-hosted OpenAI-compatible servers (vLLM, Ollama Cloud, LM Studio, llama.cpp, and custom endpoints). `AuthMethod` and `METHOD_MODELS` in `packages/redkite-core/redkite_core/types/llm.py` are the authoritative source for the full provider list and each provider's tier→model mapping.
 
 ### Current direct API models (2026-10-04)
 
 With the matching provider API key, these model IDs are available as explicit
-`DECEPTICON_MODEL_<ROLE>` overrides:
+`REDKITE_MODEL_<ROLE>` overrides:
 
 | Provider | Model IDs |
 |----------|-----------|
@@ -55,17 +55,17 @@ With the matching provider API key, these model IDs are available as explicit
 | Google | `gemini/gemini-3.8-flash` |
 | xAI | `xai/grok-4.7` |
 
-For example, set `DECEPTICON_MODEL_DECEPTICON=openai/gpt-6.1-sol` and supply
+For example, set `REDKITE_MODEL_REDKITE=openai/gpt-6.1-sol` and supply
 `OPENAI_API_KEY`. The GPT-6 routes use the Responses API for agent tool calls.
 These direct API IDs do not imply availability on ChatGPT, Claude Code, Gemini,
 or Grok subscriptions. Existing tier defaults remain in place until their
-cost and reliability are evaluated on Decepticon workloads.
+cost and reliability are evaluated on Redkite workloads.
 
 ---
 
 ## Profiles
 
-`DECEPTICON_MODEL_PROFILE` (default: `eco`) controls which tier each agent runs at.
+`REDKITE_MODEL_PROFILE` (default: `eco`) controls which tier each agent runs at.
 
 ### `eco` — per-agent tier (production default)
 
@@ -73,7 +73,7 @@ Each agent runs at the tier suited to its workload:
 
 | Tier  | Agents                                                                                          |
 |-------|-------------------------------------------------------------------------------------------------|
-| HIGH  | `decepticon`, `exploit`, `exploiter`, `patcher`, `contract_auditor`, `analyst`, `vulnresearch`   |
+| HIGH  | `redkite`, `exploit`, `exploiter`, `patcher`, `contract_auditor`, `analyst`, `vulnresearch`   |
 | MID   | `detector`, `verifier`, `blue_cell`, `postexploit`, `ad_operator`, `cloud_hunter`, `reverser`, `phisher`, `mobile_operator`, `iot_operator`, `ics_operator`, `forensicator`, `supply_chain_operator` |
 | LOW   | `soundwave`, `recon`, `scanner`, `wireless_operator`, `osint_operator`                          |
 
@@ -89,19 +89,19 @@ For development / CI. Forces every agent to the cheapest tier (Haiku-class).
 
 ## Credentials inventory
 
-Your inventory is built at startup from environment variables, written by `decepticon onboard`.
+Your inventory is built at startup from environment variables, written by `redkite onboard`.
 
 ```bash
 # Priority order (first = preferred). When unset, the factory's built-in
 # `_DEFAULT_AUTH_PRIORITY` order applies (OAuth subscriptions ahead of their
 # paid per-token peers, hosted providers before local endpoints, with
 # unconfigured methods skipped at runtime). See `_DEFAULT_AUTH_PRIORITY` in
-# `decepticon/llm/factory.py` for the full ordered list.
-DECEPTICON_AUTH_PRIORITY=anthropic_oauth,openai_api
+# `redkite/llm/factory.py` for the full ordered list.
+REDKITE_AUTH_PRIORITY=anthropic_oauth,openai_api
 
 # Set true if you have an active Claude Code OAuth subscription
 # (anthropic_oauth in the priority list above).
-DECEPTICON_AUTH_CLAUDE_CODE=true
+REDKITE_AUTH_CLAUDE_CODE=true
 
 # Per-method credentials. Placeholder values (`your-..-key-here`) are
 # treated as "not configured" and silently dropped from the inventory.
@@ -120,7 +120,7 @@ OLLAMA_API_BASE=http://host.docker.internal:11434
 OLLAMA_MODEL=qwen3-coder:30b
 ```
 
-The factory walks the priority list, drops methods whose detection check fails (placeholder API key, or `DECEPTICON_AUTH_CLAUDE_CODE=false`), and uses what's left.
+The factory walks the priority list, drops methods whose detection check fails (placeholder API key, or `REDKITE_AUTH_CLAUDE_CODE=false`), and uses what's left.
 
 ---
 
@@ -131,13 +131,13 @@ All examples assume the `eco` profile.
 ### Single API key (Anthropic only)
 
 ```
-DECEPTICON_AUTH_PRIORITY=anthropic_api
+REDKITE_AUTH_PRIORITY=anthropic_api
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 | Agent (tier)     | Primary                       | Fallback |
 |------------------|-------------------------------|----------|
-| decepticon (HIGH)| `anthropic/claude-opus-4-7`   | —        |
+| redkite (HIGH)| `anthropic/claude-opus-4-7`   | —        |
 | detector (MID)   | `anthropic/claude-sonnet-4-6` | —        |
 | recon (LOW)      | `anthropic/claude-haiku-4-5`  | —        |
 
@@ -146,27 +146,27 @@ No fallback — only one credential.
 ### Single API key (OpenAI only)
 
 ```
-DECEPTICON_AUTH_PRIORITY=openai_api
+REDKITE_AUTH_PRIORITY=openai_api
 OPENAI_API_KEY=sk-...
 ```
 
 | Agent (tier)     | Primary               | Fallback |
 |------------------|------------------------|----------|
-| decepticon (HIGH)| `openai/gpt-5.5`      | —        |
+| redkite (HIGH)| `openai/gpt-5.5`      | —        |
 | detector (MID)   | `openai/gpt-5.4`      | —        |
 | recon (LOW)      | `openai/gpt-5-nano` | —        |
 
 ### Claude Code OAuth + Anthropic API (subscription primary, paid fallback)
 
 ```
-DECEPTICON_AUTH_PRIORITY=anthropic_oauth,anthropic_api
-DECEPTICON_AUTH_CLAUDE_CODE=true
+REDKITE_AUTH_PRIORITY=anthropic_oauth,anthropic_api
+REDKITE_AUTH_CLAUDE_CODE=true
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 | Agent (tier)     | Primary                  | Fallback                         |
 |------------------|---------------------------|----------------------------------|
-| decepticon (HIGH)| `auth/claude-opus-4-7`   | `anthropic/claude-opus-4-7`     |
+| redkite (HIGH)| `auth/claude-opus-4-7`   | `anthropic/claude-opus-4-7`     |
 | detector (MID)   | `auth/claude-sonnet-4-6` | `anthropic/claude-sonnet-4-6`   |
 | recon (LOW)      | `auth/claude-haiku-4-5`  | `anthropic/claude-haiku-4-5`    |
 
@@ -175,14 +175,14 @@ OAuth runs primary (no API cost). When the subscription quota hits, fallback dro
 ### Mixed providers (Anthropic + OpenAI)
 
 ```
-DECEPTICON_AUTH_PRIORITY=anthropic_api,openai_api
+REDKITE_AUTH_PRIORITY=anthropic_api,openai_api
 ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...
 ```
 
 | Agent (tier)     | Primary                       | Fallback                |
 |------------------|-------------------------------|-------------------------|
-| decepticon (HIGH)| `anthropic/claude-opus-4-7`   | `openai/gpt-5.5`        |
+| redkite (HIGH)| `anthropic/claude-opus-4-7`   | `openai/gpt-5.5`        |
 | detector (MID)   | `anthropic/claude-sonnet-4-6` | `openai/gpt-5.4`        |
 | recon (LOW)      | `anthropic/claude-haiku-4-5`  | `openai/gpt-5-nano`   |
 
@@ -191,14 +191,14 @@ Cross-provider fallback — when Anthropic hits a rate limit or outage, OpenAI t
 ### Local Ollama only (offline / cost-free)
 
 ```
-DECEPTICON_AUTH_PRIORITY=ollama_local
+REDKITE_AUTH_PRIORITY=ollama_local
 OLLAMA_API_BASE=http://host.docker.internal:11434
 OLLAMA_MODEL=qwen3-coder:30b
 ```
 
 | Agent (tier)     | Primary                          | Fallback |
 |------------------|----------------------------------|----------|
-| decepticon (HIGH)| `ollama_chat/qwen3-coder:30b`    | —        |
+| redkite (HIGH)| `ollama_chat/qwen3-coder:30b`    | —        |
 | detector (MID)   | `ollama_chat/qwen3-coder:30b`    | —        |
 | recon (LOW)      | `ollama_chat/qwen3-coder:30b`    | —        |
 
@@ -207,11 +207,11 @@ run three different models simultaneously. The `ollama_chat/` provider
 routes to Ollama's `/api/chat` endpoint, the only one that supports
 tool/function calling — the legacy `ollama/` provider hits
 `/api/generate` and is rejected at LiteLLM-config-merge time because
-Decepticon agents always emit tool calls.
+Redkite agents always emit tool calls.
 
 Two probes guard the wiring end-to-end:
 
-1. **`decepticon onboard`** — the wizard hits `/api/tags` and
+1. **`redkite onboard`** — the wizard hits `/api/tags` and
    `/api/show` on the host, filters to models that report `tools` in
    their capabilities, and presents only that list as the
    `OLLAMA_MODEL` choice. If Ollama is unreachable or has no
@@ -222,13 +222,13 @@ Two probes guard the wiring end-to-end:
    inside the container, the only place that can detect
    `OLLAMA_HOST=127.0.0.1`-only bindings (which look fine to the
    wizard's host probe but are invisible from the container). Every
-   diagnostic appears in `decepticon logs litellm` prefixed with
-   `[decepticon ollama]`.
+   diagnostic appears in `redkite logs litellm` prefixed with
+   `[redkite ollama]`.
 
 ### Local Ollama + cloud fallback
 
 ```
-DECEPTICON_AUTH_PRIORITY=ollama_local,anthropic_api
+REDKITE_AUTH_PRIORITY=ollama_local,anthropic_api
 OLLAMA_API_BASE=http://host.docker.internal:11434
 OLLAMA_MODEL=qwen3-coder:30b
 ANTHROPIC_API_KEY=sk-ant-...
@@ -236,7 +236,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 | Agent (tier)     | Primary                          | Fallback                       |
 |------------------|----------------------------------|--------------------------------|
-| decepticon (HIGH)| `ollama_chat/qwen3-coder:30b`    | `anthropic/claude-opus-4-7`    |
+| redkite (HIGH)| `ollama_chat/qwen3-coder:30b`    | `anthropic/claude-opus-4-7`    |
 | detector (MID)   | `ollama_chat/qwen3-coder:30b`    | `anthropic/claude-sonnet-4-6`  |
 | recon (LOW)      | `ollama_chat/qwen3-coder:30b`    | `anthropic/claude-haiku-4-5`   |
 
@@ -248,14 +248,14 @@ request only.
 ### Local llama.cpp (GGUF) only
 
 ```
-DECEPTICON_AUTH_PRIORITY=llamacpp_local
+REDKITE_AUTH_PRIORITY=llamacpp_local
 LLAMACPP_API_BASE=http://host.docker.internal:8080/v1
 LLAMACPP_MODEL=qwen2.5-coder-7b-instruct-q4_k_m
 ```
 
 | Agent (tier)     | Primary                                                  | Fallback |
 |------------------|----------------------------------------------------------|----------|
-| decepticon (HIGH)| `llamacpp/qwen2.5-coder-7b-instruct-q4_k_m`              | —        |
+| redkite (HIGH)| `llamacpp/qwen2.5-coder-7b-instruct-q4_k_m`              | —        |
 | detector (MID)   | `llamacpp/qwen2.5-coder-7b-instruct-q4_k_m`              | —        |
 | recon (LOW)      | `llamacpp/qwen2.5-coder-7b-instruct-q4_k_m`              | —        |
 
@@ -283,13 +283,13 @@ through unchanged.
 ### MiniMax-only (LOW gap)
 
 ```
-DECEPTICON_AUTH_PRIORITY=minimax_api
+REDKITE_AUTH_PRIORITY=minimax_api
 MINIMAX_API_KEY=eyJ...
 ```
 
 | Agent (tier)     | Primary                | Notes                                     |
 |------------------|------------------------|-------------------------------------------|
-| decepticon (HIGH)| `minimax/MiniMax-M3` | OK                                        |
+| redkite (HIGH)| `minimax/MiniMax-M3` | OK                                        |
 | detector (MID)   | `minimax/MiniMax-M2.7-highspeed` | OK                                        |
 | recon (LOW)      | *(role unassigned)*    | MiniMax has no LOW model and no fallback method |
 
@@ -323,7 +323,7 @@ Configuration: `config/litellm.yaml`. Authentication: `LITELLM_MASTER_KEY` in `.
 To wire in a new provider model:
 
 1. Add a `model_list` entry to `config/litellm.yaml` with the LiteLLM `provider/model` identifier and the env var that holds the key.
-2. Add the model identifier to the appropriate cell of `METHOD_MODELS` in `decepticon_core.types.llm`.
+2. Add the model identifier to the appropriate cell of `METHOD_MODELS` in `redkite_core.types.llm`.
 3. If introducing a new AuthMethod, also add it to `AuthMethod`, the factory's `_API_METHOD_ENV` map, and the onboard wizard's option list.
 
 Tests in `tests/unit/llm/test_models.py` will catch dropped tiers or missing matrix entries.
@@ -337,12 +337,12 @@ startup:
 | Env var | What it does |
 |---------|---|
 | `OLLAMA_MODEL=<tag>` + `OLLAMA_API_BASE=<url>` | Registers `ollama_chat/<tag>` automatically. Used by the `ollama_local` AuthMethod. |
-| `DECEPTICON_MODEL=<provider/model>` | Registers a global override (e.g. `groq/llama-3.3-70b-versatile`). |
-| `DECEPTICON_MODEL_<ROLE>=<provider/model>` | Per-role override (e.g. `DECEPTICON_MODEL_RECON=ollama_chat/llama3.2`). |
-| `DECEPTICON_LITELLM_MODELS=<a,b,c>` | Bulk register multiple ids without editing YAML. |
+| `REDKITE_MODEL=<provider/model>` | Registers a global override (e.g. `groq/llama-3.3-70b-versatile`). |
+| `REDKITE_MODEL_<ROLE>=<provider/model>` | Per-role override (e.g. `REDKITE_MODEL_RECON=ollama_chat/llama3.2`). |
+| `REDKITE_LITELLM_MODELS=<a,b,c>` | Bulk register multiple ids without editing YAML. |
 | `CUSTOM_OPENAI_API_BASE` + `CUSTOM_OPENAI_API_KEY` | OpenAI-compatible gateway. Use `custom/<model>` in the override env. |
 
-The proxy logs `[decepticon] registered N dynamic model route(s)` at
+The proxy logs `[redkite] registered N dynamic model route(s)` at
 startup so you can confirm what got picked up.
 
 ---
@@ -363,12 +363,12 @@ Use monthly subscriptions instead of per-token API billing. All providers use cu
 Enable in `.env`:
 
 ```bash
-DECEPTICON_AUTH_CLAUDE_CODE=true     # Claude subscription
-DECEPTICON_AUTH_CHATGPT=true         # ChatGPT subscription
-DECEPTICON_AUTH_GEMINI=true          # Gemini Advanced
-DECEPTICON_AUTH_COPILOT=true         # Copilot Pro
-DECEPTICON_AUTH_GROK=true            # SuperGrok
-DECEPTICON_AUTH_PERPLEXITY=true      # Perplexity Pro
+REDKITE_AUTH_CLAUDE_CODE=true     # Claude subscription
+REDKITE_AUTH_CHATGPT=true         # ChatGPT subscription
+REDKITE_AUTH_GEMINI=true          # Gemini Advanced
+REDKITE_AUTH_COPILOT=true         # Copilot Pro
+REDKITE_AUTH_GROK=true            # SuperGrok
+REDKITE_AUTH_PERPLEXITY=true      # Perplexity Pro
 ```
 
 For full setup instructions including token extraction, see [Setup Guide](setup-guide.md).

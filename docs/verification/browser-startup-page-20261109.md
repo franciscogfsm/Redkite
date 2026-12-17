@@ -21,7 +21,7 @@ The fixture observes the actual selected `playwright-extra` automation path with
 | Candidate, nonblank startup page | 1 | Nonblank page retained separately; HTTP200 |
 | Candidate, private address without override | 0 | Child exit1 as expected, no server request; fixture overall exit0 |
 
-Original normal visits took4.600/4.530s; candidate normal visits4.309/4.159s. These are two descriptive observations per variant, not an SLA, robust benchmark or an E2B speedup claim. The maintained fixture is `packages/decepticon/tests/integration/browser_startup_fixture.cjs`; inside the sandbox run `node <fixture> <absolute-desktop-template> 0`. Argument1 instead of0 checks the original baseline behavior. The actual records and source hashes are in [the machine-readable evidence](browser-startup-page-20261109.json).
+Original normal visits took4.600/4.530s; candidate normal visits4.309/4.159s. These are two descriptive observations per variant, not an SLA, robust benchmark or an E2B speedup claim. The maintained fixture is `packages/redkite/tests/integration/browser_startup_fixture.cjs`; inside the sandbox run `node <fixture> <absolute-desktop-template> 0`. Argument1 instead of0 checks the original baseline behavior. The actual records and source hashes are in [the machine-readable evidence](browser-startup-page-20261109.json).
 
 ## Scope and verification
 

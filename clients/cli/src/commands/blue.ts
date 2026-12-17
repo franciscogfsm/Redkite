@@ -101,8 +101,8 @@ function composeArgs(logsOverlay = false, engagementOverlay = engagementProjectS
   const file = process.env.BLUE_SENSOR_COMPOSE_FILE ?? "/app/blue-sensor/compose.runtime.yaml";
   const logsFile = process.env.BLUE_SENSOR_LOGS_COMPOSE_FILE ?? "/app/blue-sensor/compose.logs.yaml";
   const engagementFile = process.env.BLUE_SENSOR_ENGAGEMENT_COMPOSE_FILE ?? "/app/blue-sensor/compose.engagement.yaml";
-  const project = process.env.DECEPTICON_COMPOSE_PROJECT ?? "decepticon";
-  const envFile = process.env.DECEPTICON_COMPOSE_ENV_FILE;
+  const project = process.env.REDKITE_COMPOSE_PROJECT ?? "redkite";
+  const envFile = process.env.REDKITE_COMPOSE_ENV_FILE;
   return ["compose", "-f", file, ...(logsOverlay ? ["-f", logsFile] : []),
     ...(engagementOverlay ? ["-f", engagementFile] : []),
     "-p", `${project}-blue${engagementProjectSuffix()}`, ...(envFile ? ["--env-file", envFile] : [])];
@@ -112,13 +112,13 @@ function composeArgs(logsOverlay = false, engagementOverlay = engagementProjectS
 // engagement workspace, so Red's workspace-scoped file tools never enumerate
 // the defensive configuration (observation scope, rules, sensor layout).
 export function engagementLabel(): string {
-  return (process.env.DECEPTICON_ENGAGEMENT ?? "").trim();
+  return (process.env.REDKITE_ENGAGEMENT ?? "").trim();
 }
 
 export function blueConfigPath(label: string = engagementLabel()): string {
-  if (!label) throw new Error("No active engagement: DECEPTICON_ENGAGEMENT is not set.");
-  const override = process.env.DECEPTICON_BLUE_WORKSPACE?.trim();
-  const root = override || join(homedir(), ".decepticon", "blue", label);
+  if (!label) throw new Error("No active engagement: REDKITE_ENGAGEMENT is not set.");
+  const override = process.env.REDKITE_BLUE_WORKSPACE?.trim();
+  const root = override || join(homedir(), ".redkite", "blue", label);
   return join(root, "blue.json");
 }
 
@@ -131,7 +131,7 @@ export function engagementProjectSuffix(): string {
 }
 
 function cliBin(): string {
-  return process.env.DECEPTICON_CLI_BIN ?? "decepticon-cli";
+  return process.env.REDKITE_CLI_BIN ?? "redkite-cli";
 }
 
 function runPythonCli(args: string[]): Promise<string> {
@@ -244,9 +244,9 @@ function runDocker(args: string[], environment: NodeJS.ProcessEnv): Promise<stri
 // engagement-scoped invocation — not only on `up` (which gets it from the
 // python env mapping).
 function blueWorkspaceDir(): string {
-  const override = process.env.DECEPTICON_BLUE_WORKSPACE?.trim();
+  const override = process.env.REDKITE_BLUE_WORKSPACE?.trim();
   if (override) return override;
-  return join(homedir(), ".decepticon", "blue", engagementLabel());
+  return join(homedir(), ".redkite", "blue", engagementLabel());
 }
 
 function runCompose(args: string[], environment: NodeJS.ProcessEnv, logsOverlay = false, engagementOverlay?: boolean): Promise<string> {
@@ -342,7 +342,7 @@ export async function blueUp(args: string, context: CommandContext): Promise<voi
   const logDir = explicit?.logDir ?? engagementEnv.BLUE_TARGET_LOG_DIR;
   if (!upstream) throw new Error("No target upstream resolved from the engagement Blue config.");
   const gateway = await hostGatewayIp();
-  const project = process.env.DECEPTICON_COMPOSE_PROJECT ?? "decepticon";
+  const project = process.env.REDKITE_COMPOSE_PROJECT ?? "redkite";
   context.addSystemEvent(`Starting Blue sensor for ${upstream}${label && hasConfig ? ` (engagement ${label})` : ""}…`);
   await runCompose(["up", "-d", "--build", "--wait", "--wait-timeout", "600"], {
     ...process.env,
@@ -350,7 +350,7 @@ export async function blueUp(args: string, context: CommandContext): Promise<voi
     ...(explicit?.upstream ? { BLUE_TARGET_UPSTREAM: explicit.upstream } : {}),
     ...(logDir ? { BLUE_TARGET_LOG_DIR: logDir } : {}),
     BLUE_HOST_GATEWAY_IP: gateway,
-    DECEPTICON_CORE_NETWORK: `${project}_decepticon-net`,
+    REDKITE_CORE_NETWORK: `${project}_redkite-net`,
   }, Boolean(logDir));
   const targetName = engagementEnv.BLUE_TARGET_ID ? `${engagementEnv.BLUE_TARGET_ID} (${upstream})` : upstream;
   context.addSystemEvent(`Blue Cell is monitoring ${targetName}${logDir ? ` and logs in ${logDir}` : ""}. Send traffic to http://127.0.0.1:18080; use /blue status to inspect coverage.`);

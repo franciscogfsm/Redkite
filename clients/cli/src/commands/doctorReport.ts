@@ -31,7 +31,7 @@ export function formatDoctorReport(input: DoctorReportInput): string {
     : "no budget_warning event yet this run";
 
   return [
-    `Decepticon ${input.version} · doctor (in-session, read-only)`,
+    `Redkite ${input.version} · doctor (in-session, read-only)`,
     "",
     `Engagement: ${input.engagement || "not selected"}`,
     `Scope/ROE:  target ${input.target || "none"} (${input.target ? input.targetType || "direct_scope" : "unscoped"})`
@@ -53,6 +53,6 @@ export function formatDoctorReport(input: DoctorReportInput): string {
     `Budget:     ${budget}`,
     "",
     "Host runtime details (middleware slot matrix, KG, Skillogy, MCP auth):",
-    `decepticon doctor --deep${input.engagement ? ` --engagement ${input.engagement}` : ""}`,
+    `redkite doctor --deep${input.engagement ? ` --engagement ${input.engagement}` : ""}`,
   ].join("\n");
 }

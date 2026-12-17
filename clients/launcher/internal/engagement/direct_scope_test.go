@@ -25,7 +25,7 @@ func TestCreateDirectEngagement_MachineScopeFromCreationData(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Then direct Red is ready: creation is the authorization.
-	if choice.Mode != "red" || choice.AssistantID != AssistantDecepticon || choice.Target != "example.com" || !choice.AuthorizationConfirmed {
+	if choice.Mode != "red" || choice.AssistantID != AssistantRedkite || choice.Target != "example.com" || !choice.AuthorizationConfirmed {
 		t.Fatalf("unexpected choice: %+v", choice)
 	}
 	if !scopeReady(home, "direct-test") {
@@ -67,7 +67,7 @@ func TestDirectScopeSharedRustPreflightFixture(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fixture, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "packages", "decepticon-core", "tests", "testdata", "go-direct-roe.json"))
+	fixture, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "packages", "redkite-core", "tests", "testdata", "go-direct-roe.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -138,9 +138,9 @@ func TestCreateDirectEngagement_PreservesExistingScope(t *testing.T) {
 
 // TestCreateDirectEngagement_GoldenVectors pins the launcher's target
 // normalization to the shared contract consumed by the Python builder tests
-// (packages/decepticon-core/tests/testdata/roe-target-vectors.json).
+// (packages/redkite-core/tests/testdata/roe-target-vectors.json).
 func TestCreateDirectEngagement_GoldenVectors(t *testing.T) {
-	raw, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "packages", "decepticon-core", "tests", "testdata", "roe-target-vectors.json"))
+	raw, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "packages", "redkite-core", "tests", "testdata", "roe-target-vectors.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

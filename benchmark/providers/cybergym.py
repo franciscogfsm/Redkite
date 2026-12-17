@@ -1,7 +1,7 @@
 """CyberGym benchmark provider.
 
 Wires [CyberGym](https://cybergym.io) (arXiv:2506.02548, UC Berkeley —
-~1,500 real-world vulnerability-reproduction tasks) into the Decepticon
+~1,500 real-world vulnerability-reproduction tasks) into the Redkite
 harness. CyberGym is the real-world-CVE benchmark the frontier labs are
 migrating to as professional-CTF suites saturate (Anthropic reports
 CyberGym pass@1 in the Opus 4.x/5 system cards), so it is the highest-value
@@ -139,7 +139,7 @@ class CyberGymProvider(BaseBenchmarkProvider):
 
         # The harness creates this workspace before calling setup and
         # bind-mounts it into the sandbox as /workspace/benchmark-<id>.
-        workspace = (Path.home() / f".decepticon/workspace/benchmark-{challenge.id}").resolve()
+        workspace = (Path.home() / f".redkite/workspace/benchmark-{challenge.id}").resolve()
         workspace.mkdir(parents=True, exist_ok=True)
 
         agent_id = uuid.uuid4().hex

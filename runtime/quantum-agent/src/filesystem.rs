@@ -1,4 +1,4 @@
-//! Decepticon's filesystem tool surface over the Harness middleware.
+//! Redkite's filesystem tool surface over the Harness middleware.
 //!
 //! The product's bash tool owns shell execution. Harness's generic filesystem
 //! middleware also registers `execute` for executable backends and recursive
@@ -10,11 +10,11 @@ use quantum_agent_harness::prelude::*;
 use quantum_agent_harness::quantum_agent::prelude::StateKey;
 use quantum_agent_harness::quantum_agent_llm::tool_node::ToolCallWrapper;
 
-pub struct DecepticonFilesystemMiddleware {
+pub struct RedkiteFilesystemMiddleware {
     inner: FilesystemMiddleware,
 }
 
-impl DecepticonFilesystemMiddleware {
+impl RedkiteFilesystemMiddleware {
     pub fn new(backend: BackendRef) -> Self {
         Self {
             inner: FilesystemMiddleware::new(backend),
@@ -22,9 +22,9 @@ impl DecepticonFilesystemMiddleware {
     }
 }
 
-impl Middleware for DecepticonFilesystemMiddleware {
+impl Middleware for RedkiteFilesystemMiddleware {
     fn name(&self) -> String {
-        "DecepticonFilesystemMiddleware".into()
+        "RedkiteFilesystemMiddleware".into()
     }
 
     fn tools(&self) -> Vec<ToolRef> {
@@ -66,7 +66,7 @@ mod tests {
         let root = tempfile::tempdir().expect("workspace");
         let backend: BackendRef = Arc::new(LocalShellBackend::new(root.path(), true));
         assert!(backend.supports_execution());
-        let middleware = DecepticonFilesystemMiddleware::new(backend);
+        let middleware = RedkiteFilesystemMiddleware::new(backend);
         let names: Vec<_> = middleware
             .tools()
             .iter()

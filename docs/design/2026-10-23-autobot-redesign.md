@@ -21,7 +21,7 @@
 
 ## 0. 실행 갱신 — 레포 이전 결정 (2026-10-26, 사용자 승인)
 
-### 0.1 Phase 1에서 착지한 것 (Decepticon, 전부 머지·라이브 검증 완료)
+### 0.1 Phase 1에서 착지한 것 (Redkite, 전부 머지·라이브 검증 완료)
 
 | 작업 | PR | 본 문서 대응 |
 |---|---|---|
@@ -46,16 +46,16 @@ bootstrap jsonl 룰 포맷은 Sigma 부분집합 계약이므로 룰팩 이동�
 
 **자산 분류**:
 
-| 자산 | 이전 | 잔류(Decepticon) |
+| 자산 | 이전 | 잔류(Redkite) |
 |---|---|---|
 | core 계약(OCSF·EventStore·Coverage 프로토콜) | — | ✅ 잔류(공유 계약 홈, §9 경계 절) |
 | `packages/autobot` WIP(OpenSearch 스토어·coverage 플러그인·Sigma 탐지·triage 경계, 23파일 2커밋 — 최신 main 대비 stale) | ✅ 2a | |
 | `examples/blue-local-sensor/` 센서 스택(receiver·monitor·compose·Caddyfile — 오늘 완성형) | ✅ 2b | |
 | `blue_cell` 패키지(rule_match·tap·engagement_config)·`blue_sensor_*` 도구·blue_cell 에이전트·LangGraph 연결 | ✅ 2b/2c | |
 | 연산자 표면(TUI `/blue`·알림 훅 — URL 기반, 제품 불문) | | ✅ 잔류(씬 클라이언트) |
-| engagement 생성 blue 블록(`blue.json` 상호운용) | | ✅ 잔류(Decepticon engagement ⇄ AutoBot 센서 연결 고리) |
+| engagement 생성 blue 블록(`blue.json` 상호운용) | | ✅ 잔류(Redkite engagement ⇄ AutoBot 센서 연결 고리) |
 
-**핵심 공백**: WIP는 데이터 평면만 보유. watch·조사·decision 분류가 Decepticon LangGraph
+**핵심 공백**: WIP는 데이터 평면만 보유. watch·조사·decision 분류가 Redkite LangGraph
 서버(blue_cell)에 HTTP 의존 — **온전 이전의 조건은 AutoBot 자체 에이전트 런타임**(blue-only
 그래프+도구+서버)이며, 이것이 2b의 최대 공사다.
 
@@ -63,11 +63,11 @@ bootstrap jsonl 룰 포맷은 Sigma 부분집합 계약이므로 룰팩 이동�
 
 - **2a — 레포 부트스트랩** (즉시, 저위험): `BitterSecurity/AutoBot`(현재 README만 존재)에
   WIP 패키지를 **최신 main 기준 재기반**하여 이전, CI(ruff format 포함 — CI 미러 교훈),
-  `decepticon-core` 의존(PyPI 2.0.0 배포본), 라이브 스택 검증 하네스 이식. 충돌 리스크 0.
+  `redkite-core` 의존(PyPI 2.0.0 배포본), 라이브 스택 검증 하네스 이식. 충돌 리스크 0.
 - **2b — 런타임 이전**: 센서 스택 → AutoBot `examples/local-sensor`; **blue-only LangGraph
   에이전트 서버**(blue_cell 프롬프트·도구·그래프 이전) — 모니터의 `AGENT_URL`이 AutoBot
   서버를 가리킴. 오늘의 라이브 검증 하네스(stub 에이전트+PTY TUI)로 전 단계 재검증.
-- **2c — Decepticon 정리**: `blue_cell` 패키지·`blue_sensor_*` 도구·blue_cell 에이전트·
+- **2c — Redkite 정리**: `blue_cell` 패키지·`blue_sensor_*` 도구·blue_cell 에이전트·
   그래프 등록 제거(§11.1 #9·#10의 플러그인 게이팅을 **제거형**으로 실행), TUI·engagement
   blue 블록은 URL 기반 상호운용으로 잔류, 문서 피벗. 하위호환: receiver 질의 API·센서툴
   계약은 §9b대로 유지.
@@ -76,19 +76,19 @@ bootstrap jsonl 룰 포맷은 Sigma 부분집합 계약이므로 룰팩 이동�
 PTY TUI 구동)을 재실행한다 — 단위 테스트만으로는 engagement 스코프 compose 보간 같은
 통합 결함을 잡지 못한다(#1107 교훈).
 
-### 0.5 이전 후에도 Decepticon TUI/CLI에서 Blue 사용은 보장된다 (두 경로)
+### 0.5 이전 후에도 Redkite TUI/CLI에서 Blue 사용은 보장된다 (두 경로)
 
 1. **URL 클라이언트 경로(임포트 불필요)** — TUI `/blue` 명령·알림 훅·blue 대화가 전부
    URL 기반(`BLUE_MONITOR_URL`, 에이전트 서버 URL). AutoBot 스택이 어느 호스트에 있든
-   동작하며, 이 클라이언트 코드는 2c 이후에도 Decepticon에 잔류한다.
-2. **import 경로 — `decepticon[blue]` extra(§9 계획)** — 같은 파이썬 환경에 `autobot`
-   패키지 설치 시 entry-point로 blue_cell 그래프·도구가 Decepticon 서버에 등록되어
+   동작하며, 이 클라이언트 코드는 2c 이후에도 Redkite에 잔류한다.
+2. **import 경로 — `redkite[blue]` extra(§9 계획)** — 같은 파이썬 환경에 `autobot`
+   패키지 설치 시 entry-point로 blue_cell 그래프·도구가 Redkite 서버에 등록되어
    설치만으로 오늘과 동일한 TUI blue 모드가 동작한다. 2c의 플러그인 게이팅(§11.1
    #9·#10)은 제거가 아니라 이 extra 경로로 흡수된다(§0.4).
 
-2c 이후 상태 매트릭스: `decepticon` 단독 = red만(blue 모드 진입 시 capability probe가
-"`decepticon[blue]` 설치 또는 AutoBot URL 지정"을 안내); `decepticon[blue]` = blue_cell
-그래프가 Decepticon 서버에 등록되어 완전 동작; `decepticon` + 원격 AutoBot URL = 원격 blue
+2c 이후 상태 매트릭스: `redkite` 단독 = red만(blue 모드 진입 시 capability probe가
+"`redkite[blue]` 설치 또는 AutoBot URL 지정"을 안내); `redkite[blue]` = blue_cell
+그래프가 Redkite 서버에 등록되어 완전 동작; `redkite` + 원격 AutoBot URL = 원격 blue
 (blue 전용 에이전트 base URL 설정은 2b에서 확정할 항목). 이 보장은 이전 작업의 수용 기준에
 포함된다 — 어느 단계에서도 오늘의 TUI blue UX가 기능 저하 없이 유지되어야 한다.
 
@@ -297,9 +297,9 @@ CoverageAdapter
   필요 시만 `raw_data`/`unmapped` drill-down. **read-only 파라미터 질의**(임의
   엔진 접근 금지). 스토어는 **MCP tool 추상화 뒤**라 교체해도 에이전트 불변.
 - **백엔드는 독립 설치 (no "install everything")**: 이벤트 스토어 백엔드는 이름으로
-  선택되는 **레지스트리**(entry-point `decepticon.event_stores`)로 꽂는다 —
+  선택되는 **레지스트리**(entry-point `redkite.event_stores`)로 꽂는다 —
   `get_event_store("opensearch", ...)`. in-tree 백엔드는 자기 optional dep만 가진
-  extra(`decepticon[opensearch]`는 opensearch-py만)로, 외부 백엔드(예
+  extra(`redkite[opensearch]`는 opensearch-py만)로, 외부 백엔드(예
   `autobot-store-clickhouse`)는 별도 pip 패키지로 각각 설치. **모든 extra를 한꺼번에
   강제하는 번들은 없다**(`all`은 편의 메타일 뿐). 커버리지/응답 어댑터도 동일 —
   각 어댑터 = 독립 설치 가능한 패키지(§3.2, §8.2).
@@ -404,22 +404,22 @@ rate limit + never-touch deny-list + break-glass kill-switch. **G4는 자율에�
 
 ## 9. 생태계·패키징 적합 (extension-contract 준수)
 
-- `autobot` 패키지는 `decepticon-core`만 필수 의존 → Red 없이 단독.
-- `decepticon[blue]` extra로 Decepticon이 AutoBot을 선택 동봉(entry-point 자동
-  발견) → "Decepticon만 설치해도 Blue 사용 가능" 충족.
+- `autobot` 패키지는 `redkite-core`만 필수 의존 → Red 없이 단독.
+- `redkite[blue]` extra로 Redkite이 AutoBot을 선택 동봉(entry-point 자동
+  발견) → "Redkite만 설치해도 Blue 사용 가능" 충족.
 - **core 경계 (현재 vs 추후):** 지금은 blue 계약(OCSF event·EventStoreProtocol·
-  CoverageAdapterProtocol)을 실용상 `decepticon-core`에 뒀다(no-runtime-deps·단일
+  CoverageAdapterProtocol)을 실용상 `redkite-core`에 뒀다(no-runtime-deps·단일
   계약 홈). 그러나 이들은 red가 쓰지 않는 **blue 전용**이므로, **추후 autobot(또는
-  autobot-core)으로 이관**하고 `decepticon-core`에는 red/blue/purple이 실제로
+  autobot-core)으로 이관**하고 `redkite-core`에는 red/blue/purple이 실제로
   공유하는 타입(예: detection-gap on Finding, plugin_loader)만 남긴다. 결정 시점:
   Cybertron이 어떤 타입을 공유로 요구하는지 확정될 때(Phase 2/3). 이관해도 autobot은
   계속 core를 공유 의존성으로 소비(core에서 "독립"이 아니라 역할 재배치).
-- **레포 최종형:** autobot → `BitterSecurity/AutoBot` 레포로 분리, `decepticon-core`를
+- **레포 최종형:** autobot → `BitterSecurity/AutoBot` 레포로 분리, `redkite-core`를
   **PyPI 배포본**으로 소비. 세 레포(red/blue/purple) 공통 토대가 core.
 - 소유권 레이어 준수: capability core(에이전트 롤·프롬프트) / reusable knowledge
   (SKILL.md) / business workflow(WORKFLOW.md: 탐지→조사→대응 프로세스) / client
   adapter(CLI·Web). Cybertron이 이 WORKFLOW를 **위에서 조율**.
-- Cybertron은 AutoBot(방어) + Decepticon(공격)을 소비해 purple 루프 오케스트레이션.
+- Cybertron은 AutoBot(방어) + Redkite(공격)을 소비해 purple 루프 오케스트레이션.
 
 ---
 
@@ -473,7 +473,7 @@ rate limit + never-touch deny-list + break-glass kill-switch. **G4는 자율에�
   스토어 질의·탐지·알림을 **MCP tool 서버**로 래핑(에이전트가 구동). SQLite
   receiver 하위호환 유지하다 retire. `autobot` 패키지 추출(core 의존,
   entry-points), 룰엔진·어댑터 프로토콜 core 승격.
-- **Phase 3** — AutoBot 레포 이관 + PyPI 배포. Decepticon in-tree Blue 제거.
+- **Phase 3** — AutoBot 레포 이관 + PyPI 배포. Redkite in-tree Blue 제거.
   클라이언트 capability 게이팅. ClickHouse 대안 백엔드 PoC(대용량 배포용).
   Wazuh ingest-from 어댑터.
 - **Phase 4 (최종)** — 대응 레이어: ResponseAdapter(push-to SIEM/EDR) + G0/G1
@@ -486,15 +486,15 @@ rate limit + never-touch deny-list + break-glass kill-switch. **G4는 자율에�
 
 | # | 작업 | 산출/수용 기준 |
 |---|---|---|
-| **1** | **OCSF Event 계약 정의** (`decepticon-core`에 `types/ocsf_event.py` 등): envelope(class·metadata·severity·observables·**raw_data·unmapped**·occurred/observed time) | pydantic 타입 + 스키마 테스트. core는 langchain 미의존 유지 |
+| **1** | **OCSF Event 계약 정의** (`redkite-core`에 `types/ocsf_event.py` 등): envelope(class·metadata·severity·observables·**raw_data·unmapped**·occurred/observed time) | pydantic 타입 + 스키마 테스트. core는 langchain 미의존 유지 |
 | **2** | **Store 질의 계약 승격 + substrate PoC**: 현 `blue_receiver` HTTP API(`events/search/timeline/sources/metrics/bodies/stream`)를 추상 `EventStore` 프로토콜로 정의. 백엔드: DuckDB/SQLite(dev) + **OpenSearch 단일노드를 현 receiver 옆에 세워 dual-write 검증**. Sigma-on-OCSF 동작 확인 | 계약 테스트(백엔드 교체 가능 증명), OpenSearch로 기존 질의 재현, 하위호환 유지 |
-| **3** | **source enum 하드코딩 제거** (분석 §3.2 — receiver `/timeline`·`metrics()`, `blue_sensor_timeline`, `decepticon_blue_timeline`): 2-소스 고정 → `/sources` 구동 source-비종속 | 신규 임의 source로 timeline/metrics 질의 통과. 회귀 테스트 |
+| **3** | **source enum 하드코딩 제거** (분석 §3.2 — receiver `/timeline`·`metrics()`, `blue_sensor_timeline`, `redkite_blue_timeline`): 2-소스 고정 → `/sources` 구동 source-비종속 | 신규 임의 source로 timeline/metrics 질의 통과. 회귀 테스트 |
 | **4** | **CoverageAdapter 계약 정의** (`autobot.coverage` entry-point): source_id·signal_type·collection(fluentbit_fragment\|run)·normalize·cursor·heartbeat·drop_counter·rule_pack·coverage_manifest | 프로토콜 + 기본 2어댑터(`http-ingress-proxy`,`target-log-file`)를 이 계약으로 재작성, 기존 정규화 동작 보존 |
 | **5** | **normalize() dispatch화**: receiver if/else → 어댑터 레지스트리. 미등록 소스는 raw_data+unmapped passthrough | 새 어댑터 추가 시 receiver 코드 수정 불요 |
 | **6** | **커버리지 레지스트리 + capability map**: heartbeat 생존·drop 상태 집계, 어댑터 coverage_manifest→ATT&CK. `/coverage` 질의 추가 | "증거 없음 vs 가시성 없음" 질의 가능 |
 | **7** | **탐지 엔진 교체**: `blue_monitor.RULES` 상수 → **Sigma 룰팩**(정규화는 pipeline OCSF↔ECS). 실행은 **OpenSearch Security Analytics detector**(①per-event ②상관 내장); ClickHouse 백엔드 시 pySigma→SQL | 샘플 룰팩으로 탐지 재현, MTTD 기록 유지, 스토어 교체해도 룰팩 불변 |
 | **8** | **LLM triage 경계 강화**: monitor AI watch를 "매칭된 알림만 읽는 주석 tier"로 명시, 매칭 결정 불가(코드 레벨 차단) | triage가 매칭/케이스 생성 못 함을 테스트로 증명 |
-| **9** | **Blue를 "끌 수 있는 플러그인"화** (분석 §3.8): `graph_registry` STANDARD_GRAPHS에서 blue_cell 제거→entry-point, `tools/__init__` DEFENSE_TOOLS 하드 import 제거, `mcp_server/server` 조건부, `[blue]` extra 자리 | `pip install decepticon`(extra 없이) = Blue 흔적 0·Red 테스트 green; `[blue]` = 복원 |
+| **9** | **Blue를 "끌 수 있는 플러그인"화** (분석 §3.8): `graph_registry` STANDARD_GRAPHS에서 blue_cell 제거→entry-point, `tools/__init__` DEFENSE_TOOLS 하드 import 제거, `mcp_server/server` 조건부, `[blue]` extra 자리 | `pip install redkite`(extra 없이) = Blue 흔적 0·Red 테스트 green; `[blue]` = 복원 |
 | **10** | **CLI/Web capability 게이팅**: `/mode blue`·blue.ts를 백엔드 capability probe 기반 노출 | AutoBot 미설치 시 안내, 설치 시 활성 |
 
 **Phase 1 DoD:** 모노레포 안에서 Blue(탐지+조사)가 **끌 수 있는 플러그인**이 되고,

@@ -30,7 +30,7 @@ afterEach(() => { cleanup(); vi.unstubAllEnvs(); if (root) rmSync(root, { recurs
 
 function prompt(onSubmit = () => {}) {
   root = mkdtempSync(join(tmpdir(), "prompt-keyboard-"));
-  vi.stubEnv("DECEPTICON_STATE_DIR", root);
+  vi.stubEnv("REDKITE_STATE_DIR", root);
   const view = render(<Prompt runState="idle" engagement="keyboard-test" onSubmit={onSubmit} />);
   if (!keyboard.handler) throw new Error("Prompt did not register input");
   return view;

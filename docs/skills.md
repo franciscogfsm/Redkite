@@ -12,7 +12,7 @@ Use it instead of older examples that describe all metadata values as strings or
 claim `allowed-tools` grants tool access. Tool and scope authorization are runtime
 contracts.
 
-Sources live under `packages/decepticon/decepticon/skills/`:
+Sources live under `packages/redkite/redkite/skills/`:
 
 - `standard/`: capability knowledge, including optional Soundwave planning templates.
 - `shared/`: reusable protocols, evidence conventions and OPSEC knowledge.
@@ -27,7 +27,7 @@ the common `vulnerability-research` workflow does not rewrite that plugin.
 ## Discovery and publishing
 
 The standard middleware source configuration is in
-[agents/middleware_slots.py](../packages/decepticon/decepticon/agents/middleware_slots.py).
+[agents/middleware_slots.py](../packages/redkite/redkite/agents/middleware_slots.py).
 Explicit plugin/factory sources may override the default role path. Check actual
 source routing when adding a skill; a directory alone does not guarantee access.
 `SkillsMiddleware` exposes descriptions and loads full knowledge on demand through
@@ -35,7 +35,7 @@ source routing when adding a skill; a directory alone does not guarantee access.
 shelling into the sandbox. Exact paths avoid ambiguous slugs.
 
 [Skillogy](skillogy.md) provides graph-backed discovery by default through the
-standard assembler’s middleware substitution. `DECEPTICON_USE_SKILLOGY=0`
+standard assembler’s middleware substitution. `REDKITE_USE_SKILLOGY=0`
 retains the in-process skill path (unless the legacy skillogy_brain selector is
 explicitly set). A local file edit or restart is not proof that a
 serving graph has updated. Audit the corpus, rebuild the graph/catalog, publish
@@ -49,7 +49,7 @@ the same review when that catalog is shipped.
    using the canonical schema.
 2. Put extended background in `references/` and required automation in `scripts/`.
 3. Verify the consuming role's configured sources and any graph access controls.
-4. Run `uv run python -m decepticon.skill_audit` and relevant builder/retrieval
+4. Run `uv run python -m redkite.skill_audit` and relevant builder/retrieval
    checks. Exercise a real method and retain its output as evidence.
 5. Rebuild and publish the catalog/image where required, then verify serving
    retrieval. A build alone is not a deployment.

@@ -1,6 +1,6 @@
 # Rust chat work index, local verification
 
-The host-owned `WorkStore` takes the already resolved `DECEPTICON_HOME` path.
+The host-owned `WorkStore` takes the already resolved `REDKITE_HOME` path.
 It creates `state/engagements/index.sqlite` and commits a generated work ID
 and its first user message in one SQLite transaction. A repeated client request
 ID returns the original work if the message bytes match, and rejects changed
@@ -14,8 +14,8 @@ It does not write `plan/roe.json` or `plan/.started`.
 
 ## Local checks
 
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store`: 6 passed. Cases cover reopen persistence, same and conflicting retries, two concurrent clients, invalid input and Unix symlink rejection.
-- `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings`: passed.
+- `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store`: 6 passed. Cases cover reopen persistence, same and conflicting retries, two concurrent clients, invalid input and Unix symlink rejection.
+- `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings`: passed.
 - `bash scripts/dev-rust.sh fmt --all -- --check`: passed.
 - `git diff --check`: passed.
 

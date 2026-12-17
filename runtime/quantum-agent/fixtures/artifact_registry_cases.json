@@ -21,8 +21,8 @@
   "canonical_utf8": "{\"body\":\"Evidence body\\n\",\"kind\":\"finding\",\"links\":[],\"metadata\":{\"cvss_score\":8.1,\"evidence\":[\"evidence/response.http\"],\"nested\":{\"a\":1,\"z\":2},\"verification_status\":\"verified\"},\"severity\":\"high\",\"slug\":\"tenant-read\",\"title\":\"Tenant Ω read\"}",
   "canonical_sha256": "a078bca758581d0bc49daaa48463164702cd67b0908772a48eb58fa7ed3e61a9",
   "actor": {
-    "actor": "decepticon",
-    "role": "decepticon",
+    "actor": "redkite",
+    "role": "redkite",
     "objective_id": null
   },
   "initial_registry": {
@@ -146,8 +146,8 @@
             "relative_path": "findings/high_01_tenant-read.md",
             "markdown": "---\n\"cvss_score\": 8.1\n\"verification_status\": \"verified\"\n\"evidence\": [\"evidence/response.http\"]\n\"nested\": {\"z\": 2, \"a\": 1}\n\"schema_version\": 2\n\"document_type\": \"finding\"\n\"document_uuid\": \"00000000-0000-4000-8000-000000000002\"\n\"id\": \"FIND-01\"\n\"revision\": 1\n\"content_hash\": \"a078bca758581d0bc49daaa48463164702cd67b0908772a48eb58fa7ed3e61a9\"\n\"title\": \"Tenant Ω read\"\n\"slug\": \"tenant-read\"\n\"links\": []\n\"severity\": \"high\"\n---\n\nEvidence body\n",
             "author": {
-              "actor": "decepticon",
-              "role": "decepticon",
+              "actor": "redkite",
+              "role": "redkite",
               "objective_id": null
             },
             "reason": "handoff"
@@ -254,8 +254,8 @@
             "relative_path": "findings/high_01_tenant-read.md",
             "markdown": "---\n\"cvss_score\": 8.1\n\"verification_status\": \"verified\"\n\"evidence\": [\"evidence/response.http\"]\n\"nested\": {\"z\": 2, \"a\": 1}\n\"schema_version\": 2\n\"document_type\": \"finding\"\n\"document_uuid\": \"00000000-0000-4000-8000-000000000002\"\n\"id\": \"FIND-01\"\n\"revision\": 1\n\"content_hash\": \"a078bca758581d0bc49daaa48463164702cd67b0908772a48eb58fa7ed3e61a9\"\n\"title\": \"Tenant Ω read\"\n\"slug\": \"tenant-read\"\n\"links\": []\n\"severity\": \"high\"\n---\n\nEvidence body\n",
             "author": {
-              "actor": "decepticon",
-              "role": "decepticon",
+              "actor": "redkite",
+              "role": "redkite",
               "objective_id": null
             },
             "reason": "handoff"
@@ -345,8 +345,8 @@
             "relative_path": "findings/high_01_tenant-read.md",
             "markdown": "---\n\"cvss_score\": 8.1\n\"verification_status\": \"verified\"\n\"evidence\": [\"evidence/response.http\"]\n\"nested\": {\"z\": 2, \"a\": 1}\n\"schema_version\": 2\n\"document_type\": \"finding\"\n\"document_uuid\": \"00000000-0000-4000-8000-000000000002\"\n\"id\": \"FIND-01\"\n\"revision\": 1\n\"content_hash\": \"a078bca758581d0bc49daaa48463164702cd67b0908772a48eb58fa7ed3e61a9\"\n\"title\": \"Tenant Ω read\"\n\"slug\": \"tenant-read\"\n\"links\": []\n\"severity\": \"high\"\n---\n\nEvidence body\n",
             "author": {
-              "actor": "decepticon",
-              "role": "decepticon",
+              "actor": "redkite",
+              "role": "redkite",
               "objective_id": null
             },
             "reason": "handoff"
@@ -380,8 +380,8 @@
             "relative_path": "findings/medium_01_tenant-read-renamed.md",
             "markdown": "---\n\"cvss_score\": 8.1\n\"verification_status\": \"verified\"\n\"evidence\": [\"evidence/response.http\"]\n\"nested\": {\"z\": 2, \"a\": 1}\n\"schema_version\": 2\n\"document_type\": \"finding\"\n\"document_uuid\": \"00000000-0000-4000-8000-000000000002\"\n\"id\": \"FIND-01\"\n\"revision\": 2\n\"content_hash\": \"fe487e1fc6b416c21fe77faa8394bf7baa41ae8d003076099c08d710e750d754\"\n\"title\": \"Tenant Ω read\"\n\"slug\": \"tenant-read-renamed\"\n\"links\": []\n\"severity\": \"medium\"\n---\n\nEvidence body\n",
             "author": {
-              "actor": "decepticon",
-              "role": "decepticon",
+              "actor": "redkite",
+              "role": "redkite",
               "objective_id": null
             },
             "reason": "rename"
@@ -485,8 +485,8 @@
             "relative_path": "findings/high_01_tenant-read.md",
             "markdown": "---\n\"cvss_score\": 8.1\n\"verification_status\": \"verified\"\n\"evidence\": [\"evidence/response.http\"]\n\"nested\": {\"z\": 2, \"a\": 1}\n\"schema_version\": 2\n\"document_type\": \"finding\"\n\"document_uuid\": \"00000000-0000-4000-8000-000000000002\"\n\"id\": \"FIND-01\"\n\"revision\": 1\n\"content_hash\": \"a078bca758581d0bc49daaa48463164702cd67b0908772a48eb58fa7ed3e61a9\"\n\"title\": \"Tenant Ω read\"\n\"slug\": \"tenant-read\"\n\"links\": []\n\"severity\": \"high\"\n---\n\nEvidence body\n",
             "author": {
-              "actor": "decepticon",
-              "role": "decepticon",
+              "actor": "redkite",
+              "role": "redkite",
               "objective_id": null
             },
             "reason": "handoff"
@@ -579,8 +579,8 @@
             "relative_path": "findings/high_01_tenant-read.md",
             "markdown": "---\n\"cvss_score\": 8.1\n\"verification_status\": \"verified\"\n\"evidence\": [\"evidence/response.http\"]\n\"nested\": {\"z\": 2, \"a\": 1}\n\"schema_version\": 2\n\"document_type\": \"finding\"\n\"document_uuid\": \"00000000-0000-4000-8000-000000000002\"\n\"id\": \"FIND-01\"\n\"revision\": 1\n\"content_hash\": \"a078bca758581d0bc49daaa48463164702cd67b0908772a48eb58fa7ed3e61a9\"\n\"title\": \"Tenant Ω read\"\n\"slug\": \"tenant-read\"\n\"links\": []\n\"severity\": \"high\"\n---\n\nEvidence body\n",
             "author": {
-              "actor": "decepticon",
-              "role": "decepticon",
+              "actor": "redkite",
+              "role": "redkite",
               "objective_id": null
             },
             "reason": "handoff"

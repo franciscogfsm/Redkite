@@ -82,9 +82,9 @@ pub struct PolicyOptions {
 impl PolicyOptions {
     pub fn from_environment() -> Result<Self, String> {
         let env = [
-            "DECEPTICON_OPENSHELL_ROE_PORTS",
-            "DECEPTICON_OPENSHELL_ROE_BINARIES",
-            "DECEPTICON_OSINT_EGRESS_HOSTS",
+            "REDKITE_OPENSHELL_ROE_PORTS",
+            "REDKITE_OPENSHELL_ROE_BINARIES",
+            "REDKITE_OSINT_EGRESS_HOSTS",
         ]
         .into_iter()
         .filter_map(|key| std::env::var(key).ok().map(|value| (key.into(), value)))
@@ -93,7 +93,7 @@ impl PolicyOptions {
     }
 
     pub fn from_values(env: &HashMap<String, String>) -> Result<Self, String> {
-        let ports = if let Some(raw) = env.get("DECEPTICON_OPENSHELL_ROE_PORTS") {
+        let ports = if let Some(raw) = env.get("REDKITE_OPENSHELL_ROE_PORTS") {
             let mut ports = BTreeSet::new();
             for token in raw
                 .split(',')
@@ -101,11 +101,11 @@ impl PolicyOptions {
                 .filter(|token| !token.is_empty())
             {
                 let port: i64 = token.parse().map_err(|_| {
-                    format!("ValueError: DECEPTICON_OPENSHELL_ROE_PORTS: invalid port '{token}'")
+                    format!("ValueError: REDKITE_OPENSHELL_ROE_PORTS: invalid port '{token}'")
                 })?;
                 if !(1..=65535).contains(&port) {
                     return Err(format!(
-                        "ValueError: DECEPTICON_OPENSHELL_ROE_PORTS: port {port} out of range"
+                        "ValueError: REDKITE_OPENSHELL_ROE_PORTS: port {port} out of range"
                     ));
                 }
                 ports.insert(port as u16);
@@ -114,7 +114,7 @@ impl PolicyOptions {
         } else {
             DEFAULT_PORTS.to_vec()
         };
-        let binaries = if let Some(raw) = env.get("DECEPTICON_OPENSHELL_ROE_BINARIES") {
+        let binaries = if let Some(raw) = env.get("REDKITE_OPENSHELL_ROE_BINARIES") {
             raw.split(',')
                 .map(str::trim)
                 .filter(|path| !path.is_empty())
@@ -125,7 +125,7 @@ impl PolicyOptions {
         } else {
             vec!["**".into()]
         };
-        let osint_hosts = env.get("DECEPTICON_OSINT_EGRESS_HOSTS").map_or_else(
+        let osint_hosts = env.get("REDKITE_OSINT_EGRESS_HOSTS").map_or_else(
             || vec!["duckduckgo.com".into(), "html.duckduckgo.com".into()],
             |raw| {
                 raw.split(',')

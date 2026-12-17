@@ -73,7 +73,7 @@
       "graph_query_total_ms": 5812,
       "brain_repo_key_matches": true,
       "brain_no_egress": true,
-      "hook_discovery": "/home/catow/GIT/entire/Decepticon/.codex/hooks.json",
+      "hook_discovery": "/home/catow/GIT/entire/Redkite/.codex/hooks.json",
       "checkpoint_push_disabled": true
     }
   },
@@ -82,7 +82,7 @@
     "Graph parser coverage is incomplete; inspect source and diagnostics.",
     "No model-driven backfill, hosted review agents, daemon, release or hosted CI."
   ],
-  "github_pr": "https://github.com/BitterSecurity/Decepticon/pull/1198",
+  "github_pr": "https://github.com/franciscogfsm/Redkite/pull/1198",
   "local_codex_profile": {
     "name": "entire",
     "format": "Codex supported standalone config profile",

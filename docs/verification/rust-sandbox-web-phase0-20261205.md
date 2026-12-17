@@ -1,6 +1,6 @@
 # Rust sandbox web Phase 0 route boundary verification
 
-Source: `packages/decepticon/decepticon_sandbox/web/phase0.py` at the stacked
+Source: `packages/redkite/redkite_sandbox/web/phase0.py` at the stacked
 base. This unit ports route decisions and attempt records into the standalone
 Rust crate. The active OpenShell `/execute` command still uses Python.
 

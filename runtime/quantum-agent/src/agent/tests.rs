@@ -110,7 +110,7 @@ async fn invokes_quantum_graph() {
     let model = Arc::new(GenericFakeChatModel::new([json!("ready")]));
     let graph = build_agent(AgentBuild {
         model,
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "You coordinate the engagement.".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![],
@@ -135,13 +135,13 @@ async fn invokes_quantum_graph() {
 }
 
 #[tokio::test]
-#[ignore = "requires DECEPTICON_KG_SLOT_LIVE_TEST=1 and disposable loopback Neo4j"]
+#[ignore = "requires REDKITE_KG_SLOT_LIVE_TEST=1 and disposable loopback Neo4j"]
 async fn live_kg_slot_records_and_hydrates_the_next_quantum_invocation() {
     assert_eq!(
-        std::env::var("DECEPTICON_KG_SLOT_LIVE_TEST").as_deref(),
+        std::env::var("REDKITE_KG_SLOT_LIVE_TEST").as_deref(),
         Ok("1")
     );
-    let uri = std::env::var("DECEPTICON_NEO4J_URI").expect("Bolt URI");
+    let uri = std::env::var("REDKITE_NEO4J_URI").expect("Bolt URI");
     assert!(
         ["bolt://127.0.0.1:", "bolt://localhost:"]
             .iter()
@@ -208,7 +208,7 @@ async fn live_kg_slot_records_and_hydrates_the_next_quantum_invocation() {
     let config = neo4rs::ConfigBuilder::default()
         .uri(uri)
         .user("neo4j")
-        .password(std::env::var("DECEPTICON_NEO4J_PASSWORD").expect("password"))
+        .password(std::env::var("REDKITE_NEO4J_PASSWORD").expect("password"))
         .db("neo4j")
         .build()
         .expect("Neo4j config");
@@ -254,7 +254,7 @@ async fn orchestrator_does_not_gain_undeclared_subagents() {
     let model = Arc::new(CapturingModel(seen.clone()));
     let graph = build_agent(AgentBuild {
         model,
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend: Arc::new(LocalShellBackend::new(workspace.path(), true)),
         subagents: vec![],
@@ -312,7 +312,7 @@ async fn coordinator_rejects_task_without_an_opplan() {
             ),
             json!("Cannot delegate yet."),
         ])),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinate".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![CompiledSubAgent::new(
@@ -446,7 +446,7 @@ async fn role_slot_repairs_a_dangling_tool_call_before_model() {
     let seen = Arc::new(Mutex::new(Vec::new()));
     let graph = build_agent(AgentBuild {
         model: Arc::new(MessageCapturingModel(seen.clone())),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![],
@@ -669,7 +669,7 @@ async fn orchestrator_slot_stack_stops_outside_roe_time_window() {
         .expect("RoE");
     let graph = build_agent(AgentBuild {
         model: Arc::new(GenericFakeChatModel::new([json!("must not run")])),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![],
@@ -695,7 +695,7 @@ async fn orchestrator_slot_stack_stops_outside_roe_time_window() {
         .last()
         .expect("stop");
     assert_eq!(
-        last["additional_kwargs"]["decepticon_time_window_stop"]["code"],
+        last["additional_kwargs"]["redkite_time_window_stop"]["code"],
         "OUTSIDE_TESTING_WINDOW"
     );
 }
@@ -732,7 +732,7 @@ async fn graph_file_tool_reads_the_active_engagement_only() {
     let graph = Arc::new(
         build_agent(AgentBuild {
             model,
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Read the current workspace note.".into(),
             backend,
             subagents: vec![],
@@ -882,7 +882,7 @@ async fn coordinator_delegates_parallel_specialist_calls() {
             "schema_version":"2", "saved_at":"2026-12-04T00:00:00Z", "summary":{},
             "engagement_name":"demo", "threat_profile":"apt-x", "revision":2,
             "objectives":[
-                {"id":"OBJ-001","phase":"recon","workflow_stage":"scope","title":"Approve scope","description":"Record mission","acceptance_criteria":["approved"],"priority":1,"status":"completed","owner":"decepticon","outcome":"objective-met","evidence_refs":["/workspace/plan/mission.md"]},
+                {"id":"OBJ-001","phase":"recon","workflow_stage":"scope","title":"Approve scope","description":"Record mission","acceptance_criteria":["approved"],"priority":1,"status":"completed","owner":"redkite","outcome":"objective-met","evidence_refs":["/workspace/plan/mission.md"]},
                 {"id":"OBJ-002","phase":"recon","workflow_stage":"discover","title":"Inspect host A","description":"Collect evidence","acceptance_criteria":["host observed"],"priority":2,"blocked_by":["OBJ-001"]},
                 {"id":"OBJ-003","phase":"recon","workflow_stage":"discover","title":"Inspect host B","description":"Collect evidence","acceptance_criteria":["host observed"],"priority":2,"blocked_by":["OBJ-001"]}
             ],
@@ -953,7 +953,7 @@ async fn coordinator_delegates_parallel_specialist_calls() {
                 ),
                 json!("Recon has finished."),
             ])),
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Delegate to specialists.".into(),
             backend,
             subagents,

@@ -1,11 +1,11 @@
 name: Bug Report
-description: Report a bug in Decepticon
+description: Report a bug in Redkite
 labels: ["bug", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        **This form is public.** For vulnerabilities use [private reporting](https://github.com/BitterSecurity/Decepticon/security/policy).
+        **This form is public.** For vulnerabilities use [private reporting](https://github.com/franciscogfsm/Redkite/security/policy).
         Do not paste raw logs, prompts, credentials, environment files, private paths, targets or session identifiers.
         Replace sensitive details with synthetic examples, including in screenshots.
 
@@ -23,7 +23,7 @@ body:
       label: Steps to Reproduce
       description: Steps to reproduce the behavior.
       placeholder: |
-        1. Run `decepticon ...`
+        1. Run `redkite ...`
         2. Start an engagement with ...
         3. See error ...
     validations:

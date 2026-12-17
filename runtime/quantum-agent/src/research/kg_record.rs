@@ -430,10 +430,10 @@ impl Neo4jObservationStore {
                 .ok_or_else(|| format!("missing required {key}"))
         };
         let config = ConfigBuilder::default()
-            .uri(required("DECEPTICON_NEO4J_URI")?)
-            .user(required("DECEPTICON_NEO4J_USER")?)
-            .password(required("DECEPTICON_NEO4J_PASSWORD")?)
-            .db(std::env::var("DECEPTICON_NEO4J_DATABASE")
+            .uri(required("REDKITE_NEO4J_URI")?)
+            .user(required("REDKITE_NEO4J_USER")?)
+            .password(required("REDKITE_NEO4J_PASSWORD")?)
+            .db(std::env::var("REDKITE_NEO4J_DATABASE")
                 .ok()
                 .filter(|value| !value.trim().is_empty())
                 .unwrap_or_else(|| "neo4j".into()))
@@ -1001,16 +1001,16 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "requires DECEPTICON_KG_RECORD_LIVE_TEST=1 and a disposable loopback Neo4j"]
+    #[ignore = "requires REDKITE_KG_RECORD_LIVE_TEST=1 and a disposable loopback Neo4j"]
     async fn live_neo4j_batch_is_atomic_scoped_and_deduplicated() {
         assert!(
             matches!(
-                std::env::var("DECEPTICON_KG_RECORD_LIVE_TEST").as_deref(),
+                std::env::var("REDKITE_KG_RECORD_LIVE_TEST").as_deref(),
                 Ok("1")
             ),
-            "set DECEPTICON_KG_RECORD_LIVE_TEST=1 for an explicit live run"
+            "set REDKITE_KG_RECORD_LIVE_TEST=1 for an explicit live run"
         );
-        let uri = std::env::var("DECEPTICON_NEO4J_URI").unwrap();
+        let uri = std::env::var("REDKITE_NEO4J_URI").unwrap();
         let port = uri
             .strip_prefix("bolt://127.0.0.1:")
             .or_else(|| uri.strip_prefix("bolt://localhost:"))

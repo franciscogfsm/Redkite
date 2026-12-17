@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-10-22
-- **Scope:** `decepticon_core.types` (RoE/MachineEnforcement), `middleware/roe.py` + `middleware/egress.py`, `provision_roe.py` + `authorization.py`, MCP `mcp_server` start path, CLI `/mode` + engagement creation.
+- **Scope:** `redkite_core.types` (RoE/MachineEnforcement), `middleware/roe.py` + `middleware/egress.py`, `provision_roe.py` + `authorization.py`, MCP `mcp_server` start path, CLI `/mode` + engagement creation.
 
 ## Summary
 
@@ -128,7 +128,7 @@ Passive CT discovery uses the same normalization before querying.
   regenerated) for one deprecation window. A legacy file with no
   `machine_enforcement` now **fails closed** instead of audit-only — this is a
   **breaking change**, called out in `CHAGELOG.md`.
-- A temporary escape hatch (`DECEPTICON_ROE_LEGACY_AUDIT=1`) may be offered for
+- A temporary escape hatch (`REDKITE_ROE_LEGACY_AUDIT=1`) may be offered for
   one minor version to restore audit-only for legacy files, then removed.
 
 ## Implementation phases (each an independent, verified PR)
@@ -140,8 +140,8 @@ Passive CT discovery uses the same normalization before querying.
    removals yet; generated RoE is always `enforce`. *(This PR.)*
 
    **Creation surfaces covered:** MCP `start_engagement` and the
-   `decepticon-cli scan` path share one materializer
-   (`decepticon.roe_materialization`, free of the `mcp` extra). The Go
+   `redkite-cli scan` path share one materializer
+   (`redkite.roe_materialization`, free of the `mcp` extra). The Go
    launcher's direct-engagement flow (`internal/engagement.createDirectEngagement`)
    already wrote its own enforce-mode `plan/roe.json` before the TUI enters —
    its richer dual-form document (human scope + machine block +
@@ -174,7 +174,7 @@ an approval ceremony):
 - The launcher generates the minimal machine-form RoE from a broadened
   creation grammar (multiple targets: URLs, hostnames, CIDRs, globs, plus an
   optional out-of-scope denylist), pinned to this builder by shared golden
-  test vectors (`packages/decepticon-core/tests/testdata/roe-target-vectors.json`).
+  test vectors (`packages/redkite-core/tests/testdata/roe-target-vectors.json`).
 - `.red-approved` and the Red-approval ceremony (`/mode red approve`, the web
   plan-approval POST, `provision_roe --approve-red`) are retired everywhere;
   readiness on the launcher picker, the TUI Red gate and the web dashboard is
@@ -191,5 +191,5 @@ an approval ceremony):
   allows in-scope.
 - Integration: MCP `start_engagement` writes `plan/roe.json` and refuses with no
   targets; a started engagement enforces (out-of-scope tool call → `ROE_REFUSED`).
-- 실측: reproduce in the running `decepticon-langgraph` container — a real run
+- 실측: reproduce in the running `redkite-langgraph` container — a real run
   with in-scope targets proceeds, an out-of-scope target call is refused.

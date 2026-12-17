@@ -25,14 +25,14 @@ async function run(args: string): Promise<{ events: string[]; picker?: ChoicePic
 }
 
 it("does not show the whole catalogue without configured providers", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
   stubInventory();
   const picker = (await run("")).picker;
   expect(picker?.options).toEqual([{ label: "Default credential chain", value: "clear" }]);
 });
 
 it("offers only registered configured routes in the picker", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
   vi.stubEnv("ANTHROPIC_API_KEY", `sk-ant-${"a".repeat(40)}`);
   stubInventory("anthropic/claude-sonnet-4-6");
   const choices = (await run("")).picker?.options.map((option) => option.value) ?? [];
@@ -44,9 +44,9 @@ it("offers only registered configured routes in the picker", async () => {
 });
 
 it("rejects unconfigured IDs without replacing the active model", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
   vi.stubEnv("OPENAI_API_KEY", "");
-  vi.stubEnv("DECEPTICON_AUTH_CLAUDE_CODE", "true");
+  vi.stubEnv("REDKITE_AUTH_CLAUDE_CODE", "true");
   setModelOverride("openai/gpt-5.4");
   for (const id of ["unknown/not-registered", "custom/new-model", "openai/gpt-5.5", "auth/claude-not-registered"]) {
     expect((await run(id)).events.at(-1)).toContain("no configured route");
@@ -55,8 +55,8 @@ it("rejects unconfigured IDs without replacing the active model", async () => {
 });
 
 it("keeps explicitly configured dynamic IDs and clear available", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_LITELLM_MODELS", "custom/new-model");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_LITELLM_MODELS", "custom/new-model");
   vi.stubEnv("CUSTOM_OPENAI_API_BASE", "http://localhost:8000/v1");
   vi.stubEnv("CUSTOM_OPENAI_API_KEY", "x".repeat(24));
   stubInventory("custom/new-model");
@@ -68,8 +68,8 @@ it("keeps explicitly configured dynamic IDs and clear available", async () => {
 });
 
 it("rejects a locally configured model absent from the live proxy", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   stubInventory("auth/gpt-6-astra");
   setModelOverride("auth/gpt-6-astra");
   const result = await run("auth/gpt-6.1-sol");
@@ -78,8 +78,8 @@ it("rejects a locally configured model absent from the live proxy", async () => 
 });
 
 it("keeps the active model when the proxy cannot return its inventory", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   vi.stubGlobal("fetch", vi.fn(async () => new Response("unavailable", { status: 503 })));
   setModelOverride("auth/gpt-6-astra");
   const result = await run("auth/gpt-6.1-sol");
@@ -88,8 +88,8 @@ it("keeps the active model when the proxy cannot return its inventory", async ()
 });
 
 it("does not contact LiteLLM or change the override when the master key is missing", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   vi.stubEnv("LITELLM_MASTER_KEY", "   ");
   const fetchMock = vi.fn();
   vi.stubGlobal("fetch", fetchMock);
@@ -105,8 +105,8 @@ it("does not contact LiteLLM or change the override when the master key is missi
 });
 
 it("rejects an invalid proxy inventory without changing the model", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ models: ["auth/gpt-6.1-sol"] }), { status: 200 })));
   setModelOverride("auth/gpt-6-astra");
   const result = await run("auth/gpt-6.1-sol");
@@ -115,8 +115,8 @@ it("rejects an invalid proxy inventory without changing the model", async () => 
 });
 
 it("does not print a network error that might contain credentials", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("secret-test-key"); }));
   const result = await run("auth/gpt-6-astra");
   expect(result.events.at(-1)).toContain("network or timeout error");
@@ -125,9 +125,9 @@ it("does not print a network error that might contain credentials", async () => 
 });
 
 it("uses the configured proxy URL and master key for the registered route lookup", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
-  vi.stubEnv("DECEPTICON_LITELLM_URL", "http://127.0.0.1:9400");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_LITELLM_URL", "http://127.0.0.1:9400");
   vi.stubEnv("LITELLM_MASTER_KEY", "fixture-master-key");
   stubInventory("auth/gpt-6-astra");
   await run("auth/gpt-6-astra");
@@ -139,10 +139,10 @@ it("uses the configured proxy URL and master key for the registered route lookup
 });
 
 it("uses the host LiteLLM port when the CLI runs outside Compose", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
-  vi.stubEnv("DECEPTICON_LITELLM_URL", "");
-  vi.stubEnv("DECEPTICON_LLM__PROXY_URL", "");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_LITELLM_URL", "");
+  vi.stubEnv("REDKITE_LLM__PROXY_URL", "");
   vi.stubEnv("LITELLM_PORT", "4400");
   stubInventory("auth/gpt-6-astra");
   await run("auth/gpt-6-astra");
@@ -150,8 +150,8 @@ it("uses the host LiteLLM port when the CLI runs outside Compose", async () => {
 });
 
 it("does not restore a stale selection after clear", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   let resolve!: (response: Response) => void;
   vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((done) => { resolve = done; })));
   const pending = run("auth/gpt-6-astra");
@@ -162,8 +162,8 @@ it("does not restore a stale selection after clear", async () => {
 });
 
 it("does not apply a slower selection over a newer one", async () => {
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   const responses: Array<(response: Response) => void> = [];
   vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((done) => { responses.push(done); })));
   const first = run("auth/gpt-6-astra");

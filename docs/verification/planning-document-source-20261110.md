@@ -6,7 +6,7 @@ freshly fetched main `b1de9a8bf0928c64cf441a43a3f386ebecbe12e4` in its own workt
 The shared SaaS Agent Server cannot use local host paths as the tenant's plan
 storage. Replacing `complete_engagement_planning` through `build_tools` correctly
 raises `SafetyOverrideViolation`; that failed integration was retained rather
-than enabling `DECEPTICON_ALLOW_SAFETY_OVERRIDES`. This change lets the native
+than enabling `REDKITE_ALLOW_SAFETY_OVERRIDES`. This change lets the native
 Soundwave factory accept only a trusted read-only document-source provider.
 The native tool continues to own schema/target/authorization validation and
 the draft-review event. Caller-supplied graph configuration cannot select a
@@ -23,7 +23,7 @@ existing marker. This recheck is not an atomic eight-object transaction, and
 the notification never authorizes execution or switches from Plan to Red.
 
 Local qualification used the already-installed private OSS cohort environment,
-Python 3.13, LangGraph 1.2.18 and DeepAgents 0.7.32, with this task's Decepticon
+Python 3.13, LangGraph 1.2.18 and DeepAgents 0.7.32, with this task's Redkite
 source explicitly selected using PYTHONPATH; dependencies and installed packages
 were not changed. The targeted native tools, Soundwave planning restrictions and
 planning workflow suites passed **35 cases**, zero failures/errors/skips, exit 0.
@@ -32,7 +32,7 @@ authorization/target refusal, malformed/missing/oversized/non-UTF-8 bytes,
 revision drift, redacted failures without host fallback, local compatibility,
 factory isolation and the still-enforced safety override guard. Scoped Ruff
 0.17.3 check passed after formatting. Logs are retained under
-`/home/catow/GIT/decepticon-pr-review-20261101/oss-planning-document-source-r2-20261110.log`.
+`/home/catow/GIT/redkite-pr-review-20261101/oss-planning-document-source-r2-20261110.log`.
 
 The companion SaaS source review separately exercises a loopback HTTP source,
 actual LangGraph tool-runtime injection, generation-CAS behavior and current

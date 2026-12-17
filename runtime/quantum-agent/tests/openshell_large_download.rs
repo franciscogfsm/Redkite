@@ -3,8 +3,8 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use decepticon_quantum_runtime::sandbox::local::LocalBindingResolver;
-use decepticon_quantum_runtime::sandbox::roe::{
+use redkite_quantum_runtime::sandbox::local::LocalBindingResolver;
+use redkite_quantum_runtime::sandbox::roe::{
     PolicyOptions, read_workspace_policy, sandbox_name,
 };
 use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient};
@@ -13,13 +13,13 @@ use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient};
 /// The artifact is larger than the ordinary 8 MiB JSON response ceiling after
 /// base64 encoding. Only /download_files has the larger bounded allowance.
 #[tokio::test]
-#[ignore = "requires an OpenShell gateway and current-source Decepticon sandbox image"]
+#[ignore = "requires an OpenShell gateway and current-source Redkite sandbox image"]
 async fn live_openshell_downloads_seven_mib_artifact() {
     const ARTIFACT_BYTES: usize = 7 * 1024 * 1024;
     let endpoint =
-        std::env::var("DECEPTICON_OPENSHELL_ENDPOINT").expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        std::env::var("REDKITE_OPENSHELL_ENDPOINT").expect("set REDKITE_OPENSHELL_ENDPOINT");
     let image =
-        std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+        std::env::var("REDKITE_OPENSHELL_IMAGE").expect("set REDKITE_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect to isolated OpenShell gateway");
@@ -32,7 +32,7 @@ async fn live_openshell_downloads_seven_mib_artifact() {
     .expect("synthetic TEST-NET RoE");
     let path = fixture.path().to_str().expect("UTF-8 workspace path");
     let options = PolicyOptions::from_values(&HashMap::from([(
-        "DECEPTICON_OSINT_EGRESS_HOSTS".into(),
+        "REDKITE_OSINT_EGRESS_HOSTS".into(),
         String::new(),
     )]))
     .expect("local policy options");

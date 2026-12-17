@@ -42,7 +42,7 @@ impl EventLogMiddleware {
             .filter(|path| !path.trim().is_empty())
             .map(str::to_owned)
             .or_else(|| {
-                std::env::var("DECEPTICON_WORKSPACE_PATH")
+                std::env::var("REDKITE_WORKSPACE_PATH")
                     .ok()
                     .filter(|path| !path.trim().is_empty())
             })

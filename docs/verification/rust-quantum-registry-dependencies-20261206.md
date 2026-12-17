@@ -1,10 +1,10 @@
 # Quantum Agent registry dependency verification — 2026-12-06
 
-PR: [#1253](https://github.com/BitterSecurity/Decepticon/pull/1253).
+PR: [#1253](https://github.com/franciscogfsm/Redkite/pull/1253).
 
 ## Change
 
-The experimental Decepticon Rust runtime depends on the published
+The experimental Redkite Rust runtime depends on the published
 `quantum-agent-harness`, `quantum-agent-api`, and `quantum-agent-sdk` crates at
 exact version `0.0.1`. The API dependency still enables its `postgres` feature.
 `Cargo.lock` records registry sources and checksums for all eight direct and
@@ -21,7 +21,7 @@ service.
 - `cargo +1.100 test --locked --manifest-path runtime/quantum-agent/Cargo.toml --quiet`: 272 library tests and six binary tests passed.
 - `cargo +1.100 clippy --locked --manifest-path runtime/quantum-agent/Cargo.toml --all-targets -- -D warnings`: passed.
 - `cargo +1.100 fmt --manifest-path runtime/quantum-agent/Cargo.toml --check` and `git diff --check`: passed.
-- `docker build --progress=plain -f containers/quantum-agent.Dockerfile -t quantum-decepticon-registry-smoke:20261206 .`: passed through the shared build slot with ordinary cache reuse. The release Cargo step completed in 21m 33s. No SSH mount or private checkout was supplied. A second cached build also passed with an empty temporary `DOCKER_CONFIG`, so no Docker registry credentials were available to that invocation. Final local image ID: `sha256:0d2a87ea76adda2344b7858ad31aa13802bd0d0948ae9d68750957b4586ae5fb`.
+- `docker build --progress=plain -f containers/quantum-agent.Dockerfile -t quantum-redkite-registry-smoke:20261206 .`: passed through the shared build slot with ordinary cache reuse. The release Cargo step completed in 21m 33s. No SSH mount or private checkout was supplied. A second cached build also passed with an empty temporary `DOCKER_CONFIG`, so no Docker registry credentials were available to that invocation. Final local image ID: `sha256:0d2a87ea76adda2344b7858ad31aa13802bd0d0948ae9d68750957b4586ae5fb`.
 - The image ran as UID/GID 10001. With a disposable local dummy model key, its health status became `healthy`; `GET /ok` returned `{"ok":true,"services":{}}`, and `POST /assistants/search` with `{"limit":100}` returned 21 registered assistants. The container and dummy key were removed after the smoke test.
 
 Cargo build, test, Clippy, and Docker commands used the shared build-slot
@@ -36,4 +36,4 @@ migrate checkpoints, enable the Rust server by default, or publish a release.
 This smoke test checked health and assistant registration with a dummy key. It
 did not run a model completion, admitted OpenShell workload, or checkpoint
 migration; the prior public Git dependency image covered a local mock-model
-completion separately in [PR #1244](https://github.com/BitterSecurity/Decepticon/pull/1244).
+completion separately in [PR #1244](https://github.com/franciscogfsm/Redkite/pull/1244).

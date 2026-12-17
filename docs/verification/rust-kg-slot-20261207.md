@@ -3,10 +3,10 @@
 ## Scope
 
 The Quantum API server now creates an optional KG service bundle when any
-`DECEPTICON_NEO4J_*` setting is present. It initializes the canonical Neo4j
+`REDKITE_NEO4J_*` setting is present. It initializes the canonical Neo4j
 writer schema and the summary reader before constructing role graphs. Missing
 required credentials or a failed Neo4j connection now emit one bounded warning
-and omit the entire KG bundle. An empty `DECEPTICON_NEO4J_DATABASE` selects the
+and omit the entire KG bundle. An empty `REDKITE_NEO4J_DATABASE` selects the
 `neo4j` default. Without an available KG bundle, the role graphs compile
 without KG tools or context and the KG slot prompts state that those
 capabilities are unavailable.
@@ -43,7 +43,7 @@ PRs #1280–#1282.
 | Local server without Neo4j settings | `/ok` returned HTTP 200 and `/assistants/search` returned HTTP 200 with the default in-memory API store. |
 | Local server with Neo4j 5.26.28 | `/ok` returned HTTP 200 and `/assistants/search` returned HTTP 200 with 21 assistants, including Analyst, Contract Auditor and AD Operator. The disposable Bolt container was stopped after the probe. |
 | Analyst HTTP API run with Neo4j 5.26.28 and a local mock OpenAI model | `/runs/wait` returned HTTP 200 with four messages, including a `kg_record` tool result. The mock saw `kg_record` in both model requests. Neo4j returned one Host with `engagement=kg-api-a`, `created_by=analyst`, and `source_episode_id=kg-api-1`. The disposable model and Bolt servers were stopped after the probe. |
-| Partial Neo4j settings | Before the optional-KG correction, a server with only `DECEPTICON_NEO4J_URI` exited 1 and reported `missing required DECEPTICON_NEO4J_USER`. The corrected current source has not yet been measured on a running server. |
+| Partial Neo4j settings | Before the optional-KG correction, a server with only `REDKITE_NEO4J_URI` exited 1 and reported `missing required REDKITE_NEO4J_USER`. The corrected current source has not yet been measured on a running server. |
 | Partial Neo4j server integration test | `runtime/quantum-agent/tests/kg_partial_startup.rs` passed on the current merged source. It launches the actual `server` binary with only the Neo4j URI, an isolated model key, a forced model, and an in-memory API on a loopback port. It checks `/ok`, Analyst registration through `/assistants/search`, and one bounded missing-user diagnostic. It does not invoke an Analyst run or inspect the model tool inventory. |
 | Full `cargo test --locked --all-targets` | Passed on the `fabb4193`-based source: 351 library, 2 reference binary, 2 server binary, 4 time-window binary and 1 operator API test passed; 8 opt-in tests ignored. |
 | `cargo check --locked --all-targets` and `cargo clippy --locked --all-targets -- -D warnings` | Passed on the `fabb4193`-based source. |
@@ -61,8 +61,8 @@ partial-configuration server test are included in these results.
 
 The live test used the cached `neo4j:5.26.28-community` image in a disposable
 loopback-only container on Bolt port 17692, with tmpfs data/logs and a 2 GiB
-memory limit. It ran with `DECEPTICON_KG_SLOT_LIVE_TEST=1` and the three
-`DECEPTICON_NEO4J_*` connection values. The test is ignored in normal runs;
+memory limit. It ran with `REDKITE_KG_SLOT_LIVE_TEST=1` and the three
+`REDKITE_NEO4J_*` connection values. The test is ignored in normal runs;
 it must target a disposable loopback database.
 
 The earlier live Neo4j/API measurements above covered `kg_record` and context;
@@ -161,7 +161,7 @@ API run followed below. OpenShell file ingest remained required at that stage.
 The current-source Docker release image built through the shared slot from
 `7589d23b`. Its image ID is
 `sha256:32a962c62c8efbb69878d639cb94a463945d39b85a8b2ec1e78de49b94841288`,
-inspect size 57,630,701 bytes, and default user `decepticon` (UID 10001).
+inspect size 57,630,701 bytes, and default user `redkite` (UID 10001).
 An isolated container connected to disposable loopback Neo4j 5.26.28 and a
 local HTTP model test fixture through the production OpenAI-compatible route.
 `/ok` and `/assistants/search` returned HTTP 200; the latter listed 21
@@ -195,7 +195,7 @@ After both live tests were added, all-targets Clippy passed with
 
 The current-source `containers/sandbox.Dockerfile` built through the shared
 slot with a cache-backed zstd image export. Local image
-`decepticon-sandbox-pr1300:local` has ID
+`redkite-sandbox-pr1300:local` has ID
 `sha256:1f7dd8f7b4238652e756e318844846eeabf115e6914828a5e8fd9c363fbd5046`
 and inspect size 1,306,215,535 bytes. Against the isolated official
 OpenShell v0.1.12 Docker gateway, the opt-in Rust test provisioned an admitted
@@ -215,7 +215,7 @@ with both Neo4j and OpenShell configured, a real provider-mediated CLI/TUI
 flow and the v3.0.0 release gate remain separate measurements.
 
 The current-source Rust API release image then built through the shared slot
-in 16 minutes 13 seconds. `decepticon-quantum-kg-slot-final:local` has image ID
+in 16 minutes 13 seconds. `redkite-quantum-kg-slot-final:local` has image ID
 `sha256:a3a805d55acdeec0063ed2771c9955ea09e8c732f20cbc70a36ea46f050618f4`,
 inspect size 57,169,658 bytes, and ran healthy as UID 10001. In an isolated
 host-network container using a disposable model key, the existing local

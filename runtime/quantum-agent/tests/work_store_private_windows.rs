@@ -2,7 +2,7 @@
 
 use std::{ffi::c_void, fs, os::windows::ffi::OsStrExt, path::Path};
 
-use decepticon_quantum_runtime::work_store::{WorkStore, WorkStoreError};
+use redkite_quantum_runtime::work_store::{WorkStore, WorkStoreError};
 use windows_sys::Win32::{
     Foundation::LocalFree,
     Security::{

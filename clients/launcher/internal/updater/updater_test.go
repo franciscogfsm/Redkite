@@ -89,7 +89,7 @@ func TestFetchLatestRelease_Mock(t *testing.T) {
 	release := Release{
 		TagName: "v1.2.0",
 		Assets: []Asset{
-			{Name: "decepticon-linux-amd64", BrowserDownloadURL: "https://example.com/binary"},
+			{Name: "redkite-linux-amd64", BrowserDownloadURL: "https://example.com/binary"},
 		},
 	}
 
@@ -114,7 +114,7 @@ func TestFetchLatestRelease_Mock(t *testing.T) {
 	if got.TagName != "v1.2.0" {
 		t.Errorf("TagName = %q, want v1.2.0", got.TagName)
 	}
-	if len(got.Assets) != 1 || got.Assets[0].Name != "decepticon-linux-amd64" {
+	if len(got.Assets) != 1 || got.Assets[0].Name != "redkite-linux-amd64" {
 		t.Errorf("Assets = %v", got.Assets)
 	}
 }
@@ -354,7 +354,7 @@ func TestSelfUpdate_NoMatchingAsset(t *testing.T) {
 	// operator knows why the binary was not replaced.
 	release := &Release{
 		TagName: "v9.9.9",
-		Assets:  []Asset{{Name: "decepticon-plan9-mips", BrowserDownloadURL: "http://localhost/plan9"}},
+		Assets:  []Asset{{Name: "redkite-plan9-mips", BrowserDownloadURL: "http://localhost/plan9"}},
 	}
 	err := SelfUpdate(release)
 	if err == nil {
@@ -371,7 +371,7 @@ func TestSelfUpdate_DownloadHTTPError(t *testing.T) {
 	}))
 	defer server.Close()
 
-	assetName := fmt.Sprintf("decepticon-%s-%s", runtime.GOOS, runtime.GOARCH)
+	assetName := fmt.Sprintf("redkite-%s-%s", runtime.GOOS, runtime.GOARCH)
 	release := &Release{
 		TagName: "v9.9.9",
 		Assets:  []Asset{{Name: assetName, BrowserDownloadURL: server.URL + "/binary"}},
@@ -391,7 +391,7 @@ func TestSelfUpdate_WritesAndRenames(t *testing.T) {
 	defer server.Close()
 
 	dir := t.TempDir()
-	fakeBin := filepath.Join(dir, "decepticon")
+	fakeBin := filepath.Join(dir, "redkite")
 	previousContent := []byte("previous binary content")
 	if err := os.WriteFile(fakeBin, previousContent, 0o755); err != nil {
 		t.Fatalf("seed current binary: %v", err)
@@ -403,7 +403,7 @@ func TestSelfUpdate_WritesAndRenames(t *testing.T) {
 	executableFn = func() (string, error) { return fakeBin, nil }
 	t.Cleanup(func() { executableFn = orig })
 
-	assetName := fmt.Sprintf("decepticon-%s-%s", runtime.GOOS, runtime.GOARCH)
+	assetName := fmt.Sprintf("redkite-%s-%s", runtime.GOOS, runtime.GOARCH)
 	release := &Release{
 		TagName: "v9.9.9",
 		Assets:  []Asset{{Name: assetName, BrowserDownloadURL: server.URL + "/binary"}},
@@ -440,7 +440,7 @@ func TestReplaceExecutable_WindowsRollsBackFailedInstall(t *testing.T) {
 	}
 
 	dir := t.TempDir()
-	execPath := filepath.Join(dir, "decepticon.exe")
+	execPath := filepath.Join(dir, "redkite.exe")
 	previousContent := []byte("previous binary content")
 	if err := os.WriteFile(execPath, previousContent, 0o755); err != nil {
 		t.Fatalf("seed current binary: %v", err)
@@ -469,7 +469,7 @@ func TestCleanupOldBinary_WindowsRemovesStaleBackup(t *testing.T) {
 	}
 
 	dir := t.TempDir()
-	fakeBin := filepath.Join(dir, "decepticon.exe")
+	fakeBin := filepath.Join(dir, "redkite.exe")
 	oldPath := fakeBin + ".old"
 	if err := os.WriteFile(oldPath, []byte("stale binary"), 0o755); err != nil {
 		t.Fatalf("seed stale backup: %v", err)
@@ -490,7 +490,7 @@ func TestCleanupOldBinary_WindowsRemovesStaleBackup(t *testing.T) {
 
 func TestWriteVersion_StripsVPrefix(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", dir)
+	t.Setenv("REDKITE_HOME", dir)
 
 	if err := WriteVersion("v2.3.4"); err != nil {
 		t.Fatalf("WriteVersion: %v", err)
@@ -506,7 +506,7 @@ func TestWriteVersion_StripsVPrefix(t *testing.T) {
 
 func TestWriteVersion_NoPrefix(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", dir)
+	t.Setenv("REDKITE_HOME", dir)
 
 	if err := WriteVersion("1.0.0"); err != nil {
 		t.Fatalf("WriteVersion: %v", err)
@@ -529,7 +529,7 @@ func TestApplyUpdate_SelfUpdateErrorPropagates(t *testing.T) {
 	// verify the error is propagated and labelled correctly.
 	release := &Release{
 		TagName: "v9.9.9",
-		Assets:  []Asset{{Name: "decepticon-plan9-mips", BrowserDownloadURL: "http://localhost/plan9"}},
+		Assets:  []Asset{{Name: "redkite-plan9-mips", BrowserDownloadURL: "http://localhost/plan9"}},
 	}
 	err := ApplyUpdate(release, "v9.9.9")
 	if err == nil {

@@ -32,7 +32,7 @@ and [Gemini keyboard reference](https://geminicli.com/docs/reference/keyboard-sh
 Local reference binaries reported Claude Code 2.1.303 and Codex 0.163.0; this does
 not assert that local custom keymaps or terminal settings are their defaults.
 
-| Input task | Decepticon default and reference |
+| Input task | Redkite default and reference |
 |---|---|
 | Send / multiline | Enter sends; Shift+Enter, Alt+Enter, Ctrl+J or backslash-Enter inserts a line (Claude) |
 | Navigation | Arrow keys and Home/End work directly; Ctrl+A/E remain line-navigation aliases (Claude/Gemini) |
@@ -48,8 +48,8 @@ footer leads with arrows and Shift+Enter, and `?` and `/help` share one shortcut
 list. Unicode word navigation preserves dictionary segmentation while splitting
 path punctuation; Ctrl+W removes a whole whitespace-delimited token.
 
-Where products differ, Decepticon follows Claude's Ctrl+O transcript behavior;
-Codex's current documentation assigns it to copying a response. Decepticon also
+Where products differ, Redkite follows Claude's Ctrl+O transcript behavior;
+Codex's current documentation assigns it to copying a response. Redkite also
 retains its existing checkpoint pause/resume and explicit second-Ctrl+C hard
 cancel. Esc uses the existing checkpoint-preserving interrupt operation. These
 bindings do not change scope, authorize an attack, map permission modes to
@@ -70,7 +70,7 @@ changed. No release version is assigned here.
 
 The CLI Compose service mounts the selected engagement at `/workspace`, consistent
 with the agent workspace. Drafts, prompt history and Blue cursors prefer the
-persisted `DECEPTICON_HOME` mount, with `DECEPTICON_STATE_DIR` as an explicit
+persisted `REDKITE_HOME` mount, with `REDKITE_STATE_DIR` as an explicit
 override. Existing database and engagement volumes do not need resetting.
 
 Old conversations without engagement metadata are kept and discoverable using
@@ -84,8 +84,8 @@ notices are retained in the current UI process. The monitor remains the durable
 incident store. The persisted cursor avoids replaying every previously seen alert
 on re-entry. It is distinct from whether the user has reviewed an incident.
 
-Leaving the CLI keeps services running. `decepticon stop` is the explicit host
-command for shutdown. `/status` and read-only `decepticon doctor --json` expose
+Leaving the CLI keeps services running. `redkite stop` is the explicit host
+command for shutdown. `/status` and read-only `redkite doctor --json` expose
 connection state without changing it.
 
 See the [CLI reference](cli-reference.md) for commands and keyboard controls.

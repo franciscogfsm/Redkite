@@ -24,7 +24,7 @@ import {
   STREAM_OPTIONS,
   extractText,
   stripResultTags,
-} from "@decepticon/streaming";
+} from "@redkite/streaming";
 import { getModelOverride } from "../commands/modelOverride.js";
 import { getAssistantOverride, setAssistantOverride } from "../commands/assistantOverride.js";
 import { restoredQuestion } from "../utils/sessionQuestion.js";
@@ -55,25 +55,25 @@ function buildConfigurable(purpose: RolePurpose, workspacePath: string): Record<
   readRunControls();
   const configurable: Record<string, unknown> = {};
   if (purpose === "planning") {
-    if (process.env.DECEPTICON_PLANNING_WORKFLOW_VERSION && !process.env.DECEPTICON_PLANNING_WORKFLOW_ID) throw new Error("DECEPTICON_PLANNING_WORKFLOW_VERSION requires DECEPTICON_PLANNING_WORKFLOW_ID.");
-    if (process.env.DECEPTICON_PLANNING_WORKFLOW_ID) configurable.planning_workflow_id = workflowSetting("DECEPTICON_PLANNING_WORKFLOW_ID");
-    if (process.env.DECEPTICON_PLANNING_WORKFLOW_VERSION) configurable.planning_workflow_version = workflowSetting("DECEPTICON_PLANNING_WORKFLOW_VERSION", true);
+    if (process.env.REDKITE_PLANNING_WORKFLOW_VERSION && !process.env.REDKITE_PLANNING_WORKFLOW_ID) throw new Error("REDKITE_PLANNING_WORKFLOW_VERSION requires REDKITE_PLANNING_WORKFLOW_ID.");
+    if (process.env.REDKITE_PLANNING_WORKFLOW_ID) configurable.planning_workflow_id = workflowSetting("REDKITE_PLANNING_WORKFLOW_ID");
+    if (process.env.REDKITE_PLANNING_WORKFLOW_VERSION) configurable.planning_workflow_version = workflowSetting("REDKITE_PLANNING_WORKFLOW_VERSION", true);
   } else if (purpose === "execution") {
-    if (process.env.DECEPTICON_WORKFLOW_VERSION && !process.env.DECEPTICON_WORKFLOW_ID) throw new Error("DECEPTICON_WORKFLOW_VERSION requires DECEPTICON_WORKFLOW_ID.");
-    if (process.env.DECEPTICON_WORKFLOW_ID) configurable.workflow_id = workflowSetting("DECEPTICON_WORKFLOW_ID");
-    if (process.env.DECEPTICON_WORKFLOW_VERSION) configurable.workflow_version = workflowSetting("DECEPTICON_WORKFLOW_VERSION", true);
+    if (process.env.REDKITE_WORKFLOW_VERSION && !process.env.REDKITE_WORKFLOW_ID) throw new Error("REDKITE_WORKFLOW_VERSION requires REDKITE_WORKFLOW_ID.");
+    if (process.env.REDKITE_WORKFLOW_ID) configurable.workflow_id = workflowSetting("REDKITE_WORKFLOW_ID");
+    if (process.env.REDKITE_WORKFLOW_VERSION) configurable.workflow_version = workflowSetting("REDKITE_WORKFLOW_VERSION", true);
   }
-  const slug = process.env.DECEPTICON_ENGAGEMENT;
+  const slug = process.env.REDKITE_ENGAGEMENT;
   if (slug) {
     configurable.engagement_name = slug;
     configurable.workspace_path = workspacePath;
   }
-  const targetValue = process.env.DECEPTICON_TARGET;
+  const targetValue = process.env.REDKITE_TARGET;
   if (targetValue) {
     configurable.target_value = targetValue;
-    configurable.target_type = process.env.DECEPTICON_TARGET_TYPE ?? "";
+    configurable.target_type = process.env.REDKITE_TARGET_TYPE ?? "";
     configurable.authorization_confirmed =
-      process.env.DECEPTICON_AUTHORIZATION_CONFIRMED === "true";
+      process.env.REDKITE_AUTHORIZATION_CONFIRMED === "true";
   }
   return Object.keys(configurable).length > 0 ? configurable : undefined;
 }
@@ -151,9 +151,9 @@ interface UseAgentReturn {
   budgetUsage: { spent: number; cap: number; pct: number } | null;
   runtimeStatus: RuntimeStatus | null;
   streamStats: StreamStats | null;
-  /** Currently active agent name (e.g. "decepticon", "recon"). */
+  /** Currently active agent name (e.g. "redkite", "recon"). */
   activeAgent: string | null;
-  /** Persistent assistant id ("soundwave" | "decepticon") — shown when no subagent is streaming. */
+  /** Persistent assistant id ("soundwave" | "redkite") — shown when no subagent is streaming. */
   assistantId: string;
   /** Queued message to auto-submit on completion. */
   queuedMessage: string | null;
@@ -175,24 +175,24 @@ interface UseAgentReturn {
 }
 
 const INITIAL_ASSISTANT_ID =
-  process.env.DECEPTICON_ASSISTANT_ID || "decepticon";
+  process.env.REDKITE_ASSISTANT_ID || "redkite";
 const SESSION_RESTORE_ERROR_PREFIX = "Session restore failed: ";
 let _nextEventId = 0;
 
 async function assertIntakeGraphRegistered(apiUrl: string): Promise<void> {
   let registered: boolean;
   try {
-    registered = await assistantGraphRegistered("decepticon_intake", apiUrl);
+    registered = await assistantGraphRegistered("redkite_intake", apiUrl);
   } catch (cause) {
     throw new Error("Could not verify Intake graph registration. Check the server and retry.", { cause });
   }
   if (!registered) {
-    throw new Error("Intake graph (decepticon_intake) is not registered on this server. Connect to a Rust Quantum server with Intake support.");
+    throw new Error("Intake graph (redkite_intake) is not registered on this server. Connect to a Rust Quantum server with Intake support.");
   }
 }
 
 async function assertSavedAssistantAvailable(assistant: string, apiUrl: string): Promise<void> {
-  if (assistant === "decepticon_intake") {
+  if (assistant === "redkite_intake") {
     await assertIntakeGraphRegistered(apiUrl);
     return;
   }
@@ -218,10 +218,10 @@ async function assertSavedAssistantAvailable(assistant: string, apiUrl: string):
 }
 
 async function assertAssistantReady(assistant: string, apiUrl: string): Promise<RolePurpose> {
-  if (assistant === "decepticon_intake") await assertIntakeGraphRegistered(apiUrl);
+  if (assistant === "redkite_intake") await assertIntakeGraphRegistered(apiUrl);
   const purpose = await rolePurpose(assistant, apiUrl);
-  if (assistant === "decepticon_intake" && purpose !== "intake") {
-    throw new Error("This server does not identify Decepticon Intake as an intake graph.");
+  if (assistant === "redkite_intake" && purpose !== "intake") {
+    throw new Error("This server does not identify Redkite Intake as an intake graph.");
   }
   if (assistant === "autobot") {
     if (purpose !== "observation") {
@@ -239,12 +239,12 @@ async function assertAssistantReady(assistant: string, apiUrl: string): Promise<
 }
 
 export function useAgent({
-  apiUrl = process.env.DECEPTICON_API_URL || "http://localhost:2024",
-  resumeThread = process.env.DECEPTICON_RESUME_LATEST === "true",
+  apiUrl = process.env.REDKITE_API_URL || "http://localhost:2024",
+  resumeThread = process.env.REDKITE_RESUME_LATEST === "true",
 }: UseAgentOptions = {}): UseAgentReturn {
   const clientRef = useRef(new Client({ apiUrl }));
   // Thread ID priority: env var (from web terminal) > --resume flag > new thread
-  const envThreadId = process.env.DECEPTICON_THREAD_ID || null;
+  const envThreadId = process.env.REDKITE_THREAD_ID || null;
   const threadIdRef = useRef<string | null>(null);
   const resumeInitialized = useRef(false);
   const eventsRef = useRef<AgentEvent[]>([]);
@@ -324,7 +324,7 @@ export function useAgent({
         const messages = (state.values as { messages?: LangChainMessage[] })?.messages ?? [];
         lastCountRef.current = messages.length;
         eventsRef.current = messages.flatMap((message): AgentEvent[] => {
-          if (message.additional_kwargs?.decepticon_internal === true || (message.type !== "human" && message.type !== "ai")) return [];
+          if (message.additional_kwargs?.redkite_internal === true || (message.type !== "human" && message.type !== "ai")) return [];
           const content = stripResultTags(extractText(message.content));
           return content ? [{ id: `evt-${++_nextEventId}`, timestamp: Date.now(), type: message.type === "human" ? "user" : "ai_message", content }] : [];
         });
@@ -995,13 +995,13 @@ export function useAgent({
       return false;
     }
     const current = assistantIdRef.current;
-    if (next === current && !commit && next !== "decepticon_intake") {
+    if (next === current && !commit && next !== "redkite_intake") {
       clearBlueRestoreBlock();
       return true;
     }
     switchingRef.current = true;
     try {
-      if (next === "decepticon_intake") await assertIntakeGraphRegistered(apiUrl);
+      if (next === "redkite_intake") await assertIntakeGraphRegistered(apiUrl);
       if (next === current && !commit) {
         clearBlueRestoreBlock();
         return true;
@@ -1041,7 +1041,7 @@ export function useAgent({
         previousCount = messages.length;
         previousQuestion = restoredQuestion(state);
         previousEvents = messages.flatMap((message): AgentEvent[] => {
-          if (message.additional_kwargs?.decepticon_internal === true || (message.type !== "human" && message.type !== "ai")) return [];
+          if (message.additional_kwargs?.redkite_internal === true || (message.type !== "human" && message.type !== "ai")) return [];
           const content = stripResultTags(extractText(message.content));
           return content ? [{ id: `evt-${++_nextEventId}`, timestamp: Date.now(), type: message.type === "human" ? "user" : "ai_message", content }] : [];
         });

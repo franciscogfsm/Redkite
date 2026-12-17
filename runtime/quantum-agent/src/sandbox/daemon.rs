@@ -12,9 +12,9 @@ use super::policy::compiled_to_proto;
 use super::roe::{WorkspacePolicy, sandbox_binding_digest, sandbox_name};
 
 const MANAGED_START: &str =
-    "/usr/local/lib/decepticon-sandbox/decepticon_sandbox/server/managed_start.py";
+    "/usr/local/lib/redkite-sandbox/redkite_sandbox/server/managed_start.py";
 const MANAGED_BRIDGE: &str =
-    "/usr/local/lib/decepticon-sandbox/decepticon_sandbox/server/session_client.py";
+    "/usr/local/lib/redkite-sandbox/redkite_sandbox/server/session_client.py";
 const MAX_MESSAGE_BYTES: usize = 8 * 1024 * 1024;
 const EXEC_TIMEOUT: Duration = Duration::from_secs(15);
 const READY_TIMEOUT: Duration = Duration::from_secs(30);

@@ -1,4 +1,4 @@
-/** Strip the AutoBot/Decepticon untrusted-output envelope for display.
+/** Strip the AutoBot/Redkite untrusted-output envelope for display.
  *
  * The UntrustedOutput middleware wraps untrusted tool output in
  * `<untrusted_tool_output>\n{origin/risk header}\n{content}\n</untrusted_tool_output>`.

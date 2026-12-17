@@ -1,6 +1,6 @@
 # Rust sandbox web curl scheduler verification
 
-Source: `packages/decepticon/decepticon_sandbox/web/fetch_chain.py` `_fetch_core`
+Source: `packages/redkite/redkite_sandbox/web/fetch_chain.py` `_fetch_core`
 at the stacked base. This unit covers the curl probe and grid with Phase 0 and
 Playwright disabled; neither fallback is represented as executed.
 
@@ -46,7 +46,7 @@ browser, Phase 0 or full command-envelope behavior is claimed here.
 
 ## Local verification, 2026-12-05
 
-- `PYTHONPATH=packages/decepticon python3 runtime/sandbox-web/tests/generate_scheduler_fixtures.py`
+- `PYTHONPATH=packages/redkite python3 runtime/sandbox-web/tests/generate_scheduler_fixtures.py`
   generated 15 cases. Re-evaluation was byte-identical to the checked-in JSON.
 - Shared-slot `cargo +1.100 test --locked --offline --manifest-path
   runtime/sandbox-web/Cargo.toml --all-targets` passed: 60 tests, zero failures

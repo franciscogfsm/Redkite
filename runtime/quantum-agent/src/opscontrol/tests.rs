@@ -127,7 +127,7 @@ async fn unix_socket_round_trip_and_engagement_scoped_notifications() {
                 ),
                 messages::ai("ready", None, &[]),
             ])),
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Coordinate".into(),
             backend: Arc::new(StateBackend),
             subagents: vec![],
@@ -215,7 +215,7 @@ fn workload_path_cannot_escape_its_catalog_segment() {
 }
 
 #[tokio::test]
-#[ignore = "requires a live Decepticon launcher daemon on DECEPTICON_OPSCONTROL_SOCK"]
+#[ignore = "requires a live Redkite launcher daemon on REDKITE_OPSCONTROL_SOCK"]
 async fn live_launcher_daemon_read_only() {
     let client = OpsClient::from_env().unwrap().expect("OpsControl socket");
     let health = client.health().await.unwrap();

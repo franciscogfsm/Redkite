@@ -154,7 +154,7 @@ async fn graph_revocation_persists_transitive_invalidation_before_state_update()
     ));
     let graph = build_agent(AgentBuild {
         model: Arc::new(RevokingModel(AtomicUsize::new(0))),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend,
         subagents: vec![],

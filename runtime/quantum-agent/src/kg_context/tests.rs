@@ -329,12 +329,12 @@ fn untrusted_context_is_bounded() {
 }
 
 #[tokio::test]
-#[ignore = "requires DECEPTICON_KG_CONTEXT_LIVE_TEST=1 and disposable loopback Neo4j"]
+#[ignore = "requires REDKITE_KG_CONTEXT_LIVE_TEST=1 and disposable loopback Neo4j"]
 async fn live_quantum_graph_receives_only_its_engagement_summary() {
-    if std::env::var("DECEPTICON_KG_CONTEXT_LIVE_TEST").as_deref() != Ok("1") {
+    if std::env::var("REDKITE_KG_CONTEXT_LIVE_TEST").as_deref() != Ok("1") {
         return;
     }
-    let uri = std::env::var("DECEPTICON_KG_CONTEXT_TEST_BOLT").expect("loopback Bolt URI");
+    let uri = std::env::var("REDKITE_KG_CONTEXT_TEST_BOLT").expect("loopback Bolt URI");
     let exact_loopback = ["bolt://127.0.0.1:", "bolt://localhost:"]
         .iter()
         .filter_map(|prefix| uri.strip_prefix(prefix))
@@ -343,7 +343,7 @@ async fn live_quantum_graph_receives_only_its_engagement_summary() {
         exact_loopback,
         "live test requires an exact loopback Bolt URI"
     );
-    let password = std::env::var("DECEPTICON_KG_CONTEXT_TEST_PASSWORD").expect("password");
+    let password = std::env::var("REDKITE_KG_CONTEXT_TEST_PASSWORD").expect("password");
     let config = ConfigBuilder::default()
         .uri(uri)
         .user("neo4j")

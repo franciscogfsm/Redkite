@@ -7,7 +7,7 @@ use std::{
     time::Duration,
 };
 
-use decepticon_quantum_runtime::{
+use redkite_quantum_runtime::{
     work_service::{self, FirstMessageView, IntakeTurnView, WorkView},
     work_store::WorkStore,
 };
@@ -36,7 +36,7 @@ fn client() -> Client {
         .default_headers({
             let mut headers = reqwest::header::HeaderMap::new();
             headers.insert(
-                "x-decepticon-work-auth",
+                "x-redkite-work-auth",
                 data_encoding::HEXLOWER.encode(&SECRET).parse().unwrap(),
             );
             headers

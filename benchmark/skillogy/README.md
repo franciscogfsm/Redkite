@@ -1,7 +1,7 @@
 # Skillogy retrieval evaluation
 
 `cases-v1.json` is a versioned, 18-case search set adapted from prod's
-`apps/decepticon/benchmark/skillogy/cases-v1.json` at `aae2ef8e`.
+`apps/redkite/benchmark/skillogy/cases-v1.json` at `aae2ef8e`.
 Two prod cases that require prerequisite/validator bundles are omitted because
 the OSS `find_skill` response does not yet expose selection roles or bundles.
 Two OSS-specific cases cover SQL injection and AWS IAM enumeration. Every
@@ -10,9 +10,9 @@ expected and forbidden path is checked against the OSS skill tree.
 With the Skillogy service running and its catalog loaded, run from the repo root:
 
 ```bash
-DECEPTICON_SKIP_BOOT=1 uv run python -m decepticon.skillogy.evaluation \
+REDKITE_SKIP_BOOT=1 uv run python -m redkite.skillogy.evaluation \
   benchmark/skillogy/cases-v1.json \
-  --skills-root packages/decepticon/decepticon/skills \
+  --skills-root packages/redkite/redkite/skills \
   --source-revision "$(git rev-parse HEAD)" \
   --url http://localhost:9100 > skillogy-evaluation.json
 ```

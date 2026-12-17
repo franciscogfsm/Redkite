@@ -2,7 +2,7 @@
 
 This proposed source change targets versions available by 2026-10-26 KST.
 Validation continued after midnight on 2026-10-27. It does not publish a new
-Decepticon package or change the serving SaaS image.
+Redkite package or change the serving SaaS image.
 
 | Package | Previous workspace lock | Candidate |
 |---|---|---|
@@ -24,7 +24,7 @@ The maintained `langchain-nvidia-openshell` 0.1.1 backend requires Deep Agents
 ≥0.7.25,<0.8 and OpenShell ≥0.1.4,<0.2. Updating the harness enables reuse of this
 upstream execution/file adapter instead of implementing its basic operations.
 It does not itself select an E2B compute driver, solve the guest kernel ABI,
-provide Decepticon's tmux jobs, or admit an engagement.
+provide Redkite's tmux jobs, or admit an engagement.
 
 The new harness adds richer filesystem permissions, content/offload handling,
 backend capability selection and middleware configuration. Those features need
@@ -63,7 +63,7 @@ Upstream added a recursive `delete` tool. Our scoped backend does not expose it
 yet, because recursive deletion needs an explicit directory/RoE contract. The
 tool selection applies when upstream rebuilds tools for permission-configured
 middleware copies as well as at construction. Generic upstream `execute`
-remains unexposed; Decepticon's bash tools retain execution ownership.
+remains unexposed; Redkite's bash tools retain execution ownership.
 
 ## Validation
 
@@ -94,13 +94,13 @@ E2B policy test.
 
 ## SaaS adoption
 
-The inspected SaaS source pins Deep Agents 0.6.12 and Decepticon/core/SDK 1.2.5,
+The inspected SaaS source pins Deep Agents 0.6.12 and Redkite/core/SDK 1.2.5,
 and installs under the LangGraph API base image's constraints. The inspected
 base constraints allow the candidate LangGraph/checkpoint/core ranges, but that
-does not make the old Decepticon filesystem integration compatible with 0.7.
+does not make the old Redkite filesystem integration compatible with 0.7.
 
 Publish and validate a compatible immutable OSS artifact before changing the
-SaaS pin. Do not reinstall newer dependencies over old Decepticon code or use a
+SaaS pin. Do not reinstall newer dependencies over old Redkite code or use a
 process-global monkeypatch to compensate. A SaaS candidate must test plugin
 assembly, per-engagement sandbox binding, workflows/approval, checkpoint resume,
 tool results and the exact server-image dependency set. No production upgrade

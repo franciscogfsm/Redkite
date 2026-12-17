@@ -1,16 +1,16 @@
 version: 2
 
-project_name: decepticon
+project_name: redkite
 
 before:
   hooks:
     - go mod tidy
 
 builds:
-  - id: decepticon
+  - id: redkite
     dir: .
     main: ./main.go
-    binary: decepticon
+    binary: redkite
     env:
       - CGO_ENABLED=0
     # One artifact per OS/arch: Linux, macOS and Windows on amd64 + arm64.
@@ -24,12 +24,12 @@ builds:
       - arm64
     ldflags:
       - -s -w
-      - -X github.com/BitterSecurity/Decepticon/clients/launcher/cmd.version={{.Version}}
+      - -X github.com/franciscogfsm/Redkite/clients/launcher/cmd.version={{.Version}}
 
 archives:
   - id: binaries
     format: binary
-    name_template: "decepticon-{{ .Os }}-{{ .Arch }}"
+    name_template: "redkite-{{ .Os }}-{{ .Arch }}"
 
 checksum:
   name_template: "checksums.txt"
@@ -37,7 +37,7 @@ checksum:
 release:
   github:
     owner: BitterSecurity
-    name: Decepticon
+    name: Redkite
   # The candidate is invisible to update checks until an operator qualifies
   # its artifacts and dispatches publication for the exact tag.
   draft: true

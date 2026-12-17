@@ -19,57 +19,57 @@
     },
     {
       "status": "M",
-      "path": "packages/decepticon-core/decepticon_core/types/__init__.py",
+      "path": "packages/redkite-core/redkite_core/types/__init__.py",
       "sha256": "7f517c246e7ab681d8f00758f6680ded8403d5a19f89032e802854398c88f85d"
     },
     {
       "status": "A",
-      "path": "packages/decepticon-core/decepticon_core/types/host.py",
+      "path": "packages/redkite-core/redkite_core/types/host.py",
       "sha256": "c51e3a84fce0559c0bb87d2f9afe31a6f8156f7affa87123c90b4698a3678a1b"
     },
     {
       "status": "M",
-      "path": "packages/decepticon-core/tests/test_public_api_stability.py",
+      "path": "packages/redkite-core/tests/test_public_api_stability.py",
       "sha256": "7f496d10dcdbd0955028b0713047156dc9622f2cba7fcacd057d7424466e1d2c"
     },
     {
       "status": "A",
-      "path": "packages/decepticon-sdk/decepticon_sdk/host.py",
+      "path": "packages/redkite-sdk/redkite_sdk/host.py",
       "sha256": "71120fe6e64431b4558de9f38cce6bc4deb55b5536ebe9f0665867be5ecc07d1"
     },
     {
       "status": "M",
-      "path": "packages/decepticon-sdk/pyproject.toml",
+      "path": "packages/redkite-sdk/pyproject.toml",
       "sha256": "c9a66a2d749809f0ad6e22315065acb0a21ede5749b0ddabd71e8b77f1f170f3"
     },
     {
       "status": "A",
-      "path": "packages/decepticon-sdk/tests/test_host_surface.py",
+      "path": "packages/redkite-sdk/tests/test_host_surface.py",
       "sha256": "5794f75664bcf519012f992c566de806ef286640127ea61fa8692d85303b4a4b"
     },
     {
       "status": "M",
-      "path": "packages/decepticon-sdk/tests/test_sdk_api_stability.py",
+      "path": "packages/redkite-sdk/tests/test_sdk_api_stability.py",
       "sha256": "5707da0ad8e3af7584842acbba39904f90f99a3df00475713281cf1e14eae17c"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/agents/build.py",
+      "path": "packages/redkite/redkite/agents/build.py",
       "sha256": "2914e0fa4fbdc8aa06e3e84611bbd535ecb0a748f42dee167ed93f3927773140"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/backends/__init__.py",
+      "path": "packages/redkite/redkite/backends/__init__.py",
       "sha256": "bcb43dbf3747d1d298ded8ddc0fc79ea14c157c72271c3ced3be5a5b82241049"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/backends/factory.py",
+      "path": "packages/redkite/redkite/backends/factory.py",
       "sha256": "89629279279f7bb6b7f16ba705ac34687e9bf87fe34a180bfe46b7b85f352a52"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/filesystem.py",
+      "path": "packages/redkite/redkite/middleware/filesystem.py",
       "sha256": "14de0dc7c46506cd9e31fb172afe7b13f943af9a432eb8d8f384c5cd4a1833c4"
     },
     {
@@ -109,7 +109,7 @@
     "sourceCommit": "5930b2c724d8e42f281c30092613e1ec60bc1a9a",
     "wheels": [
       {
-        "name": "decepticon",
+        "name": "redkite",
         "version": "0.0.0",
         "bytes": 3823851,
         "sha256": "4d275bd59add86280755f2dc56bdaf89e6853a23d65f72833ce96300f4063207",
@@ -117,7 +117,7 @@
         "recordVerified": true
       },
       {
-        "name": "decepticon-core",
+        "name": "redkite-core",
         "version": "0.0.0",
         "bytes": 377402,
         "sha256": "a34acc76dde6a3a079918a716405553e2b89f55b681dca02c29694fb86b2d318",
@@ -125,7 +125,7 @@
         "recordVerified": true
       },
       {
-        "name": "decepticon-sdk",
+        "name": "redkite-sdk",
         "version": "0.0.0",
         "bytes": 11211,
         "sha256": "2614d786704e626ac4912828e21159ee3c03faa6198f3bebfb92df2dd16c6075",

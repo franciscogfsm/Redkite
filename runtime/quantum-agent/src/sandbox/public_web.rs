@@ -12,8 +12,8 @@ use super::public_web_policy::{PublicWebPolicy, compile};
 use super::roe::sandbox_binding_digest;
 
 const MAX_OUTPUT_BYTES: usize = 8 * 1024 * 1024;
-const ENGINE: &[&str] = &["/usr/local/bin/decepticon-sandbox-web"];
-const DEFAULT_IMAGE: &str = "decepticon-public-web:local";
+const ENGINE: &[&str] = &["/usr/local/bin/redkite-sandbox-web"];
+const DEFAULT_IMAGE: &str = "redkite-public-web:local";
 
 fn web_binding(
     workspace_path: &str,
@@ -178,9 +178,9 @@ fn fixed_exec_request(
             .chain(args.iter().cloned())
             .collect(),
         environment: HashMap::from([
-            ("DECEPTICON_MANAGED_SESSION".into(), "1".into()),
-            ("DECEPTICON_OPEN_WEB_SESSION".into(), "1".into()),
-            ("DECEPTICON_WORKSPACE_PATH".into(), String::new()),
+            ("REDKITE_MANAGED_SESSION".into(), "1".into()),
+            ("REDKITE_OPEN_WEB_SESSION".into(), "1".into()),
+            ("REDKITE_WORKSPACE_PATH".into(), String::new()),
             ("INSANE_LEARN".into(), "0".into()),
         ]),
         execution_timeout: Some(prost_types::Duration {
@@ -238,10 +238,10 @@ mod tests {
         let request = fixed_exec_request("web-1", "default", &["fetch".into(), url.clone()], 90);
         assert_eq!(
             request.command,
-            vec!["/usr/local/bin/decepticon-sandbox-web", "fetch", &url]
+            vec!["/usr/local/bin/redkite-sandbox-web", "fetch", &url]
         );
-        assert_eq!(request.environment["DECEPTICON_OPEN_WEB_SESSION"], "1");
-        assert_eq!(request.environment["DECEPTICON_WORKSPACE_PATH"], "");
+        assert_eq!(request.environment["REDKITE_OPEN_WEB_SESSION"], "1");
+        assert_eq!(request.environment["REDKITE_WORKSPACE_PATH"], "");
         assert_eq!(request.environment["INSANE_LEARN"], "0");
         assert!(request.no_login_shell);
         assert_eq!(request.execution_timeout.unwrap().seconds, 90);
@@ -250,8 +250,8 @@ mod tests {
     #[tokio::test]
     #[ignore = "requires a live OpenShell gateway and a sandbox image with the Rust web binary"]
     async fn live_search_uses_public_policy_without_engagement_roe() {
-        let endpoint = std::env::var("DECEPTICON_OPENSHELL_ENDPOINT")
-            .expect("DECEPTICON_OPENSHELL_ENDPOINT for live test");
+        let endpoint = std::env::var("REDKITE_OPENSHELL_ENDPOINT")
+            .expect("REDKITE_OPENSHELL_ENDPOINT for live test");
         let gateway = if endpoint.contains("://") {
             endpoint
         } else {
@@ -261,8 +261,8 @@ mod tests {
             .await
             .expect("gateway connection");
         let workspace =
-            std::env::var("DECEPTICON_OPENSHELL_WORKSPACE").unwrap_or_else(|_| "default".into());
-        let image = std::env::var("DECEPTICON_PUBLIC_WEB_IMAGE").ok();
+            std::env::var("REDKITE_OPENSHELL_WORKSPACE").unwrap_or_else(|_| "default".into());
+        let image = std::env::var("REDKITE_PUBLIC_WEB_IMAGE").ok();
         let sandbox = PublicWebSandbox::new(client, workspace, image).expect("web sandbox");
         let local = tempfile::tempdir().expect("local workspace");
         let fetched = sandbox

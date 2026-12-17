@@ -83,7 +83,7 @@ struct ThreadMetadata {
     workspace_path: Option<String>,
     #[serde(rename = "assistantId")]
     assistant_id: Option<String>,
-    decepticon_assistant: Option<String>,
+    redkite_assistant: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -318,11 +318,11 @@ fn scoped_session(
     let assistant_id = metadata
         .assistant_id
         .as_ref()
-        .or(metadata.decepticon_assistant.as_ref())
+        .or(metadata.redkite_assistant.as_ref())
         .ok_or("local Quantum session has no supported assistant")?;
     if !matches!(
         assistant_id.as_str(),
-        "decepticon" | "soundwave" | "autohunt" | "autobot"
+        "redkite" | "soundwave" | "autohunt" | "autobot"
     ) {
         return Err("local Quantum session has no supported assistant".into());
     }
@@ -404,7 +404,7 @@ async fn run(args: Args) -> Result<String, String> {
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|_| "cannot create local HTTP client")?;
-    let body = get_bounded(&client, &args.api_url, "/_decepticon/local/protocol").await?;
+    let body = get_bounded(&client, &args.api_url, "/_redkite/local/protocol").await?;
     let protocol: ProtocolV1 =
         serde_json::from_slice(&body).map_err(|_| "invalid local Quantum protocol response")?;
     if protocol.schema_version != 1 || protocol.runtime != "quantum-rust" {
@@ -421,7 +421,7 @@ async fn run(args: Args) -> Result<String, String> {
             {
                 return Err("local Quantum does not advertise bundle inventory".into());
             }
-            let body = get_bounded(&client, &args.api_url, "/_decepticon/bundles").await?;
+            let body = get_bounded(&client, &args.api_url, "/_redkite/bundles").await?;
             let inventory: Inventory = serde_json::from_slice(&body)
                 .map_err(|_| "invalid local Quantum bundle inventory")?;
             serde_json::to_string_pretty(&inventory)
@@ -519,7 +519,7 @@ mod tests {
 
     #[tokio::test]
     async fn reads_real_quantum_protocol_and_bundles() {
-        let (url, task) = serve(decepticon_quantum_runtime::operator_api::routes([])).await;
+        let (url, task) = serve(redkite_quantum_runtime::operator_api::routes([])).await;
         let protocol = run(Args {
             api_url: url.clone(),
             command: Command::Protocol,
@@ -552,12 +552,12 @@ mod tests {
     async fn rejects_unknown_schema_before_inventory_request() {
         let router = Router::new()
             .route(
-                "/_decepticon/local/protocol",
+                "/_redkite/local/protocol",
                 get(|| async {
                     Json(json!({"schemaVersion": 2, "runtime": "quantum-rust", "capabilities": ["bundle-inventory"]}))
                 }),
             )
-            .route("/_decepticon/bundles", get(|| async { panic!("inventory should not be requested") }));
+            .route("/_redkite/bundles", get(|| async { panic!("inventory should not be requested") }));
         let (url, task) = serve(router).await;
         let error = run(Args {
             api_url: url,
@@ -572,7 +572,7 @@ mod tests {
     #[tokio::test]
     async fn refuses_unadvertised_bundle_inventory() {
         let router = Router::new().route(
-            "/_decepticon/local/protocol",
+            "/_redkite/local/protocol",
             get(|| async {
                 Json(json!({"schemaVersion": 1, "runtime": "quantum-rust", "capabilities": ["role-purpose"]}))
             }),
@@ -646,17 +646,17 @@ mod tests {
     #[tokio::test]
     async fn sessions_rejects_foreign_legacy_and_overfull_pages() {
         for rows in [
-            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"foreign","workspace_path":"/workspace","assistantId":"decepticon"}}]),
-            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"assistantId":"decepticon"}}]),
+            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"foreign","workspace_path":"/workspace","assistantId":"redkite"}}]),
+            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"assistantId":"redkite"}}]),
             json!([
-                {"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","workspace_path":"/workspace","assistantId":"decepticon"}},
-                {"thread_id":"2e4e8c1f-e9c0-4f5a-852f-ae4b2c2abb1f","updated_at":"2026-12-13T00:00:01Z","metadata":{"engagement_name":"local-review","workspace_path":"/workspace","assistantId":"decepticon"}}
+                {"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","workspace_path":"/workspace","assistantId":"redkite"}},
+                {"thread_id":"2e4e8c1f-e9c0-4f5a-852f-ae4b2c2abb1f","updated_at":"2026-12-13T00:00:01Z","metadata":{"engagement_name":"local-review","workspace_path":"/workspace","assistantId":"redkite"}}
             ]),
             json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","workspace_path":"/workspace","assistantId":"blue_cell"}}]),
-            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","assistantId":"decepticon"}}]),
-            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","workspace_path":"/foreign","assistantId":"decepticon"}}]),
+            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","assistantId":"redkite"}}]),
+            json!([{"thread_id":"c7d9c82f-8e31-447f-834e-f014bb13f0c0","updated_at":"2026-12-13T00:00:00Z","metadata":{"engagement_name":"local-review","workspace_path":"/foreign","assistantId":"redkite"}}]),
         ] {
-            let router = decepticon_quantum_runtime::operator_api::routes([]).route(
+            let router = redkite_quantum_runtime::operator_api::routes([]).route(
                 "/threads/search",
                 post(move || {
                     let rows = rows.clone();
@@ -721,7 +721,7 @@ mod tests {
             "metadata": {
                 "engagement_name": "audit",
                 "workspace_path": "/workspace",
-                "assistantId": "decepticon"
+                "assistantId": "redkite"
             }
         });
         for (field, replacement) in [

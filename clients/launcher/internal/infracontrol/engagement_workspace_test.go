@@ -5,12 +5,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/engagement"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/engagement"
 )
 
 func TestEngagementWorkspaceBindsSelectedDirectory(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("REDKITE_HOME", home)
 	wanted := filepath.Join(home, "workspace", "sample-engagement")
 	if err := os.MkdirAll(wanted, 0o700); err != nil {
 		t.Fatal(err)
@@ -27,7 +27,7 @@ func TestEngagementWorkspaceBindsSelectedDirectory(t *testing.T) {
 
 func TestEngagementWorkspaceRejectsEscapeAndMissingDirectory(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("REDKITE_HOME", home)
 	root := filepath.Join(home, "workspace")
 	if err := os.MkdirAll(root, 0o700); err != nil {
 		t.Fatal(err)
@@ -44,8 +44,8 @@ func TestEngagementWorkspaceRejectsEscapeAndMissingDirectory(t *testing.T) {
 
 func TestEngagementWorkspaceUsesValidatedDesktopChoice(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
-	t.Setenv("DECEPTICON_OPSCONTROL_RUN_DIR", filepath.Join(home, "run"))
+	t.Setenv("REDKITE_HOME", home)
+	t.Setenv("REDKITE_OPSCONTROL_RUN_DIR", filepath.Join(home, "run"))
 	wanted := filepath.Join(home, "workspace-id", "engagement-id")
 	if err := os.MkdirAll(wanted, 0o700); err != nil {
 		t.Fatal(err)

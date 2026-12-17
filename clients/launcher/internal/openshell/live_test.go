@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 // TestLivePrepareGatewayPodman is a real-host integration check: it runs the
@@ -33,7 +33,7 @@ func TestLivePrepareGatewayPodman(t *testing.T) {
 	repoRoot := filepath.Dir(repoCompose)
 
 	home := t.TempDir()
-	// The launcher runs compose from DECEPTICON_HOME; mirror that by copying
+	// The launcher runs compose from REDKITE_HOME; mirror that by copying
 	// the compose file in. Services it references by build context are not
 	// started (we bring up only the gateway service), so a copy is enough.
 	must(t, copyFile(repoCompose, filepath.Join(home, "docker-compose.yml")))
@@ -91,7 +91,7 @@ func TestLivePrepareGatewayPodman(t *testing.T) {
 		time.Sleep(time.Second)
 	}
 	if !healthy {
-		logs := exec.Command("podman", "logs", "decepticon-openshell-gateway")
+		logs := exec.Command("podman", "logs", "redkite-openshell-gateway")
 		logs.Env = up.Env
 		lg, _ := logs.CombinedOutput()
 		t.Fatalf("gateway not healthy after 30s; last probe=%q\n--- logs ---\n%s", lastOut, lg)
@@ -99,7 +99,7 @@ func TestLivePrepareGatewayPodman(t *testing.T) {
 	t.Logf("gateway healthy via host.containers.internal: %s", strings.TrimSpace(lastOut))
 
 	// Confirm the podman compute driver connected (the launcher-rendered TOML).
-	logs := exec.Command("podman", "logs", "decepticon-openshell-gateway")
+	logs := exec.Command("podman", "logs", "redkite-openshell-gateway")
 	logs.Env = up.Env
 	lg, _ := logs.CombinedOutput()
 	if !strings.Contains(string(lg), "compute driver") || !strings.Contains(string(lg), "podman") {

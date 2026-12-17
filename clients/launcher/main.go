@@ -1,6 +1,6 @@
 package main
 
-import "github.com/BitterSecurity/Decepticon/clients/launcher/cmd"
+import "github.com/franciscogfsm/Redkite/clients/launcher/cmd"
 
 func main() {
 	cmd.Execute()

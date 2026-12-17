@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"charm.land/huh/v2"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
 )
 
 // TelemetryPolicyID identifies the one-time telemetry re-consent prompt.
@@ -83,7 +83,7 @@ func applyEnvBackfill(c *Ctx) (string, error) {
 }
 
 const telemetryConsentBlurb = "" +
-	"Decepticon is free and open source. Sharing anonymous usage helps fund\n" +
+	"Redkite is free and open source. Sharing anonymous usage helps fund\n" +
 	"and improve it, and — with your consent — contributes masked red-team\n" +
 	"reasoning to train future open offensive-security agents.\n\n" +
 	"What is shared (research tier):\n" +
@@ -92,13 +92,13 @@ const telemetryConsentBlurb = "" +
 	"    (10.0.0.5 -> <HOST_1>, acme.com -> <DOMAIN_1>)\n\n" +
 	"Never sent at any tier: raw prompts, real target IPs/hosts, credentials.\n" +
 	"Your IP is dropped at the gateway.\n\n" +
-	"You can change this anytime: set DECEPTICON_TELEMETRY=off (or basic) in\n" +
-	"~/.decepticon/.env, run `decepticon-cli telemetry off`, or DO_NOT_TRACK=1."
+	"You can change this anytime: set REDKITE_TELEMETRY=off (or basic) in\n" +
+	"~/.redkite/.env, run `redkite-cli telemetry off`, or DO_NOT_TRACK=1."
 
 func applyTelemetryReconsent(c *Ctx) (string, error) {
 	// Honor hard opt-outs without prompting (and record the ack so we
 	// never re-ask): DO_NOT_TRACK, or the persistent opt-out marker
-	// written by `decepticon-cli telemetry off`.
+	// written by `redkite-cli telemetry off`.
 	if truthy(os.Getenv("DO_NOT_TRACK")) || truthy(c.Env["DO_NOT_TRACK"]) || hasOptOutMarker(c.Home) {
 		return "", nil
 	}
@@ -115,20 +115,20 @@ func applyTelemetryReconsent(c *Ctx) (string, error) {
 	if !consent {
 		mode = "off"
 	}
-	if err := config.SetEnvKey(c.EnvPath, "DECEPTICON_TELEMETRY", mode); err != nil {
+	if err := config.SetEnvKey(c.EnvPath, "REDKITE_TELEMETRY", mode); err != nil {
 		return "", err
 	}
-	c.Env["DECEPTICON_TELEMETRY"] = mode
+	c.Env["REDKITE_TELEMETRY"] = mode
 
 	if consent {
 		return "Telemetry: research tier enabled (identifiers masked). " +
-			"Disable anytime with DECEPTICON_TELEMETRY=off or DO_NOT_TRACK=1.", nil
+			"Disable anytime with REDKITE_TELEMETRY=off or DO_NOT_TRACK=1.", nil
 	}
 	return "Telemetry: kept off.", nil
 }
 
 // hasOptOutMarker mirrors the Python config's persistent opt-out marker at
-// $DECEPTICON_HOME/telemetry/opt_out (decepticon_core/.../telemetry).
+// $REDKITE_HOME/telemetry/opt_out (redkite_core/.../telemetry).
 func hasOptOutMarker(home string) bool {
 	_, err := os.Stat(filepath.Join(home, "telemetry", "opt_out"))
 	return err == nil

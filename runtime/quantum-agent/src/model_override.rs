@@ -17,7 +17,7 @@ pub fn instantiate_openai(
     template: &OpenAiConfig,
     model_id: &str,
 ) -> Result<(ChatOpenAi, ModelInfo), Fail> {
-    let override_value = std::env::var("DECEPTICON_LLM_MAX_TOKENS").ok();
+    let override_value = std::env::var("REDKITE_LLM_MAX_TOKENS").ok();
     instantiate_openai_with_override(template, model_id, override_value.as_deref())
 }
 

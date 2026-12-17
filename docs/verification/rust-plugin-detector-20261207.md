@@ -23,11 +23,11 @@ all seven `roles::tests` in the shared build slot.
 
 After the `patcher` and `exploiter` additions, `cargo +1.100 test --locked
 --manifest-path runtime/quantum-agent/Cargo.toml -p
-decepticon-quantum-runtime --lib --quiet` passed on the same source: 353
+redkite-quantum-runtime --lib --quiet` passed on the same source: 353
 passed, 0 failed, 6 ignored. `cargo +1.100 check --locked --manifest-path
-runtime/quantum-agent/Cargo.toml -p decepticon-quantum-runtime --bin server`
+runtime/quantum-agent/Cargo.toml -p redkite-quantum-runtime --bin server`
 passed. Library and server `cargo +1.100 clippy --locked --manifest-path
-runtime/quantum-agent/Cargo.toml -p decepticon-quantum-runtime --lib --bin
+runtime/quantum-agent/Cargo.toml -p redkite-quantum-runtime --lib --bin
 server -- -D warnings` passed. Each Cargo command used the shared build slot.
 Rustfmt and `git diff --check` passed. C: free space was 11,012,460,544 bytes
 after these checks. The server binary has been checked but not run with this

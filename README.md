@@ -12,12 +12,12 @@
 </a>
 
 <div align="center">
-  <img src="assets/logo_banner.png" alt="Decepticon Logo">
+  <img src="assets/logo_banner.png" alt="Redkite Logo">
 </div>
 
-<h1 align="center">Decepticon — Autonomous Red Team Agent</h1>
+<h1 align="center">Redkite — Autonomous Red Team Agent</h1>
 
-> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The new native desktop app and upcoming self-hosted web workspace are not part of the current OSS installer.
+> **What you can install:** The [latest final OSS release](https://github.com/franciscogfsm/Redkite/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The new native desktop app and upcoming self-hosted web workspace are not part of the current OSS installer.
 
 <p align="center"><i>"Another AI hacker? Let us guess — it runs nmap and writes a report."</i></p>
 
@@ -26,40 +26,40 @@
 <a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/15987?theme=dark"/>
-    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Decepticon | Trendshift repository" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/repositories/15987" alt="franciscogfsm/Redkite | Trendshift repository" width="250" height="55"/>
   </picture>
 </a>
 <a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity/Decepticon | Trendshift daily" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="franciscogfsm/Redkite | Trendshift daily" width="250" height="55"/>
   </picture>
 </a>
 <a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FDecepticon | Trendshift" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FRedkite | Trendshift" width="250" height="55"/>
   </picture>
 </a>
 
 <br/>
 
-<a href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">
+<a href="https://github.com/franciscogfsm/Redkite/blob/main/LICENSE">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue" alt="License: Apache 2.0"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/franciscogfsm/Redkite?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/license/franciscogfsm/Redkite?style=for-the-badge&amp;color=blue" alt="License: Apache 2.0"/>
   </picture>
 </a>
-<a href="https://github.com/BitterSecurity/Decepticon/stargazers">
+<a href="https://github.com/franciscogfsm/Redkite/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow" alt="Stargazers"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/franciscogfsm/Redkite?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/stars/franciscogfsm/Redkite?style=for-the-badge&amp;color=yellow" alt="Stargazers"/>
   </picture>
 </a>
-<a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors">
+<a href="https://github.com/franciscogfsm/Redkite/graphs/contributors">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange" alt="Contributors"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/franciscogfsm/Redkite?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/contributors/franciscogfsm/Redkite?style=for-the-badge&amp;color=orange" alt="Contributors"/>
   </picture>
 </a>
 
@@ -71,16 +71,16 @@
     <img src="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="Join us on Discord"/>
   </picture>
 </a>
-<a href="https://decepticon.red">
+<a href="https://github.com/franciscogfsm/Redkite">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="Website"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-redkite.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Website-redkite.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="Website"/>
   </picture>
 </a>
-<a href="https://docs.decepticon.red">
+<a href="https://github.com/franciscogfsm/Redkite/tree/main/docs">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="Documentation"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.redkite.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Docs-docs.redkite.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="Documentation"/>
   </picture>
 </a>
 </div>
@@ -100,7 +100,7 @@ The desktop app is taking longer than I thought. In the meantime, I figured I’
 
 The web workspace brings the terminal, browser, Ghidra, and BloodHound together in one place. You can watch the agents use them live, right from your browser.
 
-**[Try the interactive preview](https://decepticon.red/#workspace-preview)**
+**[Try the interactive preview](https://redkite.example/#workspace-preview)**
 
 ### WEB DEMO
 
@@ -108,7 +108,7 @@ The web workspace brings the terminal, browser, Ghidra, and BloodHound together 
   <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
 </div>
 
-![Decepticon workspace replay](assets/web-preview/01-workspace.png)
+![Redkite workspace replay](assets/web-preview/01-workspace.png)
 
 ![Operation plan in the sample workspace](assets/web-preview/02-operation-plan.png)
 
@@ -126,9 +126,9 @@ Supported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (
 
 **macOS / Linux / WSL2**
 ```bash
-curl -fsSL https://decepticon.red/install | bash
-decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
-decepticon           # Start the core stack and drop into the terminal CLI
+curl -fsSL https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.sh | bash
+redkite onboard   # Interactive setup wizard (provider, API key, model profile)
+redkite           # Start the core stack and drop into the terminal CLI
 ```
 
 The default start brings up the local core services (LiteLLM, PostgreSQL,
@@ -137,9 +137,9 @@ Specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra) start on demand.
 
 **Windows (PowerShell, native)**
 ```powershell
-irm https://decepticon.red/install.ps1 | iex
-decepticon onboard
-decepticon
+irm https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.ps1 | iex
+redkite onboard
+redkite
 ```
 
 → **[Quick start](docs/getting-started.md)** · **[Full setup walkthrough](docs/setup-guide.md)**
@@ -176,15 +176,15 @@ and [upgrade behavior](docs/cli-experience.md#upgrade-behavior).
 
 ### Use from Claude Code or Codex
 
-After starting Decepticon, register its MCP server in your coding agent:
+After starting Redkite, register its MCP server in your coding agent:
 
 ```bash
-claude mcp add --scope user decepticon -- decepticon mcp serve
-codex mcp add decepticon -- decepticon mcp serve
+claude mcp add --scope user redkite -- redkite mcp serve
+codex mcp add redkite -- redkite mcp serve
 ```
 
 Use the command for the coding agent you have installed, then run
-`decepticon skill install` to add the operator guide to both agents. See the
+`redkite skill install` to add the operator guide to both agents. See the
 [external agent guide](docs/integrations/external-agents.md) for the Agent Skill,
 tool workflow, and source installation path.
 
@@ -193,11 +193,11 @@ tool workflow, and source installation path.
 Building on top of the agents — a product, a research integration, or a custom orchestrator? Install the SDK from PyPI:
 
 ```bash
-pip install decepticon              # core SDK
-pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
+pip install redkite              # core SDK
+pip install "redkite[neo4j]"     # + the knowledge-graph attack-chain tools
 ```
 
-`decepticon` is a **client SDK**: it ships the agent factories, middleware, tools, and skills, and routes LLM calls and sandbox execution to runtime services over HTTP (`DECEPTICON_LLM__PROXY_URL`, `SANDBOX_URL`). Running agents still needs those services — use the Docker stack above, or point the URLs at your own equivalents. See **[Decepticon as a library](docs/library-usage.md)** for the factory override surface, declarative `PluginBundle` plugins, and the safety gate.
+`redkite` is a **client SDK**: it ships the agent factories, middleware, tools, and skills, and routes LLM calls and sandbox execution to runtime services over HTTP (`REDKITE_LLM__PROXY_URL`, `SANDBOX_URL`). Running agents still needs those services — use the Docker stack above, or point the URLs at your own equivalents. See **[Redkite as a library](docs/library-usage.md)** for the factory override surface, declarative `PluginBundle` plugins, and the safety gate.
 
 ---
 
@@ -222,11 +222,11 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 
 ---
 
-## What is Decepticon?
+## What is Redkite?
 
 The "AI + hacking" space is full of demos that run nmap and print a report. That's not what this is.
 
-**Decepticon is a professional autonomous Red Team agent.** It executes realistic attack chains — reconnaissance, exploitation, privilege escalation, lateral movement, C2 — the way a real adversary would, not the way a scanner does.
+**Redkite is a professional autonomous Red Team agent.** It executes realistic attack chains — reconnaissance, exploitation, privilege escalation, lateral movement, C2 — the way a real adversary would, not the way a scanner does.
 
 Every Red engagement starts with an operator-approved target and RoE. Optional Plan mode adds Soundwave's discussion and seven planning documents alongside the read-only RoE. The execution orchestrator owns OPPLAN; Plan is not required for Red.
 
@@ -234,13 +234,13 @@ Every Red engagement starts with an operator-approved target and RoE. Optional P
 
 ---
 
-## Why Decepticon?
+## Why Redkite?
 
-**Real kill chains, not checkbox scans.** Decepticon reads an OPPLAN and pursues objectives through whatever path opens up — pivoting, adapting, chaining techniques.
+**Real kill chains, not checkbox scans.** Redkite reads an OPPLAN and pursues objectives through whatever path opens up — pivoting, adapting, chaining techniques.
 
-**Interactive shells, actually.** Real offensive tools are interactive (`msfconsole`, `sliver-client`, `evil-winrm`). Decepticon runs every command inside persistent tmux sessions with automatic prompt detection — so when a tool drops into an interactive prompt, the agent sends follow-up commands without workarounds.
+**Interactive shells, actually.** Real offensive tools are interactive (`msfconsole`, `sliver-client`, `evil-winrm`). Redkite runs every command inside persistent tmux sessions with automatic prompt detection — so when a tool drops into an interactive prompt, the agent sends follow-up commands without workarounds.
 
-**Hardened sandbox isolation.** All commands run inside a Kali Linux sandbox on a dedicated operational network (`sandbox-net`), separate from the management plane (`decepticon-net`). LangGraph drives the sandbox via the Docker socket. → **[Architecture](docs/architecture.md)**
+**Hardened sandbox isolation.** All commands run inside a Kali Linux sandbox on a dedicated operational network (`sandbox-net`), separate from the management plane (`redkite-net`). LangGraph drives the sandbox via the Docker socket. → **[Architecture](docs/architecture.md)**
 
 **Offense serves defense.** The planned [Offensive Vaccine](docs/offensive-vaccine.md) loop will turn findings into defense improvements through an attack → defend → verify cycle.
 
@@ -249,10 +249,10 @@ Every Red engagement starts with an operator-approved target and RoE. Optional P
 ## Architecture
 
 <div align="center">
-  <img src="assets/decepticon_infra.svg" alt="Decepticon Infrastructure" width="680">
+  <img src="assets/redkite_infra.svg" alt="Redkite Infrastructure" width="680">
 </div>
 
-Two-network design. The **always-on** management plane (LiteLLM, PostgreSQL, Skillogy, LangGraph) and the always-on sandbox plane stay up across the whole engagement; everything else is **dynamic-spawn** — specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) come up only when the orchestrator calls `ops_start(...)` (see [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Networks: management on `decepticon-net`; sandbox + C2 server + targets on `sandbox-net`. Neo4j is dual-homed so the agent (on management) can persist findings written from inside the sandbox.
+Two-network design. The **always-on** management plane (LiteLLM, PostgreSQL, Skillogy, LangGraph) and the always-on sandbox plane stay up across the whole engagement; everything else is **dynamic-spawn** — specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) come up only when the orchestrator calls `ops_start(...)` (see [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Networks: management on `redkite-net`; sandbox + C2 server + targets on `sandbox-net`. Neo4j is dual-homed so the agent (on management) can persist findings written from inside the sandbox.
 
 → **[Architecture deep dive](docs/architecture.md)** · **[Knowledge graph](docs/knowledge-graph.md)**
 
@@ -270,7 +270,7 @@ Orchestration · Reconnaissance · Exploitation · Post-Exploitation · Vulnerab
 
 ## Models & Providers
 
-Tier-based, credentials-aware fallback chain. You declare which credentials you have in priority order; Decepticon builds the primary→fallback chain at every tier from there.
+Tier-based, credentials-aware fallback chain. You declare which credentials you have in priority order; Redkite builds the primary→fallback chain at every tier from there.
 
 | Profile | Tier per agent | Use case |
 |---------|----------------|----------|
@@ -281,7 +281,7 @@ Tier-based, credentials-aware fallback chain. You declare which credentials you 
 **Tier-mapped providers**: Anthropic, OpenAI, Google Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, Ollama (local).
 **Subscription OAuth**: Claude Max/Pro/Team, ChatGPT Pro/Plus/Team, Gemini Advanced, Copilot Pro, SuperGrok, Perplexity Pro.
 
-Configure via `decepticon onboard`. → **[Full model reference & fallback examples](docs/models.md)**
+Configure via `redkite onboard`. → **[Full model reference & fallback examples](docs/models.md)**
 
 ---
 
@@ -291,7 +291,7 @@ Configure via `decepticon onboard`. → **[Full model reference & fallback examp
 |-------|-----|
 | Installation and first engagement | [Getting Started](docs/getting-started.md) |
 | Complete setup, OAuth and providers | [Setup Guide](docs/setup-guide.md) |
-| Coding-agent CLI wrapper | [Decepticon skill](skills/decepticon/SKILL.md) |
+| Coding-agent CLI wrapper | [Redkite skill](skills/redkite/SKILL.md) |
 | Documentation and repository map | [Documentation index](docs/README.md) |
 | All CLI commands and keyboard shortcuts | [CLI Reference](docs/cli-reference.md) |
 | All `make` targets | [Makefile Reference](docs/makefile-reference.md) |
@@ -306,19 +306,19 @@ Configure via `decepticon onboard`. → **[Full model reference & fallback examp
 | End-to-end engagement workflow | [Engagement Workflow](docs/engagement-workflow.md) |
 | Offensive Vaccine loop | [Offensive Vaccine](docs/offensive-vaccine.md) |
 | Release history | [Changelog](CHAGELOG.md) |
-| Contributing to Decepticon | [Contributing](docs/contributing.md) |
+| Contributing to Redkite | [Contributing](docs/contributing.md) |
 
 ---
 
 ## Contributing
 
-First PR? [Request a vouch](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request)
+First PR? [Request a vouch](https://github.com/franciscogfsm/Redkite/discussions/new?category=vouch-request)
 in your own words before investing time. [Wait for approval](CONTRIBUTING.md#first-time-contributors)
 before opening a PR, including a draft.
 
 ```bash
-git clone https://github.com/BitterSecurity/Decepticon.git
-cd Decepticon
+git clone https://github.com/franciscogfsm/Redkite.git
+cd Redkite
 make dogfood  # Full OSS UX (launcher → onboard → CLI) on local code
 make dev      # Backend hot-reload (compose watch) — daily dev loop
 ```
@@ -347,15 +347,15 @@ Do not use this project on any system or network without explicit written author
 
 ## Acknowledgements
 
-Thanks to the maintainers and contributors of the projects Decepticon builds on,
+Thanks to the maintainers and contributors of the projects Redkite builds on,
 integrates, and learns from.
 
-| Project | Role in Decepticon |
+| Project | Role in Redkite |
 |---------|--------------------|
 | [REA](https://github.com/morluto/rea) and [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Optional reverse engineering workload and evidence-backed binary analysis. [Integration details](docs/features/rea-reversing.md). |
 | [Deep Agents](https://github.com/langchain-ai/deepagents) and [LangGraph](https://github.com/langchain-ai/langgraph) | Agent harness, orchestration, streaming and persistent execution state. |
 | [LiteLLM](https://github.com/BerriAI/litellm) | Model gateway and provider routing. |
-| [insane-search](https://github.com/fivetaku/insane-search) | Upstream engine adapted for sandbox web access. [Adaptation notice](packages/decepticon/decepticon_sandbox/web/NOTICE.md). |
+| [insane-search](https://github.com/fivetaku/insane-search) | Upstream engine adapted for sandbox web access. [Adaptation notice](packages/redkite/redkite_sandbox/web/NOTICE.md). |
 | [Playwright](https://github.com/microsoft/playwright) | Browser automation for web investigation. |
 | [Caddy](https://github.com/caddyserver/caddy) and [Fluent Bit](https://github.com/fluent/fluent-bit) | Local Blue sensor ingress and log collection. [Blue Cell architecture](docs/features/blue-cell.md). |
 | [Ink](https://github.com/vadimdemedes/ink), [Bubble Tea](https://github.com/charmbracelet/bubbletea) and [Huh](https://github.com/charmbracelet/huh) | Interactive CLI rendering and launcher forms. |

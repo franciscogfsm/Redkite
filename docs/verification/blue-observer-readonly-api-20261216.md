@@ -9,7 +9,7 @@ This split continues the status-only observer in PR #1469 and credits the origin
 | `bash scripts/dev-rust.sh build --locked --bin blue_observer` | Passed. |
 | `python3 -B tests/ci/verify_rust_observation.py -v` | 12 passed against disposable loopback sensor/monitor fixtures, including pagination, malformed pages/cursors, denied controls, server bind/headers and upstream outages. |
 | `python3 -B tests/ci/verify_rust_blue_status.py -v` | 4 passed after expanding the status-only command denial test to allow the new read-only commands. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --bin blue_observer -- -D warnings` | Passed. |
+| `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --bin blue_observer -- -D warnings` | Passed. |
 | `bash scripts/dev-rust.sh fmt --all -- --check`, Ruff check/format, `git diff --check` | Passed. |
 
 No live AutoBot services or desktop installer were exercised. Fixture tests prove the local reader and HTTP boundary only. The HTTP service is read-only and makes no claim that Blue observation is an execution or approval authority. Original PR #1459 remains open until both bounded slices are resolved.

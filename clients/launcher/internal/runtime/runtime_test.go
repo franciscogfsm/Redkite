@@ -20,7 +20,7 @@ func TestDetectContextStopsStalledEngineProbe(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir)
-	t.Setenv("DECEPTICON_CONTAINER_RUNTIME", "podman")
+	t.Setenv("REDKITE_CONTAINER_RUNTIME", "podman")
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 	started := time.Now()
@@ -51,7 +51,7 @@ func TestDetectPodmanComposeWrapperKeepsEngineBinary(t *testing.T) {
 		}
 	}
 	t.Setenv("PATH", dir)
-	t.Setenv("DECEPTICON_CONTAINER_RUNTIME", "podman")
+	t.Setenv("REDKITE_CONTAINER_RUNTIME", "podman")
 	rt, err := Detect()
 	if err != nil {
 		t.Fatal(err)
@@ -123,7 +123,7 @@ func TestRuntime_Apply_NoOpWhenNoDockerHost(t *testing.T) {
 }
 
 func TestDetect_RespectsInvalidOverride(t *testing.T) {
-	t.Setenv("DECEPTICON_CONTAINER_RUNTIME", "kubernetes")
+	t.Setenv("REDKITE_CONTAINER_RUNTIME", "kubernetes")
 	_, err := Detect()
 	if err == nil {
 		t.Fatal("Detect() should reject unknown runtime override")
@@ -138,7 +138,7 @@ func TestPodmanSocket_ReturnsEmptyWhenNothingExists(t *testing.T) {
 	// XDG_RUNTIME_DIR; getuid() will still be set but the rootless +
 	// rootful paths are very unlikely to exist on a CI runner that
 	// doesn't have podman installed.
-	t.Setenv("XDG_RUNTIME_DIR", "/tmp/does-not-exist-decepticon-test")
+	t.Setenv("XDG_RUNTIME_DIR", "/tmp/does-not-exist-redkite-test")
 	// Best-effort: this also succeeds on a runner with Podman
 	// installed, so just check it returns a string (path) or empty.
 	got := podmanSocket()

@@ -6,8 +6,8 @@ use std::time::Duration;
 
 mod support;
 
-use decepticon_sandbox_web::safety::{DnsResolver, SafetyPolicy, public_web_session};
-use decepticon_sandbox_web::transport::{
+use redkite_sandbox_web::safety::{DnsResolver, SafetyPolicy, public_web_session};
+use redkite_sandbox_web::transport::{
     FetchError, HttpGet, HttpResponse, WreqHttpGet, fetch_following,
 };
 use tokio::io::{AsyncReadExt, AsyncWriteExt};

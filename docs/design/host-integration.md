@@ -8,7 +8,7 @@ provider through this seam instead.
 
 ## Contract
 
-`decepticon_core.contracts.host_integration` defines:
+`redkite_core.contracts.host_integration` defines:
 
 - `HostIntegration` — the provider protocol the engine consults.
 - `HostModelSelection(model, effort)` — the only structured value core reads
@@ -29,18 +29,18 @@ provider through this seam instead.
 A host ships its implementation in its own plugin package and registers it:
 
 ```toml
-[project.entry-points."decepticon.host_integration"]
+[project.entry-points."redkite.host_integration"]
 my-host = "my_pkg.host:PROVIDER"
 ```
 
 Resolution is allowlist-gated like plugin bundles: a provider may expose a
 `bundle` attribute (e.g. `bundle = "vendor"`) to require that name in
-`DECEPTICON_PLUGINS`. Without an explicit selection, exactly one enabled provider
+`REDKITE_PLUGINS`. Without an explicit selection, exactly one enabled provider
 may register. Multiple enabled providers, discovery failures, invalid provider
 objects and plugin load failures raise `HostPolicyError`; they never silently
 remove the host's model/tool policy. An absent host preserves the null default.
 
-A host deployment should set `DECEPTICON_HOST_INTEGRATION=my-host` to require its
+A host deployment should set `REDKITE_HOST_INTEGRATION=my-host` to require its
 registered entry-point name. A missing, duplicate or allowlist-disabled required
 provider refuses startup/composition. Other entry points are not loaded when a
 name is selected. Discovery is cached once under a process lock; deployment
@@ -52,8 +52,8 @@ an end user or replace the provider's per-request authority checks.
 ## What a host provider may do
 
 - Select a per-role model/effort (`model_selection`) and force a single model
-  via the host-neutral `DECEPTICON_FORCED_MODEL` env (legacy alias
-  `DECEPTICON_DESKTOP_MODEL`).
+  via the host-neutral `REDKITE_FORCED_MODEL` env (legacy alias
+  `REDKITE_DESKTOP_MODEL`).
 - Supply host-approved external tools (`policy_tools`) and MCP-style
   connection/search/schema/call surfaces, under host-owned read-only custody.
 - Contribute server routes (`server_routes`) such as a settings endpoint.

@@ -13,9 +13,9 @@
   },
   "wheels": [
     {
-      "package": "decepticon",
+      "package": "redkite",
       "version": "0.0.0",
-      "filename": "decepticon-0.0.0-py3-none-any.whl",
+      "filename": "redkite-0.0.0-py3-none-any.whl",
       "bytes": 3827036,
       "sha256": "53be8f7d66262132e9a3f2ab2fb4dd19b34fbd41ffce02431f6bd86f653d48e8",
       "sourcePythonModulesMatched": 387,
@@ -23,24 +23,24 @@
       "mismatched": [],
       "recordEntriesVerified": 796,
       "siblingRequirements": [
-        "decepticon-core"
+        "redkite-core"
       ],
       "criticalModules": [
-        "decepticon/middleware/policy_compiler.py",
-        "decepticon/sandbox_server/managed_start.py"
+        "redkite/middleware/policy_compiler.py",
+        "redkite/sandbox_server/managed_start.py"
       ],
       "allTrackedPayloadFiles": 794,
       "allTrackedPayloadMatched": 793,
       "excludedTrackedPayload": [
-        "decepticon/skills/benchmark/SKILL.md"
+        "redkite/skills/benchmark/SKILL.md"
       ],
       "mismatchedPayload": [],
       "extraPackagePayload": []
     },
     {
-      "package": "decepticon-core",
+      "package": "redkite-core",
       "version": "0.0.0",
-      "filename": "decepticon_core-0.0.0-py3-none-any.whl",
+      "filename": "redkite_core-0.0.0-py3-none-any.whl",
       "bytes": 372140,
       "sha256": "07b1dbbb57427f9164547cc08898997241b48ef59c8521cb597673d98699315b",
       "sourcePythonModulesMatched": 34,
@@ -56,9 +56,9 @@
       "extraPackagePayload": []
     },
     {
-      "package": "decepticon-sdk",
+      "package": "redkite-sdk",
       "version": "0.0.0",
-      "filename": "decepticon_sdk-0.0.0-py3-none-any.whl",
+      "filename": "redkite_sdk-0.0.0-py3-none-any.whl",
       "bytes": 9225,
       "sha256": "919c30076b3176d3ddbe5ecb533c887f8dcfdf5940a2c14c45d9a86dc96438bd",
       "sourcePythonModulesMatched": 5,
@@ -66,8 +66,8 @@
       "mismatched": [],
       "recordEntriesVerified": 9,
       "siblingRequirements": [
-        "decepticon-core",
-        "decepticon; extra == 'fixtures'"
+        "redkite-core",
+        "redkite; extra == 'fixtures'"
       ],
       "criticalModules": [],
       "allTrackedPayloadFiles": 6,
@@ -87,19 +87,19 @@
     "pinMismatches": {},
     "installedPayload": [
       {
-        "package": "decepticon",
+        "package": "redkite",
         "installedVersion": "0.0.0",
         "payloadFiles": 793,
         "mismatches": []
       },
       {
-        "package": "decepticon-core",
+        "package": "redkite-core",
         "installedVersion": "0.0.0",
         "payloadFiles": 36,
         "mismatches": []
       },
       {
-        "package": "decepticon-sdk",
+        "package": "redkite-sdk",
         "installedVersion": "0.0.0",
         "payloadFiles": 6,
         "mismatches": []
@@ -116,9 +116,9 @@
     "errors": 0,
     "skipped": 0,
     "testSourceHashes": {
-      "packages/decepticon/tests/unit/middleware/test_roe.py": "1dac48b16e7f4484b999150ddafbe5611b5d029bcbb980e17ccfab870f6b4b39",
-      "packages/decepticon/tests/unit/middleware/test_policy_compiler.py": "27eaca4183b8394075c89180e0909c93eb8ac4839e260a3274a7c370af30c65f",
-      "packages/decepticon/tests/unit/sandbox_server/test_managed_start.py": "2075720b56876eeaa546f67873a3cad7099f8987fb9b4aa93289734f9e57f7e3"
+      "packages/redkite/tests/unit/middleware/test_roe.py": "1dac48b16e7f4484b999150ddafbe5611b5d029bcbb980e17ccfab870f6b4b39",
+      "packages/redkite/tests/unit/middleware/test_policy_compiler.py": "27eaca4183b8394075c89180e0909c93eb8ac4839e260a3274a7c370af30c65f",
+      "packages/redkite/tests/unit/sandbox_server/test_managed_start.py": "2075720b56876eeaa546f67873a3cad7099f8987fb9b4aa93289734f9e57f7e3"
     },
     "installedModulesVerifiedWithoutCheckoutShadowing": true,
     "sourceOrApplicationCodeMounted": false,
@@ -212,7 +212,7 @@
     "testExit": 2,
     "testSeconds": 6.917,
     "collectionErrors": 82,
-    "commonRootCause": "SaaS startup sandbox_transport_auth imports removed decepticon.backends.http_sandbox before tests collect; current OSS explicit transport is decepticon.backends.http_transport.HTTPTransportSandbox. Need connected transport/agent-adapter/API/auth review; do not fabricate an old module or skip the startup hook.",
+    "commonRootCause": "SaaS startup sandbox_transport_auth imports removed redkite.backends.http_sandbox before tests collect; current OSS explicit transport is redkite.backends.http_transport.HTTPTransportSandbox. Need connected transport/agent-adapter/API/auth review; do not fabricate an old module or skip the startup hook.",
     "actualPostgresFixtureCreated": true,
     "actualTcpReadiness": true,
     "postgresCasesExecuted": false,

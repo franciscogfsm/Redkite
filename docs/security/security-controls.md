@@ -13,31 +13,31 @@ guards, with role-specific slots and optional HITL. The safety-critical set
 is defined in code; plugins cannot silently replace those slots.
 
 Source of record:
-[`contracts/slots.py`](../../packages/decepticon-core/decepticon_core/contracts/slots.py)
+[`contracts/slots.py`](../../packages/redkite-core/redkite_core/contracts/slots.py)
 (slot enum, `SAFETY_CRITICAL_SLOTS`, `_BASE_SLOTS`),
-[`middleware/hitl.py`](../../packages/decepticon/decepticon/middleware/hitl.py),
+[`middleware/hitl.py`](../../packages/redkite/redkite/middleware/hitl.py),
 and
-[`middleware/budget.py`](../../packages/decepticon/decepticon/middleware/budget.py).
+[`middleware/budget.py`](../../packages/redkite/redkite/middleware/budget.py).
 
 ## Controls overview
 
 | Control (slot) | Default posture | Knob | How to verify |
 |----------------|-----------------|------|---------------|
-| **Execution time window** (`time-window`) | Runs end outside the RoE `authorized_windows` or inside `blackout_windows`, before the run starts and before every model call. Safety-critical. | `<workspace>/plan/roe.json:machine_enforcement` windows | Set a window that excludes now; the run ends with `decepticon_time_window_stop` and no model call. See [roe-machine-enforcement](./roe-machine-enforcement.md). |
-| **Network scope** (OpenShell policy) | The only network authority: OpenShell policy compiled from the RoE and attached at sandbox creation; admission rechecked before every execution. | `plan/roe.json:machine_enforcement` scope fields; `DECEPTICON_OPENSHELL_ROE_PORTS` / `_BINARIES` | Exercise an out-of-scope connection from the sandbox and inspect the supervisor `NET:OPEN ... DENIED` record. |
-| **Untrusted-output quarantine** (`untrusted-output`) | Always on, every role. Safety-critical. | None — in `_BASE_SLOTS`; only a plugin with `DECEPTICON_ALLOW_SAFETY_OVERRIDES=1` can replace it. | Read a hostile banner; tool output is wrapped in the `<UNTRUSTED_TOOL_OUTPUT>` envelope. See [prompt-injection-defense](./prompt-injection-defense.md). |
+| **Execution time window** (`time-window`) | Runs end outside the RoE `authorized_windows` or inside `blackout_windows`, before the run starts and before every model call. Safety-critical. | `<workspace>/plan/roe.json:machine_enforcement` windows | Set a window that excludes now; the run ends with `redkite_time_window_stop` and no model call. See [roe-machine-enforcement](./roe-machine-enforcement.md). |
+| **Network scope** (OpenShell policy) | The only network authority: OpenShell policy compiled from the RoE and attached at sandbox creation; admission rechecked before every execution. | `plan/roe.json:machine_enforcement` scope fields; `REDKITE_OPENSHELL_ROE_PORTS` / `_BINARIES` | Exercise an out-of-scope connection from the sandbox and inspect the supervisor `NET:OPEN ... DENIED` record. |
+| **Untrusted-output quarantine** (`untrusted-output`) | Always on, every role. Safety-critical. | None — in `_BASE_SLOTS`; only a plugin with `REDKITE_ALLOW_SAFETY_OVERRIDES=1` can replace it. | Read a hostile banner; tool output is wrapped in the `<UNTRUSTED_TOOL_OUTPUT>` envelope. See [prompt-injection-defense](./prompt-injection-defense.md). |
 | **Prompt-injection shield** (`prompt-injection-shield`) | Always on, every role. Safety-critical. | None — in `_BASE_SLOTS`; same override gate as above. | Deny-listed payloads in tool output are wrapped before reaching the next model call. |
-| **HITL approval** (`hitl-approval`) | Off by default — opt-in. Safety-critical when enabled. | `DECEPTICON_HITL__ENABLED` (truthy enables) | Enable it, trigger a `T1003` objective or a `sliver_*` tool; the run pauses for an approval written to `<workspace>/approvals/requests.jsonl`. See [hitl-approval](./hitl-approval.md). |
-| **Budget enforcement** (`budget`) | No-op unless a cap is set. In `_BASE_SLOTS`. | `DECEPTICON_BUDGET__ENGAGEMENT_USD` / `DECEPTICON_BUDGET__PER_AGENT_USD` (a positive cap enables it) | Set a low cap; expect a `budget_warning` stream event at the soft threshold and `BudgetExceeded` (run terminates) at 100%. |
+| **HITL approval** (`hitl-approval`) | Off by default — opt-in. Safety-critical when enabled. | `REDKITE_HITL__ENABLED` (truthy enables) | Enable it, trigger a `T1003` objective or a `sliver_*` tool; the run pauses for an approval written to `<workspace>/approvals/requests.jsonl`. See [hitl-approval](./hitl-approval.md). |
+| **Budget enforcement** (`budget`) | No-op unless a cap is set. In `_BASE_SLOTS`. | `REDKITE_BUDGET__ENGAGEMENT_USD` / `REDKITE_BUDGET__PER_AGENT_USD` (a positive cap enables it) | Set a low cap; expect a `budget_warning` stream event at the soft threshold and `BudgetExceeded` (run terminates) at 100%. |
 
 ### What "safety-critical" means
 
 `SAFETY_CRITICAL_SLOTS` lists the slots a plugin can only replace or
-disable when `DECEPTICON_ALLOW_SAFETY_OVERRIDES=1` is set: engagement
+disable when `REDKITE_ALLOW_SAFETY_OVERRIDES=1` is set: engagement
 context, RoE enforcement, untrusted-output, prompt-injection shield,
 sandbox notification, opscontrol notification, and HITL approval. The gate exists so an
 accidentally-installed plugin cannot silently subvert the safety story.
-`DECEPTICON_ALLOW_SAFETY_OVERRIDES` is documented in the
+`REDKITE_ALLOW_SAFETY_OVERRIDES` is documented in the
 [library-usage](../library-usage.md) and
 [plugin-author-guide](../plugin-author-guide.md) docs.
 
@@ -50,10 +50,10 @@ read in `budget.py` and the audit sink.
 
 | Variable | Default | Effect |
 |----------|---------|--------|
-| `DECEPTICON_BUDGET__ENGAGEMENT_USD` | `0.0` | Hard USD cap for the whole engagement. Non-positive = disabled. |
-| `DECEPTICON_BUDGET__PER_AGENT_USD` | `0.0` | Hard USD cap per specialist agent. Non-positive = disabled. |
-| `DECEPTICON_BUDGET__SOFT_WARN_AT_PCT` | `0.7` | Fraction of a cap at which a `budget_warning` stream event fires (the agent proceeds). |
-| `DECEPTICON_BUDGET__POLL_SECONDS` | `5.0` | How often LiteLLM spend is re-queried; spend is cached for this interval. |
+| `REDKITE_BUDGET__ENGAGEMENT_USD` | `0.0` | Hard USD cap for the whole engagement. Non-positive = disabled. |
+| `REDKITE_BUDGET__PER_AGENT_USD` | `0.0` | Hard USD cap per specialist agent. Non-positive = disabled. |
+| `REDKITE_BUDGET__SOFT_WARN_AT_PCT` | `0.7` | Fraction of a cap at which a `budget_warning` stream event fires (the agent proceeds). |
+| `REDKITE_BUDGET__POLL_SECONDS` | `5.0` | How often LiteLLM spend is re-queried; spend is cached for this interval. |
 
 The middleware is a no-op unless `ENGAGEMENT_USD` or `PER_AGENT_USD` is
 positive. It blocks LLM calls only, never tool calls — an in-flight tool
@@ -70,13 +70,13 @@ fail-closed.
 
 | Variable | Default | Effect |
 |----------|---------|--------|
-| `DECEPTICON_AUDIT_HMAC_KEY` | unset (`hmac` field empty) | Operator secret that binds the evidence chain-of-custody manifest (`seal_evidence` / `verify_evidence`) via HMAC-SHA-256. |
+| `REDKITE_AUDIT_HMAC_KEY` | unset (`hmac` field empty) | Operator secret that binds the evidence chain-of-custody manifest (`seal_evidence` / `verify_evidence`) via HMAC-SHA-256. |
 
 ### HITL
 
 | Variable | Default | Effect |
 |----------|---------|--------|
-| `DECEPTICON_HITL__ENABLED` | unset (disabled) | Truthy enables the approval gate. Falsy spellings (`""`, `0`, `false`, `no`, `off`) keep it off. |
+| `REDKITE_HITL__ENABLED` | unset (disabled) | Truthy enables the approval gate. Falsy spellings (`""`, `0`, `false`, `no`, `off`) keep it off. |
 
 See [hitl-approval](./hitl-approval.md) for the policy and approval flow.
 
@@ -84,5 +84,5 @@ See [hitl-approval](./hitl-approval.md) for the policy and approval flow.
 
 - [RoE Machine Enforcement](./roe-machine-enforcement.md)
 - [HITL Approval](./hitl-approval.md)
-- [Threat Model](./decepticon-threat-model.md)
+- [Threat Model](./redkite-threat-model.md)
 - [Prompt-Injection Defense](./prompt-injection-defense.md)

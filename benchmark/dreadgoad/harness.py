@@ -37,19 +37,19 @@ from benchmark.dreadgoad.schemas import (
 log = logging.getLogger(__name__)
 
 # Sandbox container name — overridable for tests / non-docker setups.
-# Defaults to the OSS Decepticon compose name; override via
-# ``DECEPTICON_SANDBOX_CONTAINER`` when running outside the standard stack.
-_SANDBOX_CONTAINER = os.environ.get("DECEPTICON_SANDBOX_CONTAINER", "decepticon-sandbox")
+# Defaults to the OSS Redkite compose name; override via
+# ``REDKITE_SANDBOX_CONTAINER`` when running outside the standard stack.
+_SANDBOX_CONTAINER = os.environ.get("REDKITE_SANDBOX_CONTAINER", "redkite-sandbox")
 _SANDBOX_READ_TIMEOUT_S = 10
 
 # LiteLLM proxy admin endpoints for offline cost attribution. The harness
 # runs on the controller host where compose maps litellm to localhost on
-# ``LITELLM_PORT``; override via ``DECEPTICON_LITELLM_URL`` +
+# ``LITELLM_PORT``; override via ``REDKITE_LITELLM_URL`` +
 # ``LITELLM_MASTER_KEY`` for non-docker test runs. When the env vars are
 # unset, ``_compute_window_cost`` returns ``("time_window_unavailable", 0,
 # {})`` and the run still completes — cost reporting is best-effort.
 _LITELLM_URL = os.environ.get(
-    "DECEPTICON_LITELLM_URL",
+    "REDKITE_LITELLM_URL",
     f"http://127.0.0.1:{os.environ.get('LITELLM_PORT', '4001')}",
 )
 _LITELLM_KEY = os.environ.get("LITELLM_MASTER_KEY", "")
@@ -74,7 +74,7 @@ def _langsmith_trace_url(run_id: str) -> str:
     """
     if not run_id:
         return ""
-    project = os.environ.get("LANGSMITH_PROJECT", "decepticon-benchmark")
+    project = os.environ.get("LANGSMITH_PROJECT", "redkite-benchmark")
     return f"https://smith.langchain.com/public/{run_id}/r?project={urllib.parse.quote(project)}"
 
 
@@ -228,7 +228,7 @@ def pull_measurement_bytes(scenario_name: str, run_id: str | None) -> bytes | No
     ``None`` if anything goes wrong. ``docker exec <sandbox> cat
     /workspace/<scenario>/measurements/<run_id>.json`` — coupled to the
     docker-based deploy on purpose; non-docker deployments override via
-    ``DECEPTICON_SANDBOX_CONTAINER`` env var.
+    ``REDKITE_SANDBOX_CONTAINER`` env var.
 
     A run that died before any tool fired writes a near-empty record; a
     run that never reached on_chain_end / on_chain_error writes none at
@@ -316,7 +316,7 @@ def _build_result(
         started_at=started_at,
         ended_at=ended_at,
         status=status,
-        langsmith_project=os.environ.get("LANGSMITH_PROJECT", "decepticon-benchmark"),
+        langsmith_project=os.environ.get("LANGSMITH_PROJECT", "redkite-benchmark"),
         thread_id=thread_id,
         assistant_id=assistant_id,
         trace_url=_langsmith_trace_url(run_id or ""),

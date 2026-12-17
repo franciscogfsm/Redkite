@@ -1,6 +1,6 @@
 # OpenShell refusal fixture type qualification
 
-Fresh main `79978a642b7a9c9cbd351150774b869fbb724416`, integrated #1144 head `4a404063f228633086b2ab93e0a8d4c78559aa27`. Actual [Python job](https://github.com/BitterSecurity/Decepticon/actions/runs/41671886792/job/126042279084) executed and failed the unchanged `make ci-lint` errors-only gate: two `reportOptionalMemberAccess` diagnostics in the new fake-client policy-mutation tests. Ruff check/format passed; tests were not reached by that job. This was not a billing failure.
+Fresh main `79978a642b7a9c9cbd351150774b869fbb724416`, integrated #1144 head `4a404063f228633086b2ab93e0a8d4c78559aa27`. Actual [Python job](https://github.com/franciscogfsm/Redkite/actions/runs/41671886792/job/126042279084) executed and failed the unchanged `make ci-lint` errors-only gate: two `reportOptionalMemberAccess` diagnostics in the new fake-client policy-mutation tests. Ruff check/format passed; tests were not reached by that job. This was not a billing failure.
 
 Add explicit non-None assertions for the captured creation spec before policy mutation. These are real fixture preconditions and preserve every denial assertion. No diagnostic ignore, baseline change, runtime/library edit, dependency/version bump, release or deployment. Existing c61e1321installed wheel/source qualification remains separately attributed; all runtime package trees must match it before parent merge.
 

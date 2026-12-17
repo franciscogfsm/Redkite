@@ -7,7 +7,7 @@ import { exportSession } from "./exportSession.js";
 const temporary: string[] = [];
 afterEach(async () => { await Promise.all(temporary.splice(0).map((directory) => rm(directory, { recursive: true, force: true }))); });
 async function target(name: string) {
-  const directory = await mkdtemp(path.join(tmpdir(), "decepticon-export-test-"));
+  const directory = await mkdtemp(path.join(tmpdir(), "redkite-export-test-"));
   temporary.push(directory);
   return path.join(directory, name);
 }

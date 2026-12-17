@@ -15,10 +15,10 @@ these features also change JSON value behavior in other runtime modules, full
 runtime and JSON projection regression checks are
 required before integrating this module into the live search path.
 
-This crate is the first executable boundary for the ongoing Decepticon OSS Rust
+This crate is the first executable boundary for the ongoing Redkite OSS Rust
 port. `agent` constructs a Quantum
 Agent Harness graph with a role prompt, backend, explicit tools and subagents.
-The `server` binary registers the `decepticon` assistant on the
+The `server` binary registers the `redkite` assistant on the
 Quantum Agent API server, which implements the LangGraph SDK HTTP contract.
 The first migration gate is a measured cutover from the Python LangGraph agent
 to this Rust graph while preserving CLI, TUI, API, sandbox, and checkpoint
@@ -33,7 +33,7 @@ ported, but this graph does not yet replace the Python runtime.
 `bash_tools` now exposes the four Python Bash tool names through the admitted
 OpenShell daemon client. A scoped graph test covers command dispatch,
 background registration, completion/status and session kill. The helper is
-available for specialist graphs. When `DECEPTICON_OPENSHELL_ENDPOINT` is set,
+available for specialist graphs. When `REDKITE_OPENSHELL_ENDPOINT` is set,
 the Rust server connects through the official SDK and registers the per-run
 admitted Bash tools and filesystem backend.
 `admitted_bash_tools` resolves the approved binding on each call and retains
@@ -54,7 +54,7 @@ schedules session closure when the tool future is dropped. The
 other `vulnresearch` plugin graphs are not registered in the Rust server yet.
 
 `web_search` and `web_fetch` use a different OpenShell sandbox with the
-public-web policy and the dedicated `decepticon-public-web:local` image built
+public-web policy and the dedicated `redkite-public-web:local` image built
 by the Compose `openshell` profile. This image contains the Rust web CLI and
 no engagement tools. The Rust host compiles the same public IPv4 HTTP(S) policy
 as Python, provisions or verifies a sandbox bound to its policy hash and
@@ -87,7 +87,7 @@ before cutover.
 `EngagementContextMiddleware` now declares the launcher and benchmark context
 channels, hydrates the run's engagement, workspace, language, target and
 current authorization into checkpoint state, and checks the optional
-`DECEPTICON_RUNTIME_ENGAGEMENT` binding before agent, model and tool work.
+`REDKITE_RUNTIME_ENGAGEMENT` binding before agent, model and tool work.
 It appends the same engagement, direct-scope, benchmark, deconfliction and
 language blocks as Python. A checkpoint resume test verifies that a current
 launcher revocation replaces historical approval. The local deconfliction
@@ -186,7 +186,7 @@ the default Python Compose service keeps its existing root-run behavior.
 `sandbox::backend` adapts that admitted binding to the Harness
 `SandboxTransport` so the same verified OpenShell session can back its remote
 filesystem tools. `admitted_engagement_backend` resolves the approved binding
-from each run's workspace state and applies Decepticon's virtual workspace
+from each run's workspace state and applies Redkite's virtual workspace
 scope; Plan mode requires its separate pre-approval backend. Without an
 OpenShell endpoint, the development server retains its state backend behind
 the per-run virtual workspace mapping. It stores files under a distinct
@@ -204,7 +204,7 @@ in this development mode, not as an alias for the internal checkpoint key.
 The engagement backend also scopes binary uploads and rejects batches that
 would replace operator-owned RoE or approval files.
 The Rust builder now reads `slot_contract.json`, recorded from the current
-`decepticon_core.contracts.slots`, and places implemented middleware in the
+`redkite_core.contracts.slots`, and places implemented middleware in the
 Python role's canonical order. Unsupported slots are still missing from the
 Rust stack. Unknown roles require a future explicit plugin slot contract and
 currently fail construction.
@@ -223,12 +223,12 @@ sidecar replacement remains to be verified.
 The generic dangling-tool-call repair slot uses Harness's
 `PatchToolCallsMiddleware` and runs in Python's role order.
 The skill slot now reads the packaged local skill tree through Harness's
-filesystem backend, loads metadata into graph state, renders Decepticon's
+filesystem backend, loads metadata into graph state, renders Redkite's
 grouped catalog with MITRE tags and trigger text, and adds full-body
 `load_skill` lookup by path or slug. Role sources come from
 `skill_sources.json`; Docker copies the package tree to `/app/skills`.
 Local runs use the checked-out package tree unless
-`DECEPTICON_SKILLS_ROOT` is set. Dynamic external plugin sources and asset
+`REDKITE_SKILLS_ROOT` is set. Dynamic external plugin sources and asset
 mounts still need a Rust extension contract.
 The untrusted-output slot now wraps selected tool results with provenance and
 heuristic risk, defangs chat-template literals, and adds the model policy
@@ -245,7 +245,7 @@ and supports operator redirects. The engagement filesystem reserves
 `approvals/` for operator writes. An end-to-end operator UI and sandbox
 access check is still needed before this gate can protect a live engagement.
 After the step-budget integration, a local server process answered `/ok` and
-`/assistants/search` with the `decepticon` graph using a disposable model key.
+`/assistants/search` with the `redkite` graph using a disposable model key.
 With the Quantum API's Postgres feature enabled, a separate local test stored
 a thread and message checkpoint through the HTTP API, restarted the Rust
 server, and read back the same thread, message and checkpoint ID. The test
@@ -256,17 +256,17 @@ checkpoint after restart, continued the thread and emitted SSE message events;
 an RoE time-window interrupt also resumed after a restart. These are local
 development results; the production service still uses Python.
 
-The local server needs `DECEPTICON_QUANTUM_MODEL_BASE_URL` and a nonempty
-`DECEPTICON_QUANTUM_MODEL_KEY_FILE`. Set `DECEPTICON_QUANTUM_MODEL` to use one
+The local server needs `REDKITE_QUANTUM_MODEL_BASE_URL` and a nonempty
+`REDKITE_QUANTUM_MODEL_KEY_FILE`. Set `REDKITE_QUANTUM_MODEL` to use one
 explicit model for every role. For Python-compatible role defaults, leave that
 variable unset, point the base URL at a LiteLLM proxy with its model aliases
-registered, and set `DECEPTICON_QUANTUM_MODEL_ROUTE_MODE=litellm`. The Rust
-server then reads `DECEPTICON_MODEL_PROFILE` (`eco`, `max`, or `test`),
-`DECEPTICON_AUTH_PRIORITY`, detected credential environment variables, and
-`DECEPTICON_MODEL_<ROLE>` overrides. It selects per-role primary models,
+registered, and set `REDKITE_QUANTUM_MODEL_ROUTE_MODE=litellm`. The Rust
+server then reads `REDKITE_MODEL_PROFILE` (`eco`, `max`, or `test`),
+`REDKITE_AUTH_PRIORITY`, detected credential environment variables, and
+`REDKITE_MODEL_<ROLE>` overrides. It selects per-role primary models,
 ordered fallbacks, and temperatures from `role_model_catalog.json`. The
 model request also applies the Python factory's output-token policy to each
-selected route: a positive `DECEPTICON_LLM_MAX_TOKENS` wins, then an explicit
+selected route: a positive `REDKITE_LLM_MAX_TOKENS` wins, then an explicit
 caller cap, then the reviewed route default. Local and custom providers omit
 the cap when neither override is set. The policy is recalculated for each
 primary, per-run override, and fallback. On the current Chat Completions
@@ -282,9 +282,9 @@ An explicit per-run model override does not inherit an unrelated role's
 default fallback chain. A per-run `run_controls.fallback_models` setting can
 still supply its own chain.
 It builds the coordinator prompt from the bundled OSS Markdown and shared
-fragments, including the current UTC date, `DECEPTICON_LANGUAGE`, and the
+fragments, including the current UTC date, `REDKITE_LANGUAGE`, and the
 selected model's Claude compatibility transform. Set
-`DECEPTICON_QUANTUM_PROMPT_FILE` only to replace the complete prompt during
+`REDKITE_QUANTUM_PROMPT_FILE` only to replace the complete prompt during
 development. The server fails startup when a required model setting or an
 explicit prompt file is unavailable. Without `DATABASE_URI`, the API keeps
 its thread records, checkpoints and store in memory. The `postgres` feature
@@ -292,20 +292,20 @@ is compiled in; set `DATABASE_URI` and `REDIS_URI` to use the upstream
 Postgres records, checkpointer and store with Redis cross-instance messages.
 The default OSS Compose stack still runs the Python server, and existing
 Python checkpoints have not been migrated.
-Set `DECEPTICON_OPENSHELL_ENDPOINT` to the local gateway host and port, such as
+Set `REDKITE_OPENSHELL_ENDPOINT` to the local gateway host and port, such as
 `host.docker.internal:8080`, to opt into the admitted OpenShell file and Bash
 tools. The server accepts a full `http://` or `https://` URL as well. It uses
-`DECEPTICON_OPENSHELL_WORKSPACE` (default `default`), optional
-`DECEPTICON_OPENSHELL_IMAGE`, and the same RoE policy environment options as
+`REDKITE_OPENSHELL_WORKSPACE` (default `default`), optional
+`REDKITE_OPENSHELL_IMAGE`, and the same RoE policy environment options as
 the Python host. An invalid or unavailable configured gateway stops startup.
-Public `web_search` and `web_fetch` use `decepticon-public-web:local` by default;
-set `DECEPTICON_PUBLIC_WEB_IMAGE` only when supplying a compatible web-only
-image. This setting is independent of `DECEPTICON_OPENSHELL_IMAGE`.
+Public `web_search` and `web_fetch` use `redkite-public-web:local` by default;
+set `REDKITE_PUBLIC_WEB_IMAGE` only when supplying a compatible web-only
+image. This setting is independent of `REDKITE_OPENSHELL_IMAGE`.
 The web sandbox name and binding include that image reference. Rebuilding the
 mutable `:local` tag requires deleting existing `dcptw-*` sandboxes so
 the next request starts from the new image bytes.
 The SDK must also report a healthy gateway before the graph is registered.
-The server reads `DECEPTICON_RECURSION_LIMIT` with the Python coordinator's
+The server reads `REDKITE_RECURSION_LIMIT` with the Python coordinator's
 default of 2000 and floor of 25, adds a Harness step-budget wrapper, and sets
 the Quantum API default graph recursion cap to the budget plus 50 steps.
 The wrapper also reads the graph task's `step` and `stop` counters. At 50 or
@@ -317,7 +317,7 @@ The runtime uses published
 [`quantum-agent-harness` 0.0.3](https://crates.io/crates/quantum-agent-harness/0.0.3),
 [`quantum-agent-api` 0.0.1](https://crates.io/crates/quantum-agent-api/0.0.1), and
 [`quantum-agent-sdk` 0.0.1](https://crates.io/crates/quantum-agent-sdk/0.0.1).
-It calls the Harness agent constructor with Decepticon's explicit tools and
+It calls the Harness agent constructor with Redkite's explicit tools and
 middleware, rather than the preassembled preset. Exact versions are declared
 in `Cargo.toml`; registry checksums are locked in `Cargo.lock`.
 Rust 1.100 or newer is required.
@@ -337,7 +337,7 @@ cargo run --locked --manifest-path runtime/quantum-agent/Cargo.toml \
 
 The command pages through the legacy `/threads/search` route, reads each
 thread's state, rechecks its update timestamp, and compares its state key names with the Quantum
-`decepticon` assistant schema. It prints counts for completed, empty,
+`redkite` assistant schema. It prints counts for completed, empty,
 pending, busy, error and malformed threads, plus unsupported key names and
 their counts. It never prints checkpoint values, messages, metadata, API
 addresses, or thread IDs. It does not modify either service or decode `.pckl`
@@ -400,7 +400,7 @@ explicit local preview. It replaces the Compose `langgraph` and
 `time-window-resumer` processes with those binaries while retaining the
 `langgraph` service name used by the existing CLI and OpsControl mount. The
 default Compose file still starts Python. The preview requires an existing
-`.env` with a working LiteLLM provider, a `DECEPTICON_QUANTUM_MODEL` alias from
+`.env` with a working LiteLLM provider, a `REDKITE_QUANTUM_MODEL` alias from
 `config/litellm.yaml`, and the host UID/GID. Compose mounts
 `LITELLM_MASTER_KEY` as a read-only file secret; the Rust server passes its
 path to the real `ChatOpenAi` model. It rejects an unreadable key or mounted
@@ -423,13 +423,13 @@ in the same change, keeping the user workspace and checkpoint migration safe.
 
 ## Existing Python runtime boundaries
 
-- `agents/standard/decepticon.py` builds the coordinator with LangChain
-  `create_agent`, Deep Agents `CompiledSubAgent`, Decepticon middleware and
+- `agents/standard/redkite.py` builds the coordinator with LangChain
+  `create_agent`, Deep Agents `CompiledSubAgent`, Redkite middleware and
   callbacks. Other standard and plugin role factories follow the same pattern.
 - `agents/build.py` and `agents/middleware_slots.py` select per-role middleware,
   tools and plugin overrides. The Rust runtime must preserve their ordering,
   override behavior, and extension contract.
-- `middleware/` contains Decepticon-specific engagement, workflow pinning,
+- `middleware/` contains Redkite-specific engagement, workflow pinning,
   OPPLAN, approvals, model switching, streaming, and filesystem behavior. The
   Harness ports generic Deep Agents behavior, not these policies.
 - `core/subagent_streaming.py` relies on LangGraph stream writers and state
@@ -482,13 +482,13 @@ in the same change, keeping the user workspace and checkpoint migration safe.
   subagent descriptions, parent/bundle filters and priority ordering. The
   server constructs the 18 standard specialists from this roster.
 - Harness `task()` invokes compiled specialists after OPPLAN admission checks.
-  Delegated runs emit Decepticon `subagent_*` custom events and append capped
+  Delegated runs emit Redkite `subagent_*` custom events and append capped
   transcripts to the coordinator checkpoint. Error and cancellation events,
   reconnect behavior and desktop client rendering remain open.
 
 ## Migration acceptance
 
-1. Port every production agent factory and Decepticon middleware/tool path to
+1. Port every production agent factory and Redkite middleware/tool path to
    the Rust runtime, including plugin extension behavior and role prompts.
 2. Preserve thread state, checkpoint resume, interrupt/approval, subagent
    events, model selection, and sandbox isolation in executable parity tests.

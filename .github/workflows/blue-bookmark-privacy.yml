@@ -22,5 +22,5 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run build --workspace=@decepticon/streaming
-      - run: npm --workspace @decepticon/cli test -- src/utils/blueBookmarks.test.ts src/commands/blueInbox.test.tsx --reporter=verbose
+      - run: npm run build --workspace=@redkite/streaming
+      - run: npm --workspace @redkite/cli test -- src/utils/blueBookmarks.test.ts src/commands/blueInbox.test.tsx --reporter=verbose

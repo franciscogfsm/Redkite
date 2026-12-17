@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 const (
@@ -19,10 +19,10 @@ const (
 )
 
 func TestMain(m *testing.M) {
-	if os.Getenv("DECEPTICON_PORT_TEST_HELPER") == "1" {
+	if os.Getenv("REDKITE_PORT_TEST_HELPER") == "1" {
 		os.Exit(portRecoveryProcess(os.Args[1:]))
 	}
-	if os.Getenv("DECEPTICON_NETWORK_TEST_HELPER") == "1" {
+	if os.Getenv("REDKITE_NETWORK_TEST_HELPER") == "1" {
 		os.Exit(networkRecoveryProcess(os.Args[1:]))
 	}
 	os.Exit(m.Run())
@@ -30,7 +30,7 @@ func TestMain(m *testing.M) {
 
 // The test binary implements the Docker CLI boundary without contacting a daemon.
 func networkRecoveryProcess(args []string) int {
-	root := os.Getenv("DECEPTICON_NETWORK_TEST_DIR")
+	root := os.Getenv("REDKITE_NETWORK_TEST_DIR")
 	log, err := os.OpenFile(filepath.Join(root, "calls"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
 	if err != nil {
 		return 90
@@ -42,7 +42,7 @@ func networkRecoveryProcess(args []string) int {
 	if err := log.Close(); err != nil {
 		return 92
 	}
-	scenario := os.Getenv("DECEPTICON_NETWORK_TEST_SCENARIO")
+	scenario := os.Getenv("REDKITE_NETWORK_TEST_SCENARIO")
 	if len(args) > 1 && args[0] == "network" {
 		id := args[len(args)-1]
 		if args[1] == "rm" {
@@ -70,7 +70,7 @@ func networkRecoveryProcess(args []string) int {
 			fmt.Println("invalid json")
 			return 0
 		}
-		project, logical, name, containers := "decepticon-fixture", "decepticon-net", "fixture-main", "{}"
+		project, logical, name, containers := "redkite-fixture", "redkite-net", "fixture-main", "{}"
 		if id == secondNetworkID {
 			logical, name = "sandbox-net", "fixture-sandbox"
 		}
@@ -94,7 +94,7 @@ func networkRecoveryProcess(args []string) int {
 	for _, arg := range args {
 		if arg == "config" {
 			external := scenario == "external"
-			fmt.Printf(`{"networks":{"decepticon-net":{"name":"fixture-main","external":%t},"sandbox-net":{"name":"fixture-sandbox"}}}`+"\n", external)
+			fmt.Printf(`{"networks":{"redkite-net":{"name":"fixture-main","external":%t},"sandbox-net":{"name":"fixture-sandbox"}}}`+"\n", external)
 			return 0
 		}
 		if arg == "up" {
@@ -113,7 +113,7 @@ func networkRecoveryProcess(args []string) int {
 			if err := os.WriteFile(countPath, []byte(strconv.Itoa(attempt+1)), 0o600); err != nil {
 				return 95
 			}
-			if os.Getenv("DECEPTICON_WORKSPACE_HOST") != "fixture-workspace" {
+			if os.Getenv("REDKITE_WORKSPACE_HOST") != "fixture-workspace" {
 				return 96
 			}
 			if scenario == "service diagnostic" {
@@ -173,11 +173,11 @@ func TestUpRecoversOnlyMissingManagedDockerNetworks(t *testing.T) {
 		t.Run(fmt.Sprintf("%s/%s/databases=%t", tc.scenario, tc.runtime, tc.databases), func(t *testing.T) {
 			// Given an executable Docker fixture and the launcher's existing environment.
 			root := t.TempDir()
-			t.Setenv("DECEPTICON_NETWORK_TEST_HELPER", "1")
-			t.Setenv("DECEPTICON_NETWORK_TEST_DIR", root)
-			t.Setenv("DECEPTICON_NETWORK_TEST_SCENARIO", tc.scenario)
-			t.Setenv("DECEPTICON_COMPOSE_PROJECT", "decepticon-fixture")
-			t.Setenv("DECEPTICON_WORKSPACE_HOST", "fixture-workspace")
+			t.Setenv("REDKITE_NETWORK_TEST_HELPER", "1")
+			t.Setenv("REDKITE_NETWORK_TEST_DIR", root)
+			t.Setenv("REDKITE_NETWORK_TEST_SCENARIO", tc.scenario)
+			t.Setenv("REDKITE_COMPOSE_PROJECT", "redkite-fixture")
+			t.Setenv("REDKITE_WORKSPACE_HOST", "fixture-workspace")
 			t.Setenv("GORACE", "atexit_sleep_ms=0")
 			c := &Compose{Home: root, ComposeFile: filepath.Join(root, "docker-compose.yml"), EnvFile: filepath.Join(root, ".env"), Runtime: runtime.Runtime{Name: tc.runtime, Bin: os.Args[0], ComposeArgs: []string{"compose"}}}
 			// When startup encounters a missing endpoint network.

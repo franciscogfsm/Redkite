@@ -1,7 +1,7 @@
 # OpenShell gateway — Docker compute driver (default-supported engine).
 #
 # Used by the `openshell-gateway` compose service when
-# DECEPTICON_COMPUTE_ENGINE=docker (the default). Mounted read-only at
+# REDKITE_COMPUTE_ENGINE=docker (the default). Mounted read-only at
 # /etc/openshell/gateway.toml and loaded via OPENSHELL_GATEWAY_CONFIG.
 #
 # Threat model: with the Docker driver the gateway holds the host Docker
@@ -39,17 +39,17 @@ allow_unauthenticated_users = true
 signing_key_path = "/var/lib/openshell/tls/jwt/signing.pem"
 public_key_path  = "/var/lib/openshell/tls/jwt/public.pem"
 kid_path         = "/var/lib/openshell/tls/jwt/kid"
-gateway_id       = "decepticon-gateway"
+gateway_id       = "redkite-gateway"
 
 [openshell.drivers.docker]
-# Fallback image for `sandbox create` without an explicit image. Decepticon's
+# Fallback image for `sandbox create` without an explicit image. Redkite's
 # admission resolver sets the real per-engagement image (the Kali sandbox with
 # Obscura) via SandboxSpec.template.image, so this is only a safety default.
-default_image         = "ghcr.io/bittersecurity/decepticon-sandbox:latest"
+default_image         = "ghcr.io/franciscogfsm/redkite-sandbox:latest"
 sandbox_runtime_image = "quay.io/ai-openshell/sandbox:0.1.12"
 supervisor_image      = "quay.io/ai-openshell/supervisor:0.1.12"
 image_pull_policy     = "if_not_present"
-sandbox_label         = "decepticon"
+sandbox_label         = "redkite"
 # Supervisor-compatible Docker default. Set RuntimeDefault/Localhost only when
 # the daemon host has AppArmor available.
 app_armor_profile     = "Unconfined"

@@ -1,10 +1,10 @@
 # Rust sandbox web fetch envelope verification
 
-Proposed PR: [#1235](https://github.com/BitterSecurity/Decepticon/pull/1235), based on `main` after merged [#1234](https://github.com/BitterSecurity/Decepticon/pull/1234). This crate is not the active sandbox command.
+Proposed PR: [#1235](https://github.com/franciscogfsm/Redkite/pull/1235), based on `main` after merged [#1234](https://github.com/franciscogfsm/Redkite/pull/1234). This crate is not the active sandbox command.
 
 ## Source contract and design
 
-Python `decepticon_sandbox.web.__main__._cmd_fetch` starts from `FetchResult.to_dict()`, adds `content` and `content_truncated`, and returns exit code 0 or 1 according to `ok`. Above 15,000 Unicode code points it also adds `content_path`, writes the complete body to `<workspace>/.scratch/web_<tag>.html` when a workspace is available, and returns the first 15,000 code points inline even if the write fails.
+Python `redkite_sandbox.web.__main__._cmd_fetch` starts from `FetchResult.to_dict()`, adds `content` and `content_truncated`, and returns exit code 0 or 1 according to `ok`. Above 15,000 Unicode code points it also adds `content_path`, writes the complete body to `<workspace>/.scratch/web_<tag>.html` when a workspace is available, and returns the first 15,000 code points inline even if the write fails.
 
 Two shapes were considered. A single `fetch_envelope` module can own the JSON projection and optional file write. A separate content store and pure envelope module would add a second API for one caller without changing its state ownership. The single module keeps one operation responsible for the output and the optional file. The caller supplies the numeric URL tag because Python's per-process salted `hash(url)` is not a stable cross-language value; deriving a tag belongs with the future Rust command parser. The JSON keys, content, exit code and file behavior are the comparison contract.
 

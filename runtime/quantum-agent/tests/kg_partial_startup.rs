@@ -34,7 +34,7 @@ async fn partial_neo4j_configuration_keeps_the_real_api_available() {
         let Some(name_text) = name.to_str() else {
             continue;
         };
-        if name_text.starts_with("DECEPTICON_")
+        if name_text.starts_with("REDKITE_")
             || name_text.starts_with("QUANTUM_AGENT_")
             || matches!(name_text, "DATABASE_URI" | "POSTGRES_URI" | "PORT")
         {
@@ -42,11 +42,11 @@ async fn partial_neo4j_configuration_keeps_the_real_api_available() {
         }
     }
     let child = command
-        .env("DECEPTICON_QUANTUM_MODEL_BASE_URL", "http://127.0.0.1:1/v1")
-        .env("DECEPTICON_QUANTUM_MODEL_KEY_FILE", &key_file)
-        .env("DECEPTICON_QUANTUM_PLANNING_ROOT", temp.path())
-        .env("DECEPTICON_FORCED_MODEL", "test-only-model")
-        .env("DECEPTICON_NEO4J_URI", "bolt://127.0.0.1:1")
+        .env("REDKITE_QUANTUM_MODEL_BASE_URL", "http://127.0.0.1:1/v1")
+        .env("REDKITE_QUANTUM_MODEL_KEY_FILE", &key_file)
+        .env("REDKITE_QUANTUM_PLANNING_ROOT", temp.path())
+        .env("REDKITE_FORCED_MODEL", "test-only-model")
+        .env("REDKITE_NEO4J_URI", "bolt://127.0.0.1:1")
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::from(fs::File::create(&stderr_file).unwrap()))
@@ -96,7 +96,7 @@ async fn partial_neo4j_configuration_keeps_the_real_api_available() {
     );
 
     let stderr = fs::read_to_string(&stderr_file).unwrap();
-    let diagnostic = "KG slot skipped: DECEPTICON_NEO4J_USER is missing";
+    let diagnostic = "KG slot skipped: REDKITE_NEO4J_USER is missing";
     assert_eq!(stderr.matches(diagnostic).count(), 1, "{stderr}");
     assert!(!stderr.contains("bolt://127.0.0.1:1"), "{stderr}");
 }

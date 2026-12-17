@@ -70,7 +70,7 @@ export const TODO_ICON: Record<string, StatusStyle> = {
 
 /** Kill-chain agent name → display color. */
 export const AGENT_COLORS: Record<string, string> = {
-  decepticon: PALETTE.text,
+  redkite: PALETTE.text,
   recon: PALETTE.info,
   exploit: PALETTE.error,
   postexploit: PALETTE.muted,

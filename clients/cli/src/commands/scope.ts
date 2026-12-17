@@ -22,9 +22,9 @@ export const scope: Command = {
     try {
       const match = /^import\s+(.+?)\s+--confirm$/.exec(args.trim());
       if (!match?.[1]) throw new Error("Usage: /scope import <file> --confirm");
-      if (!process.env.DECEPTICON_ENGAGEMENT) throw new Error("Scope import requires an engagement workspace.");
+      if (!process.env.REDKITE_ENGAGEMENT) throw new Error("Scope import requires an engagement workspace.");
       if (!ctx.mutateWorkspace) throw new Error("Scope import requires a safe paused workspace boundary.");
-      const root = process.env.DECEPTICON_WORKSPACE_PATH || "/workspace";
+      const root = process.env.REDKITE_WORKSPACE_PATH || "/workspace";
       const candidate = path.resolve(root, match[1]);
       const handle = await open(candidate, "r");
       let raw: Buffer;

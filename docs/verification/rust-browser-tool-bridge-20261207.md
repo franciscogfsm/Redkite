@@ -1,6 +1,6 @@
 # Rust browser tool bridge — 2026-12-07
 
-Draft PR: [#1286](https://github.com/BitterSecurity/Decepticon/pull/1286). Parity issue: [#1261](https://github.com/BitterSecurity/Decepticon/issues/1261).
+Draft PR: [#1286](https://github.com/franciscogfsm/Redkite/pull/1286). Parity issue: [#1261](https://github.com/franciscogfsm/Redkite/issues/1261).
 
 ## Scope and design
 
@@ -8,14 +8,14 @@ The Rust Quantum runtime exports `admitted_browser_tools(resolver, provider)` wi
 descriptions, and Pydantic JSON schemas from the Python `agent_browser_tools()` surface.
 Provider `none` returns no tools. Each call reads the trusted engagement `workspace_path`,
 resolves its current `LocalBindingResolver` policy binding, and sends a fixed
-`python3 -I -m decepticon_sandbox.browser call --request-stdin` command with
+`python3 -I -m redkite_sandbox.browser call --request-stdin` command with
 bounded JSON stdin through the admitted OpenShell `/execute` route. The sandbox-side Python browser implementation and
 OpenShell network and filesystem policy remain the execution boundary. The
 bridge does not add a second target-scope policy.
 
 When the Quantum server has an OpenShell endpoint, it creates the browser
 tools with the same local binding resolver as Bash and the public web tools.
-The server reads `DECEPTICON_BROWSER_PROVIDER`; an unset or empty value uses
+The server reads `REDKITE_BROWSER_PROVIDER`; an unset or empty value uses
 `obscura`, and `none` exposes no browser tools. Role selection attaches the
 group after Bash for `recon`, `osint_operator`, `exploit`, and
 `finding_verifier` (the Rust graph name for Python `verifier`). The plugin
@@ -82,7 +82,7 @@ route. Quantum's schema validator coerces values and drops
 unknown properties even where Pydantic `extra=forbid` rejects them; that input
 error difference remains. Python's plugin-provided replacement of the entire
 OSS browser tool group has not been ported. The draft Quantum Compose preview
-now forwards `DECEPTICON_BROWSER_PROVIDER`. The optional six plugin graphs,
+now forwards `REDKITE_BROWSER_PROVIDER`. The optional six plugin graphs,
 including `verifier`, remain unregistered; only the standard
 `finding_verifier` role can receive the browser group today. This is not
 evidence of end-to-end browser parity or v3.0.0 readiness. No real browser,
@@ -167,11 +167,11 @@ Two full sandbox builds were interrupted by a separate machine resource
 guard with SIGINT (exit 130) while C: remained above the user-set 5 GiB
 admission. The original admission policy was restored. To avoid rebuilding
 Kali and the unchanged Obscura binary, a thin verification image copied the
-current `packages/decepticon/decepticon_sandbox` tree over the locally
+current `packages/redkite/redkite_sandbox` tree over the locally
 verified #1300 sandbox image
 (`sha256:1f7dd8f7b4238652e756e318844846eeabf115e6914828a5e8fd9c363fbd5046`).
-The Dockerfile used `FROM decepticon-sandbox-pr1300:local`, that `COPY`, and
-`RUN python3 -I -m decepticon_sandbox.browser providers`; it was built through
+The Dockerfile used `FROM redkite-sandbox-pr1300:local`, that `COPY`, and
+`RUN python3 -I -m redkite_sandbox.browser providers`; it was built through
 the shared slot with a zstd level 1 image export. The resulting image is
 `sha256:ec32ad47c514125408ce79089ea6ba1e6580da6ec7614b80ac2ac4d5196eb8de`
 (1,306,324,739 bytes). The base contains Obscura `0.1.0-dev+3bae609`;

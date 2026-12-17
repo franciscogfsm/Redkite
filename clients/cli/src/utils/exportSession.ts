@@ -21,7 +21,7 @@ export async function exportSession(args: string, snapshot: SessionSnapshot): Pr
     requested = requested.slice(1, -1);
   }
   if (requested.includes("\0")) throw new ExportUsageError("Export path contains a null character.");
-  const directory = path.join(process.env.DECEPTICON_WORKSPACE_PATH || process.cwd(), "exports");
+  const directory = path.join(process.env.REDKITE_WORKSPACE_PATH || process.cwd(), "exports");
   if (!requested) await mkdir(directory, { recursive: true, mode: 0o700 });
   const timestamp = new Date().toISOString();
   const filename = requested
@@ -29,7 +29,7 @@ export async function exportSession(args: string, snapshot: SessionSnapshot): Pr
     : path.join(directory, `conversation-${timestamp.replace(/[:.]/g, "-")}.${format === "json" ? "json" : "md"}`);
   const content = format === "json"
     ? JSON.stringify({ schemaVersion: 1, exportedAt: timestamp, ...snapshot }, null, 2) + "\n"
-    : ["# Decepticon conversation", "", `Engagement: ${snapshot.engagement}`,
+    : ["# Redkite conversation", "", `Engagement: ${snapshot.engagement}`,
       `Agent: ${snapshot.assistant}`, `Thread: ${snapshot.threadId ?? "not started"}`,
       `Exported: ${timestamp}`, "", ...snapshot.events.flatMap((event) => [
         `## ${event.type}${event.subagent ? ` · ${event.subagent}` : ""}`,

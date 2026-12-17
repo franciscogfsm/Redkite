@@ -44,19 +44,19 @@ OSS install targets and what we test against:
 | **Linux amd64** (Ubuntu, Debian, Fedora, Kali) | `linux/amd64` | Native. |
 | **Linux arm64** (Raspberry Pi 5, Ampere, AWS Graviton, Asahi) | `linux/arm64` | Native — same multi-arch images as Apple Silicon. |
 | **WSL2** (Windows + Ubuntu/Kali on WSL2) | `linux/amd64` | Use Docker Desktop with the WSL2 backend, or install Docker natively inside the WSL distro. See [WSL2 notes](#wsl2-notes) below. |
-| **Windows amd64** (Windows 10/11, native) | `windows/amd64` | Native. Install via `irm https://decepticon.red/install.ps1 \| iex` in PowerShell. Requires Docker Desktop. |
+| **Windows amd64** (Windows 10/11, native) | `windows/amd64` | Native. Install via `irm https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.ps1 \| iex` in PowerShell. Requires Docker Desktop. |
 | **Windows arm64** (Surface Pro X, ARM laptops) | `windows/arm64` | Native. Same PowerShell installer. |
 
-Native Windows is supported alongside WSL2 — choose whichever fits your toolchain. The Go launcher detects the OS during `decepticon onboard` and adapts its remediation hints (Docker Desktop install URL, daemon-not-running fix, missing Compose v2).
+Native Windows is supported alongside WSL2 — choose whichever fits your toolchain. The Go launcher detects the OS during `redkite onboard` and adapts its remediation hints (Docker Desktop install URL, daemon-not-running fix, missing Compose v2).
 
 ### WSL2 notes
 
-Decepticon runs end-to-end on WSL2 with two valid Docker setups:
+Redkite runs end-to-end on WSL2 with two valid Docker setups:
 
 1. **Docker Desktop with WSL2 backend** (the common path) — Docker Desktop registers `host.docker.internal` automatically.
-2. **Native Docker inside the WSL distro** (no Docker Desktop) — Decepticon's `docker-compose.yml` adds the `host.docker.internal:host-gateway` mapping itself, so containers reach the host either way.
+2. **Native Docker inside the WSL distro** (no Docker Desktop) — Redkite's `docker-compose.yml` adds the `host.docker.internal:host-gateway` mapping itself, so containers reach the host either way.
 
-The default `OLLAMA_API_BASE=http://host.docker.internal:11434` is the right value in **all** environments — including the case where Ollama runs *inside* the same WSL distro as Decepticon. From inside a container, `localhost` is the container itself, so it can never reach Ollama on the host. Use `host.docker.internal`.
+The default `OLLAMA_API_BASE=http://host.docker.internal:11434` is the right value in **all** environments — including the case where Ollama runs *inside* the same WSL distro as Redkite. From inside a container, `localhost` is the container itself, so it can never reach Ollama on the host. Use `host.docker.internal`.
 
 Ollama must additionally listen on all interfaces — the default `127.0.0.1` binding is invisible to containers. Launch it with:
 
@@ -65,14 +65,14 @@ OLLAMA_HOST=0.0.0.0:11434 ollama serve
 ```
 
 Other WSL caveats:
-- Install Decepticon under your WSL home (`~/.decepticon`), not on a Windows-mounted drive (`/mnt/c/...`) — bind-mounted I/O across the boundary is much slower.
+- Install Redkite under your WSL home (`~/.redkite`), not on a Windows-mounted drive (`/mnt/c/...`) — bind-mounted I/O across the boundary is much slower.
 - WSL2 mirrored networking (Windows 11 22H2+) collapses the *Windows host ↔ WSL distro* split, but Docker bridge networks remain isolated. The `host.docker.internal` requirement still applies.
 
 #### WSL2 + Ollama troubleshooting flowchart
 
 If `OLLAMA_API_BASE=http://host.docker.internal:11434` is failing
 from the litellm container on WSL2, work through these checks in
-order. The `[decepticon ollama]` log lines in `decepticon logs
+order. The `[redkite ollama]` log lines in `redkite logs
 litellm` will identify which class of failure you're hitting; this
 section names each class and its fix.
 
@@ -108,7 +108,7 @@ override).
 
 Verify from inside the container:
 ```bash
-decepticon exec litellm getent hosts host.docker.internal
+redkite exec litellm getent hosts host.docker.internal
 # Expected: 172.x.x.1  host.docker.internal
 # Wrong:    (no output)
 ```
@@ -121,7 +121,7 @@ Fix: confirm `docker-compose.yml` litellm service has:
 Workaround (if your override removed it): pin WSL distro IP in `.env`:
 ```bash
 WSL_IP=$(ip -4 addr show eth0 | awk '/inet / {print $2}' | cut -d/ -f1)
-echo "OLLAMA_API_BASE=http://$WSL_IP:11434" >> ~/.decepticon/.env
+echo "OLLAMA_API_BASE=http://$WSL_IP:11434" >> ~/.redkite/.env
 ```
 Note: the WSL IP changes across reboots. Prefer fixing the bridge
 resolution.
@@ -184,20 +184,20 @@ emits WSL2-specific guidance for every error class.
 ### One-Line Install
 
 ```bash
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.sh | bash
 ```
 
-This downloads the `decepticon` CLI binary for your platform and places it in your PATH.
+This downloads the `redkite` CLI binary for your platform and places it in your PATH.
 
 ### Using Podman instead of Docker
 
-Decepticon detects Podman 4.4+ automatically. The launcher prefers Docker when both are available; set `DECEPTICON_CONTAINER_RUNTIME=podman` to force Podman:
+Redkite detects Podman 4.4+ automatically. The launcher prefers Docker when both are available; set `REDKITE_CONTAINER_RUNTIME=podman` to force Podman:
 
 ```bash
 # Linux (rootless Podman, recommended)
 systemctl --user enable --now podman.socket          # enable the API socket
-export DECEPTICON_CONTAINER_RUNTIME=podman           # force Podman selection
-decepticon start                                      # launcher detects + uses podman compose
+export REDKITE_CONTAINER_RUNTIME=podman           # force Podman selection
+redkite start                                      # launcher detects + uses podman compose
 ```
 
 What the launcher handles for you:
@@ -212,8 +212,8 @@ Rootless Podman caveats:
 ### Using nerdctl
 
 ```bash
-export DECEPTICON_CONTAINER_RUNTIME=nerdctl
-decepticon start
+export REDKITE_CONTAINER_RUNTIME=nerdctl
+redkite start
 ```
 
 Requires nerdctl ≥ 0.16 (built-in compose) and a running containerd (`containerd` or `Rancher Desktop` with the containerd engine).
@@ -224,42 +224,42 @@ Requires nerdctl ≥ 0.16 (built-in compose) and a running containerd (`containe
 — launcher onboard wizard, engagement picker, compose up, health checks,
 and the CLI all execute exactly as the `curl | bash` install path. The
 launcher and every service image come from the current checkout (tag
-`:dev`), with an isolated `$DECEPTICON_HOME` under `.dogfood/` so your
-real `~/.decepticon` is untouched.
+`:dev`), with an isolated `$REDKITE_HOME` under `.dogfood/` so your
+real `~/.redkite` is untouched.
 
 ```bash
-git clone https://github.com/BitterSecurity/Decepticon.git
-cd Decepticon
+git clone https://github.com/franciscogfsm/Redkite.git
+cd Redkite
 make dogfood
 ```
 
 ### Verify Installation
 
 ```bash
-decepticon version
+redkite version
 ```
 
 ---
 
 ## Authentication Methods
 
-Decepticon supports three authentication modes. Choose one during `decepticon onboard`.
+Redkite supports three authentication modes. Choose one during `redkite onboard`.
 
 ### API Keys
 
 Standard pay-per-token access through provider APIs. Set the appropriate environment variable for your provider.
 
 ```bash
-decepticon onboard
+redkite onboard
 # Select: API Key
 # Select: Your provider
 # Enter: Your API key
 ```
 
-Or edit `~/.decepticon/.env` directly:
+Or edit `~/.redkite/.env` directly:
 
 ```bash
-DECEPTICON_AUTH_PRIORITY=anthropic_api,openai_api
+REDKITE_AUTH_PRIORITY=anthropic_api,openai_api
 ANTHROPIC_API_KEY=sk-ant-api03-...
 OPENAI_API_KEY=sk-proj-...
 ```
@@ -332,15 +332,15 @@ default fallback chain; pick a specific route at runtime with `/model`
 
 > Cloudflare's base URL is per-account — set it to your gateway's
 > OpenAI-compat `…/compat` path. Qianfan model ids drift; override per
-> role with `DECEPTICON_MODEL_<ROLE>` if a default 404s.
+> role with `REDKITE_MODEL_<ROLE>` if a default 404s.
 >
 > OpenCode Go shares its key format with OpenCode Zen but not its billing:
 > a Go key used on the Zen base is charged to the credit balance instead of
 > the Go plan, without an error. Set `OPENCODE_GO_API_KEY` in `.env` (the
-> `decepticon onboard` wizard does not offer Go yet); setting
+> `redkite onboard` wizard does not offer Go yet); setting
 > `OPENCODE_API_KEY` selects Zen.
 >
-> If you set a `DECEPTICON_BUDGET__*` USD cap, the Go routes for DeepSeek V4.1
+> If you set a `REDKITE_BUDGET__*` USD cap, the Go routes for DeepSeek V4.1
 > Flash and MiniMax M3 use their published peak token rates in LiteLLM's
 > spend estimate. OpenCode applies those rates only during certain UTC hours
 > or for long contexts, respectively. The cap may therefore stop a run early;
@@ -361,13 +361,13 @@ default fallback chain; pick a specific route at runtime with `/model`
 
 ### Local LLM (Ollama)
 
-Run Decepticon offline against a local Ollama server — no cloud API
+Run Redkite offline against a local Ollama server — no cloud API
 billing, no key.
 
 **Setup:**
 
 1. Install Ollama on your host: <https://ollama.com/download>.
-2. Pull a tool-capable model — Decepticon agents always call tools, so
+2. Pull a tool-capable model — Redkite agents always call tools, so
    the chosen model **must** advertise the `tools` capability. Known
    working families: Qwen3-Coder, Llama 3.3, DeepSeek-R1, Mistral
    Small 3, Hermes-3:
@@ -375,7 +375,7 @@ billing, no key.
    ollama pull qwen3-coder:30b
    ollama show qwen3-coder:30b   # capabilities should include "tools"
    ```
-3. Start the Ollama server bound to all interfaces so the Decepticon
+3. Start the Ollama server bound to all interfaces so the Redkite
    container can reach it (the default `127.0.0.1` binding only accepts
    host-side connections):
    ```bash
@@ -383,7 +383,7 @@ billing, no key.
    ```
    On systems where Ollama runs as a service (e.g. systemd), set
    `Environment=OLLAMA_HOST=0.0.0.0:11434` in the unit and restart it.
-4. Run `decepticon onboard` and pick **"Local LLM (Ollama)"**. The
+4. Run `redkite onboard` and pick **"Local LLM (Ollama)"**. The
    wizard prompts for:
    - `OLLAMA_API_BASE` — leave the default `http://host.docker.internal:11434`.
      This works on macOS, Linux, and WSL2 (with or without Docker
@@ -394,17 +394,17 @@ billing, no key.
    - `OLLAMA_MODEL` — the wizard probes your running Ollama at the
      default URL, lists every pulled model whose `/api/show`
      capabilities include `tools`, and presents that filtered list as
-     the only valid choice. You cannot type a tag manually: Decepticon
+     the only valid choice. You cannot type a tag manually: Redkite
      agents always emit tool calls, so a non-tool-capable model would
      break on the first request. If the wizard finds nothing
      tool-capable (or cannot reach Ollama), it refuses to write `.env`
      and prints the exact remediation steps.
-5. Run `decepticon`. A second probe inside the litellm container
+5. Run `redkite`. A second probe inside the litellm container
    re-verifies reachability and tool-capability after the stack starts
    — the in-wizard host probe can't tell whether Ollama is bound to
    `0.0.0.0` (visible to the container) versus `127.0.0.1` only
    (invisible). Either probe failing prints a clear diagnostic in
-   `decepticon logs litellm`.
+   `redkite logs litellm`.
 
 **How it works:**
 
@@ -412,11 +412,11 @@ billing, no key.
   startup (`config/litellm_dynamic_config.py`). No yaml edit needed.
 - `ollama_chat/` (not `ollama/`) routes to Ollama's `/api/chat`
   endpoint — the only one that supports tool/function calling, which
-  every Decepticon agent depends on.
+  every Redkite agent depends on.
 - The `ollama_local` AuthMethod collapses HIGH/MID/LOW tiers to the
   same model — local hardware can't usually run three different models
   in parallel. Mix with cloud providers if you want tier degradation:
-  set `DECEPTICON_AUTH_PRIORITY=ollama_local,anthropic_api` to lead
+  set `REDKITE_AUTH_PRIORITY=ollama_local,anthropic_api` to lead
   with local and fall back to Anthropic on local-side errors.
 
 **Per-role overrides:**
@@ -425,8 +425,8 @@ If you do have the GPU headroom, override individual agents to
 different Ollama models without touching yaml:
 
 ```bash
-DECEPTICON_MODEL_DECEPTICON=ollama_chat/qwen3-coder:30b   # HIGH agents
-DECEPTICON_MODEL_RECON=ollama_chat/llama3.2:3b             # LOW agents
+REDKITE_MODEL_REDKITE=ollama_chat/qwen3-coder:30b   # HIGH agents
+REDKITE_MODEL_RECON=ollama_chat/llama3.2:3b             # LOW agents
 ```
 
 The dynamic config registrar picks these up at startup.
@@ -465,27 +465,27 @@ cat ~/.claude/.credentials.json
 # Should contain claudeAiOauth.accessToken starting with sk-ant-oat01-
 ```
 
-3. Configure Decepticon to use OAuth:
+3. Configure Redkite to use OAuth:
 
 ```bash
-decepticon onboard
+redkite onboard
 # Select: Claude Sub
 # Select: Claude Code
 # Select: Profile (eco/max/test)
 ```
 
-Or edit `~/.decepticon/.env`:
+Or edit `~/.redkite/.env`:
 
 ```bash
-DECEPTICON_AUTH_PRIORITY=anthropic_oauth,anthropic_api
-DECEPTICON_AUTH_CLAUDE_CODE=true
-DECEPTICON_MODEL_PROFILE=eco
+REDKITE_AUTH_PRIORITY=anthropic_oauth,anthropic_api
+REDKITE_AUTH_CLAUDE_CODE=true
+REDKITE_MODEL_PROFILE=eco
 ```
 
 4. Launch:
 
 ```bash
-decepticon
+redkite
 ```
 
 **How it works:**
@@ -525,33 +525,33 @@ Use your ChatGPT Pro, Plus, or Team subscription instead of OpenAI API billing.
 
 **Setup:**
 
-1. Configure Decepticon:
+1. Configure Redkite:
 
 ```bash
-decepticon onboard
+redkite onboard
 # Select: ChatGPT
 # Select: Profile (eco/max/test)
 ```
 
-Or edit `~/.decepticon/.env`:
+Or edit `~/.redkite/.env`:
 
 ```bash
-DECEPTICON_AUTH_CHATGPT=true
+REDKITE_AUTH_CHATGPT=true
 ```
 
 2. Launch:
 
 ```bash
-decepticon
+redkite
 ```
 
 **How it works:**
 
-- Decepticon exposes ChatGPT subscription models as `auth/gpt-5.5`
+- Redkite exposes ChatGPT subscription models as `auth/gpt-5.5`
   and `auth/gpt-5.4`.
-- LiteLLM dynamic config maps those aliases through Decepticon's custom
+- LiteLLM dynamic config maps those aliases through Redkite's custom
   `auth/` handler (`codex_chatgpt_handler`) only when
-  `DECEPTICON_AUTH_CHATGPT=true`.
+  `REDKITE_AUTH_CHATGPT=true`.
 - `docker-compose.yml` mounts the host's Codex CLI credential file
   (`~/.codex/auth.json`) into the LiteLLM container at
   `/root/.codex/auth.json` (read-write, so the in-container refresh path
@@ -582,7 +582,7 @@ Use your Google One AI Premium subscription ($20/mo).
 2. Configure:
 
 ```bash
-DECEPTICON_AUTH_GEMINI=true
+REDKITE_AUTH_GEMINI=true
 GEMINI_ACCESS_TOKEN=<your-google-oauth-token>
 ```
 
@@ -605,7 +605,7 @@ Use your Copilot Pro subscription ($20/mo) for GPT-4o/o1 access.
 2. Configure:
 
 ```bash
-DECEPTICON_AUTH_COPILOT=true
+REDKITE_AUTH_COPILOT=true
 COPILOT_ACCESS_TOKEN=eyJ...your-ms-token
 ```
 
@@ -629,7 +629,7 @@ Use your X Premium+ subscription for Grok-3 access.
 2. Configure:
 
 ```bash
-DECEPTICON_AUTH_GROK=true
+REDKITE_AUTH_GROK=true
 GROK_SESSION_TOKEN=your-x-auth-token
 ```
 
@@ -647,7 +647,7 @@ Use your Perplexity Pro subscription ($20/mo) for Sonar Pro access.
 2. Configure:
 
 ```bash
-DECEPTICON_AUTH_PERPLEXITY=true
+REDKITE_AUTH_PERPLEXITY=true
 PERPLEXITY_SESSION_TOKEN=your-session-token
 ```
 
@@ -693,19 +693,19 @@ Complete list of all supported LLM providers and their pre-configured models:
 
 Current production LiteLLM routes missing from the base config are included in
 `config/litellm_prod_catalog.json`. At startup, OSS registers a catalog
-route when its provider API key is configured in `~/.decepticon/.env`;
+route when its provider API key is configured in `~/.redkite/.env`;
 `runyour/*` also needs `RUNYOUR_API_BASE`. The `/model` command lists
 the current model IDs. A listed route still requires its provider credential
 and provider-side access. The catalog omits SaaS tenant and admin aliases.
 The existing tier defaults stay in place; select a current route with
-`/model <model-id>` or `DECEPTICON_MODEL_<ROLE>`.
+`/model <model-id>` or `REDKITE_MODEL_<ROLE>`.
 
-Set `DECEPTICON_MODEL` or `DECEPTICON_LITELLM_MODELS` and Decepticon auto-generates the LiteLLM route at container startup:
+Set `REDKITE_MODEL` or `REDKITE_LITELLM_MODELS` and Redkite auto-generates the LiteLLM route at container startup:
 
 ```bash
-DECEPTICON_MODEL_PROFILE=custom
-DECEPTICON_MODEL=openrouter/anthropic/claude-3.7-sonnet
-DECEPTICON_LITELLM_MODELS=groq/llama-3.3-70b-versatile,together/deepseek-ai/DeepSeek-R1
+REDKITE_MODEL_PROFILE=custom
+REDKITE_MODEL=openrouter/anthropic/claude-3.7-sonnet
+REDKITE_LITELLM_MODELS=groq/llama-3.3-70b-versatile,together/deepseek-ai/DeepSeek-R1
 ```
 
 ---
@@ -717,20 +717,20 @@ DECEPTICON_LITELLM_MODELS=groq/llama-3.3-70b-versatile,together/deepseek-ai/Deep
 | `eco` | Production engagements — balanced mix | $$ |
 | `max` | High-value targets — Opus everywhere | $$$$ |
 | `test` | Development and CI — Haiku only | $ |
-| `custom` | Bring your own model via `DECEPTICON_MODEL` | Varies |
+| `custom` | Bring your own model via `REDKITE_MODEL` | Varies |
 
-Set in `~/.decepticon/.env`:
+Set in `~/.redkite/.env`:
 
 ```bash
-DECEPTICON_MODEL_PROFILE=eco
+REDKITE_MODEL_PROFILE=eco
 ```
 
 Per-role overrides (any profile):
 
 ```bash
-DECEPTICON_MODEL_RECON=ollama_chat/qwen3-coder:30b
-DECEPTICON_MODEL_EXPLOIT=anthropic/claude-opus-4-7
-DECEPTICON_MODEL_EXPLOIT_TEMPERATURE=0.2
+REDKITE_MODEL_RECON=ollama_chat/qwen3-coder:30b
+REDKITE_MODEL_EXPLOIT=anthropic/claude-opus-4-7
+REDKITE_MODEL_EXPLOIT_TEMPERATURE=0.2
 ```
 
 See [Models](models.md) for the full role-to-model mapping.
@@ -742,24 +742,24 @@ See [Models](models.md) for the full role-to-model mapping.
 ### Core Commands
 
 ```bash
-decepticon                  # Launch the core stack + interactive CLI
-decepticon onboard          # Setup wizard (auth, provider, profile)
-decepticon onboard --reset  # Re-run setup from scratch
-decepticon stop             # Stop all services, keep data
-decepticon status           # Show running services
-decepticon logs [service]   # Follow service logs
-decepticon update           # Explicitly refresh config/images and upgrade when available
-decepticon remove           # Uninstall Decepticon completely
-decepticon --version        # Show installed version
+redkite                  # Launch the core stack + interactive CLI
+redkite onboard          # Setup wizard (auth, provider, profile)
+redkite onboard --reset  # Re-run setup from scratch
+redkite stop             # Stop all services, keep data
+redkite status           # Show running services
+redkite logs [service]   # Follow service logs
+redkite update           # Explicitly refresh config/images and upgrade when available
+redkite remove           # Uninstall Redkite completely
+redkite --version        # Show installed version
 ```
 
 ### Service Management
 
 ```bash
-decepticon logs litellm     # LiteLLM proxy logs
-decepticon logs langgraph   # LangGraph agent logs
-decepticon logs neo4j       # Knowledge graph logs
-decepticon kg-health        # Neo4j connection diagnostics
+redkite logs litellm     # LiteLLM proxy logs
+redkite logs langgraph   # LangGraph agent logs
+redkite logs neo4j       # Knowledge graph logs
+redkite kg-health        # Neo4j connection diagnostics
 ```
 
 See [CLI Reference](cli-reference.md) for the complete command list.
@@ -774,24 +774,24 @@ Complete walkthrough from zero to a running autonomous engagement, covering ever
 
 ```bash
 # One-line install (Linux/macOS)
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.sh | bash
 
 # Or from source
-git clone https://github.com/BitterSecurity/Decepticon.git
-cd Decepticon
+git clone https://github.com/franciscogfsm/Redkite.git
+cd Redkite
 make install
 ```
 
 Verify:
 
 ```bash
-decepticon version
+redkite version
 ```
 
 ### Step 2: Run the Setup Wizard
 
 ```bash
-decepticon onboard
+redkite onboard
 ```
 
 The wizard walks through 6 screens:
@@ -805,12 +805,12 @@ The wizard walks through 6 screens:
 | 5 | Profile | `eco` (balanced), `max` (performance), `test` (dev), `custom` (any model) |
 | 6 | Observability | Optional LangSmith tracing |
 
-Configuration saves to `~/.decepticon/.env`. Re-run anytime with `decepticon onboard --reset`.
+Configuration saves to `~/.redkite/.env`. Re-run anytime with `redkite onboard --reset`.
 
 ### Step 3: Launch the Platform
 
 ```bash
-decepticon
+redkite
 ```
 
 This single command:
@@ -837,10 +837,10 @@ Once running, you have:
 
 ### Step 5: Create Your First Engagement
 
-Start Decepticon from the terminal:
+Start Redkite from the terminal:
 
 ```bash
-# Decepticon shows the engagement picker after launch
+# Redkite shows the engagement picker after launch
 # Select "New engagement", enter its name, targets and exclusions
 # Review normalized scope and any selected discovery additions
 # Creation writes machine scope and opens Red; no separate approval command
@@ -864,10 +864,10 @@ requires none of these seven optional documents. See the
 ### Step 7: Autonomous Execution
 
 After operator approval of the current RoE and explicit Red selection,
-Decepticon can build the OPPLAN and begin execution:
+Redkite can build the OPPLAN and begin execution:
 
 ```
-Decepticon (Orchestrator)
+Redkite (Orchestrator)
 ├── Reads OPPLAN objectives
 ├── Dispatches to specialist agents:
 │   ├── Recon → port scan, service enum, OSINT
@@ -894,19 +894,19 @@ All commands execute inside the **sandboxed Kali container** — zero host expos
 
 ```bash
 # View findings
-ls ~/.decepticon/workspace/<engagement>/findings/
+ls ~/.redkite/workspace/<engagement>/findings/
 
 # View generated documents
-ls ~/.decepticon/workspace/<engagement>/plan/
+ls ~/.redkite/workspace/<engagement>/plan/
 
 # Export knowledge graph
-decepticon logs neo4j
+redkite logs neo4j
 
 # Stop services (preserves data)
-decepticon stop
+redkite stop
 
 # Full reset (removes all data)
-cd ~/.decepticon && docker compose down -v
+cd ~/.redkite && docker compose down -v
 ```
 
 ### Quick Reference — Common Workflows
@@ -914,31 +914,31 @@ cd ~/.decepticon && docker compose down -v
 **Resume a previous engagement:**
 
 ```bash
-decepticon           # Shows engagement picker → select existing
+redkite           # Shows engagement picker → select existing
 # Or from CLI: /resume → select from session list
 ```
 
 **Switch model provider mid-session:**
 
 ```bash
-decepticon stop
-# Edit ~/.decepticon/.env → change DECEPTICON_AUTH_PRIORITY, DECEPTICON_AUTH_* toggles, or API keys
-decepticon
+redkite stop
+# Edit ~/.redkite/.env → change REDKITE_AUTH_PRIORITY, REDKITE_AUTH_* toggles, or API keys
+redkite
 ```
 
 **Check service health:**
 
 ```bash
-decepticon status       # Container status (docker compose ps)
-decepticon kg-health    # Knowledge graph diagnostics (LangGraph + Neo4j connection)
+redkite status       # Container status (docker compose ps)
+redkite kg-health    # Knowledge graph diagnostics (LangGraph + Neo4j connection)
 ```
 
 **View logs for specific service:**
 
 ```bash
-decepticon logs              # LangGraph (default)
-decepticon logs litellm      # LLM proxy
-decepticon logs neo4j        # Knowledge graph
+redkite logs              # LangGraph (default)
+redkite logs litellm      # LLM proxy
+redkite logs neo4j        # Knowledge graph
 ```
 
 ---
@@ -958,11 +958,11 @@ GEMINI_API_KEY=AIza...
 
 ### Hybrid Auth (OAuth + API Keys)
 
-Set `DECEPTICON_AUTH_CLAUDE_CODE=true` to route Anthropic models through Claude Code OAuth while keeping API-key fallbacks active. The `DECEPTICON_AUTH_PRIORITY` list controls order:
+Set `REDKITE_AUTH_CLAUDE_CODE=true` to route Anthropic models through Claude Code OAuth while keeping API-key fallbacks active. The `REDKITE_AUTH_PRIORITY` list controls order:
 
 ```bash
-DECEPTICON_AUTH_PRIORITY=anthropic_oauth,anthropic_api,openai_api,google_api
-DECEPTICON_AUTH_CLAUDE_CODE=true      # Primary: Claude via OAuth (auth/* in LiteLLM)
+REDKITE_AUTH_PRIORITY=anthropic_oauth,anthropic_api,openai_api,google_api
+REDKITE_AUTH_CLAUDE_CODE=true      # Primary: Claude via OAuth (auth/* in LiteLLM)
 ANTHROPIC_API_KEY=sk-ant-...          # Fallback: Anthropic API
 OPENAI_API_KEY=sk-proj-...            # Fallback: GPT via API key
 GEMINI_API_KEY=AIza...                # Fallback: Gemini via API key
@@ -973,7 +973,7 @@ GEMINI_API_KEY=AIza...                # Fallback: Gemini via API key
 ```bash
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=lsv2_...
-LANGSMITH_PROJECT=decepticon
+LANGSMITH_PROJECT=redkite
 ```
 
 ### Custom Ports
@@ -987,7 +987,7 @@ POSTGRES_PORT=5432    # Database
 ### Debug Mode
 
 ```bash
-DECEPTICON_DEBUG=true
+REDKITE_DEBUG=true
 ```
 
 ---
@@ -1008,7 +1008,7 @@ cat ~/.claude/.credentials.json | python3 -c "import sys,json; d=json.load(sys.s
 
 **ChatGPT OAuth: missing or expired auth**
 
-The Decepticon `auth/` ChatGPT handler reads the Codex CLI credential
+The Redkite `auth/` ChatGPT handler reads the Codex CLI credential
 store at `~/.codex/auth.json`. If the file is missing or the refresh
 token is rejected, run `codex login` on the host and retry. The handler
 picks up the refreshed file automatically (no container restart needed).
@@ -1017,7 +1017,7 @@ picks up the refreshed file automatically (no container restart needed).
 
 ```bash
 # Verify key format
-grep _API_KEY ~/.decepticon/.env | head -5
+grep _API_KEY ~/.redkite/.env | head -5
 
 # Test directly
 curl -s https://api.anthropic.com/v1/messages \
@@ -1035,16 +1035,16 @@ Every container image is published multi-arch (linux/amd64 + linux/arm64), so th
 **Solution:** pull the latest config files:
 
 ```bash
-decepticon update
+redkite update
 ```
 
-If your host arch is *not* amd64 or arm64 (rare — armv7, ppc64le, ...), the manifest list won't match. Force the amd64 fallback by adding `platform: linux/amd64` under the `sandbox:` and `c2-sliver:` services in `~/.decepticon/docker-compose.yml` and enable "Use Rosetta for x86_64/amd64 emulation" in Docker Desktop settings (or QEMU on Linux).
+If your host arch is *not* amd64 or arm64 (rare — armv7, ppc64le, ...), the manifest list won't match. Force the amd64 fallback by adding `platform: linux/amd64` under the `sandbox:` and `c2-sliver:` services in `~/.redkite/docker-compose.yml` and enable "Use Rosetta for x86_64/amd64 emulation" in Docker Desktop settings (or QEMU on Linux).
 
 **Services won't start:**
 
 ```bash
-decepticon status          # Which services are down?
-decepticon logs litellm    # Check LiteLLM for config errors
+redkite status          # Which services are down?
+redkite logs litellm    # Check LiteLLM for config errors
 docker compose ps          # Raw container status
 ```
 
@@ -1058,14 +1058,14 @@ docker compose exec litellm curl -s https://api.anthropic.com/v1/messages -I
 **Neo4j connection refused:**
 
 ```bash
-decepticon kg-health
+redkite kg-health
 ```
 
 ### Reset Everything
 
 ```bash
-decepticon stop
-cd ~/.decepticon && docker compose down -v   # Remove all volumes
-decepticon onboard --reset                    # Re-run setup
-decepticon                                    # Fresh start
+redkite stop
+cd ~/.redkite && docker compose down -v   # Remove all volumes
+redkite onboard --reset                    # Re-run setup
+redkite                                    # Fresh start
 ```

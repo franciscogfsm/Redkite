@@ -13,27 +13,27 @@ intercepts tool calls that match a declarative policy, pauses the run,
 and applies the operator's decision.
 
 It is **opt-in and off by default**: the slot factory returns nothing
-unless `DECEPTICON_HITL__ENABLED` is truthy, so default engagements never
+unless `REDKITE_HITL__ENABLED` is truthy, so default engagements never
 freeze waiting on a human.
 
 Source of record:
-[`middleware/hitl.py`](../../packages/decepticon/decepticon/middleware/hitl.py)
+[`middleware/hitl.py`](../../packages/redkite/redkite/middleware/hitl.py)
 (middleware, policy, transports) and
-[`agents/middleware_slots.py`](../../packages/decepticon/decepticon/agents/middleware_slots.py)
+[`agents/middleware_slots.py`](../../packages/redkite/redkite/agents/middleware_slots.py)
 (the opt-in slot factory).
 
 ## Enabling it
 
-`DECEPTICON_HITL__ENABLED` controls the slot. Any value other than the
+`REDKITE_HITL__ENABLED` controls the slot. Any value other than the
 falsy set — `""`, `0`, `false`, `no`, `off` (case-insensitive) — enables
 the gate. When enabled, the factory builds the middleware with
 `DEFAULT_HIGH_IMPACT_POLICY`, `transport=None`, the engagement id from
-`DECEPTICON_ENGAGEMENT_ID` (default `default-engagement`), and the
+`REDKITE_ENGAGEMENT_ID` (default `default-engagement`), and the
 agent's role as `agent_name`.
 
 With `transport=None`, the middleware resolves a transport **per
 request** from `state["workspace_path"]` (falling back to
-`DECEPTICON_WORKSPACE_PATH`, then `/workspace`). The resolved transport is
+`REDKITE_WORKSPACE_PATH`, then `/workspace`). The resolved transport is
 a [`FileBackedApprovalTransport`](#transports) writing
 `<workspace>/approvals/requests.jsonl` and
 `<workspace>/approvals/decisions.jsonl` — a contract shared with the web
@@ -117,9 +117,9 @@ The middleware does not hardcode any event-log format; it talks to an
 ## See also
 
 - [Security Controls](./security-controls.md) — the runtime-guard
-  knob/default table, including `DECEPTICON_HITL__ENABLED`.
+  knob/default table, including `REDKITE_HITL__ENABLED`.
 - [RoE Machine Enforcement](./roe-machine-enforcement.md) — network scope
   (OpenShell policy) and execution time windows; operator approval cannot
   widen either.
-- [Threat Model](./decepticon-threat-model.md) — HITL as the
+- [Threat Model](./redkite-threat-model.md) — HITL as the
   operator-approval control.

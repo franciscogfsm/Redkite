@@ -80,10 +80,10 @@ impl BudgetLimits {
                 .unwrap_or(default)
         };
         Self::new(
-            number("DECEPTICON_BUDGET__ENGAGEMENT_USD", 0.0),
-            number("DECEPTICON_BUDGET__PER_AGENT_USD", 0.0),
-            number("DECEPTICON_BUDGET__SOFT_WARN_AT_PCT", 0.7),
-            number("DECEPTICON_BUDGET__POLL_SECONDS", 5.0),
+            number("REDKITE_BUDGET__ENGAGEMENT_USD", 0.0),
+            number("REDKITE_BUDGET__PER_AGENT_USD", 0.0),
+            number("REDKITE_BUDGET__SOFT_WARN_AT_PCT", 0.7),
+            number("REDKITE_BUDGET__POLL_SECONDS", 5.0),
         )
     }
 
@@ -263,7 +263,7 @@ impl BudgetMiddleware {
             agent,
             primary_model,
             default_fallbacks,
-            fallback_engagement: std::env::var("DECEPTICON_ENGAGEMENT_ID").unwrap_or_default(),
+            fallback_engagement: std::env::var("REDKITE_ENGAGEMENT_ID").unwrap_or_default(),
             spend,
             verify_pricing,
             state: Mutex::new(BudgetState::default()),
@@ -340,14 +340,14 @@ impl BudgetMiddleware {
                 Fail::Py(
                     "BudgetSpendUntracked",
                     format!(
-                        "Cannot enforce DECEPTICON_BUDGET__* caps for {}: the LiteLLM route is missing from /model/info or has no verified nonzero input and output price. Configure pricing for every active or fallback route, or remove the budget cap.",
+                        "Cannot enforce REDKITE_BUDGET__* caps for {}: the LiteLLM route is missing from /model/info or has no verified nonzero input and output price. Configure pricing for every active or fallback route, or remove the budget cap.",
                         methods.join(", ")
                     ),
                 )
             }
             PricingRejection::InventoryUnavailable => Fail::Py(
                 "BudgetCredentialCheckUnavailable",
-                "Cannot verify the active credential chain for DECEPTICON_BUDGET__* caps; model call blocked because an unpriced fallback could bypass the spending limit.".into(),
+                "Cannot verify the active credential chain for REDKITE_BUDGET__* caps; model call blocked because an unpriced fallback could bypass the spending limit.".into(),
             ),
         }
     }
@@ -406,7 +406,7 @@ impl BudgetMiddleware {
             return Err(Fail::Py(
                 "BudgetExceeded",
                 format!(
-                    "Budget exceeded ({}): spent ${:.4} of ${:.2} cap. Raise the cap via DECEPTICON_BUDGET__* or end the engagement.",
+                    "Budget exceeded ({}): spent ${:.4} of ${:.2} cap. Raise the cap via REDKITE_BUDGET__* or end the engagement.",
                     scope.kind.as_str(),
                     decision.spent.0,
                     decision.cap.value()

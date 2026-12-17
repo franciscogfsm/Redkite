@@ -38,7 +38,7 @@ visible to the caller.
 Source formatting, JSON validation, and diff checks passed. Online
 `cargo +1.100 metadata --format-version 1` resolved the new dependency and
 updated `Cargo.lock`. After C: free recovered to about 10.8 GiB, the existing
-`/dev/shm/decepticon-scanner-ranker-target` and shared build coordinator were
+`/dev/shm/redkite-scanner-ranker-target` and shared build coordinator were
 used for the following gates:
 
 - `cargo +1.100 check --locked --lib`: passed.
@@ -54,7 +54,7 @@ used for the following gates:
 An isolated `neo4j:5.26.28-community` container (pulled digest
 `sha256:ff32db30b2baff97971e441b46bfd9c832c1b62c970398ef579244c06b21d357`)
 ran with a 2 GiB memory limit and Bolt published on loopback port 17687.
-The opt-in Rust test requires `DECEPTICON_KG_LIVE_TEST=1` and an exact
+The opt-in Rust test requires `REDKITE_KG_LIVE_TEST=1` and an exact
 `bolt://localhost:<port>` or `bolt://127.0.0.1:<port>` URI. It creates unique
 engagement labels and deletes only its own test nodes on successful runs. A
 failed run can leave rows in this disposable container until it is removed.

@@ -4,14 +4,14 @@ For agents, skills, business workflows and client adapters, start with the
 [current extension contract](design/extension-contract.md).
 
 Audience: a commercial product or downstream framework that embeds
-Decepticon — e.g., a dashboard, a B2B API service, or a research
+Redkite — e.g., a dashboard, a B2B API service, or a research
 toolkit. Library consumers compose agents, override middleware, and
 ship custom plugins layered on top of the OSS stack.
 
 ## 1. Install
 
 ```bash
-pip install decepticon
+pip install redkite
 ```
 
 For the full Docker stack (with sandbox container + LiteLLM proxy +
@@ -23,26 +23,26 @@ Use the installed version’s public exports and the compatibility policy in
 [RELEASE.md](../RELEASE.md). The following imports match current source:
 
 ```python
-from decepticon.agents import (
-    create_decepticon_agent,
+from redkite.agents import (
+    create_redkite_agent,
     create_soundwave_agent,
     create_recon_agent,
 )
-from decepticon.agents.build import build_middleware, build_tools
-from decepticon.backends import (
+from redkite.agents.build import build_middleware, build_tools
+from redkite.backends import (
     HTTPSandbox,
     build_sandbox_backend,
     make_agent_backend,
 )
-from decepticon.middleware import (
+from redkite.middleware import (
     EngagementContextMiddleware,
     FilesystemMiddleware,
     OPPLANMiddleware,
     SandboxNotificationMiddleware,
     SkillsMiddleware,
 )
-from decepticon.middleware.model_override import ModelOverrideMiddleware
-from decepticon.llm import LLMFactory, create_llm
+from redkite.middleware.model_override import ModelOverrideMiddleware
+from redkite.llm import LLMFactory, create_llm
 ```
 
 ### Host integration surface
@@ -52,11 +52,11 @@ sandbox — a dashboard, an API service, or a multi-tenant product. Import the
 runtime integration from one stable module instead of framework internals:
 
 ```bash
-pip install 'decepticon-sdk[host]'
+pip install 'redkite-sdk[host]'
 ```
 
 ```python
-from decepticon_sdk.host import (
+from redkite_sdk.host import (
     HostRunConfigurable,          # typed config["configurable"] keys the framework reads
     build_sandbox_backend,        # per-run sandbox from configurable.sandbox_url/_token
     make_agent_backend,
@@ -71,30 +71,30 @@ from decepticon_sdk.host import (
 )
 ```
 
-Every name in `decepticon_sdk.host.__all__` is in the SDK stability manifest:
+Every name in `redkite_sdk.host.__all__` is in the SDK stability manifest:
 removing or renaming one is a breaking change under [RELEASE.md](../RELEASE.md).
 The module paths behind them are internal and may move. `HostRunConfigurable`
 lists only keys the framework actually reads; values are trusted input, so a
 host must authenticate and validate anything it forwards from end users.
 
 A service host must install its trusted admission resolver before constructing
-or executing agents. Set `DECEPTICON_OPENSHELL_LOCAL=0` when the service must not
+or executing agents. Set `REDKITE_OPENSHELL_LOCAL=0` when the service must not
 use the bundled local CLI resolver: resetting the hook to `None` alone permits
 that default resolver to be installed again. This does not grant access without
 an admitted workspace. `is_openshell_sandbox` also recognizes the unbound
 placeholder; `True` identifies a transport type, not successful admission.
 
-Importing `decepticon_sdk.host` alone does not build Soundwave. Accessing its
+Importing `redkite_sdk.host` alone does not build Soundwave. Accessing its
 `create_soundwave_agent` attribute, including a named `from ... import`, loads
 the existing Soundwave module and its default graph initialization. Import only
 the building blocks needed by a host; resolving the factory is not an inert
 module-only import.
 
-Plugin contracts come from `decepticon-core` (or via the
-`decepticon-sdk` re-export):
+Plugin contracts come from `redkite-core` (or via the
+`redkite-sdk` re-export):
 
 ```python
-from decepticon_sdk import (
+from redkite_sdk import (
     BackendProtocol, MiddlewareProtocol, ToolProtocol,
     PluginBundle, SubAgentSpec,
     RoleRegistry, PluginRegistry,
@@ -107,8 +107,8 @@ from decepticon_sdk import (
 The simplest path — use an OSS factory and pass it your own sandbox:
 
 ```python
-from decepticon.backends import build_sandbox_backend, make_agent_backend
-from decepticon.agents import create_recon_agent
+from redkite.backends import build_sandbox_backend, make_agent_backend
+from redkite.agents import create_recon_agent
 
 sandbox = build_sandbox_backend()
 backend = make_agent_backend(sandbox)
@@ -134,7 +134,7 @@ For fine-grained slot replacement (without rewriting the full
 stack), use a `PluginBundle`:
 
 ```python
-from decepticon_sdk import PluginBundle
+from redkite_sdk import PluginBundle
 
 
 VENDOR_OVERLAY = PluginBundle(
@@ -144,7 +144,7 @@ VENDOR_OVERLAY = PluginBundle(
 )
 ```
 
-Ship the bundle via the `decepticon.bundles` entry-point group; the
+Ship the bundle via the `redkite.bundles` entry-point group; the
 framework's `build_middleware` picks it up.
 
 ## 5. Mount per-tenant assets — `make_agent_backend(extra_routes=)`
@@ -153,7 +153,7 @@ For multi-tenant or B2B Enterprise deployments, mount your own
 asset trees onto the agent's filesystem:
 
 ```python
-from decepticon.backends import make_agent_backend
+from redkite.backends import make_agent_backend
 from deepagents.backends import FilesystemBackend
 
 
@@ -180,7 +180,7 @@ Add a new agent role to the framework's catalog. The LLM factory
 and middleware assembler will see it as first-class:
 
 ```python
-from decepticon_sdk import RoleRegistry, MiddlewareSlot
+from redkite_sdk import RoleRegistry, MiddlewareSlot
 
 RoleRegistry.register(
     "apt",
@@ -192,7 +192,7 @@ RoleRegistry.register(
         MiddlewareSlot.PROMPT_CACHING,
     }),
     skill_sources=("/skills/apt/", "/skills/shared/"),
-    llm_role_fallback="decepticon",   # falls back to OSS routing if no apt-specific model
+    llm_role_fallback="redkite",   # falls back to OSS routing if no apt-specific model
 )
 ```
 
@@ -206,13 +206,13 @@ snapshot — hashable, cacheable, suitable as an audit record key per
 run ID:
 
 ```python
-from decepticon_sdk import PluginRegistry
+from redkite_sdk import PluginRegistry
 
 reg = PluginRegistry.load()
 
 # Collision detection — surface plugin conflicts at boot
 for collision in reg.detect_collisions():
-    metrics.incr("decepticon.plugin.collision", tags=[
+    metrics.incr("redkite.plugin.collision", tags=[
         f"kind:{collision.kind}",
         f"key:{collision.key}",
         f"loser:{collision.previous_owner}",

@@ -7,9 +7,9 @@
 - 표기: 🟢 = 근거로 확인됨 / 🟡 = 사용자 확정 필요 / 🔴 = 미정·열린 질문 / ✅ = 사용자 확정됨
 
 > **확정된 상위 의도 (2026-10-23 사용자):**
-> - **Cybertron = 최상위 오케스트레이션 레이어.** Decepticon + AutoBot을 소비해
+> - **Cybertron = 최상위 오케스트레이션 레이어.** Redkite + AutoBot을 소비해
 >   공·수를 조율한다. SaaS(`decepticon-saas`)의 백엔드로 쓰일 수 있다. (질문 B 해소)
-> - **단기 목표(이번 범위) = Decepticon 안의 Blue 계열을 AutoBot으로 분리.**
+> - **단기 목표(이번 범위) = Redkite 안의 Blue 계열을 AutoBot으로 분리.**
 >   Cybertron/Purple 통합은 후속 단계로 미룬다.
 > - **AutoBot의 정체성:** 사용자 환경에 꽂는 **SIEM급 독립 디펜스 시스템**.
 >   사용자 환경별 **로그 커버리지를 플러그인으로** 추가하고, **에이전트가 모든
@@ -35,18 +35,18 @@
 
 ## 1. 지금 상태 (사실)
 
-🟢 **코드는 전부 Decepticon 모노레포 안에 있다.** Red/Blue/Purple이 한 트리에 섞여 있음.
-- `BitterSecurity/Decepticon` (Red): 실제 코드 전량. Blue Cell·탐지 로직 포함.
+🟢 **코드는 전부 Redkite 모노레포 안에 있다.** Red/Blue/Purple이 한 트리에 섞여 있음.
+- `franciscogfsm/Redkite` (Red): 실제 코드 전량. Blue Cell·탐지 로직 포함.
 - `BitterSecurity/AutoBot` (Blue): **README만** ("Planned — Coming Soon", 2026-10-12 이후 방치).
 - `BitterSecurity/Cybertron` (Purple/통합): **README만** (동일).
 
 🟢 **생태계 비전은 두 README에 이미 명문화돼 있다** — "Three Projects. One Vision."
-- Decepticon = **Attack** (공격 지능)
+- Redkite = **Attack** (공격 지능)
 - AutoBot = **Defend** (방어 지능)
 - Cybertron = **Unite** (공·수를 잇는 통합 지능 레이어, Autonomous Purple Teaming)
 
-🟢 **확장 메커니즘이 이미 존재한다.** `decepticon-core`(순수 계약 레이어, langchain
-미의존) + entry-point 플러그인 시스템(`decepticon.agents/.tools/...`). 즉 "레포를
+🟢 **확장 메커니즘이 이미 존재한다.** `redkite-core`(순수 계약 레이어, langchain
+미의존) + entry-point 플러그인 시스템(`redkite.agents/.tools/...`). 즉 "레포를
 쪼개도 서로 꽂힌다"를 가능케 하는 토대가 이미 깔려 있음.
 
 ---
@@ -77,9 +77,9 @@
 세 레포가 **core 공유 계약 위에서 서로를 소비**하는 생태계:
 
 ```text
-                 decepticon-core  (공통 계약 — 셋 다 의존)
+                 redkite-core  (공통 계약 — 셋 다 의존)
                   ▲      ▲      ▲
-          Decepticon  AutoBot  Cybertron
+          Redkite  AutoBot  Cybertron
             (Red)     (Blue)   (Purple/통합)
            Attack     Defend     Unite
 ```
@@ -88,11 +88,11 @@
 
 | 레포 | 최종 역할 | 단독 사용 | 타 레포 소비 |
 |---|---|---|---|
-| Decepticon | 자율 Red 에이전트 하네스 | ✓ Red only | core |
-| AutoBot | ✅ **SIEM급 독립 디펜스** — 플러그인 커버리지·전수 이벤트 열람. 최종 **탐지→조사→대응** | ✓ Blue only | core, (선택) Decepticon |
-| Cybertron | ✅ **최상위 오케스트레이션 레이어** (공·수 조율, Autonomous Purple Teaming, SaaS 백엔드) | 상위 플랫폼으로 | core, Decepticon, AutoBot |
+| Redkite | 자율 Red 에이전트 하네스 | ✓ Red only | core |
+| AutoBot | ✅ **SIEM급 독립 디펜스** — 플러그인 커버리지·전수 이벤트 열람. 최종 **탐지→조사→대응** | ✓ Blue only | core, (선택) Redkite |
+| Cybertron | ✅ **최상위 오케스트레이션 레이어** (공·수 조율, Autonomous Purple Teaming, SaaS 백엔드) | 상위 플랫폼으로 | core, Redkite, AutoBot |
 
-✅ **질문 B 해소**: Cybertron = **최상위 오케스트레이션 레이어** (Decepticon+AutoBot
+✅ **질문 B 해소**: Cybertron = **최상위 오케스트레이션 레이어** (Redkite+AutoBot
 소비, 공·수 조율, SaaS 백엔드 가능). 라이브러리/하네스 성격이되 상위 플랫폼으로도
 쓰임. → **공·수를 "잇는" 모든 것(purple 루프)은 Cybertron 자산.**
 
@@ -109,12 +109,12 @@
 
 ### 3.3 불변 제약 (사용자가 명시한 것 🟢)
 
-1. 🟢 **OSS 사용자가 Decepticon 하나만 소비해도 분리된 Blue를 쓸 수 있어야 한다.**
-   (→ `decepticon[blue]` extra 또는 동등한 "있으면 켜짐" 메커니즘 필수)
+1. 🟢 **OSS 사용자가 Redkite 하나만 소비해도 분리된 Blue를 쓸 수 있어야 한다.**
+   (→ `redkite[blue]` extra 또는 동등한 "있으면 켜짐" 메커니즘 필수)
 2. 🟢 **각 분리물은 독립 사용 가능해야 한다.** (AutoBot 단독 설치로 Blue 동작)
 3. 🟢 **서로 소비하는 형태**로 수렴한다. (core 공유 + 상위가 하위를 조율)
 
-→ 🟡 **질문 D**: 제약 1의 UX 기대치 — "Decepticon 설치만으로 Blue가 **기본 포함**"인가,
+→ 🟡 **질문 D**: 제약 1의 UX 기대치 — "Redkite 설치만으로 Blue가 **기본 포함**"인가,
 아니면 "**extra 한 줄**(`[blue]`)로 켜짐"인가? (기본 포함이면 경량화 동기 2와 충돌)
 
 ---
@@ -128,11 +128,11 @@
   - (b) **서비스 간 호출** (MCP/HTTP) — 별도 프로세스, 느슨한 결합
   - (c) 둘 다 (코어는 플러그인, 런타임 연동은 MCP)
 
-  현재 토대는 (a)에 강하고, Blue는 이미 MCP(`decepticon_blue_*`)·센서 HTTP도
+  현재 토대는 (a)에 강하고, Blue는 이미 MCP(`redkite_blue_*`)·센서 HTTP도
   가짐 → (c)가 유력하나 네 의도 확인 필요.
 
-- 🟡 **질문 F**: 방향성 — Cybertron이 Decepticon·AutoBot을 **위에서 조율**(top-down)
-  하는가, 아니면 Decepticon이 Blue를 **플러그인으로 끌어쓰는**(bottom-up) 것도
+- 🟡 **질문 F**: 방향성 — Cybertron이 Redkite·AutoBot을 **위에서 조율**(top-down)
+  하는가, 아니면 Redkite이 Blue를 **플러그인으로 끌어쓰는**(bottom-up) 것도
   동시에 성립하는가? (README 아키텍처는 top-down이지만, 제약 1은 bottom-up을 요구)
   → 두 방향 **공존** 가능 (core가 양쪽 진입점을 제공). 이게 의도인지 확인.
 
@@ -143,9 +143,9 @@
 이 생태계가 "완성"됐다고 말할 수 있는 조건. 네가 가감해줘.
 
 1. 🟢 세 레포가 각각 독립 설치·실행 가능하고, core를 공유한다.
-2. 🟢 `pip install decepticon[blue]`로 Red+Blue가 한 프로세스에서 조립된다.
+2. 🟢 `pip install redkite[blue]`로 Red+Blue가 한 프로세스에서 조립된다.
 3. 🟡 `pip install autobot`로 방어자가 Red 코드 없이 Blue를 쓴다.
-4. 🟡 Cybertron이 Decepticon+AutoBot을 조율해 1회의 purple 루프
+4. 🟡 Cybertron이 Redkite+AutoBot을 조율해 1회의 purple 루프
    (공격→탐지→검증→피드백)를 자동 수행한다.
 5. 🟡 각 레포 README의 ecosystem 표가 "실제 설치형 관계"를 반영한다.
 6. 🟡 라이선스·배포(PyPI)·버전 정책이 세 레포에 일관 적용된다.
@@ -154,17 +154,17 @@
 
 ## 6. 범위와 순서 — ✅ 단기 목표 확정
 
-✅ **이번 단기 목표 = Decepticon 안의 Blue 계열을 AutoBot으로 분리.**
+✅ **이번 단기 목표 = Redkite 안의 Blue 계열을 AutoBot으로 분리.**
 Cybertron/Purple 통합은 명시적으로 **후속 단계**로 미룬다.
 
 **이번 범위 (AutoBot으로 이동):** 독립 센서/SIEM + 대응 —
 `agents/standard/blue_cell.py`, `tools/defense/blue_sensor.py`(5 센서 툴),
-`mcp_server`의 `decepticon_blue_*`(8 MCP 툴), 센서 스택
+`mcp_server`의 `redkite_blue_*`(8 MCP 툴), 센서 스택
 (`examples/blue-local-sensor/` → `autobot.sensor` 패키지화), blue 프롬프트·문서,
 그리고 **응답 연결기**(`tools/defense/{splunk,sentinel,elastic,edr}.py`,`conops.py`
 → response adapter). "탐지→대응" E2E가 1순위.
 
-**이번 범위 제외 (Decepticon 잔류 → Cybertron 때 이전):** vaccine 오케스트레이션
+**이번 범위 제외 (Redkite 잔류 → Cybertron 때 이전):** vaccine 오케스트레이션
 (`tools/defense/blue_cell.py`·`tools.py` 상위 로직·`brief.py`·`tap.py`),
 KG `DetectionFired`, MTTD/gap 상관. detection-gap·KG 계약은 **core 유지**.
 ← 질문 C 경계(갱신됨).
@@ -190,8 +190,8 @@ KG `DetectionFired`, MTTD/gap 상관. detection-gap·KG 계약은 **core 유지*
 
 ## 7. 아직 미정 (🔴)
 
-- 🔴 세 레포의 **라이선스** (현재 Decepticon=Apache-2.0, AutoBot/Cybertron=TBD).
-- 🔴 `decepticon-core` 배포명·소유 레포 (Decepticon 안? 별도 레포?).
+- 🔴 세 레포의 **라이선스** (현재 Redkite=Apache-2.0, AutoBot/Cybertron=TBD).
+- 🔴 `redkite-core` 배포명·소유 레포 (Redkite 안? 별도 레포?).
 - 🔴 TS 클라이언트(CLI/Web)의 최종 소속 — 공유 UI vs 레포별 UI.
 - 🔴 Cybertron이 `decepticon-saas`(private)와 같은 것인지 다른 것인지.
 

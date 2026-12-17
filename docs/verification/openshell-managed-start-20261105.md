@@ -2,7 +2,7 @@
 
 Fresh main44eb9032 selects OpenShell but still places the daemon/stdio bridge in `/opt`, outside its reviewed filesystem baseline. It also never transfers the approved RoE into the managed workspace and starts another daemon on each reattachment. This isolated task starts from that fetched main and fast-forwards locally qualified #1160/#1161; no primary worktree, SaaS production resource or expired QA authority is changed.
 
-The canonical sandbox image now carries a root-owned runtime copy under `/usr/local/lib/decepticon-sandbox`, within the selected supervisor's read-only `/usr` baseline. Existing `/opt` packaging and legacy daemon mode remain. Managed clients use absolute scripts with Python `-I`, and server startup explicitly inserts the immutable package root. A writable workspace/PYTHONPATH cannot supply the daemon or bridge implementation. No filesystem-policy broadening or HTTP fallback is introduced. The image makes `/workspace` sticky/writable for the managed identity.
+The canonical sandbox image now carries a root-owned runtime copy under `/usr/local/lib/redkite-sandbox`, within the selected supervisor's read-only `/usr` baseline. Existing `/opt` packaging and legacy daemon mode remain. Managed clients use absolute scripts with Python `-I`, and server startup explicitly inserts the immutable package root. A writable workspace/PYTHONPATH cannot supply the daemon or bridge implementation. No filesystem-policy broadening or HTTP fallback is introduced. The image makes `/workspace` sticky/writable for the managed identity.
 
 After binding/policy admission, the host captures approved bytes and verifies the existing approval hash before passing them as bounded, checksummed stdin data to the fixed startup script. The script only restores `/workspace/plan/roe.json`, using no-follow directory handles and atomic replacement. It accepts no caller-selected root/path/command. This is an agent-readable scope copy, **not** host authorization; the host source and full binding/policy checks remain authoritative. Cooperative startup locks, PID/start identities and atomic state records reuse a live daemon and retain logs. If recording a newly spawned/unadmitted child fails, only that known new child is terminated; unknown/existing PIDs are not killed.
 
@@ -21,7 +21,7 @@ This uses a **synthetic transport admission fixture**, not a native OpenShell ke
 Reproduce after building the canonical image:
 
 ```bash
-uv run --frozen --extra mcp --extra openshell python packages/decepticon/tests/validation/managed_session_image.py --image sha256:<local-image-id> --report /private/new-report.json
+uv run --frozen --extra mcp --extra openshell python packages/redkite/tests/validation/managed_session_image.py --image sha256:<local-image-id> --report /private/new-report.json
 ```
 
 Full frozen Python qualification passes6,244cases/7explicit skips (3missingPlaywright,1missingTransformers,3Windows-only), with75% coverage above its60% gate. The269focused cases also pass after installing the actual private wheel and asserting imports from that installation. Final full lint/format has0type errors/972retained warnings. The new safety tests reproduce/check storage failure, directory/state symlinks, concurrent startup, stale PID, hash/JSON rejection, two umasks, real process health and immutable startup context. The initial exact0444 assertion failed under inherited077umask; final tests require owner readability and no write bits, without changing scope authority or widening permissions.

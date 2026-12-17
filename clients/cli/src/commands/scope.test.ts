@@ -16,9 +16,9 @@ describe("operator scope registration", () => {
   beforeEach(async () => {
     root = await mkdtemp(path.join(tmpdir(), "scope-import-"));
     server = await validationServer();
-    vi.stubEnv("DECEPTICON_API_URL", server.url);
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "direct");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_API_URL", server.url);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "direct");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await writeFile(path.join(root, "candidate.json"), validRoe);
     messages = [];
     ctx = { addSystemEvent: (message) => { messages.push(message); }, clearEvents: () => {}, submit: () => {}, resume: () => {}, exit: () => {}, mutateWorkspace: async (commit) => { await commit(); return true; } };
@@ -30,7 +30,7 @@ describe("operator scope registration", () => {
     // When the operator confirms import.
     await scope.execute(`import ${input === "absolute" ? path.join(root, "candidate.json") : input} --confirm`, ctx);
     // Then canonical validation sees the exact bytes and only RoE is installed.
-    expect(server.requests).toEqual([{ url: "/_decepticon/roe/validate", body: validRoe, contentType: "application/json" }]);
+    expect(server.requests).toEqual([{ url: "/_redkite/roe/validate", body: validRoe, contentType: "application/json" }]);
     expect(await readFile(path.join(root, "plan", "roe.json"))).toEqual(validRoe);
     expect((await stat(path.join(root, "plan", "roe.json"))).mode & 0o777).toBe(0o600);
     expect(await readdir(path.join(root, "plan"))).toEqual(["roe.json"]);

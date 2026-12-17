@@ -7,8 +7,8 @@ import { z } from "zod";
 const cursorSchema = z.object({ after: z.number().int().nonnegative(), acknowledged: z.number().int().nonnegative() });
 export type BlueCursor = z.infer<typeof cursorSchema>;
 function cursorPath(url: string): string {
-  const key = createHash("sha256").update(`${url}\n${process.env.DECEPTICON_ENGAGEMENT ?? ""}`).digest("hex");
-  return join(process.env.DECEPTICON_STATE_DIR ?? process.env.DECEPTICON_HOME ?? join(homedir(), ".decepticon"), "blue-cursors", `${key}.json`);
+  const key = createHash("sha256").update(`${url}\n${process.env.REDKITE_ENGAGEMENT ?? ""}`).digest("hex");
+  return join(process.env.REDKITE_STATE_DIR ?? process.env.REDKITE_HOME ?? join(homedir(), ".redkite"), "blue-cursors", `${key}.json`);
 }
 export function readBlueCursor(url: string): BlueCursor {
   try { return cursorSchema.parse(JSON.parse(readFileSync(cursorPath(url), "utf8"))); }

@@ -216,92 +216,92 @@
     },
     {
       "status": "A",
-      "path": "packages/decepticon-core/decepticon_core/contracts/host_integration.py",
+      "path": "packages/redkite-core/redkite_core/contracts/host_integration.py",
       "sha256": "5a08f38574ecb3bf7aa22b761e3a4cb4f1d3cfd5a7c2b1253c030fb251fac3d6"
     },
     {
       "status": "A",
-      "path": "packages/decepticon-core/tests/test_host_integration.py",
+      "path": "packages/redkite-core/tests/test_host_integration.py",
       "sha256": "2b80c6109516938b79aada6442f78c2348427ba19e8b6617f3ef4db960ececc9"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/agents/build.py",
+      "path": "packages/redkite/redkite/agents/build.py",
       "sha256": "442dab4abe1a65bb412a53ca44acaecc3635f539d8549f5c120dd91c347c3437"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/agents/middleware_slots.py",
+      "path": "packages/redkite/redkite/agents/middleware_slots.py",
       "sha256": "abe063f0255e2b28191224533f6ad04513014e1c46dfcdcd5c0fd0fb7c82fa48"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/desktop_dispatch.py",
+      "path": "packages/redkite/redkite/desktop_dispatch.py",
       "previousSha256": "a05b8e0779616c5c970e1f5f7bef58e96d728eeb09c30ec26808df9600f4bb70"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/desktop_policy.py",
+      "path": "packages/redkite/redkite/desktop_policy.py",
       "previousSha256": "7a1c0c0dde629693039d22863c04ec8f4ccd0fb864d2e44bf4040f4339178d18"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/desktop_tools.py",
+      "path": "packages/redkite/redkite/desktop_tools.py",
       "previousSha256": "711cf942b2d420f0f83dce6c5fd9637c4266348f6bdff085186536d3452e71fc"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/llm/factory.py",
+      "path": "packages/redkite/redkite/llm/factory.py",
       "sha256": "129ae424560089e12e911968d31ecc04b13e0037e4b58afe374ac7c5de2f4dd1"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/model_override.py",
+      "path": "packages/redkite/redkite/middleware/model_override.py",
       "sha256": "c6ad95f22ab639f374c03d481b198232b47c2cf96062c1fca71f00b37e3e6e12"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/run_controls.py",
+      "path": "packages/redkite/redkite/middleware/run_controls.py",
       "sha256": "98c8f230960d5afe6334bdb7563b0cd228ba093309ee1223e8d642c535d02bb1"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/server/desktop_settings.py",
+      "path": "packages/redkite/redkite/server/desktop_settings.py",
       "previousSha256": "af6cf4442f9b1f4ca97db44098b262d92b9922855bb53307b3973969b983cffe"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/server/plugins_api.py",
+      "path": "packages/redkite/redkite/server/plugins_api.py",
       "sha256": "cafa0e89941c71694e5f24bf351448ca20016c64fb54b2cb240ab91f5313e7d6"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/tools/mcp/registry.py",
+      "path": "packages/redkite/redkite/tools/mcp/registry.py",
       "sha256": "7a66c29e7e0d223145bda8a80eafc7eb88e6f38424f13dfd20d0f02394d0fc8d"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/tests/integration/desktop_settings_fixture.py",
+      "path": "packages/redkite/tests/integration/desktop_settings_fixture.py",
       "previousSha256": "6fed92c49c1674fb756babc8766fd3bed84cc281f28b2834f5cdbdfc8f388ada"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/tests/integration/test_desktop_settings_runtime.py",
+      "path": "packages/redkite/tests/integration/test_desktop_settings_runtime.py",
       "previousSha256": "481526f6c3c0f71a50d0f780c25032f99f98518f349d78df714aba575a5dcbd3"
     },
     {
       "status": "A",
-      "path": "packages/decepticon/tests/unit/agents/test_host_integration_refusal.py",
+      "path": "packages/redkite/tests/unit/agents/test_host_integration_refusal.py",
       "sha256": "d8eee71a4845adf70e99dfbd8b27a382e81a019982717295aecfe298048de520"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/tests/unit/llm/test_role_model_override.py",
+      "path": "packages/redkite/tests/unit/llm/test_role_model_override.py",
       "sha256": "f3fc9d7e93062133d6df0497ac95f569f829aa991e0d49ba9628de2c03d0c527"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/tests/unit/middleware/test_desktop_settings_policy.py",
+      "path": "packages/redkite/tests/unit/middleware/test_desktop_settings_policy.py",
       "previousSha256": "185b8d7c1a1f0bb9e7f980017be7859a41f977fcbb003f6ccc90dfdc1582f6ef"
     }
   ],

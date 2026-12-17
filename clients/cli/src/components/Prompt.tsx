@@ -35,11 +35,11 @@ interface PromptProps {
 }
 
 export const Prompt = React.memo(function Prompt(props: PromptProps) {
-  const engagement = props.engagement ?? process.env.DECEPTICON_ENGAGEMENT ?? "default";
+  const engagement = props.engagement ?? process.env.REDKITE_ENGAGEMENT ?? "default";
   return <Composer key={engagement} {...props} engagement={engagement} />;
 });
 
-function Composer({ runState, onSubmit, activeAgent = null, assistantId = "decepticon",
+function Composer({ runState, onSubmit, activeAgent = null, assistantId = "redkite",
   queuedMessage = null, onEditQueue, onDraftChange, onModalChange, draftRequest, clearDraftToken,
   engagement = "default", model, connectionStatus, hideStatus = false }: PromptProps) {
   const terminal = useTerminalUI();

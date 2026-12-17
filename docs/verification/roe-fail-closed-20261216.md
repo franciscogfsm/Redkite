@@ -4,13 +4,13 @@ PR #1458 was merged into a task branch based on `f8dc838b39f83470e3d8d43ef135f27
 
 The final branch also incorporates main `6b1bca5435982b158e96f1fddba5e3029bc9fc52`, including the independent benchmark renderer formatting repair (#1462). Following the merged changelog automation policy (#1357), this PR no longer edits `CHAGELOG.md`.
 
-- `uv run --locked --group dev pytest -q packages/decepticon/tests/unit/research packages/decepticon-core/tests/test_roe_fail_closed.py`: 610 passed, 3 existing deprecation warnings. The new fixtures assert zero live validation calls for an out-of-scope-only RoE and zero second HTTP requests for a malformed redirect.
+- `uv run --locked --group dev pytest -q packages/redkite/tests/unit/research packages/redkite-core/tests/test_roe_fail_closed.py`: 610 passed, 3 existing deprecation warnings. The new fixtures assert zero live validation calls for an out-of-scope-only RoE and zero second HTTP requests for a malformed redirect.
 - `uv run --no-sync ruff check` on the changed Python files: passed.
 - `uv run --no-sync ruff format --check` on the changed Python files: passed after formatting.
 - `git diff --check`: passed.
 
 TLS gate follow-up on the same PR: host research probes now use one verified
-TLS context. The earlier `DECEPTICON_PROBE_VERIFY_TLS=false` setting is rejected
+TLS context. The earlier `REDKITE_PROBE_VERIFY_TLS=false` setting is rejected
 before an HTTP client is created; set the variable to a trusted PEM CA bundle
 path for authorized targets using a private CA. The affected research and core
 RoE suite passed with 619 tests and 3 existing deprecation warnings. New tests

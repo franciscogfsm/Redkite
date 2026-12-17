@@ -98,7 +98,7 @@ pub fn tool(kind: Kind) -> ToolRef {
 }
 
 pub fn tools_for_role(role: &str) -> Vec<ToolRef> {
-    if matches!(role, "decepticon" | "exploit" | "finding_reporter") {
+    if matches!(role, "redkite" | "exploit" | "finding_reporter") {
         [Kind::Technique, Kind::Tactic, Kind::Group]
             .into_iter()
             .map(tool)
@@ -162,7 +162,7 @@ mod tests {
             format!("{:x}", Sha256::digest(SOURCE.as_bytes())),
             "62657f5ce833bf91b73cfac295d0defa1750d3b49f0069653fc773136f15b7c2"
         );
-        for role in ["decepticon", "exploit", "finding_reporter"] {
+        for role in ["redkite", "exploit", "finding_reporter"] {
             let tools = tools_for_role(role);
             assert_eq!(tools.len(), 3);
             assert_eq!(tools[0].name(), "mitre_lookup_technique");
@@ -194,11 +194,11 @@ mod tests {
                 ),
                 json!("ATT&CK lookup checked."),
             ])),
-            role: "decepticon".into(),
+            role: "redkite".into(),
             system_prompt: "Use ATT&CK only after lookup.".into(),
             backend: Arc::new(StateBackend),
             subagents: vec![],
-            tools: tools_for_role("decepticon"),
+            tools: tools_for_role("redkite"),
             model_info: ModelInfo::default(),
             step_budget: None,
             budget: None,

@@ -4,7 +4,7 @@ version: "1"
 description: Program-scoped vulnerability discovery and submission-ready evidence.
 stages:
   - id: scope
-    specialist: decepticon
+    specialist: redkite
     depends_on: []
     required_artifacts:
       - plan/program-scope.md
@@ -62,7 +62,7 @@ limitations. Never promote a scanner hit, a version match or a graph path into
 confirmed impact. Meaningful negative results count as coverage, not vulnerabilities.
 No-findings is a valid outcome. Record blocked and untested coverage separately.
 
-## Agent: decepticon
+## Agent: redkite
 
 Bind the workspace, read RoE, and create/review the dependency plan using injected
 OPPLAN instructions. Approved direct engagements need not rerun Soundwave;

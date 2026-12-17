@@ -1,13 +1,13 @@
-# Decepticon telemetry gateway — Cloudflare Worker config.
+# Redkite telemetry gateway — Cloudflare Worker config.
 #
 # Deploy (maintainer-side):
 #   npm install
 #   npx wrangler secret put POSTHOG_KEY      # PostHog project API key (server-only)
 #   npx wrangler deploy
 #
-# The OSS client only ever learns the public Worker URL (DECEPTICON_TELEMETRY_ENDPOINT);
+# The OSS client only ever learns the public Worker URL (REDKITE_TELEMETRY_ENDPOINT);
 # it never sees POSTHOG_KEY.
-name = "decepticon-telemetry-gateway"
+name = "redkite-telemetry-gateway"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 

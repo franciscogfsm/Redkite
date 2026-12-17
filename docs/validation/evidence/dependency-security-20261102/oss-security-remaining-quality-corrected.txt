@@ -112,28 +112,28 @@ Some issues need review, and may require choosing
 a different dependency.
 # streaming workspace must be built first — its package.json main
 # resolves to dist/, which cli's typecheck + build consume.
-npm run build --workspace=@decepticon/streaming
+npm run build --workspace=@redkite/streaming
 
-> @decepticon/streaming@0.1.0 build
+> @redkite/streaming@0.1.0 build
 > tsc -p tsconfig.build.json
 
-npm run typecheck --workspace=@decepticon/cli
+npm run typecheck --workspace=@redkite/cli
 
-> @decepticon/cli@0.0.0 typecheck
+> @redkite/cli@0.0.0 typecheck
 > tsc --noEmit
 
-npm run build --workspace=@decepticon/cli
+npm run build --workspace=@redkite/cli
 
-> @decepticon/cli@0.0.0 build
+> @redkite/cli@0.0.0 build
 > tsc
 
-npm run test --workspace=@decepticon/cli -- 
+npm run test --workspace=@redkite/cli -- 
 
-> @decepticon/cli@0.0.0 test
+> @redkite/cli@0.0.0 test
 > vitest run
 
 
- RUN  v5.0.5 /home/catow/GIT/decepticon-oss-review-langgraph-security-20261102/clients/cli
+ RUN  v5.0.5 /home/catow/GIT/redkite-oss-review-langgraph-security-20261102/clients/cli
 
 [?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l[?2004h[?2004l
  Test Files  41 passed (41)
@@ -151,16 +151,16 @@ npm audit --prefix telemetry-gateway --audit-level=high
 found 0 vulnerabilities
 npm run typecheck --prefix telemetry-gateway
 
-> decepticon-telemetry-gateway@0.0.0 typecheck
+> redkite-telemetry-gateway@0.0.0 typecheck
 > tsc --noEmit
 
 npm run test --prefix telemetry-gateway -- --maxWorkers=2
 
-> decepticon-telemetry-gateway@0.0.0 test
+> redkite-telemetry-gateway@0.0.0 test
 > vitest run --maxWorkers=2
 
 
- RUN  v5.0.5 /home/catow/GIT/decepticon-oss-review-langgraph-security-20261102/telemetry-gateway
+ RUN  v5.0.5 /home/catow/GIT/redkite-oss-review-langgraph-security-20261102/telemetry-gateway
 
 
  Test Files  3 passed (3)
@@ -275,11 +275,11 @@ npm run test --workspace=web
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 6014.077563
-# streaming workspace first — the web resolves @decepticon/streaming to its
+# streaming workspace first — the web resolves @redkite/streaming to its
 # dist/ via package exports (no src path alias), so next build needs it.
-npm run build --workspace=@decepticon/streaming
+npm run build --workspace=@redkite/streaming
 
-> @decepticon/streaming@0.1.0 build
+> @redkite/streaming@0.1.0 build
 > tsc -p tsconfig.build.json
 
 cd clients/web && npx prisma generate && npm run build

@@ -5,7 +5,7 @@
     "version": "2",
     "sha256": "6c374bc2ec47eb189a7aeb099c6aef586952fd0cab8080cc1518765bb0b09980",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "eb9770e2971af4e38aec8ea3597dbaf88ea99965e0ca1d0d1ba16e8675f35734",
         "length": 11402
       },
@@ -29,7 +29,7 @@
     "version": "1",
     "sha256": "16b7b3fa1af268111c975be350faa5ce7e2c2def9078c7f579296922f042747a",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "eb8b10f01e100e568b5dcf32c30bc36e4143600d6b5297eb923bd354834927a4",
         "length": 9964
       },
@@ -53,7 +53,7 @@
     "version": "2",
     "sha256": "4b5420763816292c0b44209a94a8b2d904c7f9578c021c885ca01037789e916a",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "6dc187e23f1a020896efcc8262d26d83804fcfb149c8afc4e7c26d95224259b3",
         "length": 8517
       },
@@ -77,7 +77,7 @@
     "version": "1",
     "sha256": "ae11538895fbd63a50ce93b0c314faf818562aaaa0252cd5e580aa40da2c3504",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "fa771db7fe2202c70a5db39e1ed01d10d27cde2466fb580141e45418fac5961c",
         "length": 7137
       },
@@ -101,7 +101,7 @@
     "version": "1",
     "sha256": "e492ac0b6676bc273f7c41603db42c31926d501eea1d320ed50504b5b057a63d",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "491b2e11ba85fa1ec4b652323ffa9de81fb2c2cd1e44a3eb463ac21f5687f7d1",
         "length": 1612
       },
@@ -125,7 +125,7 @@
     "version": "2",
     "sha256": "193101a5b8f80adcf140091d4dac5349be1f2eb8a19dfb8db3854486866d1063",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "4959aefea55db037d106b5271df0a05dbb3009dafabee0613f66ab6e5e22c3f2",
         "length": 10907
       },
@@ -149,7 +149,7 @@
     "version": "1",
     "sha256": "87b47e54ca7c76553c2c5f107c3e67351f28dd13c6c679a596ebc2e774f741d3",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "bfb0bdf4578d29368d995b6c51585acd92823a9ef3f2b9495b1340e1b2ab518a",
         "length": 9527
       },
@@ -173,7 +173,7 @@
     "version": "2",
     "sha256": "c9a5b808da78022d7b367aab951395c73fcdba1a12c39c67d35984395442b5fc",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "2fbd110ea80da2ef6cefb765ce6ddd06e6fcccffa6c70f6a51da622d61e2a583",
         "length": 7440
       },
@@ -197,7 +197,7 @@
     "version": "1",
     "sha256": "78a812e8ff5da2dc9e10cb5eecde316580e17c0ffaa8dd1b38244ff793ff3bcc",
     "compiled": {
-      "decepticon": {
+      "redkite": {
         "sha256": "ac66906fd730e589538cb9bfd9f1c1c2f289afd99326e7ccdbeba7e6fc708575",
         "length": 6026
       },

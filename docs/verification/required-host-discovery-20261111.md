@@ -13,7 +13,7 @@ also select whichever entry point happens to appear first.
 
 Refuse broken discovery/loading, invalid providers and ambiguous enabled
 providers. A deployment may require an entry-point name with
-`DECEPTICON_HOST_INTEGRATION`; missing, duplicate or allowlist-disabled required
+`REDKITE_HOST_INTEGRATION`; missing, duplicate or allowlist-disabled required
 providers refuse. An explicit selection does not load other providers. A truly
 absent host keeps pure OSS behavior. Serialize initial discovery and avoid
 caching a failure as no-host state. Do not expose plugin exception messages.
@@ -26,12 +26,12 @@ Existing virtual-environment dependencies are reused; this is not the newer
 SaaS production candidate environment.
 
 ```sh
-PYTHONPATH=packages/decepticon-core:packages/decepticon:packages/decepticon-sdk \
-DECEPTICON_SKIP_BOOT=1 DECEPTICON_PLUGINS=__test__ \
+PYTHONPATH=packages/redkite-core:packages/redkite:packages/redkite-sdk \
+REDKITE_SKIP_BOOT=1 REDKITE_PLUGINS=__test__ \
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
-/home/catow/GIT/decepticon_new/.venv/bin/python -m pytest \
-  -c /dev/null -p no:cacheprovider packages/decepticon-core/tests \
-  packages/decepticon/tests/unit/agents/test_host_integration_refusal.py -q
+/home/catow/GIT/redkite_new/.venv/bin/python -m pytest \
+  -c /dev/null -p no:cacheprovider packages/redkite-core/tests \
+  packages/redkite/tests/unit/agents/test_host_integration_refusal.py -q
 ```
 
 Result: **204 passed, 0 failures/errors/skips, process exit 0**. Includes all

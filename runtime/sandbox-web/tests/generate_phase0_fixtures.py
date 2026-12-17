@@ -3,7 +3,7 @@
 import json
 import types
 
-from decepticon_sandbox.web import phase0, safety
+from redkite_sandbox.web import phase0, safety
 
 CASES = [
     {"name": "spoofed_host", "url": "https://reddit.com.evil.test/r/rust", "events": []},

@@ -10,9 +10,9 @@ import (
 )
 
 func desktopPolicyOverlay() (string, string, error) {
-	directory := os.Getenv("DECEPTICON_DESKTOP_POLICY_DIR")
-	workspaceID := os.Getenv("DECEPTICON_DESKTOP_WORKSPACE_ID")
-	engagementID := os.Getenv("DECEPTICON_DESKTOP_ENGAGEMENT_ID")
+	directory := os.Getenv("REDKITE_DESKTOP_POLICY_DIR")
+	workspaceID := os.Getenv("REDKITE_DESKTOP_WORKSPACE_ID")
+	engagementID := os.Getenv("REDKITE_DESKTOP_ENGAGEMENT_ID")
 	if directory == "" && workspaceID == "" && engagementID == "" {
 		return "", "", nil
 	}
@@ -23,7 +23,7 @@ func desktopPolicyOverlay() (string, string, error) {
 	if err != nil {
 		return "", "", err
 	}
-	workspace, err := desktopPolicyDirectory(os.Getenv("DECEPTICON_DESKTOP_WORKSPACE"))
+	workspace, err := desktopPolicyDirectory(os.Getenv("REDKITE_DESKTOP_WORKSPACE"))
 	if err != nil {
 		return "", "", fmt.Errorf("Desktop policy workspace: %w", err)
 	}
@@ -53,14 +53,14 @@ func desktopPolicyOverlay() (string, string, error) {
 	if err != nil {
 		return "", "", fmt.Errorf("encode Desktop policy directory: %w", err)
 	}
-	environment := "      DECEPTICON_DESKTOP_POLICY_DIR: /run/decepticon-desktop-policy\n" +
-		"      DECEPTICON_DESKTOP_WORKSPACE_ID: \"" + workspaceID + "\"\n" +
-		"      DECEPTICON_DESKTOP_ENGAGEMENT_ID: \"" + engagementID + "\"\n" +
-		"      DECEPTICON_DESKTOP_POLICY_REVISION: \"" + strconv.FormatUint(policy.Revision, 10) + "\"\n"
+	environment := "      REDKITE_DESKTOP_POLICY_DIR: /run/redkite-desktop-policy\n" +
+		"      REDKITE_DESKTOP_WORKSPACE_ID: \"" + workspaceID + "\"\n" +
+		"      REDKITE_DESKTOP_ENGAGEMENT_ID: \"" + engagementID + "\"\n" +
+		"      REDKITE_DESKTOP_POLICY_REVISION: \"" + strconv.FormatUint(policy.Revision, 10) + "\"\n"
 	mount := "    volumes:\n" +
 		"      - type: bind\n" +
 		"        source: " + string(source) + "\n" +
-		"        target: /run/decepticon-desktop-policy\n" +
+		"        target: /run/redkite-desktop-policy\n" +
 		"        read_only: true\n" +
 		"        bind:\n" +
 		"          create_host_path: false\n"

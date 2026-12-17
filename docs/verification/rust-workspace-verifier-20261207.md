@@ -9,10 +9,10 @@ the current source and make it available to that gateway. The published
 `:latest` image is missing the managed daemon path described below.
 
 ```sh
-docker build -f containers/sandbox.Dockerfile -t decepticon-sandbox:current-source .
+docker build -f containers/sandbox.Dockerfile -t redkite-sandbox:current-source .
 cd runtime/quantum-agent
-DECEPTICON_OPENSHELL_ENDPOINT=http://127.0.0.1:8080 \
-DECEPTICON_OPENSHELL_IMAGE=decepticon-sandbox:current-source \
+REDKITE_OPENSHELL_ENDPOINT=http://127.0.0.1:8080 \
+REDKITE_OPENSHELL_IMAGE=redkite-sandbox:current-source \
 cargo +1.100 test --locked --lib live_openshell_workspace_verifier -- --ignored
 ```
 
@@ -32,7 +32,7 @@ failed live admission because its OCI `/workspace` is root-owned mode `0755`.
 The current source Dockerfile sets mode `1777`. A local copy with only that
 mode corrected passed admission, but the managed daemon command failed: the
 published image does not contain
-`/usr/local/lib/decepticon-sandbox/decepticon_sandbox/server/managed_start.py`.
+`/usr/local/lib/redkite-sandbox/redkite_sandbox/server/managed_start.py`.
 The current source tree and Dockerfile do contain and copy that script. The
 test deleted each failed sandbox and waited for deletion. The obsolete test
 images were removed after diagnosis. A fresh image built from the current

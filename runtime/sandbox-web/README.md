@@ -1,8 +1,8 @@
 # Sandbox web policy core (Rust)
 
 This standalone crate ports the public fetch and search command from
-`decepticon_sandbox.web`. The Quantum Agent path invokes its
-`decepticon-sandbox-web` binary inside OpenShell. It uses the session pool,
+`redkite_sandbox.web`. The Quantum Agent path invokes its
+`redkite-sandbox-web` binary inside OpenShell. It uses the session pool,
 bundled WAF profiles, and guarded Phase 0 and curl routes. The OSS application
 remains local-only.
 
@@ -35,8 +35,8 @@ cargo +1.100 run --locked --manifest-path runtime/sandbox-web/Cargo.toml -- fetc
 cargo +1.100 run --locked --manifest-path runtime/sandbox-web/Cargo.toml -- search 'rust security' --provider duckduckgo --json
 ```
 
-In an OpenShell managed session, `DECEPTICON_MANAGED_SESSION=1` requires
-`DECEPTICON_OPEN_WEB_SESSION=1`; an engagement session is refused before any
+In an OpenShell managed session, `REDKITE_MANAGED_SESSION=1` requires
+`REDKITE_OPEN_WEB_SESSION=1`; an engagement session is refused before any
 request. Unmanaged invocations retain the existing address policy. Public web
 search and fetch do not load engagement RoE. Search rejects an unlisted provider
 before calling the fetch path. The CLI bounds `--timeout` to 1–300 seconds and
@@ -44,7 +44,7 @@ before calling the fetch path. The CLI bounds `--timeout` to 1–300 seconds and
 `--no-playwright` and `--json` remain accepted for argument compatibility, but
 the Rust command always emits JSON and has no browser fallback. `--no-phase0`
 skips the optional Phase 0 HTTP routes. Fetch and search share the per-host
-route-learning store. With `--workspace` or `DECEPTICON_WORKSPACE_PATH`, the
+route-learning store. With `--workspace` or `REDKITE_WORKSPACE_PATH`, the
 store is `<workspace>/.scratch/web_learned.json`. `INSANE_LEARNED_PATH` can
 select an explicit path; `INSANE_LEARN=0`, `false`, or `no` disables learning.
 Without a workspace or explicit path, learning stays off so a standalone run

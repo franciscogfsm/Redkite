@@ -21,7 +21,7 @@ import { configuredModelGroups, modelEnvironment } from "./modelAvailability.js"
 async function registeredModels(env: ReturnType<typeof modelEnvironment>): Promise<Set<string>> {
   const key = env.LITELLM_MASTER_KEY?.trim();
   if (!key) throw new Error("LITELLM_MASTER_KEY is required for LiteLLM route lookup");
-  const base = env.DECEPTICON_LITELLM_URL || env.DECEPTICON_LLM__PROXY_URL
+  const base = env.REDKITE_LITELLM_URL || env.REDKITE_LLM__PROXY_URL
     || `http://127.0.0.1:${env.LITELLM_PORT || "4000"}`;
   const response = await fetch(`${base.replace(/\/$/, "")}/v1/models`, {
     headers: { Authorization: `Bearer ${key}` },

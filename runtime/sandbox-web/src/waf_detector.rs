@@ -479,7 +479,7 @@ mod tests {
     #[test]
     fn missing_invalid_and_empty_yaml_return_in_code_profile_with_warning() {
         let missing = ProfileCatalog::from_path(Path::new(
-            "/nonexistent/decepticon-waf-profiles/waf_profiles.yaml",
+            "/nonexistent/redkite-waf-profiles/waf_profiles.yaml",
         ));
         assert!(missing.load_warning.unwrap().contains("not found"));
         let invalid = ProfileCatalog::from_yaml("broken: [unterminated");

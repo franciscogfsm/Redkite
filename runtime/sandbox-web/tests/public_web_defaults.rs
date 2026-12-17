@@ -1,13 +1,13 @@
 use std::env;
 use std::process::Command;
 
-use decepticon_sandbox_web::safety::{SafetyPolicy, allow_private_default, resolve_fail_open};
-use decepticon_sandbox_web::transport::{HttpGet, WreqHttpGet};
+use redkite_sandbox_web::safety::{SafetyPolicy, allow_private_default, resolve_fail_open};
+use redkite_sandbox_web::transport::{HttpGet, WreqHttpGet};
 use std::time::Duration;
 
 #[test]
 fn public_web_session_overrides_private_and_resolver_opt_ins() {
-    match env::var("DECEPTICON_PUBLIC_DEFAULTS_PROBE").as_deref() {
+    match env::var("REDKITE_PUBLIC_DEFAULTS_PROBE").as_deref() {
         Ok("public" | "unmanaged_public") => {
             assert!(!allow_private_default());
             assert!(!resolve_fail_open());
@@ -56,9 +56,9 @@ fn public_web_session_overrides_private_and_resolver_opt_ins() {
                 "--exact",
                 "public_web_session_overrides_private_and_resolver_opt_ins",
             ])
-            .env("DECEPTICON_PUBLIC_DEFAULTS_PROBE", mode)
-            .env("DECEPTICON_MANAGED_SESSION", managed_marker)
-            .env("DECEPTICON_OPEN_WEB_SESSION", public_marker)
+            .env("REDKITE_PUBLIC_DEFAULTS_PROBE", mode)
+            .env("REDKITE_MANAGED_SESSION", managed_marker)
+            .env("REDKITE_OPEN_WEB_SESSION", public_marker)
             .env("INSANE_ALLOW_PRIVATE", "1")
             .env("INSANE_RESOLVE_FAIL_OPEN", "1")
             .output()

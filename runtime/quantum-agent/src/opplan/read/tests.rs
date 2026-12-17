@@ -82,7 +82,7 @@ impl ChatModel for PopulatedReadModel {
 async fn read_tools_use_checkpoint_objectives() {
     let mut graph = build_agent(AgentBuild {
         model: Arc::new(PopulatedReadModel(AtomicUsize::new(0))),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![],
@@ -132,7 +132,7 @@ async fn read_tools_use_checkpoint_objectives() {
 async fn read_tools_run_in_the_quantum_graph() {
     let graph = build_agent(AgentBuild {
         model: Arc::new(ReadModel(AtomicUsize::new(0))),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend: Arc::new(StateBackend),
         subagents: vec![],

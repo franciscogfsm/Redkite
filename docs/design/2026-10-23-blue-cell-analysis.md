@@ -2,7 +2,7 @@
 
 - Status: 분석 (설계 입력)
 - Date: 2026-10-23
-- 목적: Decepticon 안의 Blue 계열을 **하나도 빠짐없이** 해부하고, AutoBot의
+- 목적: Redkite 안의 Blue 계열을 **하나도 빠짐없이** 해부하고, AutoBot의
   의도(= 사용자 환경에 꽂는 **SIEM급 디펜스 시스템**, **로그 커버리지를
   플러그인으로 추가**, **에이전트가 모든 이벤트 열람**, 최종 **탐지 → 조사 →
   대응(detect → investigate → respond)**)에 맞춰 무엇을 떼고 무엇을 고쳐야
@@ -29,7 +29,7 @@
 | 저장 | 센서 SQLite(정규화 이벤트) + 모니터 SQLite(인시던트) | Knowledge Graph (`DetectionFired` 노드) |
 | 산출 | 인시던트·알림·증거 열람 | MTTD, detection-gap, SIEM push |
 | 에이전트 | read-only Blue agent (센서 HTTP 툴) | Red 파이프라인의 Defender/Patcher |
-| **귀속** | **AutoBot (이번 분리 대상)** | **Cybertron (후속) — Decepticon 잔류** |
+| **귀속** | **AutoBot (이번 분리 대상)** | **Cybertron (후속) — Redkite 잔류** |
 
 이 구분이 분리선의 근거다. 사용자가 말한 "SIEM급, 커버리지 플러그인,
 에이전트가 모든 이벤트 열람"은 **전적으로 System B**다.
@@ -53,7 +53,7 @@ red↔blue 상관)은 Cybertron에 남는다. 즉:
 
 ## 1. 전수 인벤토리 (파일별 분류)
 
-### 1.1 Python 프레임워크 — `packages/decepticon/decepticon/`
+### 1.1 Python 프레임워크 — `packages/redkite/redkite/`
 
 | 파일 (라인) | 역할 | 시스템 | 조치 |
 |---|---|---|---|
@@ -70,7 +70,7 @@ red↔blue 상관)은 Cybertron에 남는다. 즉:
 | `tools/defense/brief.py` (262) | Defense Brief 생성 | A | Cybertron |
 | `tools/defense/__init__.py` (39) | `DEFENSE_TOOLS` export | A | Cybertron |
 | `mcp_server/blue.py` (55) | `BlueClient` — receiver/monitor HTTP 래퍼 | **B** | **→ AutoBot** |
-| `mcp_server/tools_blue.py` (105) | `decepticon_blue_*` MCP 툴 8종 (status/sources/events/incidents/notifications/body/search/timeline) | **B** | **→ AutoBot** |
+| `mcp_server/tools_blue.py` (105) | `redkite_blue_*` MCP 툴 8종 (status/sources/events/incidents/notifications/body/search/timeline) | **B** | **→ AutoBot** |
 | `agents/prompts/` 내 `blue_cell` 롤 프롬프트 | Blue 시스템 프롬프트 | **B** | **→ AutoBot** |
 
 ### 1.2 센서 인프라 — `examples/blue-local-sensor/` (전부 System B → AutoBot)
@@ -99,14 +99,14 @@ red↔blue 상관)은 Cybertron에 남는다. 즉:
 | `cli/src/commands/{registry,help}.ts` | 커맨드 등록/도움말 | 게이팅 |
 | `web/src/app/api/blue/status/route.ts`, `engagements/[id]/layout.tsx` | Web Blue 컨트롤 | 게이팅 |
 
-### 1.4 Core 계약 — `packages/decepticon-core/` (이동 없음)
+### 1.4 Core 계약 — `packages/redkite-core/` (이동 없음)
 
 - `types/engagement.py`: Finding의 `detected_by_blue`, `detection_notes` — Red/Blue
   공유 계약, **core 유지**.
 - `types/kg.py`: `DetectionFired` 등 — System A가 씀. core 유지(Cybertron도 소비).
 - `plugin_loader.py`: 확장 계약. AutoBot이 의존.
 
-### 1.5 테스트 — `packages/decepticon/tests/unit/`
+### 1.5 테스트 — `packages/redkite/tests/unit/`
 
 `blue_cell/`(test_tap, test_rule_match*, test_scan, test_brief, test_resident_watch,
 test_sensor_normalization, test_sensor_tools), `agents/test_blue_cell_agent.py`,
@@ -162,7 +162,7 @@ syslog, cloudtrail, k8s audit, EDR …)를 추가할 방법이 없음.
 ### 3.2 source enum이 4곳에 하드코딩 🔴
 - `blue_receiver.py` `/timeline`(615), `metrics()`(438-445) — `("blue-ingress-proxy","target-log-file")`
 - `tools/defense/blue_sensor.py` `blue_sensor_timeline`(204)
-- `mcp_server/tools_blue.py` `decepticon_blue_timeline`(324)
+- `mcp_server/tools_blue.py` `redkite_blue_timeline`(324)
 → 에이전트가 **"모든 이벤트 열람"** 하려면 이 enum을 제거하고 `/sources`가
 반환하는 실제 소스 집합으로 구동. timeline `source` 필터는 자유 문자열 허용.
 
@@ -190,7 +190,7 @@ receiver/monitor가 설치 가능한 모듈이 아니라 예제 스크립트.
 (telemetry-design.md:50 "shipped graph does not inherit additive plugin tools").
 → AutoBot에선 커버리지 adapter가 **소스별 조회 툴**을 기여할 수 있게(opt-in).
 
-### 3.8 결합점(Decepticon이 Blue를 끌어쓰는 곳) — 분리 시 끊기
+### 3.8 결합점(Redkite이 Blue를 끌어쓰는 곳) — 분리 시 끊기
 `graph_registry.py`(STANDARD_GRAPHS에 blue_cell), `langgraph.json`,
 `agents/__init__.py`, `agents/build.py:447`, `tools/__init__.py:13`
 (DEFENSE_TOOLS 하드 import), `mcp_server/server.py`(register_blue_tools 무조건).
@@ -278,12 +278,12 @@ CoverageAdapter (entry-point group: "autobot.coverage")
 - 관련 테스트
 - §3 하드코딩을 커버리지 플러그인 계약으로, 응답을 response adapter 계약으로 전환
 
-**Decepticon 잔류 → 추후 Cybertron (System A orchestration):**
+**Redkite 잔류 → 추후 Cybertron (System A orchestration):**
 - `blue_cell/tap.py`(Red 샌드박스 로그 소비), `tools/defense/blue_cell.py`
   (`blue_cell_scan` → KG `DetectionFired`·MTTD·gap), `tools/defense/tools.py`
   (vaccine가 룰을 생성→push 오케스트레이션), `tools/defense/brief.py`(Defense Brief),
   vaccine 루프
-- `decepticon-core`의 detection-gap·KG 계약은 core 유지(셋 다 소비)
+- `redkite-core`의 detection-gap·KG 계약은 core 유지(셋 다 소비)
 
 > **경계 주의:** `tools/defense/tools.py`의 push 툴은 **연결기(AutoBot)**와
 > **vaccine 오케스트레이션(Cybertron)**이 한 파일에 섞여 있다. 분리 시

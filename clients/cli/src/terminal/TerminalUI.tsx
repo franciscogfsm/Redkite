@@ -14,13 +14,13 @@ const MOUSE_OFF = "\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l";
 export function TerminalUIProvider({ children, initialMode }: { children: React.ReactNode; initialMode?: TerminalMode }) {
   const { exit } = useApp();
   const supported = Boolean(process.stdin.isTTY && process.stdout.isTTY && process.env.TERM !== "dumb");
-  const [mode, setMode] = useState<TerminalMode>(initialMode ?? (supported && process.env.DECEPTICON_TUI !== "inline" ? "fullscreen" : "inline"));
+  const [mode, setMode] = useState<TerminalMode>(initialMode ?? (supported && process.env.REDKITE_TUI !== "inline" ? "fullscreen" : "inline"));
   const [, redraw] = useState(0);
   // Mouse tracking enables the click targets, wheel scrolling AND in-app
   // drag selection (mode 1002 tracks motion while pressed) — release copies
   // via OSC 52. Plain drag = in-app copy; Shift+drag = terminal-native
-  // selection. DECEPTICON_MOUSE=0 opts out entirely.
-  const [mouse, setMouse] = useState(process.env.DECEPTICON_MOUSE !== "0");
+  // selection. REDKITE_MOUSE=0 opts out entirely.
+  const [mouse, setMouse] = useState(process.env.REDKITE_MOUSE !== "0");
   useEffect(() => {
     if (!supported) return;
     const terminate = () => { process.exitCode = 143; exit(); };

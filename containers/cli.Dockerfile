@@ -7,10 +7,10 @@ COPY package.json package-lock.json ./
 COPY clients/cli/package.json clients/cli/
 COPY clients/shared/streaming/package.json clients/shared/streaming/
 
-RUN npm ci --workspace=@decepticon/cli
+RUN npm ci --workspace=@redkite/cli
 
 # Copy CLI and shared source and build. Build the shared workspace first
-# so the CLI's tsc compile + runtime both resolve `@decepticon/streaming`
+# so the CLI's tsc compile + runtime both resolve `@redkite/streaming`
 # to its emitted dist/ (its package.json main points at dist/index.js).
 COPY clients/shared/ clients/shared/
 COPY clients/cli/ clients/cli/
@@ -23,8 +23,8 @@ COPY clients/cli/ clients/cli/
 ARG VERSION=0.0.0
 RUN sed -i 's/"version": "[^"]*"/"version": "'"$VERSION"'"/' clients/cli/package.json
 
-RUN npm run build --workspace=@decepticon/streaming
-RUN npm run build --workspace=@decepticon/cli
+RUN npm run build --workspace=@redkite/streaming
+RUN npm run build --workspace=@redkite/cli
 
 # ── Stage 2: Runtime ──────────────────────────────────────────────
 FROM node:24-slim
@@ -68,7 +68,7 @@ COPY --from=builder /app/clients/cli/dist ./dist
 # point declarative so the compose files can be installed without rebuilding.
 COPY examples/README.md /app/blue-sensor/README.md
 
-ENV DECEPTICON_API_URL=http://langgraph:2024
+ENV REDKITE_API_URL=http://langgraph:2024
 ENV NODE_ENV=production
 
 # No HEALTHCHECK — CLI is an interactive TTY app with no HTTP surface.

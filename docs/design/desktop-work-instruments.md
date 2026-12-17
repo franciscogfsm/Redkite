@@ -1,13 +1,13 @@
 # Desktop work instruments
 
-Status: proposed. This document fixes the execution and screen boundary for optional Browser, Ghidra, and BloodHound in the local Decepticon app. It does not enable any instrument by itself.
+Status: proposed. This document fixes the execution and screen boundary for optional Browser, Ghidra, and BloodHound in the local Redkite app. It does not enable any instrument by itself.
 
 Review on 2026-12-16: the independent design review's three corrections were accepted by the document owner and incorporated below: future-run selection, RoE-bound control, and provider instance identity.
 
 ## Source observations
 
-- Decepticon SaaS `main` at `36726ffcc` declares engagement run surfaces in `apps/web/src/app/[slug]/plugins/plugin-manifest.ts`, derives availability from actual runtime state in `run/console/instrument-policy.ts`, and opens the selected surface in `run-console-panel.tsx`. Its `modules/remote-desktop/desktop-session-request.ts` checks access, runtime and view/control mode; the display identity includes engagement, app instance and runtime generation. SaaS provisions separate E2B instrument companions. The local product cannot use that topology because one engagement owns exactly one OpenShell sandbox.
-- Manul `main` at `5cc6b036` keeps chat primary and shows setup in the conversation when needed. Its Browser settings distinguish installed, selected and tool grants; its Tauri selection uses revisions. Manul's host browser execution is not an authority model for Decepticon.
+- Redkite SaaS `main` at `36726ffcc` declares engagement run surfaces in `apps/web/src/app/[slug]/plugins/plugin-manifest.ts`, derives availability from actual runtime state in `run/console/instrument-policy.ts`, and opens the selected surface in `run-console-panel.tsx`. Its `modules/remote-desktop/desktop-session-request.ts` checks access, runtime and view/control mode; the display identity includes engagement, app instance and runtime generation. SaaS provisions separate E2B instrument companions. The local product cannot use that topology because one engagement owns exactly one OpenShell sandbox.
+- Manul `main` at `5cc6b036` keeps chat primary and shows setup in the conversation when needed. Its Browser settings distinguish installed, selected and tool grants; its Tauri selection uses revisions. Manul's host browser execution is not an authority model for Redkite.
 - Current OSS desktop (the stacked work branch after #1443) has a global `none`/`obscura` browser choice in `clients/desktop/src/connection-settings.tsx`. `WorkGraphConfig.browser_provider` conditionally registers Obscura tools through the work's admitted daemon. There is no work instrument selection/status contract, display protocol, Ghidra work adapter or BloodHound work adapter in the Rust Quantum graph. Python Ghidra and BloodHound skill/tool code is legacy capability, not proof that the native work graph can use or display those services.
 
 ## Required behavior

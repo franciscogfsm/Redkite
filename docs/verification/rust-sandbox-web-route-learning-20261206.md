@@ -1,10 +1,10 @@
 # Rust sandbox web CLI route learning verification — 2026-12-06
 
-Issue: [#1251](https://github.com/BitterSecurity/Decepticon/issues/1251). PR: [#1252](https://github.com/BitterSecurity/Decepticon/pull/1252).
+Issue: [#1251](https://github.com/franciscogfsm/Redkite/issues/1251). PR: [#1252](https://github.com/franciscogfsm/Redkite/pull/1252).
 
 ## Scope
 
-The standalone Rust `decepticon-sandbox-web` fetch and search commands now use
+The standalone Rust `redkite-sandbox-web` fetch and search commands now use
 `LearningStore` through their shared fetch path. A caller workspace selects
 `<workspace>/.scratch/web_learned.json`; an explicit `INSANE_LEARNED_PATH` can
 select another path. `INSANE_LEARN=0`, `false`, or `no` disables the store. If
@@ -29,11 +29,11 @@ image still run Python.
 - `cargo +1.100 test --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets --quiet`: 119 passed, 0 failed.
 - `cargo +1.100 clippy --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets -- -D warnings`: passed.
 - `cargo +1.100 fmt --manifest-path runtime/sandbox-web/Cargo.toml --check` and `git diff --check`: passed.
-- `PYTHONPATH=packages/decepticon python3 -m pytest -q packages/decepticon/tests/unit/sandbox_web/test_main.py`: 6 passed, with one warning about this environment's unrecognized `asyncio_mode` pytest setting.
+- `PYTHONPATH=packages/redkite python3 -m pytest -q packages/redkite/tests/unit/sandbox_web/test_main.py`: 6 passed, with one warning about this environment's unrecognized `asyncio_mode` pytest setting.
 
 Cargo test ran through `/home/catow/.local/bin/with-build-slot` with Rust
 1.100. Local bindgen required the pre-existing extracted libclang at
-`/dev/shm/decepticon-wreq-build-deps/usr/lib/llvm-18/lib` and GCC 13's
+`/dev/shm/redkite-wreq-build-deps/usr/lib/llvm-18/lib` and GCC 13's
 system-header directory passed through `BINDGEN_EXTRA_CLANG_ARGS`. The first
 two focused attempts failed only at those build-environment prerequisites;
 the same test suite then passed with both paths configured.

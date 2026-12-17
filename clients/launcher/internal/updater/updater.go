@@ -17,9 +17,9 @@ import (
 	"charm.land/huh/v2"
 	"golang.org/x/term"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
 // ConfigManifestAsset is the name of the sha256sum-format manifest the
@@ -32,7 +32,7 @@ const ConfigManifestAsset = "config-checksums.txt"
 const BinaryChecksumsAsset = "checksums.txt"
 
 const (
-	Repo       = "BitterSecurity/Decepticon"
+	Repo       = "franciscogfsm/Redkite"
 	RawBaseURL = "https://raw.githubusercontent.com/" + Repo
 )
 
@@ -56,7 +56,7 @@ var executableFn = os.Executable
 //   - ChannelLatest (default): the newest FINAL release, immediately (GitHub
 //     "latest", which excludes pre-releases). Maps to GHCR ":latest".
 //
-// Selected via the "DECEPTICON_CHANNEL" key in ".env".
+// Selected via the "REDKITE_CHANNEL" key in ".env".
 type Channel string
 
 const (
@@ -69,12 +69,12 @@ var nowFn = time.Now
 
 // stableSoak is how long a final release must bake on the latest channel
 // before the stable channel adopts it (Claude-Code-style ~1 week).
-// Override with DECEPTICON_STABLE_SOAK_DAYS. A var so tests can pin it.
+// Override with REDKITE_STABLE_SOAK_DAYS. A var so tests can pin it.
 var stableSoak = resolveStableSoak()
 
 func resolveStableSoak() time.Duration {
 	const def = 7 * 24 * time.Hour
-	raw := strings.TrimSpace(os.Getenv("DECEPTICON_STABLE_SOAK_DAYS"))
+	raw := strings.TrimSpace(os.Getenv("REDKITE_STABLE_SOAK_DAYS"))
 	if raw == "" {
 		return def
 	}
@@ -85,7 +85,7 @@ func resolveStableSoak() time.Duration {
 	return time.Duration(days * 24 * float64(time.Hour))
 }
 
-// ResolveChannel normalizes a raw "DECEPTICON_CHANNEL" value. Empty or
+// ResolveChannel normalizes a raw "REDKITE_CHANNEL" value. Empty or
 // unrecognized values resolve to the default (latest).
 func ResolveChannel(raw string) Channel {
 	switch strings.ToLower(strings.TrimSpace(raw)) {
@@ -342,15 +342,15 @@ func parseUint(s string) (int, bool) {
 // from GitHub's CDN; the release asset is the authoritative integrity
 // pin for the same tag.
 //
-// Branch-tracking installs (DECEPTICON_BRANCH set in .env, no release
+// Branch-tracking installs (REDKITE_BRANCH set in .env, no release
 // asset available) fall back to the legacy download-without-verify
 // behavior with a warning. “release == nil“ exists for this path.
 func SyncConfigFiles(branch string, release *Release) error {
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	files := map[string]string{
 		// docker-compose.opscontrol.yml is intentionally absent: it is
 		// LAUNCHER-MANAGED (cmd/opscontrol/supervisor.go embeds the
-		// body and writes it at every `decepticon start`), so the file
+		// body and writes it at every `redkite start`), so the file
 		// is never downloaded, never manifest-verified, and never
 		// release-tied. Previously every overlay change forced a point
 		// release with a "no checksum entry" sync warning.
@@ -553,7 +553,7 @@ func replaceExecutable(tmpPath, execPath string) error {
 // verification (no “checksums.txt“ asset) emit a warning and fall
 // back to the legacy unverified replace.
 func SelfUpdate(release *Release) error {
-	assetName := fmt.Sprintf("decepticon-%s-%s", runtime.GOOS, runtime.GOARCH)
+	assetName := fmt.Sprintf("redkite-%s-%s", runtime.GOOS, runtime.GOARCH)
 
 	downloadURL := assetURL(release, assetName)
 	if downloadURL == "" {
@@ -629,13 +629,13 @@ func SelfUpdate(release *Release) error {
 
 // WriteVersion writes the version to .version file.
 func WriteVersion(version string) error {
-	versionFile := filepath.Join(config.DecepticonHome(), ".version")
+	versionFile := filepath.Join(config.RedkiteHome(), ".version")
 	return os.WriteFile(versionFile, []byte(strings.TrimPrefix(version, "v")), 0o644)
 }
 
 // NotifyIfUpdateAvailable checks GitHub releases and prints a non-blocking
 // update notice. It never mutates the binary, config files, or Docker images;
-// users apply updates explicitly with `decepticon update`.
+// users apply updates explicitly with `redkite update`.
 //
 // Used as the fallback path when “PromptIfUpdateAvailable“ cannot present
 // an interactive prompt (e.g. stdin is not a TTY in CI / piped invocation).
@@ -650,13 +650,13 @@ func NotifyIfUpdateAvailable(currentVersion string, ch Channel) bool {
 	}
 
 	ui.Info(fmt.Sprintf("Update available (%s channel): %s -> %s", ch, displayVersion(currentVersion), release.TagName))
-	ui.DimText("Run `decepticon update` to upgrade.")
+	ui.DimText("Run `redkite update` to upgrade.")
 	return true
 }
 
 // ApplyUpdate runs the full upgrade flow: SyncConfigFiles, Docker image
 // pull, SelfUpdate (binary), WriteVersion. Shared between the
-// “decepticon update“ command and the interactive launch-time prompt.
+// “redkite update“ command and the interactive launch-time prompt.
 //
 // “ref“ is the git ref used for “SyncConfigFiles“ — “release.TagName“
 // for tagged releases, or a branch name for development tracking.
@@ -758,7 +758,7 @@ func PromptIfUpdateAvailable(currentVersion string, ch Channel) (bool, error) {
 	if !confirmed {
 		ui.DimText(
 			"Continuing with " + displayVersion(currentVersion) +
-				". Run `decepticon update` later to upgrade.",
+				". Run `redkite update` later to upgrade.",
 		)
 		return false, nil
 	}
@@ -784,12 +784,12 @@ func displayVersion(version string) string {
 }
 
 // resolveUpdateRef picks the git ref for SyncConfigFiles: an explicit
-// DECEPTICON_BRANCH override in .env, otherwise the release tag.
+// REDKITE_BRANCH override in .env, otherwise the release tag.
 func resolveUpdateRef(release *Release) string {
 	ref := release.TagName
 	if config.EnvExists() {
 		if env, lerr := config.LoadEnv(config.EnvPath()); lerr == nil {
-			if branch := strings.TrimSpace(env["DECEPTICON_BRANCH"]); branch != "" {
+			if branch := strings.TrimSpace(env["REDKITE_BRANCH"]); branch != "" {
 				ref = branch
 			}
 		}
@@ -811,7 +811,7 @@ func applyAndReexec(release *Release, currentVersion string) (bool, error) {
 		// Re-exec failed: tell the user to restart manually rather than
 		// silently keep running the old in-memory image.
 		ui.Warning("Re-exec failed: " + err.Error())
-		ui.DimText("Run `decepticon` again to use the new version.")
+		ui.DimText("Run `redkite` again to use the new version.")
 		os.Exit(0)
 	}
 	// POSIX exec replaces the process — control never reaches here. The

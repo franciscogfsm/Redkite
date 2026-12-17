@@ -15,9 +15,9 @@ import { localCommands } from "./local.js";
 let stateDir: string;
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "blue-inbox-test-"));
-  vi.stubEnv("DECEPTICON_STATE_DIR", stateDir);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "review");
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", "/workspace/review");
+  vi.stubEnv("REDKITE_STATE_DIR", stateDir);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "review");
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", "/workspace/review");
   vi.stubEnv("BLUE_SENSOR_URL", "http://127.0.0.1:18081");
 });
 afterEach(() => {

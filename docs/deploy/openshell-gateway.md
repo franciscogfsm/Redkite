@@ -21,8 +21,8 @@ See [ADR-0020](../adr/0020-public-web-openshell-boundary.md).
 
 - **Sandbox provider** — *what* backs the agent sandbox: `openshell` (default),
   `docker` (no network boundary; tests/benchmarks), or a plugin registered under
-  the `decepticon.sandbox_providers` entry point (e.g. a hosted **E2B**
-  provider). This is the Decepticon abstraction.
+  the `redkite.sandbox_providers` entry point (e.g. a hosted **E2B**
+  provider). This is the Redkite abstraction.
 - **Compute engine** — *how* the OpenShell gateway creates sandbox containers
   when the provider is `openshell`: `docker` or `podman` (also `kubernetes` /
   `vm` / external driver). This page is about choosing that engine.
@@ -40,27 +40,27 @@ make openshell-down               # tear down (keeps the JWT/data dir)
 
 `make openshell-up` brings the whole stack up with `--profile openshell`, sets
 the engine-specific env, and points `langgraph` at the gateway
-(`DECEPTICON_OPENSHELL_ENDPOINT`). Equivalent manual form:
+(`REDKITE_OPENSHELL_ENDPOINT`). Equivalent manual form:
 
 ```bash
-DECEPTICON_OPENSHELL_ENDPOINT=host.docker.internal:8080 \
+REDKITE_OPENSHELL_ENDPOINT=host.docker.internal:8080 \
   docker compose --profile openshell up -d
 ```
 
-The `openshell` profile builds `decepticon-public-web:local` from
+The `openshell` profile builds `redkite-public-web:local` from
 `containers/public-web.Dockerfile` when the image is absent, before the gateway
 starts. Its one-shot service exits after checking the Rust web CLI. The Quantum
 server uses that image for public `web_search` and `web_fetch`, separately from
-`DECEPTICON_OPENSHELL_IMAGE`. Set `DECEPTICON_PUBLIC_WEB_IMAGE` to another
+`REDKITE_OPENSHELL_IMAGE`. Set `REDKITE_PUBLIC_WEB_IMAGE` to another
 available image only when it contains the same Rust CLI at
-`/usr/local/bin/decepticon-sandbox-web`. After changing the web CLI source, run
+`/usr/local/bin/redkite-sandbox-web`. After changing the web CLI source, run
 `docker compose --profile openshell build openshell-public-web-image` before
 restarting the gateway. A sandbox already running from the mutable `:local`
 tag keeps its old image bytes. Inspect `dcptw-*` entries with
 `openshell sandbox list` and `openshell sandbox get NAME -o json`, then use
 `openshell sandbox delete NAME` for those public-web sandboxes before the next
 web request. When using an immutable image tag or digest, changing
-`DECEPTICON_PUBLIC_WEB_IMAGE` creates a new binding automatically. The new
+`REDKITE_PUBLIC_WEB_IMAGE` creates a new binding automatically. The new
 `dcptw-*` names also prevent reuse of older `dcpt-*` public-web sandboxes.
 
 ## Engines
@@ -80,7 +80,7 @@ Prerequisites: `podman` + `passt`/`pasta` installed and the user socket running
 (`systemctl --user start podman.socket`; `sudo loginctl enable-linger $USER` to
 persist). The gateway container runs `--userns=keep-id` as your uid so it can
 read the host-owned JWT keys and the socket. Data/JWT dir defaults to
-`~/.decepticon/openshell` (user-writable; the podman `gateway.toml` is rendered
+`~/.redkite/openshell` (user-writable; the podman `gateway.toml` is rendered
 there with that path).
 
 ### Docker — supported (default)

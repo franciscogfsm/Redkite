@@ -31,7 +31,7 @@ vi.mock("../utils/threadStore.js", async importOriginal => ({
 }));
 
 vi.mock("../commands/rolePurpose.js", () => ({
-  rolePurpose: vi.fn(async (role: string) => role === "decepticon_intake" ? "intake" : role === "soundwave" ? "planning" : role === "autobot" ? "observation" : "execution"),
+  rolePurpose: vi.fn(async (role: string) => role === "redkite_intake" ? "intake" : role === "soundwave" ? "planning" : role === "autobot" ? "observation" : "execution"),
 }));
 
 vi.mock("../commands/assistantGraph.js", () => ({
@@ -43,7 +43,7 @@ vi.mock("../commands/planMode.js", () => ({
 }));
 
 // ── Module-level binding (reset per test via dynamic import) ─────────────────
-// useAgent reads INITIAL_ASSISTANT_ID = process.env.DECEPTICON_ASSISTANT_ID at
+// useAgent reads INITIAL_ASSISTANT_ID = process.env.REDKITE_ASSISTANT_ID at
 // module load time. Static import would capture the value before vi.stubEnv()
 // runs in beforeEach. Dynamic import after stubbing gets the right default.
 let useAgent: (typeof import("./useAgent.js"))["useAgent"];
@@ -64,14 +64,14 @@ describe("useAgent — engagement handoff lifecycle", () => {
     vi.resetModules();
     vi.clearAllMocks();
     vi.useFakeTimers();
-    vi.stubEnv("DECEPTICON_API_URL", "http://localhost:2024");
-    vi.stubEnv("DECEPTICON_ASSISTANT_ID", "soundwave");
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "eng-abc");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", "/tmp/ws");
-    vi.stubEnv("DECEPTICON_TARGET_TYPE", "web_url");
-    vi.stubEnv("DECEPTICON_TARGET", "https://target.example");
-    vi.stubEnv("DECEPTICON_AUTHORIZATION_CONFIRMED", "true");
-    delete process.env.DECEPTICON_THREAD_ID;
+    vi.stubEnv("REDKITE_API_URL", "http://localhost:2024");
+    vi.stubEnv("REDKITE_ASSISTANT_ID", "soundwave");
+    vi.stubEnv("REDKITE_ENGAGEMENT", "eng-abc");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", "/tmp/ws");
+    vi.stubEnv("REDKITE_TARGET_TYPE", "web_url");
+    vi.stubEnv("REDKITE_TARGET", "https://target.example");
+    vi.stubEnv("REDKITE_AUTHORIZATION_CONFIRMED", "true");
+    delete process.env.REDKITE_THREAD_ID;
     mockState.client = createMockClient();
     ({ useAgent } = await import("./useAgent.js"));
     const { assistantGraphRegistered } = await import("../commands/assistantGraph.js");
@@ -168,9 +168,9 @@ describe("useAgent — engagement handoff lifecycle", () => {
   });
 
   it.each(["resume", "answerQuestion"] as const)("carries runtime controls on submit and %s", async method => {
-    vi.stubEnv("DECEPTICON_LLM__FALLBACK_MODELS", '["openai/fallback"]');
-    vi.stubEnv("DECEPTICON_LLM__EFFORT", "low");
-    vi.stubEnv("DECEPTICON_LLM__AUTOCOMPACT", "4096");
+    vi.stubEnv("REDKITE_LLM__FALLBACK_MODELS", '["openai/fallback"]');
+    vi.stubEnv("REDKITE_LLM__EFFORT", "low");
+    vi.stubEnv("REDKITE_LLM__AUTOCOMPACT", "4096");
     const stream = mockState.client!.runs.stream as Mock;
     stream.mockReturnValueOnce(createMockStream([{ event: "custom", data: { type: "ask_user_question", question: "Continue?" } }]));
     const { result } = renderHook(() => useAgent());
@@ -240,12 +240,12 @@ describe("useAgent — engagement handoff lifecycle", () => {
 
   it("starts in Red when no assistant override is configured", async () => {
     // Given a fresh CLI process with no selected assistant.
-    vi.stubEnv("DECEPTICON_ASSISTANT_ID", "");
+    vi.stubEnv("REDKITE_ASSISTANT_ID", "");
     vi.resetModules();
     const { useAgent: useDefaultAgent } = await import("./useAgent.js");
     // When the hook starts, then Red is selected without a Plan conversation.
     const { result } = renderHook(() => useDefaultAgent());
-    expect(result.current.assistantId).toBe("decepticon");
+    expect(result.current.assistantId).toBe("redkite");
   });
 
   it("keeps Red and Blue conversations on separate threads (events do not cross modes)", async () => {
@@ -256,7 +256,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     if (!client) throw new Error("Missing fixture client");
     const { result } = renderHook(() => useAgent());
 
-    await act(async () => { await result.current.selectAssistant("decepticon"); });
+    await act(async () => { await result.current.selectAssistant("redkite"); });
     act(() => result.current.addSystemEvent("RED-ONLY-EVENT"));
     expect(result.current.events.some((e) => e.content === "RED-ONLY-EVENT")).toBe(true);
 
@@ -268,7 +268,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     expect(result.current.events.some((e) => e.content === "BLUE-ONLY-EVENT")).toBe(true);
 
     // Back to Red: the Red transcript is restored and the Blue event is absent.
-    await act(async () => { await result.current.selectAssistant("decepticon"); });
+    await act(async () => { await result.current.selectAssistant("redkite"); });
     expect(result.current.events.some((e) => e.content === "RED-ONLY-EVENT")).toBe(true);
     expect(result.current.events.some((e) => e.content === "BLUE-ONLY-EVENT")).toBe(false);
   });
@@ -283,13 +283,13 @@ describe("useAgent — engagement handoff lifecycle", () => {
     act(() => result.current.submit("Plan an authorized review"));
     await act(async () => { await vi.runAllTimersAsync(); });
     const planningThread = result.current.threadId;
-    await act(async () => { await result.current.selectAssistant("decepticon_intake"); });
+    await act(async () => { await result.current.selectAssistant("redkite_intake"); });
     act(() => result.current.submit("Assess example.com"));
     await act(async () => { await vi.runAllTimersAsync(); });
     expect(result.current.threadId).not.toBe(planningThread);
     expect(client.threads.create).toHaveBeenCalledTimes(2);
     const intakeRun = client.runs.stream.mock.calls.at(-1);
-    expect(intakeRun?.[1]).toBe("decepticon_intake");
+    expect(intakeRun?.[1]).toBe("redkite_intake");
     expect(intakeRun?.[2]).not.toHaveProperty("config");
     expect(intakeRun?.[2].input).toEqual({ messages: [{ role: "user", content: "Assess example.com" }] });
     expect(assertRedApproved).not.toHaveBeenCalled();
@@ -305,20 +305,20 @@ describe("useAgent — engagement handoff lifecycle", () => {
     const commit = vi.fn(async () => {});
 
     await act(async () => {
-      expect(await result.current.selectAssistant("decepticon_intake", commit)).toBe(false);
+      expect(await result.current.selectAssistant("redkite_intake", commit)).toBe(false);
     });
 
     expect(result.current.assistantId).toBe("soundwave");
     expect(result.current.threadId).toBe(previousThread);
     expect(result.current.error).toMatch(/Intake.*not registered/i);
     expect(commit).not.toHaveBeenCalled();
-    expect(assistantGraphRegistered).toHaveBeenCalledWith("decepticon_intake", "http://localhost:2024");
+    expect(assistantGraphRegistered).toHaveBeenCalledWith("redkite_intake", "http://localhost:2024");
   });
 
   it("blocks an environment-selected intake prompt before creating a thread when the graph is absent", async () => {
     const { assistantGraphRegistered } = await import("../commands/assistantGraph.js");
     const { assertRedApproved } = await import("../commands/planMode.js");
-    vi.stubEnv("DECEPTICON_ASSISTANT_ID", "decepticon_intake");
+    vi.stubEnv("REDKITE_ASSISTANT_ID", "redkite_intake");
     vi.resetModules();
     const { useAgent: useIntakeAgent } = await import("./useAgent.js");
     vi.mocked(assistantGraphRegistered).mockResolvedValueOnce(false);
@@ -341,7 +341,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     await act(async () => { await vi.runAllTimersAsync(); });
     const previousThread = result.current.threadId;
     vi.mocked(store.validateThread).mockResolvedValueOnce({
-      threadId: "saved-intake", assistantId: "decepticon_intake", engagementName: "eng-abc",
+      threadId: "saved-intake", assistantId: "redkite_intake", engagementName: "eng-abc",
       workspacePath: "/tmp/ws", legacyMetadata: false, title: "Interview", lastUsed: "2026-12-16",
     });
     vi.mocked(assistantGraphRegistered).mockResolvedValueOnce(false);
@@ -357,9 +357,9 @@ describe("useAgent — engagement handoff lifecycle", () => {
   it("blocks startup restoration of an intake thread when the server lacks its graph", async () => {
     const { assistantGraphRegistered } = await import("../commands/assistantGraph.js");
     const store = await import("../utils/threadStore.js");
-    vi.stubEnv("DECEPTICON_THREAD_ID", "saved-intake");
+    vi.stubEnv("REDKITE_THREAD_ID", "saved-intake");
     vi.mocked(store.validateThread).mockResolvedValueOnce({
-      threadId: "saved-intake", assistantId: "decepticon_intake", engagementName: "eng-abc",
+      threadId: "saved-intake", assistantId: "redkite_intake", engagementName: "eng-abc",
       workspacePath: "/tmp/ws", legacyMetadata: false, title: "Interview", lastUsed: "2026-12-16",
     });
     vi.mocked(assistantGraphRegistered).mockResolvedValueOnce(false);
@@ -394,10 +394,10 @@ describe("useAgent — engagement handoff lifecycle", () => {
 
   it.each([["soundwave", "resume"], ["soundwave", "answerQuestion"], ["plugin-executor", "resume"], ["plugin-executor", "answerQuestion"], ["autobot", "resume"], ["autobot", "answerQuestion"]] as const)("isolates workflow namespaces for %s on submit and %s", async (assistant, method) => {
     // Given trusted launch settings in both namespaces.
-    vi.stubEnv("DECEPTICON_WORKFLOW_ID", "red-custom");
-    vi.stubEnv("DECEPTICON_WORKFLOW_VERSION", "exec-v2");
-    vi.stubEnv("DECEPTICON_PLANNING_WORKFLOW_ID", "plan-custom");
-    vi.stubEnv("DECEPTICON_PLANNING_WORKFLOW_VERSION", "plan-v3");
+    vi.stubEnv("REDKITE_WORKFLOW_ID", "red-custom");
+    vi.stubEnv("REDKITE_WORKFLOW_VERSION", "exec-v2");
+    vi.stubEnv("REDKITE_PLANNING_WORKFLOW_ID", "plan-custom");
+    vi.stubEnv("REDKITE_PLANNING_WORKFLOW_VERSION", "plan-v3");
     const blue = await import("../commands/blue.js");
     vi.spyOn(blue, "blueMonitorReady").mockResolvedValue(true);
     const { setAssistantOverride } = await import("../commands/assistantOverride.js");
@@ -426,16 +426,16 @@ describe("useAgent — engagement handoff lifecycle", () => {
 
   it.each(["submit", "resume", "answerQuestion"] as const)("leaves a pinned planning selector unset on %s after launch settings are removed", async (method) => {
     // Given a Plan thread launched with a nondefault immutable workflow pin.
-    vi.stubEnv("DECEPTICON_PLANNING_WORKFLOW_ID", "plan-custom");
-    vi.stubEnv("DECEPTICON_PLANNING_WORKFLOW_VERSION", "plan-v3");
+    vi.stubEnv("REDKITE_PLANNING_WORKFLOW_ID", "plan-custom");
+    vi.stubEnv("REDKITE_PLANNING_WORKFLOW_VERSION", "plan-v3");
     const { result } = renderHook(() => useAgent());
     const stream = vi.mocked(mockState.client?.runs.stream);
     if (!stream) throw new Error("Missing test client");
     stream.mockReturnValueOnce(createMockStream([{ event: "custom", data: { type: "ask_user_question", question: "Continue?" } }]));
     act(() => result.current.submit("start"));
     await act(async () => { await vi.runAllTimersAsync(); });
-    vi.stubEnv("DECEPTICON_PLANNING_WORKFLOW_ID", "");
-    vi.stubEnv("DECEPTICON_PLANNING_WORKFLOW_VERSION", "");
+    vi.stubEnv("REDKITE_PLANNING_WORKFLOW_ID", "");
+    vi.stubEnv("REDKITE_PLANNING_WORKFLOW_VERSION", "");
     // When the operator continues without explicit workflow settings.
     act(() => result.current[method]("continue"));
     await act(async () => { await vi.runAllTimersAsync(); });
@@ -446,7 +446,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     expect(stream.mock.calls[1]?.[2].config?.configurable).not.toHaveProperty("planning_workflow_version");
   });
 
-  it.each([["plugin-executor", "DECEPTICON_WORKFLOW"], ["soundwave", "DECEPTICON_PLANNING_WORKFLOW"]] as const)("rejects a version without its workflow ID for %s before dispatch", async (assistant, namespace) => {
+  it.each([["plugin-executor", "REDKITE_WORKFLOW"], ["soundwave", "REDKITE_PLANNING_WORKFLOW"]] as const)("rejects a version without its workflow ID for %s before dispatch", async (assistant, namespace) => {
     // Given a trusted launch version with no corresponding ID.
     vi.stubEnv(`${namespace}_ID`, "");
     vi.stubEnv(`${namespace}_VERSION`, "v2");
@@ -482,7 +482,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     await act(async () => { await vi.runAllTimersAsync(); });
     const thread = (mockState.client!.runs.stream as Mock).mock.calls[0][0];
     // When scope commit fails after pausing.
-    await act(async () => { expect(await result.current.selectAssistant("decepticon", async () => { throw new Error("scope changed"); })).toBe(false); });
+    await act(async () => { expect(await result.current.selectAssistant("redkite", async () => { throw new Error("scope changed"); })).toBe(false); });
     // Then the previous assistant and thread remain selected.
     expect(result.current.assistantId).toBe("soundwave");
     act(() => result.current.submit("continue"));
@@ -492,12 +492,12 @@ describe("useAgent — engagement handoff lifecycle", () => {
 
   it("restores the validated latest session transcript before allowing input", async () => {
     // Given explicit continue and a persisted assistant-specific conversation.
-    vi.stubEnv("DECEPTICON_RESUME_LATEST", "true");
+    vi.stubEnv("REDKITE_RESUME_LATEST", "true");
     const store = await import("../utils/threadStore.js");
     vi.mocked(store.loadThreadByIndex).mockResolvedValueOnce({ threadId: "saved", assistantId: "soundwave", lastUsed: "today", title: "saved", legacyMetadata: false });
     const client = mockState.client;
     if (!client) throw new TypeError("Missing fixture");
-    client.threads.getState.mockResolvedValueOnce({ values: { messages: [{ type: "human", content: "previous request" }, { type: "human", content: "internal runtime directive", additional_kwargs: { decepticon_internal: true } }, { type: "ai", content: "previous answer" }] }, tasks: [{ interrupts: [{ value: { type: "ask_user_question", id: "restore-q", question: "Continue?" } }] }] });
+    client.threads.getState.mockResolvedValueOnce({ values: { messages: [{ type: "human", content: "previous request" }, { type: "human", content: "internal runtime directive", additional_kwargs: { redkite_internal: true } }, { type: "ai", content: "previous answer" }] }, tasks: [{ interrupts: [{ value: { type: "ask_user_question", id: "restore-q", question: "Continue?" } }] }] });
     // When the hook initializes.
     const { result } = renderHook(() => useAgent());
     await act(async () => { await vi.runAllTimersAsync(); });
@@ -509,18 +509,18 @@ describe("useAgent — engagement handoff lifecycle", () => {
   });
 
   it("restores an intake conversation and continues without Red approval or execution config", async () => {
-    vi.stubEnv("DECEPTICON_THREAD_ID", "saved-intake");
+    vi.stubEnv("REDKITE_THREAD_ID", "saved-intake");
     const store = await import("../utils/threadStore.js");
-    vi.mocked(store.validateThread).mockResolvedValueOnce({ threadId: "saved-intake", assistantId: "decepticon_intake", lastUsed: "today", title: "Scope interview", engagementName: "eng-abc", workspacePath: "/workspace", legacyMetadata: false });
+    vi.mocked(store.validateThread).mockResolvedValueOnce({ threadId: "saved-intake", assistantId: "redkite_intake", lastUsed: "today", title: "Scope interview", engagementName: "eng-abc", workspacePath: "/workspace", legacyMetadata: false });
     mockState.client!.threads.getState.mockResolvedValueOnce({ values: { messages: [{ type: "human", content: "Review example.com" }, { type: "ai", content: "What time window is authorized?" }] }, tasks: [] });
     const { assertRedApproved } = await import("../commands/planMode.js");
     const { result } = renderHook(() => useAgent());
     await act(async () => { await vi.runAllTimersAsync(); });
-    expect(result.current).toMatchObject({ assistantId: "decepticon_intake", threadId: "saved-intake" });
+    expect(result.current).toMatchObject({ assistantId: "redkite_intake", threadId: "saved-intake" });
     expect(result.current.events.map(event => event.content)).toEqual(["Review example.com", "What time window is authorized?"]);
     act(() => result.current.submit("Tuesday afternoon"));
     await act(async () => { await vi.runAllTimersAsync(); });
-    expect(mockState.client!.runs.stream).toHaveBeenCalledWith("saved-intake", "decepticon_intake", expect.objectContaining({
+    expect(mockState.client!.runs.stream).toHaveBeenCalledWith("saved-intake", "redkite_intake", expect.objectContaining({
       input: { messages: [{ role: "user", content: "Tuesday afternoon" }] },
     }));
     expect(mockState.client!.runs.stream.mock.calls.at(-1)?.[2]).not.toHaveProperty("config");
@@ -545,7 +545,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     }
 
     beforeEach(async () => {
-      vi.stubEnv("DECEPTICON_ASSISTANT_ID", "decepticon");
+      vi.stubEnv("REDKITE_ASSISTANT_ID", "redkite");
       vi.resetModules();
       ({ useAgent } = await import("./useAgent.js"));
       const blue = await import("../commands/blue.js");
@@ -557,7 +557,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       lookup.mockReset().mockImplementation(async () => Response.json([]));
       vi.stubGlobal("fetch", vi.fn<typeof fetch>(async (url) => {
         if (url === searchUrl) return lookup();
-        if (url === `${apiUrl}/_decepticon/roles/autobot/purpose`) {
+        if (url === `${apiUrl}/_redkite/roles/autobot/purpose`) {
           return Response.json({ role: "autobot", purpose: "execution" });
         }
         throw new Error("Unexpected fetch in saved Blue test");
@@ -578,7 +578,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       const store = await import("../utils/threadStore.js");
       vi.mocked(store.validateThread).mockResolvedValueOnce(savedBlue);
       if (resumeThread) vi.mocked(store.loadThreadByIndex).mockResolvedValueOnce(savedBlue);
-      else vi.stubEnv("DECEPTICON_THREAD_ID", savedBlue.threadId);
+      else vi.stubEnv("REDKITE_THREAD_ID", savedBlue.threadId);
 
       const { result } = renderHook(() => useAgent({ apiUrl, resumeThread }));
       await act(async () => { await vi.runAllTimersAsync(); });
@@ -617,7 +617,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       lookup.mockResolvedValueOnce(Response.json([{ graph_id: "autobot" }], { status: 429 }));
       vi.mocked(validateThread).mockResolvedValueOnce(savedBlue);
       await act(async () => { result.current.resume(savedBlue.threadId, true); });
-      expect(result.current).toMatchObject({ assistantId: "decepticon", threadId: null, isRestoring: false });
+      expect(result.current).toMatchObject({ assistantId: "redkite", threadId: null, isRestoring: false });
       expect(result.current.events.at(-1)).toMatchObject({ type: "system", content: expect.stringMatching(/verify AutoBot availability/i) });
       expect(client.threads.getState).not.toHaveBeenCalled();
       expect(touchThread).not.toHaveBeenCalled();
@@ -652,7 +652,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       const { rolePurpose } = await import("../commands/rolePurpose.js");
       const { assertRedApproved } = await import("../commands/planMode.js");
       vi.mocked(assertRedApproved).mockRejectedValueOnce(new Error("scope required"));
-      vi.stubEnv("DECEPTICON_THREAD_ID", savedBlue.threadId);
+      vi.stubEnv("REDKITE_THREAD_ID", savedBlue.threadId);
       vi.mocked(validateThread).mockResolvedValueOnce(savedBlue);
       const { result } = renderHook(() => useAgent({ apiUrl }));
       await act(async () => { await vi.runAllTimersAsync(); });
@@ -670,11 +670,11 @@ describe("useAgent — engagement handoff lifecycle", () => {
       expect(rolePurpose).not.toHaveBeenCalled();
       const events = result.current.events;
 
-      await act(async () => { expect(await result.current.selectAssistant("decepticon")).toBe(true); });
-      expect(result.current).toMatchObject({ assistantId: "decepticon", threadId: null, error: commitError ? currentError : null, events });
+      await act(async () => { expect(await result.current.selectAssistant("redkite")).toBe(true); });
+      expect(result.current).toMatchObject({ assistantId: "redkite", threadId: null, error: commitError ? currentError : null, events });
       expect(assertRedApproved).not.toHaveBeenCalled();
       await act(async () => { result.current.submit("Check authorization"); });
-      expect(rolePurpose).toHaveBeenCalledExactlyOnceWith("decepticon", apiUrl);
+      expect(rolePurpose).toHaveBeenCalledExactlyOnceWith("redkite", apiUrl);
       expect(assertRedApproved).toHaveBeenCalledOnce();
       expect(result.current.error).toBe("scope required");
       expect(client.threads.create).not.toHaveBeenCalled();
@@ -682,13 +682,13 @@ describe("useAgent — engagement handoff lifecycle", () => {
     });
 
     it.each([
-      { outcome: "absent", respond: async () => Response.json([{ graph_id: "decepticon" }]), message: /AutoBot.*unavailable/i },
+      { outcome: "absent", respond: async () => Response.json([{ graph_id: "redkite" }]), message: /AutoBot.*unavailable/i },
       { outcome: "unknown after a network error", respond: async () => { throw new TypeError("Synthetic network failure"); }, message: /verify AutoBot availability/i },
       { outcome: "unknown after a rate limit", respond: async () => Response.json([{ graph_id: "autobot" }], { status: 429 }), message: /verify AutoBot availability/i },
     ])("preserves the active session when AutoBot is $outcome during selection", async ({ respond, message }) => {
       const client = mockState.client!;
       const store = await import("../utils/threadStore.js");
-      vi.stubEnv("DECEPTICON_THREAD_ID", savedPlan.threadId);
+      vi.stubEnv("REDKITE_THREAD_ID", savedPlan.threadId);
       vi.mocked(store.validateThread).mockResolvedValueOnce(savedPlan);
       const { result } = renderHook(() => useAgent({ apiUrl }));
       await act(async () => { await vi.runAllTimersAsync(); });
@@ -726,7 +726,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       const controller = transferableAbortController();
       controller.abort();
       vi.stubGlobal("DOMException", controller.signal.reason.constructor);
-      vi.stubEnv("DECEPTICON_THREAD_ID", savedBlue.threadId);
+      vi.stubEnv("REDKITE_THREAD_ID", savedBlue.threadId);
       vi.mocked(validateThread).mockResolvedValueOnce(savedBlue);
       lookup.mockResolvedValueOnce(Response.json([{ graph_id: "autobot" }]));
       const { result } = renderHook(() => useAgent({ apiUrl }));
@@ -953,7 +953,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       .mockReturnValueOnce(secondStream);
     (mc.threads.create as Mock)
       .mockResolvedValueOnce({ thread_id: "thread-soundwave" })
-      .mockResolvedValueOnce({ thread_id: "thread-decepticon" });
+      .mockResolvedValueOnce({ thread_id: "thread-redkite" });
 
     const { result } = renderHook(() => useAgent());
 
@@ -1001,7 +1001,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       .mockReturnValueOnce(secondStream);
     (mc.threads.create as Mock)
       .mockResolvedValueOnce({ thread_id: "thread-soundwave" })
-      .mockResolvedValueOnce({ thread_id: "thread-decepticon" });
+      .mockResolvedValueOnce({ thread_id: "thread-redkite" });
 
     const { result } = renderHook(() => useAgent());
 
@@ -1013,7 +1013,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     });
 
     act(() => {
-      result.current.enqueue("decepticon prompt");
+      result.current.enqueue("redkite prompt");
     });
 
     await act(async () => {
@@ -1145,16 +1145,16 @@ describe("useAgent — engagement handoff lifecycle", () => {
 
     act(() => result.current.submit("prepare plan"));
     await act(async () => { await vi.runAllTimersAsync(); });
-    await act(async () => expect(await result.current.selectAssistant("decepticon")).toBe(true));
-    setAssistantOverride("decepticon");
+    await act(async () => expect(await result.current.selectAssistant("redkite")).toBe(true));
+    setAssistantOverride("redkite");
     act(() => result.current.submit("begin approved Red work"));
     await act(async () => { await vi.runAllTimersAsync(); });
 
     const calls = (mc.runs.stream as Mock).mock.calls;
     expect(mc.threads.create).toHaveBeenCalledTimes(2);
     expect(calls[0][0]).not.toBe(calls[1][0]);
-    expect(calls[1][1]).toBe("decepticon");
-    expect(result.current.assistantId).toBe("decepticon");
+    expect(calls[1][1]).toBe("redkite");
+    expect(result.current.assistantId).toBe("redkite");
     expect(result.current.events.some((event) => event.content === "prepare plan")).toBe(false);
 
     await act(async () => expect(await result.current.selectAssistant("soundwave")).toBe(true));
@@ -1172,7 +1172,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     vi.mocked(assertRedApproved).mockRejectedValueOnce(new Error("Red scope changed"));
     const { result } = renderHook(() => useAgent());
 
-    await act(async () => expect(await result.current.selectAssistant("decepticon")).toBe(true));
+    await act(async () => expect(await result.current.selectAssistant("redkite")).toBe(true));
     act(() => result.current.submit("continue Red work"));
     await act(async () => { await vi.runAllTimersAsync(); });
 
@@ -1231,7 +1231,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     act(() => result.current.submit("original"));
     await act(async () => { await vi.runAllTimersAsync(); await stream.emit({ event: "metadata", data: { run_id: "active-run" } }); });
     vi.mocked(listThreads).mockRejectedValueOnce(new Error("lookup offline"));
-    await act(async () => { expect(await result.current.selectAssistant("decepticon")).toBe(false); });
+    await act(async () => { expect(await result.current.selectAssistant("redkite")).toBe(false); });
     expect(result.current.assistantId).toBe("soundwave");
     expect(result.current.runState).toBe("paused");
     act(() => result.current.resume());
@@ -1266,7 +1266,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     (mockState.client!.threads.create as Mock).mockImplementationOnce(() => new Promise((resolve) => { finishCreate = resolve; }));
     const { result } = renderHook(() => useAgent());
     await act(async () => { result.current.submit("plan"); });
-    await act(async () => { await result.current.selectAssistant("decepticon"); });
+    await act(async () => { await result.current.selectAssistant("redkite"); });
     await act(async () => { finishCreate({ thread_id: "old-thread" }); await vi.runAllTimersAsync(); });
     act(() => result.current.submit("red"));
     await act(async () => { await vi.runAllTimersAsync(); });
@@ -1282,7 +1282,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     await act(async () => { await vi.runAllTimersAsync(); });
     let switching: Promise<boolean> | boolean = false;
     act(() => { switching = result.current.selectAssistant("autobot"); });
-    await act(async () => { expect(await result.current.selectAssistant("decepticon")).toBe(false); });
+    await act(async () => { expect(await result.current.selectAssistant("redkite")).toBe(false); });
     expect(mockState.client!.runs.cancel).not.toHaveBeenCalled();
     await act(async () => { await stream.emit({ event: "metadata", data: { run_id: "late-run" } }); await switching; });
     expect(mockState.client!.runs.cancel).toHaveBeenCalledWith(expect.any(String), "late-run", true, "interrupt", expect.objectContaining({ signal: expect.any(AbortSignal) }));
@@ -1389,13 +1389,13 @@ describe("useAgent — engagement handoff lifecycle", () => {
       { event: "custom", data: { type: "ask_user_question", question: "Continue?", id: "red-question" } },
     ]));
     const { result } = renderHook(() => useAgent());
-    await act(async () => { await result.current.selectAssistant("decepticon"); });
+    await act(async () => { await result.current.selectAssistant("redkite"); });
     act(() => result.current.submit("approved Red"));
     await act(async () => { await vi.runAllTimersAsync(); });
     const question = result.current.activeQuestion;
     await act(async () => { await result.current.selectAssistant("soundwave"); });
     vi.mocked(assertRedApproved).mockRejectedValueOnce(new Error("Red scope changed"));
-    await act(async () => { await result.current.selectAssistant("decepticon"); });
+    await act(async () => { await result.current.selectAssistant("redkite"); });
     act(() => result.current[method]("yes"));
     await act(async () => { await vi.runAllTimersAsync(); });
     expect(mockState.client!.runs.stream).toHaveBeenCalledTimes(1);
@@ -1525,7 +1525,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
 
   it("routes the next prompt to the restored session assistant instead of the previous mode override", async () => {
     const { setAssistantOverride } = await import("../commands/assistantOverride.js");
-    setAssistantOverride("decepticon");
+    setAssistantOverride("redkite");
     const { result } = renderHook(() => useAgent());
     act(() => result.current.resume("plan-thread"));
     await act(async () => { await vi.runAllTimersAsync(); });
@@ -1537,7 +1537,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
   it("keeps a restored web namespace with its thread across modes and resets it for a new session", async () => {
     const { validateThread } = await import("../utils/threadStore.js");
     vi.mocked(validateThread).mockResolvedValueOnce({ threadId: "old-web", assistantId: "soundwave", title: "Old web session", lastUsed: "2026-01-01", engagementName: "eng-abc", workspacePath: "/workspace/eng-abc", legacyMetadata: false });
-    vi.stubEnv("DECEPTICON_RUNTIME_WORKSPACE_PATH", "/workspace");
+    vi.stubEnv("REDKITE_RUNTIME_WORKSPACE_PATH", "/workspace");
     const mc = mockState.client!;
     mc.runs.stream.mockImplementation(() => createMockStream([noopValuesEvent]));
     const { result } = renderHook(() => useAgent());
@@ -1545,7 +1545,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
     await act(async () => { await vi.runAllTimersAsync(); });
     act(() => result.current.submit("continue old session"));
     await act(async () => { await vi.runAllTimersAsync(); });
-    await act(async () => { await result.current.selectAssistant("decepticon"); });
+    await act(async () => { await result.current.selectAssistant("redkite"); });
     act(() => result.current.submit("new Red session"));
     await act(async () => { await vi.runAllTimersAsync(); });
     await act(async () => { await result.current.selectAssistant("soundwave"); });
@@ -1568,7 +1568,7 @@ describe("useAgent — engagement handoff lifecycle", () => {
       .mockReturnValueOnce(secondStream);
     (mc.threads.create as Mock)
       .mockResolvedValueOnce({ thread_id: "t-soundwave" })
-      .mockResolvedValueOnce({ thread_id: "t-decepticon" });
+      .mockResolvedValueOnce({ thread_id: "t-redkite" });
 
     const { result } = renderHook(() => useAgent());
 

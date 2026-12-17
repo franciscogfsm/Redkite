@@ -7,8 +7,8 @@ import (
 
 func TestNewInstallationSecrets_generates_nondefault_credentials(t *testing.T) {
 	// Given
-	const defaultMasterKey = "sk-decepticon-master"
-	const defaultDatabasePassword = "decepticon"
+	const defaultMasterKey = "sk-redkite-master"
+	const defaultDatabasePassword = "redkite"
 
 	// When
 	secrets, err := NewInstallationSecrets()

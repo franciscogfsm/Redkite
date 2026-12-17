@@ -11,9 +11,9 @@ import (
 	"strings"
 
 	"charm.land/huh/v2"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 	"github.com/spf13/cobra"
 )
 
@@ -25,17 +25,17 @@ var (
 var removeCmd = &cobra.Command{
 	Use:     "remove",
 	Aliases: []string{"uninstall"},
-	Short:   "Uninstall Decepticon completely",
-	Long: `Uninstall Decepticon completely: stop services, remove Docker
+	Short:   "Uninstall Redkite completely",
+	Long: `Uninstall Redkite completely: stop services, remove Docker
 images and containers, and delete the installation directory
-(~/.decepticon) including configuration and engagement workspaces.
+(~/.redkite) including configuration and engagement workspaces.
 
 With --preserve-workspace the engagement workspace data is backed up
 before the installation directory is removed. With --yes all
 confirmation prompts are skipped (useful for scripted teardown).`,
-	Example: `  decepticon remove                        Remove everything after confirmation
-  decepticon remove --preserve-workspace   Back up workspace data before removing
-  decepticon remove --yes                  Remove without confirmation prompts`,
+	Example: `  redkite remove                        Remove everything after confirmation
+  redkite remove --preserve-workspace   Back up workspace data before removing
+  redkite remove --yes                  Remove without confirmation prompts`,
 	RunE: runRemove,
 }
 
@@ -51,20 +51,20 @@ func runRemove(cmd *cobra.Command, args []string) error {
 		form := huh.NewForm(
 			huh.NewGroup(
 				huh.NewConfirm().
-					Title("Remove Decepticon?").
+					Title("Remove Redkite?").
 					Description("This will stop all services, remove Docker images, and delete configuration.").
 					Affirmative("Yes, remove").
 					Negative("Cancel").
 					Value(&confirm),
 			),
-		).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+		).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 		if err := form.Run(); err != nil || !confirm {
 			ui.Info("Removal cancelled")
 			return nil
 		}
 	}
 
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	c := compose.New()
 	preserveWorkspace := removePreserveWorkspace
 	if !removeYes && !removePreserveWorkspace {
@@ -74,7 +74,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 			Description(filepath.Join(home, "workspace")).
 			Affirmative("Yes, keep my data").
 			Negative("No, delete everything").
-			Value(&preserveWorkspace))).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+			Value(&preserveWorkspace))).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 		if err := form.Run(); err != nil {
 			return fmt.Errorf("workspace preservation selection cancelled: %w", err)
 		}
@@ -88,7 +88,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 		}
 		workspace := filepath.Join(home, "workspace")
 		if _, err := os.Stat(workspace); err == nil {
-			backupDir = filepath.Join(userHome, "decepticon-workspace-backup")
+			backupDir = filepath.Join(userHome, "redkite-workspace-backup")
 			if _, err := os.Lstat(backupDir); err == nil {
 				return fmt.Errorf("workspace backup already exists: %s", backupDir)
 			} else if !errors.Is(err, os.ErrNotExist) {
@@ -107,7 +107,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 
 	// Phase 2: Remove images from the same engine that ran the stack.
 	ui.Info("Removing container images...")
-	images := exec.Command(c.Runtime.ContainerBin(), "images", "--format", "{{.Repository}}:{{.Tag}}", "--filter", "reference=*decepticon*")
+	images := exec.Command(c.Runtime.ContainerBin(), "images", "--format", "{{.Repository}}:{{.Tag}}", "--filter", "reference=*redkite*")
 	images.Env = c.Runtime.Apply(os.Environ())
 	out, err := images.Output()
 	if err == nil {
@@ -120,7 +120,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 
 	// Resolve the launcher before touching the installation directory. On
 	// the Windows layout the launcher lives INSIDE the installation
-	// directory (~/.decepticon/bin/decepticon.exe), and Windows cannot
+	// directory (~/.redkite/bin/redkite.exe), and Windows cannot
 	// delete a running executable — RemoveAll would abort mid-way, leave
 	// the locked launcher behind, and the next install would fail (#1138).
 	// Rename works on a running exe: move it out of the tree first, then
@@ -131,7 +131,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 	if launcherInsideHome {
 		temp := filepath.Join(
 			os.TempDir(),
-			fmt.Sprintf("decepticon-remove-%d%s", os.Getpid(), filepath.Ext(execPath)),
+			fmt.Sprintf("redkite-remove-%d%s", os.Getpid(), filepath.Ext(execPath)),
 		)
 		if err := os.Rename(execPath, temp); err == nil {
 			deferredLauncherDelete = temp
@@ -150,7 +150,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 	}
 
 	// Phase 4: Remove launcher binary outside the installation directory
-	// (POSIX layout: ~/.local/bin/decepticon). Unlinking a running binary
+	// (POSIX layout: ~/.local/bin/redkite). Unlinking a running binary
 	// is safe on POSIX. Surface failures instead of silently swallowing
 	// them so a leftover launcher stays diagnosable.
 	if !launcherInsideHome && execErr == nil {
@@ -163,7 +163,7 @@ func runRemove(cmd *cobra.Command, args []string) error {
 	// Phase 5: Clean PATH from shell rc files
 	cleanShellRC()
 
-	ui.Success("Decepticon has been removed")
+	ui.Success("Redkite has been removed")
 	if backupDir != "" {
 		ui.DimText("Workspace data preserved at " + backupDir)
 	}
@@ -200,13 +200,13 @@ func cleanShellRC() {
 
 // cleanPathFromFile removes the exact two-line block install.sh appends:
 //
-//	# decepticon
+//	# redkite
 //	export PATH="$HOME/.local/bin:$PATH"      # bash/zsh
 //	fish_add_path $HOME/.local/bin            # fish
 //
 // Matching only this marker block avoids touching unrelated PATH lines
 // the user may have written themselves. The previous heuristic looked for
-// `decepticon` AND `.local/bin` on the same line, which never matched
+// `redkite` AND `.local/bin` on the same line, which never matched
 // install.sh's actual output and left the export line behind on every
 // uninstall.
 func cleanPathFromFile(path string) {
@@ -226,7 +226,7 @@ func cleanPathFromFile(path string) {
 	i := 0
 	for i < len(lines) {
 		line := lines[i]
-		if strings.TrimSpace(line) == "# decepticon" && i+1 < len(lines) && isInstallPathLine(lines[i+1]) {
+		if strings.TrimSpace(line) == "# redkite" && i+1 < len(lines) && isInstallPathLine(lines[i+1]) {
 			// Also drop a single preceding blank line install.sh inserts.
 			if n := len(out); n > 0 && strings.TrimSpace(out[n-1]) == "" {
 				out = out[:n-1]

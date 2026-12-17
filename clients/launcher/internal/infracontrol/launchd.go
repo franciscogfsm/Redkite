@@ -11,17 +11,17 @@ import (
 )
 
 // LaunchdManager owns a per-user LaunchAgent at
-// ~/Library/LaunchAgents/red.decepticon.opscontrol[.${STACK}].plist.
+// ~/Library/LaunchAgents/red.redkite.opscontrol[.${STACK}].plist.
 //
 // LaunchAgents (not LaunchDaemons) is intentional — same UID story
 // as the systemd user-unit choice in systemd.go.
 type LaunchdManager struct {
-	Label string // e.g. "red.decepticon.opscontrol" or
-	//               "red.decepticon.opscontrol.stack2"
+	Label string // e.g. "red.redkite.opscontrol" or
+	//               "red.redkite.opscontrol.stack2"
 }
 
 func newLaunchdManager() *LaunchdManager {
-	label := "red.decepticon.opscontrol"
+	label := "red.redkite.opscontrol"
 	if stack := StackName(); stack != "" {
 		label = label + "." + stack
 	}
@@ -158,12 +158,12 @@ func (l *LaunchdManager) renderPlist(spec InstallSpec) string {
 	stackEntry := ""
 	if spec.StackName != "" {
 		stackEntry = fmt.Sprintf(`
-        <key>DECEPTICON_STACK_NAME</key>
+        <key>REDKITE_STACK_NAME</key>
         <string>%s</string>`, spec.StackName)
 	}
 	if spec.RunDir != "" {
 		stackEntry += fmt.Sprintf(`
-        <key>DECEPTICON_OPSCONTROL_RUN_DIR</key>
+        <key>REDKITE_OPSCONTROL_RUN_DIR</key>
         <string>%s</string>`, spec.RunDir)
 	}
 	return fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
@@ -187,7 +187,7 @@ func (l *LaunchdManager) renderPlist(spec InstallSpec) string {
     </dict>
     <key>EnvironmentVariables</key>
     <dict>
-        <key>DECEPTICON_HOME</key>
+        <key>REDKITE_HOME</key>
         <string>%s</string>%s
     </dict>
     <key>StandardOutPath</key>

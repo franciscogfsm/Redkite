@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/health"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/health"
 )
 
 //go:embed cli_readiness.js

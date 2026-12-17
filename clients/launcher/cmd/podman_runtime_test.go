@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/platform"
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/platform"
+	containerruntime "github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func TestPodmanOnlyOnboardAndStartPreflight(t *testing.T) {
@@ -28,7 +28,7 @@ func TestPodmanOnlyOnboardAndStartPreflight(t *testing.T) {
 	}
 	t.Setenv("PATH", dir)
 	t.Setenv("PODMAN_TEST_LOG", log)
-	t.Setenv("DECEPTICON_CONTAINER_RUNTIME", "")
+	t.Setenv("REDKITE_CONTAINER_RUNTIME", "")
 
 	info := platform.Detect()
 	if !info.Ready() || !strings.Contains(systemCheckDescription(info), "Runtime  podman · running · compose") {

@@ -1,4 +1,4 @@
-//! Decepticon's four Bash tools on an admitted OpenShell sandbox session.
+//! Redkite's four Bash tools on an admitted OpenShell sandbox session.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};

@@ -3,7 +3,7 @@
 Status: target design, partially implemented. The host-owned Rust work store,
 local service and per-home lease have merged; the chat, approval, execution,
 one-sandbox and native desktop journey have not passed the product gate. This
-document defines the target for the separate, public-source Decepticon desktop
+document defines the target for the separate, public-source Redkite desktop
 app and the OSS Rust migration.
 The existing CLI, TUI and launcher continue to work until their replacement
 passes the gates below. The app is local-only; SaaS is a product and interaction
@@ -15,7 +15,7 @@ The native boundary and interaction decisions are grounded in the
 ## Product contract
 
 One work item in the desktop is one engagement. A user starts it by writing in
-chat. If scope is missing, the Decepticon coordinator asks for the target,
+chat. If scope is missing, the Redkite coordinator asks for the target,
 exclusions, authorization reference, time window, intended outcome and relevant
 limits. It prepares a proposal and displays the normalized machine RoE in an
 in-chat review card. The operator edits or explicitly approves that exact
@@ -36,8 +36,8 @@ required grant and its runtime is actually available.
 
 ## Choice: one work timeline, two purpose-bound conversations
 
-Use a dedicated **Decepticon intake coordinator** Quantum graph before approval
-and the Decepticon execution graph afterward. Each graph has its own thread and
+Use a dedicated **Redkite intake coordinator** Quantum graph before approval
+and the Redkite execution graph afterward. Each graph has its own thread and
 immutable purpose/workflow pin. A durable, engagement-owned event stream projects
 their messages and transition events as one chat. The handoff links the two
 threads and records the approved RoE digest; it never turns an intake message
@@ -47,11 +47,11 @@ specialist thread with the work's main conversation.
 This fits today's static graph registry and the accepted
 [engagement session contract](engagement-session-contract.md), which keeps Plan,
 Red and Blue threads separate and requires a new execution thread to change an
-execution workflow pin. The current Decepticon graph has execution tools;
+execution workflow pin. The current Redkite graph has execution tools;
 calling it with missing RoE is not a safe interview implementation. The intake
 graph must have no shell, browser, target network, subagent, OPPLAN, sandbox or
 filesystem-write capability. It may ask questions, read bounded local work
-metadata and submit structured scope proposals. It uses the Decepticon persona
+metadata and submit structured scope proposals. It uses the Redkite persona
 and model routing, rather than relabeling Soundwave. Soundwave remains available
 for optional planning where its workflow is useful, without controlling RoE.
 
@@ -65,10 +65,10 @@ ID to simulate the transition.
 
 | Value | Owner | Rule |
 | --- | --- | --- |
-| `WorkId` (engagement identity) | Rust engagement service | Immutable generated slug in the current `WorkStore`, used for `$DECEPTICON_HOME/workspace/<slug>`; the later Quantum `engagement_name` binding must use this same identity, never the title. |
+| `WorkId` (engagement identity) | Rust engagement service | Immutable generated slug in the current `WorkStore`, used for `$REDKITE_HOME/workspace/<slug>`; the later Quantum `engagement_name` binding must use this same identity, never the title. |
 | Display title | Operator/client | Mutable label, never part of authorization or sandbox identity. |
 | Workspace | Trusted local service | One canonical directory, mounted as `/workspace` for that work; desktop, CLI and TUI discover the same root. |
-| Trusted work state | Rust engagement service | `$DECEPTICON_HOME/state/engagements/index.sqlite` for work identity, timeline and approval receipts, plus `$DECEPTICON_HOME/state/engagements/<slug>` for checkpoints and protected objects; neither is mounted into an agent or OpenShell sandbox. |
+| Trusted work state | Rust engagement service | `$REDKITE_HOME/state/engagements/index.sqlite` for work identity, timeline and approval receipts, plus `$REDKITE_HOME/state/engagements/<slug>` for checkpoints and protected objects; neither is mounted into an agent or OpenShell sandbox. |
 | Scope proposal | Intake coordinator or operator | Versioned candidate with exact preview bytes and digest; no execution authority. |
 | Approval receipt | Trusted operator channel | Binds work ID, candidate and exact RoE digests, operator action, time and local profile identity; the model cannot create it. |
 | `plan/roe.json` | Trusted service | Create-only approved machine RoE; agent tools cannot edit or replace it. |
@@ -77,7 +77,7 @@ ID to simulate the transition.
 | Sandbox binding | Rust runtime plus OpenShell | One admitted sandbox ID for the work, bound to canonical path, RoE and effective policy/image revision. |
 | Capability grant | Trusted operator channel | Revocable, work-scoped permission; cannot widen the RoE. |
 
-The default Decepticon home resolves as the launcher does in
+The default Redkite home resolves as the launcher does in
 `clients/launcher/internal/config/config.go`. Native app data stores window and
 installation preferences, not another copy of engagements. Existing Go-created
 workspaces are discovered in place. An imported legacy RoE and `.started` marker
@@ -139,7 +139,7 @@ specific digest shown. Any edit invalidates the previous digest. The service
 normalizes targets against the shared RoE golden vectors, validates the full
 document and compiles the OpenShell policy before accepting approval. Today's
 Go launcher writes a minimal `engagement_name` + `machine_enforcement` RoE;
-Rust `/_decepticon/roe/validate` requires a fuller document with dates,
+Rust `/_redkite/roe/validate` requires a fuller document with dates,
 engagement type, testing window and authorization reference. The first contract
 PR must reconcile these formats, identify legacy input explicitly, and test
 that the validated bytes are the bytes eventually enforced. The current Rust
@@ -263,11 +263,11 @@ unavailable instead of rendering an empty live panel.
 ## Persistence and observation
 
 Keep the authoritative work list and ordered message/event timeline in
-`$DECEPTICON_HOME/state/engagements/index.sqlite`. This lets the first message,
+`$REDKITE_HOME/state/engagements/index.sqlite`. This lets the first message,
 generated work ID and client request ID commit in one transaction. A retry with
 the same request ID must return the same work only when its input matches.
 Store each work's Quantum checkpoints and large protected objects in
-`$DECEPTICON_HOME/state/engagements/<slug>`. The central database owns approval
+`$REDKITE_HOME/state/engagements/<slug>`. The central database owns approval
 receipts and grants. Neither path is
 inside the sandbox mount. Keep operator-visible artifacts in the canonical
 workspace. Treat their contents as untrusted until the host records and verifies
@@ -369,7 +369,7 @@ work service portions of stages 1–2 have merged through #1480 and #1481; the
 remaining stages are not thereby complete.
 
 1. **Shared contract.** Land typed state/API and a Rust target normalizer with
-   Go/Python golden-vector parity. Prove one Decepticon home and work discovery
+   Go/Python golden-vector parity. Prove one Redkite home and work discovery
    from desktop, CLI and TUI. Define legacy import and same-work locking.
 2. **Durable service.** Add the host-only work SQLite database and per-work
    Quantum checkpoints and protected objects outside the sandbox mount. Add an

@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/health"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/health"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func TestCLIReadinessProcess(t *testing.T) {
-	if os.Getenv("DECEPTICON_CLI_PROBE_TEST") != "1" {
+	if os.Getenv("REDKITE_CLI_PROBE_TEST") != "1" {
 		return
 	}
 	for i, arg := range os.Args {
@@ -33,10 +33,10 @@ func TestCLIReadinessProcess(t *testing.T) {
 			fmt.Fprintln(os.Stderr, "unexpected probe script or catalog bound")
 			os.Exit(2)
 		}
-		if os.Getenv("DECEPTICON_CLI_PROBE_BLOCK") == "1" {
+		if os.Getenv("REDKITE_CLI_PROBE_BLOCK") == "1" {
 			time.Sleep(30 * time.Second)
 		}
-		fmt.Print(os.Getenv("DECEPTICON_CLI_PROBE_BODY"))
+		fmt.Print(os.Getenv("REDKITE_CLI_PROBE_BODY"))
 		os.Exit(0)
 	}
 	os.Exit(2)
@@ -50,8 +50,8 @@ func TestCLIReadinessScriptUsesConfiguredConsumerAndRejectsInvalidResponses(t *t
 		name, body, want string
 		status           int
 	}{
-		{"ready", `[{"graph_id":"decepticon"}]`, "", 200},
-		{"wrong graph", `[{"graph_id":"other","name":"decepticon"}]`, "not registered", 200},
+		{"ready", `[{"graph_id":"redkite"}]`, "", 200},
+		{"wrong graph", `[{"graph_id":"other","name":"redkite"}]`, "not registered", 200},
 		{"invalid JSON", `broken`, "invalid assistant catalog", 200},
 		{"unauthorized", `[]`, "HTTP 401", 401},
 		{"redirect", `[]`, "HTTP 302", 302},
@@ -71,7 +71,7 @@ func TestCLIReadinessScriptUsesConfiguredConsumerAndRejectsInvalidResponses(t *t
 				fmt.Fprint(w, tc.body)
 			}))
 			defer server.Close()
-			t.Setenv("DECEPTICON_API_URL", server.URL+"/custom/")
+			t.Setenv("REDKITE_API_URL", server.URL+"/custom/")
 			ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 			defer cancel()
 			body, err := exec.CommandContext(ctx, "node", "-e", cliReadinessScript, "5000", "1048576").CombinedOutput()
@@ -92,9 +92,9 @@ func TestCLIReadinessScriptUsesConfiguredConsumerAndRejectsInvalidResponses(t *t
 }
 
 func TestProbeCLIHonorsCancellationAndDeadline(t *testing.T) {
-	t.Setenv("DECEPTICON_CLI_PROBE_TEST", "1")
+	t.Setenv("REDKITE_CLI_PROBE_TEST", "1")
 	c := &Compose{Home: t.TempDir(), Runtime: runtime.Runtime{Bin: os.Args[0], ComposeArgs: []string{"-test.run=TestCLIReadinessProcess", "--"}}}
-	t.Setenv("DECEPTICON_CLI_PROBE_BLOCK", "1")
+	t.Setenv("REDKITE_CLI_PROBE_BLOCK", "1")
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
 	defer cancel()
 	start := time.Now()
@@ -112,13 +112,13 @@ func TestProbeCLIHonorsCancellationAndDeadline(t *testing.T) {
 }
 
 func TestProbeCLICommandAndCatalog(t *testing.T) {
-	t.Setenv("DECEPTICON_CLI_PROBE_TEST", "1")
+	t.Setenv("REDKITE_CLI_PROBE_TEST", "1")
 	t.Setenv("GORACE", "atexit_sleep_ms=0")
 	c := &Compose{Home: t.TempDir(), Runtime: runtime.Runtime{Bin: os.Args[0], ComposeArgs: []string{"-test.run=TestCLIReadinessProcess", "--"}}}
-	for _, body := range []string{`[{"graph_id":"decepticon"}]`, `[{"graph_id":"other","name":"decepticon"}]`, `invalid`} {
-		t.Setenv("DECEPTICON_CLI_PROBE_BODY", body)
+	for _, body := range []string{`[{"graph_id":"redkite"}]`, `[{"graph_id":"other","name":"redkite"}]`, `invalid`} {
+		t.Setenv("REDKITE_CLI_PROBE_BODY", body)
 		err := c.ProbeCLI(context.Background())
-		if (err == nil) != (body == `[{"graph_id":"decepticon"}]`) {
+		if (err == nil) != (body == `[{"graph_id":"redkite"}]`) {
 			t.Fatalf("catalog %q: %v", body, err)
 		}
 	}
@@ -128,7 +128,7 @@ func TestCLIReadinessScriptBoundsHangingRequest(t *testing.T) {
 	var calls atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls.Add(1); <-r.Context().Done() }))
 	defer server.Close()
-	t.Setenv("DECEPTICON_API_URL", server.URL)
+	t.Setenv("REDKITE_API_URL", server.URL)
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 	body, err := exec.CommandContext(ctx, "node", "-e", cliReadinessScript, "1000", "1048576").CombinedOutput()

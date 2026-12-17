@@ -6,19 +6,19 @@ import (
 )
 
 func TestNewServiceUnitsUseInfracontrolCommand(t *testing.T) {
-	spec := InstallSpec{BinaryPath: "/usr/local/bin/decepticon", HomePath: "/tmp/decepticon"}
+	spec := InstallSpec{BinaryPath: "/usr/local/bin/redkite", HomePath: "/tmp/redkite"}
 	systemd := (&SystemdManager{}).renderUnit(spec)
-	if !strings.Contains(systemd, "ExecStart=/usr/local/bin/decepticon infracontrol daemon") {
+	if !strings.Contains(systemd, "ExecStart=/usr/local/bin/redkite infracontrol daemon") {
 		t.Fatalf("systemd command missing: %s", systemd)
 	}
-	if !strings.Contains(systemd, "Documentation=https://github.com/BitterSecurity/Decepticon/blob/main/docs/adr/0006-agent-driven-container-lifecycle.md") {
+	if !strings.Contains(systemd, "Documentation=https://github.com/franciscogfsm/Redkite/blob/main/docs/adr/0006-agent-driven-container-lifecycle.md") {
 		t.Fatal("systemd documentation points at the old owner")
 	}
 	launchd := (&LaunchdManager{}).renderPlist(spec)
 	if !strings.Contains(launchd, "<string>infracontrol</string>") {
 		t.Fatalf("launchd command missing: %s", launchd)
 	}
-	if !strings.Contains(systemd, "DECEPTICON_HOME") || !strings.Contains(launchd, "DECEPTICON_HOME") {
+	if !strings.Contains(systemd, "REDKITE_HOME") || !strings.Contains(launchd, "REDKITE_HOME") {
 		t.Fatal("service environment changed")
 	}
 }

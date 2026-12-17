@@ -6,11 +6,11 @@ version=${tag#v}
 # Stamp the entire workspace so uv resolves the three distributions in lockstep.
 sed -i 's/^version = "[^"]*"/version = "'"$version"'"/' \
     pyproject.toml \
-    packages/decepticon-core/pyproject.toml \
-    packages/decepticon/pyproject.toml \
-    packages/decepticon-sdk/pyproject.toml
-sed -i 's/"decepticon-core"/"decepticon-core=='"$version"'"/' \
-    packages/decepticon/pyproject.toml \
-    packages/decepticon-sdk/pyproject.toml
-sed -i 's/"decepticon"/"decepticon=='"$version"'"/' \
-    packages/decepticon-sdk/pyproject.toml
+    packages/redkite-core/pyproject.toml \
+    packages/redkite/pyproject.toml \
+    packages/redkite-sdk/pyproject.toml
+sed -i 's/"redkite-core"/"redkite-core=='"$version"'"/' \
+    packages/redkite/pyproject.toml \
+    packages/redkite-sdk/pyproject.toml
+sed -i 's/"redkite"/"redkite=='"$version"'"/' \
+    packages/redkite-sdk/pyproject.toml

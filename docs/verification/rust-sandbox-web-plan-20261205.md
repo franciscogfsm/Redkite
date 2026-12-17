@@ -3,7 +3,7 @@
 ## Scope and design
 
 This branch ports only the deterministic diversity planner from
-`packages/decepticon/decepticon_sandbox/web/fetch_chain.py` into the standalone
+`packages/redkite/redkite_sandbox/web/fetch_chain.py` into the standalone
 `runtime/sandbox-web` crate. The active Python fetch chain, network executor,
 browser fallback and image are unchanged.
 
@@ -52,7 +52,7 @@ At this branch's source state, all local Rust 1.100 checks passed:
 Commands used `--manifest-path runtime/sandbox-web/Cargo.toml` and ran through
 `/home/catow/.local/bin/with-build-slot`, with offline Cargo, two build jobs,
 incremental compilation and debug info disabled. WSL BoringSSL used the local
-libclang bundle under `/dev/shm/decepticon-wreq-build-deps`.
+libclang bundle under `/dev/shm/redkite-wreq-build-deps`.
 
 Hosted GitHub Actions are unavailable due to account billing limits. This is a
 standalone planner library; no live HTTP, browser or UI behavior is claimed.

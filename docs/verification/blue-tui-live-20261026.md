@@ -1,14 +1,14 @@
 # Blue TUI live verification — 2026-10-26
 
-The real Decepticon TUI process (Ink REPL, `clients/cli` built bundle, driven
+The real Redkite TUI process (Ink REPL, `clients/cli` built bundle, driven
 through a PTY) was exercised against the Blue command surface — previous
 verification had covered the sensor stack and the headless CLI, but not the
 interactive surface itself.
 
 ## What was driven
 
-Session env: `DECEPTICON_ENGAGEMENT=tui-live`,
-`DECEPTICON_BLUE_WORKSPACE=/tmp/tui-live/blue-root`,
+Session env: `REDKITE_ENGAGEMENT=tui-live`,
+`REDKITE_BLUE_WORKSPACE=/tmp/tui-live/blue-root`,
 compose files pointed at the repo's `compose.runtime.yaml` /
 `compose.engagement.yaml`, and a PATH wrapper so `cliBin()` resolves the
 headless CLI. Commands typed into the real prompt:

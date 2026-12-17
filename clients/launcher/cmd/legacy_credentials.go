@@ -15,19 +15,19 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/infracontrol"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
-const legacySaltMarker = "DECEPTICON_LEGACY_LITELLM_SALT"
+const legacySaltMarker = "REDKITE_LEGACY_LITELLM_SALT"
 
 var legacyCredentialDefaults = map[string][]string{
-	"LITELLM_MASTER_KEY": {"sk-decepticon-master"},
-	"LITELLM_SALT_KEY":   {"sk-decepticon-salt-change-me", "sk-decepticon-salt"},
-	"POSTGRES_PASSWORD":  {"decepticon"},
-	"NEO4J_PASSWORD":     {"decepticon-graph"},
+	"LITELLM_MASTER_KEY": {"sk-redkite-master"},
+	"LITELLM_SALT_KEY":   {"sk-redkite-salt-change-me", "sk-redkite-salt"},
+	"POSTGRES_PASSWORD":  {"redkite"},
+	"NEO4J_PASSWORD":     {"redkite-graph"},
 }
 
 type credentialMigrationState struct {
@@ -85,7 +85,7 @@ func migrationCompletionPath(home string) string {
 }
 
 func migrateLegacyCredentialsWith(env map[string]string, db credentialDatabaseOps) error {
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	completionPath := migrationCompletionPath(home)
 	statePath := filepath.Join(home, ".credential-migration.json")
 	if !needsLegacyCredentialMigration(env) {
@@ -220,7 +220,7 @@ func loadOrCreateCredentialState(path string, env map[string]string) (credential
 	if isLegacyCredential(env, "LITELLM_SALT_KEY") {
 		state.Updates[legacySaltMarker] = "true"
 		if strings.TrimSpace(env["LITELLM_SALT_KEY"]) == "" {
-			state.Updates["LITELLM_SALT_KEY"] = "sk-decepticon-salt-change-me"
+			state.Updates["LITELLM_SALT_KEY"] = "sk-redkite-salt-change-me"
 		}
 	}
 	data, err := json.Marshal(state)
@@ -264,8 +264,8 @@ func writeExclusivePrivate(path string, data []byte) (retErr error) {
 
 func rotatePostgresPassword(c *compose.Compose, password string) error {
 	cmd := exec.Command(c.Runtime.ContainerBin(), "exec", "-i", compose.ContainerName("postgres"),
-		"psql", "-U", "decepticon", "-d", "postgres", "-v", "ON_ERROR_STOP=1")
-	cmd.Stdin = strings.NewReader("ALTER ROLE decepticon WITH PASSWORD '" + password + "';\n")
+		"psql", "-U", "redkite", "-d", "postgres", "-v", "ON_ERROR_STOP=1")
+	cmd.Stdin = strings.NewReader("ALTER ROLE redkite WITH PASSWORD '" + password + "';\n")
 	_, err := cmd.CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("psql failed: %w", err)
@@ -283,7 +283,7 @@ func rotateNeo4jPassword(env map[string]string, newPassword string) error {
 		return fmt.Errorf("invalid NEO4J_HTTP_PORT")
 	}
 	endpoint := "http://127.0.0.1:" + port + "/db/system/tx/commit"
-	oldPassword := config.Get(env, "NEO4J_PASSWORD", "decepticon-graph")
+	oldPassword := config.Get(env, "NEO4J_PASSWORD", "redkite-graph")
 	client := &http.Client{Timeout: 20 * time.Second}
 	if ok, err := neo4jStatement(client, endpoint, newPassword, "SHOW CURRENT USER", nil); err != nil {
 		return err

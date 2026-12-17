@@ -7,7 +7,7 @@ work. No code in this document.
 ## Goal
 
 Start an engagement run from an **external event** — not only on a clock
-(`decepticon-cli schedule`, #1183) or a human request. Examples an operator
+(`redkite-cli schedule`, #1183) or a human request. Examples an operator
 asked for: a new asset appears on the attack surface, a CI pipeline publishes a
 build, a monitoring alert fires, a ticket moves to a state.
 
@@ -96,8 +96,8 @@ engagement's RoE, then starts the run exactly like `schedule` does.
    exactly-once. Dedup store location and TTL.
 5. **Auth per source.** HMAC vs bearer; secret storage; rotation.
 6. **Relationship to schedules.** Is a trigger binding just a schedule with an
-   event source instead of a cron, sharing the `decepticon_schedule` tag and the
-   same CLI (`decepticon-cli schedule create --on <source>`)? Recommendation:
+   event source instead of a cron, sharing the `redkite_schedule` tag and the
+   same CLI (`redkite-cli schedule create --on <source>`)? Recommendation:
    yes — one surface, one tag, one list.
 
 ## Out of scope here

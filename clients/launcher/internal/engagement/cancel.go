@@ -2,7 +2,7 @@ package engagement
 
 // Per-engagement cancellation: resolve the engagement's thread, find its
 // active run, and cancel it through the LangGraph API — the host-side
-// counterpart of the MCP `decepticon_cancel_engagement` tool (issue #1041,
+// counterpart of the MCP `redkite_cancel_engagement` tool (issue #1041,
 // slice 3).
 
 import (

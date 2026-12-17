@@ -1,4 +1,4 @@
-module github.com/BitterSecurity/Decepticon/clients/launcher
+module github.com/franciscogfsm/Redkite/clients/launcher
 
 go 1.25.8
 

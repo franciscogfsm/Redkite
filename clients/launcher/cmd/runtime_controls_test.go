@@ -10,8 +10,8 @@ import (
 
 func controlsCommand(t *testing.T) *cobra.Command {
 	t.Helper()
-	t.Setenv("DECEPTICON_HOME", t.TempDir())
-	for _, key := range []string{"DECEPTICON_LLM__FALLBACK_MODELS", "DECEPTICON_LLM__EFFORT", "DECEPTICON_LLM__AUTOCOMPACT"} {
+	t.Setenv("REDKITE_HOME", t.TempDir())
+	for _, key := range []string{"REDKITE_LLM__FALLBACK_MODELS", "REDKITE_LLM__EFFORT", "REDKITE_LLM__AUTOCOMPACT"} {
 		t.Setenv(key, "")
 	}
 	command := &cobra.Command{}
@@ -23,10 +23,10 @@ func controlsCommand(t *testing.T) *cobra.Command {
 
 func TestRuntimeControlsFlagsOverrideEnvironmentAndFile(t *testing.T) {
 	command := controlsCommand(t)
-	if err := os.WriteFile(filepath.Join(os.Getenv("DECEPTICON_HOME"), ".env"), []byte("DECEPTICON_LLM__EFFORT=low\n"), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(os.Getenv("REDKITE_HOME"), ".env"), []byte("REDKITE_LLM__EFFORT=low\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("DECEPTICON_LLM__EFFORT", "medium")
+	t.Setenv("REDKITE_LLM__EFFORT", "medium")
 	_ = command.Flags().Set("effort", "high")
 	_ = command.Flags().Set("fallback-model", "openai/one,openai/two")
 	_ = command.Flags().Set("autocompact", "4096")
@@ -34,7 +34,7 @@ func TestRuntimeControlsFlagsOverrideEnvironmentAndFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result["DECEPTICON_LLM__EFFORT"] != "high" || result["DECEPTICON_LLM__FALLBACK_MODELS"] != `["openai/one","openai/two"]` || result["DECEPTICON_LLM__AUTOCOMPACT"] != "4096" {
+	if result["REDKITE_LLM__EFFORT"] != "high" || result["REDKITE_LLM__FALLBACK_MODELS"] != `["openai/one","openai/two"]` || result["REDKITE_LLM__AUTOCOMPACT"] != "4096" {
 		t.Fatal(result)
 	}
 }
@@ -47,12 +47,12 @@ func TestRuntimeControlsDefaultAndExplicitReset(t *testing.T) {
 	}
 	_ = command.Flags().Set("fallback-model", "none")
 	result, err = runtimeControlsEnvironment(command)
-	if err != nil || result["DECEPTICON_LLM__FALLBACK_MODELS"] != "[]" {
+	if err != nil || result["REDKITE_LLM__FALLBACK_MODELS"] != "[]" {
 		t.Fatal(result, err)
 	}
 	_ = command.Flags().Set("fallback-model", "auto")
 	result, err = runtimeControlsEnvironment(command)
-	if err != nil || result["DECEPTICON_LLM__FALLBACK_MODELS"] != "null" {
+	if err != nil || result["REDKITE_LLM__FALLBACK_MODELS"] != "null" {
 		t.Fatal(result, err)
 	}
 }

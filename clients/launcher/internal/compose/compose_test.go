@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func TestMCPHelperProcess(t *testing.T) {
-	if os.Getenv("DECEPTICON_MCP_TEST_HELPER") != "1" {
+	if os.Getenv("REDKITE_MCP_TEST_HELPER") != "1" {
 		return
 	}
 	separator := -1
@@ -29,9 +29,9 @@ func TestMCPHelperProcess(t *testing.T) {
 	}
 	args := os.Args[separator+1:]
 	want := []string{
-		"-p", "decepticon", "-f", "/test/docker-compose.yml",
+		"-p", "redkite", "-f", "/test/docker-compose.yml",
 		"--env-file", "/test/.env", "exec", "-T", "-e",
-		"DECEPTICON_SKIP_BOOT=1", "langgraph", "decepticon-mcp",
+		"REDKITE_SKIP_BOOT=1", "langgraph", "redkite-mcp",
 		"--transport", "stdio",
 	}
 	if !reflect.DeepEqual(args, want) {
@@ -47,8 +47,8 @@ func TestMCPHelperProcess(t *testing.T) {
 }
 
 func TestRunMCPStdioForwardsJSONRPCWithoutTerminal(t *testing.T) {
-	t.Setenv("DECEPTICON_MCP_TEST_HELPER", "1")
-	t.Setenv("DECEPTICON_STACK_NAME", "")
+	t.Setenv("REDKITE_MCP_TEST_HELPER", "1")
+	t.Setenv("REDKITE_STACK_NAME", "")
 	inputReader, inputWriter, err := os.Pipe()
 	if err != nil {
 		t.Fatal(err)
@@ -103,7 +103,7 @@ func TestNew(t *testing.T) {
 	// executes the test rather than hardcoding a /tmp path that doesn't
 	// exist on Windows.
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("REDKITE_HOME", home)
 	c := New()
 	if c.Home != home {
 		t.Errorf("Home = %q, want %q", c.Home, home)
@@ -140,22 +140,22 @@ func TestAllProfiles(t *testing.T) {
 }
 
 func TestBaseArgs(t *testing.T) {
-	t.Setenv("DECEPTICON_STACK_NAME", "")
+	t.Setenv("REDKITE_STACK_NAME", "")
 	c := &Compose{
 		Home:        "/test",
 		ComposeFile: "/test/docker-compose.yml",
 		EnvFile:     "/test/.env",
 	}
 	args := c.baseArgs()
-	// Expected shape: ["compose", "-p", "decepticon", "-f",
+	// Expected shape: ["compose", "-p", "redkite", "-f",
 	//                  "/test/docker-compose.yml", "--env-file", "/test/.env"]
-	// `-p decepticon` is explicit so the launcher and the opscontrol
+	// `-p redkite` is explicit so the launcher and the opscontrol
 	// daemon both target the same compose project; otherwise the
-	// daemon's no-`-p` default ("decepticon" via dir basename) drifts
+	// daemon's no-`-p` default ("redkite" via dir basename) drifts
 	// the moment any caller passes `-p X` themselves.
 	want := []string{
 		"compose",
-		"-p", "decepticon",
+		"-p", "redkite",
 		"-f", "/test/docker-compose.yml",
 		"--env-file", "/test/.env",
 	}
@@ -170,15 +170,15 @@ func TestBaseArgs(t *testing.T) {
 }
 
 func TestBaseArgs_StackNameOverridesProjectName(t *testing.T) {
-	t.Setenv("DECEPTICON_STACK_NAME", "stack2")
+	t.Setenv("REDKITE_STACK_NAME", "stack2")
 	c := &Compose{
 		Home:        "/test",
 		ComposeFile: "/test/docker-compose.yml",
 		EnvFile:     "/test/.env",
 	}
 	args := c.baseArgs()
-	if args[2] != "decepticon-stack2" {
-		t.Errorf("expected -p decepticon-stack2 for DECEPTICON_STACK_NAME=stack2; got args=%v", args)
+	if args[2] != "redkite-stack2" {
+		t.Errorf("expected -p redkite-stack2 for REDKITE_STACK_NAME=stack2; got args=%v", args)
 	}
 }
 
@@ -196,7 +196,7 @@ func TestImageTag(t *testing.T) {
 }
 
 func TestBaseArgs_UserOverride(t *testing.T) {
-	t.Setenv("DECEPTICON_STACK_NAME", "")
+	t.Setenv("REDKITE_STACK_NAME", "")
 	home := t.TempDir()
 	c := &Compose{
 		Home:        home,

@@ -94,12 +94,12 @@ pub struct ServiceConfig {
 
 impl ServiceConfig {
     pub fn host() -> Self {
-        let cache_path = std::env::var_os("DECEPTICON_CVE_CACHE")
+        let cache_path = std::env::var_os("REDKITE_CVE_CACHE")
             .filter(|value| !value.is_empty())
             .map(PathBuf::from)
             .or_else(|| {
                 std::env::var_os("HOME")
-                    .map(|home| PathBuf::from(home).join(".decepticon/cache/cve.json"))
+                    .map(|home| PathBuf::from(home).join(".redkite/cache/cve.json"))
             })
             .and_then(host_cache_path);
         let nvd_api_key = std::env::var("NVD_API_KEY")

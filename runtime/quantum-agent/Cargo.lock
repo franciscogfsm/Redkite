@@ -838,7 +838,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "decepticon-quantum-runtime"
+name = "redkite-quantum-runtime"
 version = "0.0.0"
 dependencies = [
  "axum",

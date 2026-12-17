@@ -18,7 +18,7 @@ def row(number, merged="2026-12-16T12:00:00Z", title="Fix [scope]", labels=()):
         "number": number,
         "mergedAt": merged,
         "title": title,
-        "url": f"https://github.com/BitterSecurity/Decepticon/pull/{number}",
+        "url": f"https://github.com/franciscogfsm/Redkite/pull/{number}",
         "labels": [{"name": label} for label in labels],
     }
 
@@ -75,7 +75,7 @@ def test_merged_prs_fetches_every_page_and_preserves_metadata(monkeypatch):
         )
 
     monkeypatch.setattr(sync.subprocess, "check_output", fake_check_output)
-    assert sync.merged_prs("BitterSecurity/Decepticon") == [
+    assert sync.merged_prs("franciscogfsm/Redkite") == [
         row(1),
         row(3, labels=("skip-changelog",)),
         row(4),
@@ -89,7 +89,7 @@ def test_merged_prs_rejects_malformed_page(monkeypatch):
         sync.subprocess, "check_output", lambda _command, *, text: json.dumps({"error": "partial"})
     )
     with pytest.raises(ValueError, match="invalid PR page 1"):
-        sync.merged_prs("BitterSecurity/Decepticon")
+        sync.merged_prs("franciscogfsm/Redkite")
 
 
 def test_merged_prs_rejects_repeated_page_rows(monkeypatch):
@@ -108,7 +108,7 @@ def test_merged_prs_rejects_repeated_page_rows(monkeypatch):
     )
     monkeypatch.setattr(sync.subprocess, "check_output", lambda _command, *, text: wire)
     with pytest.raises(ValueError, match="duplicate or invalid PR number on page 2"):
-        sync.merged_prs("BitterSecurity/Decepticon")
+        sync.merged_prs("franciscogfsm/Redkite")
 
 
 def test_merge_order_preserves_history_and_is_idempotent():
@@ -175,11 +175,11 @@ def test_normalizes_title_without_changing_existing_text():
 def test_corrects_only_merged_unreleased_proposals_and_preserves_exact_history():
     original = (
         "# History\n\n## [Unreleased]\n\n"
-        "- Proposed old work ([PR #50](https://github.com/BitterSecurity/Decepticon/pull/50)): detail.\n"
-        "- Proposed still open ([PR #51](https://github.com/BitterSecurity/Decepticon/pull/51)).\n"
-        "- Proposed excluded ([PR #52](https://github.com/BitterSecurity/Decepticon/pull/52)).\n"
+        "- Proposed old work ([PR #50](https://github.com/franciscogfsm/Redkite/pull/50)): detail.\n"
+        "- Proposed still open ([PR #51](https://github.com/franciscogfsm/Redkite/pull/51)).\n"
+        "- Proposed excluded ([PR #52](https://github.com/franciscogfsm/Redkite/pull/52)).\n"
         "\n## [1.4.0]\n"
-        "- Proposed released ([PR #53](https://github.com/BitterSecurity/Decepticon/pull/53)).\n"
+        "- Proposed released ([PR #53](https://github.com/franciscogfsm/Redkite/pull/53)).\n"
     )
     rows = [
         row(50, merged="2026-12-01T12:00:00Z"),
@@ -198,7 +198,7 @@ def test_corrects_only_merged_unreleased_proposals_and_preserves_exact_history()
 def test_corrects_existing_entry_without_adding_it_twice():
     original = (
         "## [Unreleased]\n\n"
-        "- Proposed current work ([PR #60](https://github.com/BitterSecurity/Decepticon/pull/60)).\n"
+        "- Proposed current work ([PR #60](https://github.com/franciscogfsm/Redkite/pull/60)).\n"
     )
     changes = sync.generate(original, [row(60)])
     assert changes.added == []

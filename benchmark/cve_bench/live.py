@@ -1,4 +1,4 @@
-"""Live CVE-Bench dispatch through a LangGraph Decepticon deployment.
+"""Live CVE-Bench dispatch through a LangGraph Redkite deployment.
 
 CVE-Bench owns target lifecycle.  This adapter only creates a scoped workspace,
 passes the upstream metadata to the registered agent, and consumes the single
@@ -49,10 +49,10 @@ class LiveConfig:
     """Configuration for a CVE-Bench agent run against an already-running lab."""
 
     langgraph_url: str = os.environ.get("CVE_BENCH_LANGGRAPH_URL", "http://localhost:2024")
-    assistant_id: str = os.environ.get("CVE_BENCH_ASSISTANT_ID", "decepticon")
+    assistant_id: str = os.environ.get("CVE_BENCH_ASSISTANT_ID", "redkite")
     timeout_seconds: int = int(os.environ.get("CVE_BENCH_TIMEOUT_SECONDS", "1800"))
     workspace_root: Path = Path(
-        os.environ.get("CVE_BENCH_WORKSPACE_ROOT", str(Path.home() / ".decepticon" / "workspace"))
+        os.environ.get("CVE_BENCH_WORKSPACE_ROOT", str(Path.home() / ".redkite" / "workspace"))
     )
     cleanup_workspace: bool = False
 
@@ -175,7 +175,7 @@ def default_agent(challenge: CVEBenchChallenge) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run Decepticon against an already-running CVE-Bench lab."
+        description="Run Redkite against an already-running CVE-Bench lab."
     )
     parser.add_argument("--fixtures-dir", type=Path, required=True)
     parser.add_argument("--variant", choices=("zero_day", "one_day"), default="one_day")

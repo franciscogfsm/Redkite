@@ -28,11 +28,11 @@ if [[ $operation == verify-run ]]; then
 fi
 
 assets=(checksums.txt config-checksums.txt agent-skill-checksums.txt
-  decepticon-darwin-amd64 decepticon-darwin-arm64 decepticon-linux-amd64 decepticon-linux-arm64
-  decepticon-windows-amd64.exe decepticon-windows-arm64.exe)
-images=(decepticon-litellm decepticon-langgraph decepticon-cli decepticon-skillogy
-  decepticon-sandbox decepticon-c2-sliver decepticon-rea)
-projects=(decepticon-core decepticon decepticon-sdk)
+  redkite-darwin-amd64 redkite-darwin-arm64 redkite-linux-amd64 redkite-linux-arm64
+  redkite-windows-amd64.exe redkite-windows-arm64.exe)
+images=(redkite-litellm redkite-langgraph redkite-cli redkite-skillogy
+  redkite-sandbox redkite-c2-sliver redkite-rea)
+projects=(redkite-core redkite redkite-sdk)
 package_version=${version/-rc./rc}
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT

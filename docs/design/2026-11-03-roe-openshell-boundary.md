@@ -17,7 +17,7 @@ The minimum optional SDK is0.1.6, qualified by owned loopback authenticated RPC 
 ## 1. Goal
 
 Make OpenShell the **single network enforcement authority** for machine RoE in OSS
-Decepticon. The in-container nftables egress path (`sandbox_kernel/egress.py`) is
+Redkite. The in-container nftables egress path (`sandbox_kernel/egress.py`) is
 retired for OpenShell-backed engagements; the app-layer parser gates stay, scoped to
 what a kernel policy cannot express. RoE provisioning becomes: deterministic
 compile → policy attach → admission-verified policy hash, all fail-closed.
@@ -102,7 +102,7 @@ raises every turn and is swallowed (retry loop). New flow, replacing the call si
    d. record provisioning in the audit ledger (`_record`-style event: policy
      revision, hash, latency).
 3. If `egress_authority` is not openshell (legacy HTTP daemon): current behavior
-   unchanged. `DECEPTICON_EGRESS_DISABLE` keeps its HTTP-path meaning but is
+   unchanged. `REDKITE_EGRESS_DISABLE` keeps its HTTP-path meaning but is
    **rejected on the openshell path** (a kernel policy always exists; silent opt-out
    is not representable).
 4. Scoped dynamic updates (discovered hosts): use incremental `policy update
@@ -113,7 +113,7 @@ raises every turn and is swallowed (retry loop). New flow, replacing the call si
 
 ## 5. Verified this session (2026-11-03, trial gateway v0.1.5, docker driver)
 
-Semantic matrix — 20 probes, real `decepticon_core.types.roe.evaluate_target` vs
+Semantic matrix — 20 probes, real `redkite_core.types.roe.evaluate_target` vs
 compiled-policy model:
 
 - 17/20 agree, including: single-label wildcard (+deep-subdomain rejection), apex
@@ -176,7 +176,7 @@ declared-port-only hits, tmux curl cannot bypass) and red-agent's observed
 ## 7. Implementation plan
 
 Phase 1 — compiler + routing (this branch):
-- `packages/decepticon/decepticon/middleware/policy_compiler.py` (new): pure
+- `packages/redkite/redkite/middleware/policy_compiler.py` (new): pure
   `MachineEnforcement → policy dict → YAML bytes`, deterministic ordering, fail-closed
   checks (§3). Unit tests: property matrix (parser ↔ policy-model agreement),
   coverage-refusal cases, byte-stability.
@@ -216,16 +216,16 @@ Phase 1 is implemented on this branch:
 
 | File | Change |
 |---|---|
-| `decepticon/middleware/policy_compiler.py` (new) | Deterministic `MachineEnforcement` → OpenShell policy mapping + canonical sha256; fail-closed coverage checks (forbidden / sensitive-TLD incl. the rule's own target / out-of-scope overlap / non-leading globs / non-default-port URL rules); `DECEPTICON_OPENSHELL_ROE_PORTS` / `..._ROE_BINARIES` narrowing knobs; `dcpt-<slug>-<roe8>` sandbox naming |
-| `decepticon/backends/openshell_local.py` (new) | Operator-opt-in local trusted resolver (`DECEPTICON_OPENSHELL_LOCAL=1`): compile → born-confined `SandboxSpec.policy` create via SDK proto → `wait_ready` + policy-version check → session daemon start through the admitted exec path → admission binding `effective_policy_hash = compiled hash`, `approval_hash = sha256(roe.json)`; backend cache per `(workspace, roe hash)` with revalidation |
-| `decepticon/backends/factory.py` | Lazily installs the local resolver on the operator's env opt-in before failing closed |
-| `decepticon/backends/openshell_sandbox.py` | Public `current_admission()` for provisioning verification |
-| `decepticon/middleware/roe.py` | `_maybe_provision_egress` branches on `egress_authority`: openshell → verify admitted policy hash vs compiled RoE hash (`egress_provisioned` audit event; mismatch fails loudly, unmarks, retries); HTTP/nftables path unchanged |
-| `packages/decepticon/pyproject.toml` + root `pyproject.toml` | `openshell>=0.1.5,<0.2` extra (`decepticon[openshell]`) |
+| `redkite/middleware/policy_compiler.py` (new) | Deterministic `MachineEnforcement` → OpenShell policy mapping + canonical sha256; fail-closed coverage checks (forbidden / sensitive-TLD incl. the rule's own target / out-of-scope overlap / non-leading globs / non-default-port URL rules); `REDKITE_OPENSHELL_ROE_PORTS` / `..._ROE_BINARIES` narrowing knobs; `dcpt-<slug>-<roe8>` sandbox naming |
+| `redkite/backends/openshell_local.py` (new) | Operator-opt-in local trusted resolver (`REDKITE_OPENSHELL_LOCAL=1`): compile → born-confined `SandboxSpec.policy` create via SDK proto → `wait_ready` + policy-version check → session daemon start through the admitted exec path → admission binding `effective_policy_hash = compiled hash`, `approval_hash = sha256(roe.json)`; backend cache per `(workspace, roe hash)` with revalidation |
+| `redkite/backends/factory.py` | Lazily installs the local resolver on the operator's env opt-in before failing closed |
+| `redkite/backends/openshell_sandbox.py` | Public `current_admission()` for provisioning verification |
+| `redkite/middleware/roe.py` | `_maybe_provision_egress` branches on `egress_authority`: openshell → verify admitted policy hash vs compiled RoE hash (`egress_provisioned` audit event; mismatch fails loudly, unmarks, retries); HTTP/nftables path unchanged |
+| `packages/redkite/pyproject.toml` + root `pyproject.toml` | `openshell>=0.1.5,<0.2` extra (`redkite[openshell]`) |
 
 Verification on this branch:
 
-- Full unit suite: **6,154 passed, 3 skipped (Windows-only), 0 failed** (`packages/decepticon/tests/unit`, `decepticon-core/tests`, `decepticon-sdk/tests`, `-m "not slow"`).
+- Full unit suite: **6,154 passed, 3 skipped (Windows-only), 0 failed** (`packages/redkite/tests/unit`, `redkite-core/tests`, `redkite-sdk/tests`, `-m "not slow"`).
 - New tests: policy-compiler matrix (mapping, determinism, 10 fail-closed cases, port/binary knobs, DNS-label naming), resolver lifecycle with a fake gateway client (born-confined spec captured, hash binding, cache reuse, RoE-change → new sandbox, missing/uncompilable RoE refusal, install gating), RoE provisioning branch (hash match → audit + mark-once; mismatch → loud retry; uncompilable → retry; HTTP path untouched).
 - Gateway grammar probes (0.1.5 + 0.1.6 gateways): `ports: [80,443]`, mid-pattern glob schema acceptance, hostless `allowed_ips` (forward proxy), rejection of `protocol: tcp` + `allowed_ips` + L7 fields — the compiled policy passes validation up to the sandbox provisioning stage.
 - SDK: **0.1.6 is the current stable** (PyPI 2026-10-28; docs.nvidia.com "Latest (v0.1.6)"). `SandboxSpec.policy` attach was verified against both 0.1.5 and 0.1.6 wheels; no `UpdateConfig` push wrapper exists in either (raw stub or CLI remains the live-update path). Pin documents the SDK≤gateway minor guidance.
@@ -240,7 +240,7 @@ authority, the legacy path is removed in this change:
 - deleted `sandbox_kernel/egress.py` (nftables renderer, DNS allowlist,
   management-plane discovery, applier) and its applier tests;
 - removed the daemon `POST /provision_egress` endpoint (plus its wire
-  models and the sandbox-side `DECEPTICON_EGRESS_DISABLE` gate) and the
+  models and the sandbox-side `REDKITE_EGRESS_DISABLE` gate) and the
   `HTTPSandbox.provision_egress` transport call;
 - `RoEGuardrailMiddleware._maybe_provision_egress` is now
   verification-only: OpenShell backends get the hash check (§4); any
@@ -252,7 +252,7 @@ authority, the legacy path is removed in this change:
 - security docs updated to the OpenShell-only contract.
 
 Full unit suite after the retirement: **6,116 passed, 3 skipped
-(Windows-only)**. The retired `DECEPTICON_EGRESS_DISABLE` flag logs a
+(Windows-only)**. The retired `REDKITE_EGRESS_DISABLE` flag logs a
 warning and never bypasses the boundary.
 
 ### Root-cause correction for the live-verification blocker
@@ -297,7 +297,7 @@ What a deployment needs to run the converted boundary end to end:
 
 1. **OpenShell gateway 0.1.6+** — mandatory gateway authentication
    (JWT) is a 0.1.6 requirement; the gateway must be reachable from
-   both the decepticon process and the sandbox runtime.
+   both the redkite process and the sandbox runtime.
 2. **Patched gateway + supervisor binaries** — until the upstream class
    fix lands (tracked as NVIDIA/OpenShell#5193), mixed host+CIDR scopes
    need binaries built from `fix/hostless-endpoint-ambiguity/mschoi`
@@ -307,8 +307,8 @@ What a deployment needs to run the converted boundary end to end:
 3. **`openshell` CLI 0.1.6+** on the runtime host — policy hot-push
    (`policy set --wait`) goes through the CLI/RAW path; neither SDK
    0.1.6 nor main exposes a policy-push wrapper.
-4. **`decepticon[openshell]` extra** (SDK `>=0.1.5,<0.2`) installed for
-   the decepticon process; the local trust resolver
+4. **`redkite[openshell]` extra** (SDK `>=0.1.5,<0.2`) installed for
+   the redkite process; the local trust resolver
    (`openshell_local`) additionally requires explicit operator opt-in.
 5. **Runtime host** — clean Linux with Docker (verified on Ubuntu 24.04
    + Docker 29.1.3, C-4 ECI VM). WSL2 with `networkingMode=mirrored`
@@ -318,7 +318,7 @@ What a deployment needs to run the converted boundary end to end:
 6. **Born-confined provisioning only** — sandboxes are created with the
    compiled `SandboxSpec.policy` attached; admission binds the compile
    hash (fail-closed). There is no egress escape hatch: the legacy
-   nftables path, `/provision_egress`, and `DECEPTICON_EGRESS_DISABLE`
+   nftables path, `/provision_egress`, and `REDKITE_EGRESS_DISABLE`
    are removed (§10).
 7. **HTTP-only deployments: breaking** — hosts without an OpenShell
    backend get the loud provisioning failure from §10; they must attach
@@ -326,4 +326,4 @@ What a deployment needs to run the converted boundary end to end:
 
 Verification evidence for items 1–2 on a live kernel: mixed policy
 matrix M1–M6 all-pass on a patched runtime, recorded under
-`~/artifacts/decepticon-roe-openshell-20261103/live/`.
+`~/artifacts/redkite-roe-openshell-20261103/live/`.

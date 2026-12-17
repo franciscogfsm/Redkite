@@ -1,6 +1,6 @@
 # Rust sandbox web search envelope verification
 
-Proposed PR: [#1237](https://github.com/BitterSecurity/Decepticon/pull/1237), based on `main` after merged [#1235](https://github.com/BitterSecurity/Decepticon/pull/1235). The active OpenShell web command remains Python.
+Proposed PR: [#1237](https://github.com/franciscogfsm/Redkite/pull/1237), based on `main` after merged [#1235](https://github.com/franciscogfsm/Redkite/pull/1235). The active OpenShell web command remains Python.
 
 ## Source contract and design
 
@@ -10,7 +10,7 @@ Two shapes were considered. A pure envelope function accepting an already fetche
 
 ## Local checks on 2026-12-05
 
-- Python 3.13 `packages/decepticon/tests/unit/sandbox_web/test_main.py` passed **8/8**. Direct source recordings covered unknown provider, one DuckDuckGo hit, valid empty results, failed fetch, and a provider name containing a quote; Python `repr()` probes covered nonprintable Unicode. Unknown provider made zero fetch calls; accepted requests carried `device_class=desktop`, `scope_check=None`, `enable_phase0=False`, timeout 7, max attempts 3, and Playwright disabled.
+- Python 3.13 `packages/redkite/tests/unit/sandbox_web/test_main.py` passed **8/8**. Direct source recordings covered unknown provider, one DuckDuckGo hit, valid empty results, failed fetch, and a provider name containing a quote; Python `repr()` probes covered nonprintable Unicode. Unknown provider made zero fetch calls; accepted requests carried `device_class=desktop`, `scope_check=None`, `enable_phase0=False`, timeout 7, max attempts 3, and Playwright disabled.
 - Six Rust integration tests compare those results and the typed callback request. `cargo +1.100 test --locked --manifest-path runtime/sandbox-web/Cargo.toml --test search_envelope -q` passed **6/6**. The all-target crate suite passed **96/96** after review corrections.
 - `cargo +1.100 clippy --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets -- -D warnings`, Rust format and `git diff --check` passed. Cargo tests and Clippy used `/home/catow/.local/bin/with-build-slot` and the existing shared target. C: retained about 2.4 GiB free; no fresh build target or Docker image was created.
 

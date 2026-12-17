@@ -18,10 +18,10 @@ func TestDesktopPolicyMountsDirectoryReadOnlyInAgentOnly(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	t.Setenv("DECEPTICON_DESKTOP_POLICY_DIR", custody)
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE", workspace)
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE_ID", "workspace-1")
-	t.Setenv("DECEPTICON_DESKTOP_ENGAGEMENT_ID", "engagement-1")
+	t.Setenv("REDKITE_DESKTOP_POLICY_DIR", custody)
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE", workspace)
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE_ID", "workspace-1")
+	t.Setenv("REDKITE_DESKTOP_ENGAGEMENT_ID", "engagement-1")
 	if err := os.WriteFile(filepath.Join(custody, "settings.json"), []byte(`{"protocol_version":1,"workspace_id":"workspace-1","engagement_id":"engagement-1","revision":7}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -48,12 +48,12 @@ func TestDesktopPolicyMountsDirectoryReadOnlyInAgentOnly(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, required := range []string{
-		"DECEPTICON_DESKTOP_POLICY_DIR: /run/decepticon-desktop-policy",
-		"DECEPTICON_DESKTOP_WORKSPACE_ID: \"workspace-1\"",
-		"DECEPTICON_DESKTOP_POLICY_REVISION: \"7\"",
-		"DECEPTICON_DESKTOP_ENGAGEMENT_ID: \"engagement-1\"",
+		"REDKITE_DESKTOP_POLICY_DIR: /run/redkite-desktop-policy",
+		"REDKITE_DESKTOP_WORKSPACE_ID: \"workspace-1\"",
+		"REDKITE_DESKTOP_POLICY_REVISION: \"7\"",
+		"REDKITE_DESKTOP_ENGAGEMENT_ID: \"engagement-1\"",
 		"source: " + string(source),
-		"target: /run/decepticon-desktop-policy",
+		"target: /run/redkite-desktop-policy",
 		"read_only: true",
 		"create_host_path: false",
 	} {
@@ -75,10 +75,10 @@ func TestDesktopPolicyRejectsMismatchedOwnerOrInvalidRevision(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	t.Setenv("DECEPTICON_DESKTOP_POLICY_DIR", custody)
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE", workspace)
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE_ID", "workspace")
-	t.Setenv("DECEPTICON_DESKTOP_ENGAGEMENT_ID", "engagement")
+	t.Setenv("REDKITE_DESKTOP_POLICY_DIR", custody)
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE", workspace)
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE_ID", "workspace")
+	t.Setenv("REDKITE_DESKTOP_ENGAGEMENT_ID", "engagement")
 	for _, document := range []string{
 		`{"protocol_version":1,"workspace_id":"other","engagement_id":"engagement","revision":1}`,
 		`{"protocol_version":1,"workspace_id":"workspace","engagement_id":"engagement","revision":0}`,
@@ -100,20 +100,20 @@ func TestDesktopPolicyRejectsWritableWorkspaceCustody(t *testing.T) {
 	if err := os.Mkdir(custody, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("DECEPTICON_DESKTOP_POLICY_DIR", custody)
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE", root)
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE_ID", "workspace-1")
-	t.Setenv("DECEPTICON_DESKTOP_ENGAGEMENT_ID", "engagement-1")
+	t.Setenv("REDKITE_DESKTOP_POLICY_DIR", custody)
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE", root)
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE_ID", "workspace-1")
+	t.Setenv("REDKITE_DESKTOP_ENGAGEMENT_ID", "engagement-1")
 	if _, err := writeDesktopRuntimeOverlay(root, &desktopModelRuntime{provider: "ollama", model: "ollama_chat/fixture"}); err == nil {
 		t.Fatal("agent-writable custody must fail before compose starts")
 	}
 }
 
 func TestDesktopPolicyRejectsMissingHostAuthority(t *testing.T) {
-	t.Setenv("DECEPTICON_DESKTOP_POLICY_DIR", t.TempDir())
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE", t.TempDir())
-	t.Setenv("DECEPTICON_DESKTOP_WORKSPACE_ID", "")
-	t.Setenv("DECEPTICON_DESKTOP_ENGAGEMENT_ID", "engagement-1")
+	t.Setenv("REDKITE_DESKTOP_POLICY_DIR", t.TempDir())
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE", t.TempDir())
+	t.Setenv("REDKITE_DESKTOP_WORKSPACE_ID", "")
+	t.Setenv("REDKITE_DESKTOP_ENGAGEMENT_ID", "engagement-1")
 	if _, err := writeDesktopRuntimeOverlay(t.TempDir(), &desktopModelRuntime{provider: "ollama", model: "ollama_chat/fixture"}); err == nil {
 		t.Fatal("policy without host workspace authority must fail")
 	}

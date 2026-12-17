@@ -89,7 +89,7 @@ came from a different smoke instance without usable spend storage; it does not
 describe the database-backed path measured here.
 
 The isolated stack uses its own Compose project and does not alter the user's
-normal Decepticon stack. With its live `/v1`, key file and recorded spend, the
+normal Redkite stack. With its live `/v1`, key file and recorded spend, the
 opt-in Rust test `live_litellm_spend_blocks_at_cap` passed (1/1): a $0.0008
 engagement cap rejected the graph call with `Budget exceeded` before the
 counting model ran (zero calls). This measures the live LiteLLM read path,

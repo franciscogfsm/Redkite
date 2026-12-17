@@ -13,14 +13,14 @@ image on a real OpenShell gateway. No model calls, no SaaS, no release.
   `obscura-build` stage (`--locked --features render`, ~4 min cold).
 * Policy: produced by `compile_openshell_policy` for
   `machine_enforcement.in_scope = ["host.docker.internal"]` with
-  `DECEPTICON_OPENSHELL_ROE_PORTS=<allowed port>`; default binaries `**`.
+  `REDKITE_OPENSHELL_ROE_PORTS=<allowed port>`; default binaries `**`.
 * Fixtures: two host HTTP listeners, allowed port 38123 (in policy) and
   denied port 38124 (not in policy). The allowed page runs
   `fetch("http://host.docker.internal:38124/...")` and records the outcome.
 
 The runner was invoked through `openshell sandbox exec` with the exact
 command the agent tools send (`python3 -I
-/usr/local/lib/decepticon-sandbox/decepticon/sandbox_browser/__main__.py call
+/usr/local/lib/redkite-sandbox/redkite/sandbox_browser/__main__.py call
 --workspace /workspace --provider obscura --request-b64 ...`), as UID 1000.
 
 ## Results
@@ -39,10 +39,10 @@ browser through policy DNS and transparent TCP.
 
 ## Failures observed and fixed during this measurement
 
-1. `python3 -m decepticon.sandbox_browser` failed with `No module named
-   'decepticon'`: managed exec does not inherit the image `PYTHONPATH`.
-2. Running the bundle script then failed in `decepticon/__init__.py`
-   (`cannot import name '_boot'`): `DECEPTICON_SKIP_BOOT` is also not
+1. `python3 -m redkite.sandbox_browser` failed with `No module named
+   'redkite'`: managed exec does not inherit the image `PYTHONPATH`.
+2. Running the bundle script then failed in `redkite/__init__.py`
+   (`cannot import name '_boot'`): `REDKITE_SKIP_BOOT` is also not
    inherited. The runner now runs as an isolated script from the immutable
    bundle and sets the flag itself.
 3. The runner first rejected `--workspace /workspace`; managed sessions bind
@@ -57,6 +57,6 @@ browser through policy DNS and transparent TCP.
   requires a non-loopback bridge fixture address. The measurement above uses
   the same gateway, policy compiler and image through the CLI instead.
 * The `web_fetch` engine is started the same way
-  (`python3 -m decepticon.sandbox_web`) and is therefore expected to hit
+  (`python3 -m redkite.sandbox_web`) and is therefore expected to hit
   failures 1–2 in managed sessions. Not measured or changed here.
 * Local component observation only; no E2B, SaaS or production claim.

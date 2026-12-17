@@ -7,7 +7,7 @@
 // Why the launcher renders the TOML itself: SyncConfigFiles ships only
 // docker-compose.yml + litellm.yaml, not containers/, so the gateway config
 // would be absent on a real install. The launcher embeds the templates and
-// writes a rendered copy to DECEPTICON_HOME, mounted by absolute path.
+// writes a rendered copy to REDKITE_HOME, mounted by absolute path.
 //
 // Engine mapping (threat A boundary — see docs/deploy/openshell-gateway.md):
 //   - podman detected  -> Podman rootless (recommended): user Podman socket,
@@ -23,7 +23,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 //go:embed gateway.docker.toml.tmpl
@@ -36,7 +36,7 @@ var podmanTOML string
 const dataPlaceholder = "@DATA@"
 
 // PrepareGateway resolves the compute engine from rt, renders the gateway
-// TOML into DECEPTICON_HOME, creates the data dir when the launcher owns it,
+// TOML into REDKITE_HOME, creates the data dir when the launcher owns it,
 // and exports the OPENSHELL_* env the compose `openshell` profile consumes.
 //
 // It returns the compose profile to activate ("openshell") and a short human
@@ -86,7 +86,7 @@ func PrepareGateway(home string, rt runtime.Runtime) (profile, label string, err
 		endpoint = "host.docker.internal:8080"
 	}
 
-	// Render + write the TOML to a user-writable path in DECEPTICON_HOME
+	// Render + write the TOML to a user-writable path in REDKITE_HOME
 	// (the FILE lives here; the JWT/data paths inside point at dataDir).
 	rendered := strings.ReplaceAll(tmpl, dataPlaceholder, dataDir)
 	tomlPath := filepath.Join(home, "openshell-gateway.toml")
@@ -99,7 +99,7 @@ func PrepareGateway(home string, rt runtime.Runtime) (profile, label string, err
 		podmanSock = sock
 	}
 	for k, v := range map[string]string{
-		"DECEPTICON_OPENSHELL_ENDPOINT": endpoint,
+		"REDKITE_OPENSHELL_ENDPOINT": endpoint,
 		"OPENSHELL_COMPUTE_SOCK":        sock,
 		"OPENSHELL_PODMAN_SOCKET":       podmanSock,
 		"OPENSHELL_GATEWAY_TOML":        tomlPath,

@@ -1,6 +1,6 @@
 use std::process::Command;
 
-use decepticon_quantum_runtime::operator_api;
+use redkite_quantum_runtime::operator_api;
 use serde_json::{Value, json};
 
 #[tokio::test(flavor = "multi_thread")]
@@ -75,7 +75,7 @@ async fn binary_pages_real_quantum_thread_records_without_exposing_private_metad
                 "thread_id": id,
                 "metadata": {
                     "engagement_name": "local-review",
-                    "assistantId": "decepticon",
+                    "assistantId": "redkite",
                     "title": "private target detail",
                     "workspace_path": "/private/workspace"
                 }
@@ -102,7 +102,7 @@ async fn binary_pages_real_quantum_thread_records_without_exposing_private_metad
             "metadata": {
                 "engagement_name": "local-review",
                 "workspace_path": "/other/workspace",
-                "assistantId": "decepticon"
+                "assistantId": "redkite"
             }
         }))
         .send()
@@ -162,7 +162,7 @@ async fn binary_pages_real_quantum_thread_records_without_exposing_private_metad
         assert_eq!(page["engagement"], "local-review");
         assert_eq!(page["sessions"].as_array().unwrap().len(), 1);
         assert_eq!(page["nextOffset"], offset.parse::<u64>().unwrap() + 1);
-        assert_eq!(page["sessions"][0]["assistantId"], "decepticon");
+        assert_eq!(page["sessions"][0]["assistantId"], "redkite");
         observed.push(page["sessions"][0]["threadId"].as_str().unwrap().to_owned());
     }
     assert_eq!(observed, owned.map(str::to_owned));
@@ -216,15 +216,15 @@ async fn binary_reads_one_scoped_thread_status_without_exposing_private_state() 
     for (id, metadata) in [
         (
             owned,
-            json!({"engagement_name": "audit", "workspace_path": "/secret/workspace", "assistantId": "decepticon", "title": "private target"}),
+            json!({"engagement_name": "audit", "workspace_path": "/secret/workspace", "assistantId": "redkite", "title": "private target"}),
         ),
         (
             foreign,
-            json!({"engagement_name": "foreign", "workspace_path": "/secret/workspace", "assistantId": "decepticon"}),
+            json!({"engagement_name": "foreign", "workspace_path": "/secret/workspace", "assistantId": "redkite"}),
         ),
         (
             legacy,
-            json!({"engagement_name": "audit", "assistantId": "decepticon"}),
+            json!({"engagement_name": "audit", "assistantId": "redkite"}),
         ),
     ] {
         let response = client
@@ -277,7 +277,7 @@ async fn binary_reads_one_scoped_thread_status_without_exposing_private_state() 
     assert_eq!(status["status"], "unverified_server_metadata");
     assert_eq!(status["engagement"], "audit");
     assert_eq!(status["threadId"], owned);
-    assert_eq!(status["assistantId"], "decepticon");
+    assert_eq!(status["assistantId"], "redkite");
     assert_eq!(status["threadStatus"], "idle");
     assert!(status["updatedAt"].as_str().is_some());
     assert_eq!(status.as_object().unwrap().len(), 7);

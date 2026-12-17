@@ -1,7 +1,7 @@
 package engagement
 
-// Target normalization shared with decepticon_core.types.roe: the golden
-// vectors in packages/decepticon-core/tests/testdata/roe-target-vectors.json
+// Target normalization shared with redkite_core.types.roe: the golden
+// vectors in packages/redkite-core/tests/testdata/roe-target-vectors.json
 // are consumed by both the Go and Python test suites, so the launcher and the
 // MCP/CLI builder cannot drift apart. IDNA diverges on purpose: Python
 // IDNA-encodes non-ASCII hosts, Go rejects them with an actionable message

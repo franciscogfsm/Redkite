@@ -13,17 +13,17 @@ async function withBundleApi(
   const server = createServer((request, response) => {
     requests.push(`${request.method} ${request.url}`);
     response.setHeader("Content-Type", "application/json");
-    if (request.method === "GET" && request.url === "/_decepticon/bundles") {
+    if (request.method === "GET" && request.url === "/_redkite/bundles") {
       response.end(JSON.stringify({
         bundles: [
-          { name: "standard", enabled: true, graphs: ["decepticon"] },
+          { name: "standard", enabled: true, graphs: ["redkite"] },
           { name: "plugins", enabled: false, graphs: ["vulnresearch"] },
         ],
         ...(toggleSupported === undefined ? {} : { toggle_supported: toggleSupported }),
       }));
       return;
     }
-    if (request.method === "POST" && request.url?.startsWith("/_decepticon/bundles/")) {
+    if (request.method === "POST" && request.url?.startsWith("/_redkite/bundles/")) {
       response.end(JSON.stringify({ bundle: "plugins", enabled: true, graphs: ["vulnresearch"], skipped: [] }));
       return;
     }
@@ -33,7 +33,7 @@ async function withBundleApi(
   await once(server, "listening");
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("Missing server port");
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
   try {
     await check(requests);
   } finally {
@@ -66,7 +66,7 @@ it("shows the Rust bundle inventory without offering unavailable toggles", async
     expect(listing).not.toContain("/plugins enable <name>");
     expect(await invoke("enable plugins")).toContain("Bundle changes are unavailable");
     expect(await invoke("disable plugins")).toContain("Bundle changes are unavailable");
-    expect(requests).toEqual(Array(3).fill("GET /_decepticon/bundles"));
+    expect(requests).toEqual(Array(3).fill("GET /_redkite/bundles"));
   });
 });
 
@@ -76,9 +76,9 @@ it("keeps legacy Python bundle toggles when the capability field is absent", asy
     expect(listing).toContain("/plugins enable <name>");
     expect(await invoke("enable plugins")).toContain("Bundle 'plugins' enabled.");
     expect(requests).toEqual([
-      "GET /_decepticon/bundles",
-      "GET /_decepticon/bundles",
-      "POST /_decepticon/bundles/plugins/enable",
+      "GET /_redkite/bundles",
+      "GET /_redkite/bundles",
+      "POST /_redkite/bundles/plugins/enable",
     ]);
   });
 });

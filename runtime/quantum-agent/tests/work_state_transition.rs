@@ -5,8 +5,8 @@ use std::{
     os::unix::fs::{PermissionsExt, symlink},
 };
 
-use decepticon_quantum_runtime::work_store::provisioning::prepare_work_paths;
-use decepticon_quantum_runtime::work_store::{WorkState, WorkStore, WorkStoreError};
+use redkite_quantum_runtime::work_store::provisioning::prepare_work_paths;
+use redkite_quantum_runtime::work_store::{WorkState, WorkStore, WorkStoreError};
 
 #[tokio::test]
 async fn provision_publishes_separate_private_paths_and_survives_reopen() {
@@ -163,7 +163,7 @@ async fn tampered_directory_or_marker_quarantines_ready_work() {
         .unwrap()
         .unwrap()
         .workspace
-        .join(".decepticon-work.json");
+        .join(".redkite-work.json");
     fs::set_permissions(&marker_path, fs::Permissions::from_mode(0o666)).unwrap();
     assert!(matches!(
         store.provision(&marker_work.id).await,

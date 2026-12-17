@@ -2,7 +2,7 @@
 
 use std::{fs, path::Path, process::Command};
 
-use decepticon_quantum_runtime::work_store::{WorkState, WorkStore, WorkStoreError};
+use redkite_quantum_runtime::work_store::{WorkState, WorkStore, WorkStoreError};
 
 fn junction(link: &Path, target: &Path) {
     let output = Command::new("cmd.exe")
@@ -102,13 +102,13 @@ async fn missing_workspace_marker_requires_attention_on_reopen() {
         .unwrap();
     store.provision(&work.id).await.unwrap().unwrap();
     let paths = store.paths(&work.id).await.unwrap().unwrap();
-    fs::remove_file(paths.workspace.join(".decepticon-work.json")).unwrap();
+    fs::remove_file(paths.workspace.join(".redkite-work.json")).unwrap();
     drop(store);
     let reopened = WorkStore::open(root.path()).await.unwrap();
 
     assert!(matches!(
         reopened.provision(&work.id).await,
-        Err(WorkStoreError::UnsafePath(path)) if path.ends_with(".decepticon-work.json")
+        Err(WorkStoreError::UnsafePath(path)) if path.ends_with(".redkite-work.json")
     ));
     assert_eq!(
         reopened.get(&work.id).await.unwrap().unwrap().state,
@@ -126,7 +126,7 @@ async fn verifying_existing_work_does_not_recreate_deleted_workspace_parent() {
         .unwrap();
     store.provision(&work.id).await.unwrap().unwrap();
     let paths = store.paths(&work.id).await.unwrap().unwrap();
-    fs::remove_file(paths.workspace.join(".decepticon-work.json")).unwrap();
+    fs::remove_file(paths.workspace.join(".redkite-work.json")).unwrap();
     fs::remove_dir(&paths.workspace).unwrap();
     let workspace_parent = paths.workspace.parent().unwrap();
     fs::remove_dir(workspace_parent).unwrap();
@@ -161,8 +161,8 @@ async fn separate_works_keep_distinct_paths_and_markers_after_reopen() {
     store.provision(&first.id).await.unwrap().unwrap();
     store.provision(&second.id).await.unwrap().unwrap();
 
-    let first_marker = fs::read(first_paths.workspace.join(".decepticon-work.json")).unwrap();
-    let second_marker_path = second_paths.workspace.join(".decepticon-work.json");
+    let first_marker = fs::read(first_paths.workspace.join(".redkite-work.json")).unwrap();
+    let second_marker_path = second_paths.workspace.join(".redkite-work.json");
     let second_marker = fs::read(&second_marker_path).unwrap();
     let first_json: serde_json::Value = serde_json::from_slice(&first_marker).unwrap();
     let second_json: serde_json::Value = serde_json::from_slice(&second_marker).unwrap();

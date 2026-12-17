@@ -1,6 +1,6 @@
 # Local storage cleanup, 2026-12-17
 
-This record covers disposable files removed while preparing local Decepticon Rust and desktop verification. Source branches, current build caches, top-level executables, and Entire session records were retained.
+This record covers disposable files removed while preparing local Redkite Rust and desktop verification. Source branches, current build caches, top-level executables, and Entire session records were retained.
 
 ## Measured result
 
@@ -29,11 +29,11 @@ Three inactive worktrees were removed through `git worktree remove` after checki
 
 | Worktree | Reason |
 | --- | --- |
-| `decepticon-pin-base-images-20261217` | Verification checkout; HEAD is an ancestor of remote `main` and has no unique source changes. |
-| `decepticon-checkpoint-session-1444-review` | Verification checkout; HEAD is an ancestor of remote `main` and has no unique source changes. |
-| `decepticon-quantum-native-openshell-policy` | PR #1270 merged; local HEAD is an ancestor of that PR's merged head. Its untracked audit note was archived. |
+| `redkite-pin-base-images-20261217` | Verification checkout; HEAD is an ancestor of remote `main` and has no unique source changes. |
+| `redkite-checkpoint-session-1444-review` | Verification checkout; HEAD is an ancestor of remote `main` and has no unique source changes. |
+| `redkite-quantum-native-openshell-policy` | PR #1270 merged; local HEAD is an ancestor of that PR's merged head. Its untracked audit note was archived. |
 
-The retirement audit found 195 linked Decepticon OSS worktrees before these removals. Other worktrees remain because they hold open PRs, unique commits, current task work, or unreviewed local files. A closed PR alone did not qualify a worktree for removal.
+The retirement audit found 195 linked Redkite OSS worktrees before these removals. Other worktrees remain because they hold open PRs, unique commits, current task work, or unreviewed local files. A closed PR alone did not qualify a worktree for removal.
 
 ## Remaining storage gate
 
@@ -47,13 +47,13 @@ Two more inactive checkouts were removed after fetching `origin/main`, checking 
 
 | Worktree | Local state preserved | Result |
 | --- | --- | --- |
-| `decepticon-entire-native-20261216` | Six Entire and Codex files | Removed; branch had no PR or unique commits. |
-| `decepticon-desktop-work-shell-20261217` | Nine Entire, Codex, and `.audit` files | Removed; only two untracked audit records remained. |
+| `redkite-entire-native-20261216` | Six Entire and Codex files | Removed; branch had no PR or unique commits. |
+| `redkite-desktop-work-shell-20261217` | Nine Entire, Codex, and `.audit` files | Removed; only two untracked audit records remained. |
 
-At 20:54 KST, `df -B1` reported 212,263,919,616 B used on Ubuntu and 2,216,538,112 B available on C:. These are point-in-time filesystem values, not a sum of removed file lengths. C: remains below the 5 GiB shared build admission threshold. Including this record's new worktree, the OSS main Git common directory has 193 linked worktrees; 191 point to commits not yet on `origin/main`, including open draft PRs and branches with no PR. They need source and PR review before retirement. The separate `decepticon_new` Git common directory has an open PR #1580 review worktree with seven staged source files; it was retained. The clean `decepticon-oss-main` checkout is the Git common directory and was retained.
+At 20:54 KST, `df -B1` reported 212,263,919,616 B used on Ubuntu and 2,216,538,112 B available on C:. These are point-in-time filesystem values, not a sum of removed file lengths. C: remains below the 5 GiB shared build admission threshold. Including this record's new worktree, the OSS main Git common directory has 193 linked worktrees; 191 point to commits not yet on `origin/main`, including open draft PRs and branches with no PR. They need source and PR review before retirement. The separate `redkite_new` Git common directory has an open PR #1580 review worktree with seven staged source files; it was retained. The clean `redkite-oss-main` checkout is the Git common directory and was retained.
 
 ## Closed Blue observer review checkout
 
-The `decepticon-blue-observer-1459-review` worktree was retired after a content check, not because PR #1459 closed. Its local HEAD `000e4a9803` changed five paths under `blue_observer/` and `tests/ci/verify_rust_observation.py` from its merge base. Each path has the same content at current `origin/main`. Replacement PRs [#1469](https://github.com/BitterSecurity/Decepticon/pull/1469) and [#1474](https://github.com/BitterSecurity/Decepticon/pull/1474) actually merged. The checkout had clean Git status and no active file handles when removed. Its 40,691,452 B of files included two local Entire files, preserved with a SHA-256 manifest in the private retirement archive. The original HEAD remains reachable at `refs/storage-maintenance/verification/blue-observer-1459-review`, and the local branch was kept.
+The `redkite-blue-observer-1459-review` worktree was retired after a content check, not because PR #1459 closed. Its local HEAD `000e4a9803` changed five paths under `blue_observer/` and `tests/ci/verify_rust_observation.py` from its merge base. Each path has the same content at current `origin/main`. Replacement PRs [#1469](https://github.com/franciscogfsm/Redkite/pull/1469) and [#1474](https://github.com/franciscogfsm/Redkite/pull/1474) actually merged. The checkout had clean Git status and no active file handles when removed. Its 40,691,452 B of files included two local Entire files, preserved with a SHA-256 manifest in the private retirement archive. The original HEAD remains reachable at `refs/storage-maintenance/verification/blue-observer-1459-review`, and the local branch was kept.
 
 After removal and creation of this record's worktree, the OSS Git common directory has 193 linked worktrees, with 191 HEADs outside current `origin/main` ancestry. The `df -B1` sample reported 212,278,616,064 B used on Ubuntu and 2,204,639,232 B available on C:. Concurrent work and the new checkout affect these totals; the removed file length is not a measured volume recovery. The C: build gate remains below 5 GiB.

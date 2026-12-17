@@ -25,13 +25,13 @@
       "--extra",
       "mcp",
       "pytest",
-      "packages/decepticon/tests/unit",
-      "packages/decepticon-core/tests",
-      "packages/decepticon-sdk/tests",
+      "packages/redkite/tests/unit",
+      "packages/redkite-core/tests",
+      "packages/redkite-sdk/tests",
       "-m",
       "not slow",
       "-q",
-      "--junitxml=/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-qualified-full-tests.xml"
+      "--junitxml=/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-qualified-full-tests.xml"
     ]
   },
   "installed_candidate": {
@@ -53,11 +53,11 @@
           "pip",
           "install",
           "--python",
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-installed-venv/bin/python",
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-installed-venv/bin/python",
           "--no-deps",
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-final-wheels/decepticon-0.0.0-py3-none-any.whl",
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-final-wheels/decepticon_core-0.0.0-py3-none-any.whl",
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-final-wheels/decepticon_sdk-0.0.0-py3-none-any.whl"
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-final-wheels/redkite-0.0.0-py3-none-any.whl",
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-final-wheels/redkite_core-0.0.0-py3-none-any.whl",
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-final-wheels/redkite_sdk-0.0.0-py3-none-any.whl"
         ],
         "exit_code": 0,
         "seconds": 0.018
@@ -65,9 +65,9 @@
       {
         "name": "oss-openshell-installed-origin",
         "command": [
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-installed-venv/bin/python",
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-installed-venv/bin/python",
           "-c",
-          "import decepticon,pathlib,json; from decepticon.backends import openshell_local; p=pathlib.Path(openshell_local.__file__).resolve(); assert 'oss-openshell-installed-venv' in str(p); assert 'site-packages' in str(p); print(json.dumps({'installed_module':str(p)}))"
+          "import redkite,pathlib,json; from redkite.backends import openshell_local; p=pathlib.Path(openshell_local.__file__).resolve(); assert 'oss-openshell-installed-venv' in str(p); assert 'site-packages' in str(p); print(json.dumps({'installed_module':str(p)}))"
         ],
         "exit_code": 0,
         "seconds": 4.197
@@ -75,23 +75,23 @@
       {
         "name": "oss-openshell-installed-contracts",
         "command": [
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-installed-venv/bin/python",
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-installed-venv/bin/python",
           "-m",
           "pytest",
           "-q",
           "-o",
           "asyncio_mode=auto",
-          "/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-installed-tests",
-          "--junitxml=/home/catow/GIT/decepticon-pr-review-20261101/oss-openshell-installed-contracts.xml"
+          "/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-installed-tests",
+          "--junitxml=/home/catow/GIT/redkite-pr-review-20261101/oss-openshell-installed-contracts.xml"
         ],
         "exit_code": 0,
         "seconds": 7.672
       }
     ],
     "wheel_sha256": {
-      "decepticon-0.0.0-py3-none-any.whl": "4cb102d70ef80dd7fd7ea0fc0b6506dc03f9327b152dae43aad5da761ff145d0",
-      "decepticon_core-0.0.0-py3-none-any.whl": "07b1dbbb57427f9164547cc08898997241b48ef59c8521cb597673d98699315b",
-      "decepticon_sdk-0.0.0-py3-none-any.whl": "919c30076b3176d3ddbe5ecb533c887f8dcfdf5940a2c14c45d9a86dc96438bd"
+      "redkite-0.0.0-py3-none-any.whl": "4cb102d70ef80dd7fd7ea0fc0b6506dc03f9327b152dae43aad5da761ff145d0",
+      "redkite_core-0.0.0-py3-none-any.whl": "07b1dbbb57427f9164547cc08898997241b48ef59c8521cb597673d98699315b",
+      "redkite_sdk-0.0.0-py3-none-any.whl": "919c30076b3176d3ddbe5ecb533c887f8dcfdf5940a2c14c45d9a86dc96438bd"
     },
     "verified_payload_files": 830,
     "source_overlays": false,

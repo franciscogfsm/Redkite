@@ -191,9 +191,9 @@ jobs:
             await postDiscussionComment([
               `@${discussionAuthor} has been vouched by @${commenter}.`,
               '',
-              'You can now submit pull requests to Decepticon. Welcome aboard.',
+              'You can now submit pull requests to Redkite. Welcome aboard.',
               '',
-              'Please read [CONTRIBUTING.md](https://github.com/BitterSecurity/Decepticon/blob/main/CONTRIBUTING.md) before submitting.',
+              'Please read [CONTRIBUTING.md](https://github.com/franciscogfsm/Redkite/blob/main/CONTRIBUTING.md) before submitting.',
             ].join('\n'));
 
             await closeDiscussion();

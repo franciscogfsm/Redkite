@@ -1,7 +1,7 @@
 # Engagement session contract v1
 
 Status: accepted adapter contract. Resolves the design question in
-[issue #1043](https://github.com/BitterSecurity/Decepticon/issues/1043).
+[issue #1043](https://github.com/franciscogfsm/Redkite/issues/1043).
 The mappings below describe the existing OSS transports; this document does not
 introduce a new server API or claim that a downstream Desktop/cloud adapter is
 qualified. The OSS dashboard remains a visualization surface.
@@ -17,7 +17,7 @@ one execution attempt on that thread. Keep these identities separate:
 | Workspace | Trusted `workspace_path`; native adapters also bind workspace/engagement owner IDs | Launcher/native host or authenticated server |
 | Session | `thread_id` | LangGraph thread metadata and checkpoint |
 | Attempt | `run_id` | LangGraph run metadata |
-| Role/mode | `assistantId` / `decepticon_assistant`; trusted registered role purpose | Server role registry |
+| Role/mode | `assistantId` / `redkite_assistant`; trusted registered role purpose | Server role registry |
 | Workflow | Persisted `workflow_snapshot` or `planning_workflow_snapshot` ID/version/SHA | Server-owned workflow catalog and checkpoint |
 | Scope | Canonical workspace `plan/roe.json` | Operator-provisioned scope; runtime enforcement |
 
@@ -42,19 +42,19 @@ proxy assumptions; exposing them remotely requires authenticated transport.
 
 | Operation | OSS launcher/TUI | MCP / LangGraph boundary |
 | --- | --- | --- |
-| List | `decepticon engagements`; `/sessions` lists scoped threads | `decepticon_list_engagements`; scoped thread search |
-| Prepare/start | `decepticon start`; `start --background` prepares services and engagement without opening the TUI | `decepticon_start_engagement` starts an actual run and returns its handle |
-| Attach | `decepticon attach <name> --continue` or `--resume=THREAD_ID` | Read the selected thread and join an active run; explicit resume starts its next turn |
-| Observe | `decepticon logs --engagement <name>`; TUI transcript | `decepticon_transcript(after_index, limit)`; `decepticon_watch`; resumable SSE |
-| Message | TUI submit / structured question answer | `decepticon_send_message`; existing thread run input/command |
-| Cancel | `decepticon cancel <name|thread-id>` | `decepticon_cancel_engagement`; cancel the active run on that thread |
+| List | `redkite engagements`; `/sessions` lists scoped threads | `redkite_list_engagements`; scoped thread search |
+| Prepare/start | `redkite start`; `start --background` prepares services and engagement without opening the TUI | `redkite_start_engagement` starts an actual run and returns its handle |
+| Attach | `redkite attach <name> --continue` or `--resume=THREAD_ID` | Read the selected thread and join an active run; explicit resume starts its next turn |
+| Observe | `redkite logs --engagement <name>`; TUI transcript | `redkite_transcript(after_index, limit)`; `redkite_watch`; resumable SSE |
+| Message | TUI submit / structured question answer | `redkite_send_message`; existing thread run input/command |
+| Cancel | `redkite cancel <name|thread-id>` | `redkite_cancel_engagement`; cancel the active run on that thread |
 
 Preparation is not execution. Background launcher startup does not imply an
 agent has started attacking. Attach/observe do not create a duplicate run or
 replay the original prompt. A client resolves the current run ID before cancel;
 "no active run" is an ordinary result. Cancel/detach never delete conversation
 state, workspace files, credentials or database volumes. Stack shutdown remains
-the separate `decepticon stop` operation.
+the separate `redkite stop` operation.
 
 Plan, Red and Blue retain separate threads within the same engagement. A client
 preserves the selected assistant and workflow pin on resume. Red requires a
@@ -86,7 +86,7 @@ selection to the launcher, then uses the same thread/run operations. Its native
 terminal capability is independently verified against container ownership and
 workspace binds; renderer output is an observer until explicit control is granted.
 The opt-in companion contracts are tracked in
-[PR #1066](https://github.com/BitterSecurity/Decepticon/pull/1066), including
+[PR #1066](https://github.com/franciscogfsm/Redkite/pull/1066), including
 settings policy and native terminal registration. They are not prerequisites for
 ordinary CLI/MCP consumers of this contract.
 
@@ -108,7 +108,7 @@ ownership separately from configuration checks. See
 The OSS launcher binds the selected engagement at `/workspace` in the agent,
 sandbox and CLI containers. The web container retains a parent workspace mount,
 so its CLI child reads local operator files at `/workspace/<slug>` while sending
-`/workspace` to LangGraph for new sessions. `DECEPTICON_RUNTIME_ENGAGEMENT` is a
+`/workspace` to LangGraph for new sessions. `REDKITE_RUNTIME_ENGAGEMENT` is a
 launcher-owned process binding; it cannot be replaced through run input. The web
 adapter refuses sibling connections, and the runtime rechecks this binding before
 model/tool dispatch, including resumed checkpoints after a service rebind.
@@ -122,7 +122,7 @@ adapters keep their host-owned policy binding for model and tool authority, and
 bind the engagement like every other surface.
 
 Every surface satisfies one contract, identically: bind the engagement's directory
-to `/workspace` and declare its name in `DECEPTICON_RUNTIME_ENGAGEMENT`. The launcher
+to `/workspace` and declare its name in `REDKITE_RUNTIME_ENGAGEMENT`. The launcher
 declares it for `start`, `attach`, `serve` and Desktop through one call, with no
 per-surface case, and a Desktop document root is still the directory mounted at
 `/workspace`. A client run on a declared stack must carry that `engagement_name` and
@@ -130,9 +130,9 @@ a `workspace_path` of `/workspace` (or `/workspace/<name>`); the runtime refuses
 other. A new surface plugs in by satisfying the same two lines.
 
 Engagement creation derives its workspace from the same run-state value the runtime
-reads. MCP `decepticon_start_engagement` and `decepticon-cli scan` call one creation
+reads. MCP `redkite_start_engagement` and `redkite-cli scan` call one creation
 path, `provision_engagement`, which resolves a single `workspace_path` with
-`decepticon_core.utils.engagement_workspace.resolve_workspace_path`, writes
+`redkite_core.utils.engagement_workspace.resolve_workspace_path`, writes
 `plan/roe.json` at that path and returns it for dispatch. With a declared engagement
 `/workspace` is that engagement's directory, so the path is `/workspace` and any other
 engagement name is refused before anything is written. Only raw `docker compose up`

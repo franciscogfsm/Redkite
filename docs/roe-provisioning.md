@@ -30,7 +30,7 @@ Red enforces the installed machine block. `/mode red approve` and the Python
 `--approve-red` flag are retired; neither is supported by current main. No extra
 approval marker or optional Plan bundle is required after scope creation.
 
-`POST /_decepticon/roe/validate` validates candidate bytes without writing files.
+`POST /_redkite/roe/validate` validates candidate bytes without writing files.
 The CLI refuses redirects; use the final server URL. Operator import is outside
 the agent tool surface and is not an authorization bypass.
 The separate Rust [local RoE preflight](design/quantum-local-protocol.md#roe-preflight-for-local-work)
@@ -44,15 +44,15 @@ does not approve a scope. Existing CLI import still uses `/roe/validate`.
    machine enforcement. The command's confirmation is your attestation; it
    cannot establish legal authorization from an arbitrary reference string.
 2. On the host, place the reviewed JSON at
-   `${DECEPTICON_HOME:-$HOME/.decepticon}/workspace/itps/plan/roe-authorized.json`.
+   `${REDKITE_HOME:-$HOME/.redkite}/workspace/itps/plan/roe-authorized.json`.
    Use the actual engagement directory instead of `itps`.
 3. In a second host terminal, run the command in the **running LangGraph
    container**. For an installed launcher stack:
 
    ```bash
-   cd "${DECEPTICON_HOME:-$HOME/.decepticon}"
-   docker compose exec -T -e DECEPTICON_SKIP_BOOT=1 langgraph \
-     python -m decepticon.provision_roe \
+   cd "${REDKITE_HOME:-$HOME/.redkite}"
+   docker compose exec -T -e REDKITE_SKIP_BOOT=1 langgraph \
+     python -m redkite.provision_roe \
      --workspace /workspace \
      --file /workspace/plan/roe-authorized.json --confirm
    ```
@@ -67,7 +67,7 @@ does not approve a scope. Existing CLI import still uses `/roe/validate`.
    From a source checkout with dependencies installed, the equivalent is:
 
    ```bash
-   DECEPTICON_SKIP_BOOT=1 uv run python -m decepticon.provision_roe \
+   REDKITE_SKIP_BOOT=1 uv run python -m redkite.provision_roe \
      --workspace /absolute/path/to/existing/itps \
      --file /absolute/path/to/reviewed-roe.json --confirm
    ```
@@ -112,8 +112,8 @@ For example, adapt this local-only scope to your actual signed authorization:
 Export all canonical fields, defaults, and nested schemas with:
 
 ```bash
-docker compose exec -T -e DECEPTICON_SKIP_BOOT=1 langgraph \
-  python -m decepticon.provision_roe --schema > roe.schema.json
+docker compose exec -T -e REDKITE_SKIP_BOOT=1 langgraph \
+  python -m redkite.provision_roe --schema > roe.schema.json
 ```
 
 The canonical model treats dates and scope kinds as strings and ignores

@@ -1,11 +1,11 @@
 ---
 title: CI/CD Pipeline
-description: The workflows that gate every Decepticon change — build/test, security, supply-chain, and release.
+description: The workflows that gate every Redkite change — build/test, security, supply-chain, and release.
 ---
 
 # CI/CD Pipeline
 
-Decepticon's CI/CD is deliberately **small and high-signal**. Each tool earns
+Redkite's CI/CD is deliberately **small and high-signal**. Each tool earns
 its place by catching a class of bug nothing else catches; redundant and
 style-only checks run locally in pre-commit instead of burning CI minutes.
 
@@ -39,7 +39,7 @@ indefinitely "pending":
 | Tool | Surface | Hard-gate | Notes |
 |------|---------|-----------|-------|
 | **CodeQL** | Python + JS/TS | findings → Security tab | `security-and-quality` query suite |
-| **Semgrep** | repo rules | yes (ERROR severity) | `.semgrep/decepticon-rules.yml` invariants only — public packs are covered by CodeQL |
+| **Semgrep** | repo rules | yes (ERROR severity) | `.semgrep/redkite-rules.yml` invariants only — public packs are covered by CodeQL |
 | **Trivy** | deps (fs) + IaC/Dockerfile (config) | report (SARIF) | CRITICAL/HIGH/MEDIUM, `ignore-unfixed` |
 | **TruffleHog** | secrets across the diff | yes (`--only-verified`) | verified secrets fail the run |
 | **dependency-review** | new deps on PRs | high severity | advisory until the repo dependency graph is confirmed enabled |
@@ -52,17 +52,17 @@ gitleaks) run locally in pre-commit instead.
 
 ## Custom Semgrep rules
 
-`/.semgrep/decepticon-rules.yml` enforces Decepticon-specific invariants that
+`/.semgrep/redkite-rules.yml` enforces Redkite-specific invariants that
 public rule packs can't express:
 
 | Rule | What it catches |
 |------|-----------------|
-| `decepticon-no-shell-true-outside-sandbox` | `subprocess.run(..., shell=True)` outside `sandbox_kernel/` — command-injection vector |
-| `decepticon-no-blanket-type-ignore` | `# type: ignore` without a `[code]` — disables ALL checks on the line |
-| `decepticon-no-weak-hash` | `hashlib.md5/sha1` without `usedforsecurity=False` documenting non-crypto intent |
-| `decepticon-no-verify-false` | `verify=False` on requests/httpx — disables TLS verification |
-| `decepticon-no-hardcoded-default-key` | `sk-decepticon-master` literal — the publicly documented LiteLLM default |
-| `decepticon-no-assert-in-prod` | `assert` in middleware/tools/sandbox/runtime — stripped by `python -O` |
+| `redkite-no-shell-true-outside-sandbox` | `subprocess.run(..., shell=True)` outside `sandbox_kernel/` — command-injection vector |
+| `redkite-no-blanket-type-ignore` | `# type: ignore` without a `[code]` — disables ALL checks on the line |
+| `redkite-no-weak-hash` | `hashlib.md5/sha1` without `usedforsecurity=False` documenting non-crypto intent |
+| `redkite-no-verify-false` | `verify=False` on requests/httpx — disables TLS verification |
+| `redkite-no-hardcoded-default-key` | `sk-redkite-master` literal — the publicly documented LiteLLM default |
+| `redkite-no-assert-in-prod` | `assert` in middleware/tools/sandbox/runtime — stripped by `python -O` |
 
 ## Suppression syntax
 
@@ -72,7 +72,7 @@ Use the precise directive for the tool that flagged the finding:
 |------|---------|---------|
 | Ruff | `# noqa: <code>` | `# noqa: F401` |
 | basedpyright | `# pyright: ignore[<code>]` | `# pyright: ignore[reportAttributeAccessIssue]` |
-| Semgrep | `# nosemgrep: <rule>` | `# nosemgrep: decepticon-no-hardcoded-default-key` |
+| Semgrep | `# nosemgrep: <rule>` | `# nosemgrep: redkite-no-hardcoded-default-key` |
 | CodeQL | `# lgtm[<rule>]` | `# lgtm[py/unused-global-variable]` |
 
 **Bare suppressions (`# type: ignore` with no code) are rejected** — they

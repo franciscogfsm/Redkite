@@ -13,22 +13,22 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/health"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/health"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func portRecoveryProcess(args []string) int {
 	for _, arg := range args {
 		if arg == "config" {
-			if os.Getenv("DECEPTICON_PORT_TEST_FIXED") == "1" {
-				os.Setenv("LANGGRAPH_PORT", os.Getenv("DECEPTICON_PORT_TEST_ORIGINAL"))
+			if os.Getenv("REDKITE_PORT_TEST_FIXED") == "1" {
+				os.Setenv("LANGGRAPH_PORT", os.Getenv("REDKITE_PORT_TEST_ORIGINAL"))
 			}
 			fmt.Printf(`{"services":{"langgraph":{"ports":[{"host_ip":"127.0.0.1","published":%q,"target":2024,"protocol":"tcp"}]}}}`, os.Getenv("LANGGRAPH_PORT"))
 			return 0
 		}
 		if arg == "up" {
-			if os.Getenv("LANGGRAPH_PORT") == os.Getenv("DECEPTICON_PORT_TEST_ORIGINAL") {
+			if os.Getenv("LANGGRAPH_PORT") == os.Getenv("REDKITE_PORT_TEST_ORIGINAL") {
 				fmt.Fprintf(os.Stderr, "Error response from daemon: Bind for 127.0.0.1:%s failed: port is already allocated\n", os.Getenv("LANGGRAPH_PORT"))
 				return 1
 			}
@@ -51,8 +51,8 @@ func TestPortRecoveryPersistsAndRewiresStartup(t *testing.T) {
 	}
 	defer nextOccupied.Close()
 	t.Setenv("LANGGRAPH_PORT", port)
-	t.Setenv("DECEPTICON_PORT_TEST_ORIGINAL", port)
-	t.Setenv("DECEPTICON_PORT_TEST_HELPER", "1")
+	t.Setenv("REDKITE_PORT_TEST_ORIGINAL", port)
+	t.Setenv("REDKITE_PORT_TEST_HELPER", "1")
 	home := t.TempDir()
 	path := filepath.Join(home, ".env")
 	original := "# preserve comment\nTOKEN='synthetic-test-value'\nLANGGRAPH_PORT=" + port + "\n"
@@ -82,7 +82,7 @@ func TestPortRecoveryPersistsAndRewiresStartup(t *testing.T) {
 	}
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/assistants/search" {
-			fmt.Fprint(w, `[{"graph_id":"decepticon"}]`)
+			fmt.Fprint(w, `[{"graph_id":"redkite"}]`)
 		} else {
 			fmt.Fprint(w, `{}`)
 		}
@@ -125,11 +125,11 @@ func TestAllocatedPortRequiresActualLoopbackBindError(t *testing.T) {
 }
 
 func TestLiveDockerPortRecovery(t *testing.T) {
-	if os.Getenv("DECEPTICON_LIVE_PORT_TEST") != "1" {
-		t.Skip("set DECEPTICON_LIVE_PORT_TEST=1 for real Docker")
+	if os.Getenv("REDKITE_LIVE_PORT_TEST") != "1" {
+		t.Skip("set REDKITE_LIVE_PORT_TEST=1 for real Docker")
 	}
-	t.Setenv("DECEPTICON_COMPOSE_PROJECT", "decepticon-port-recovery-test")
-	t.Setenv("DECEPTICON_STACK_NAME", "port-recovery-test")
+	t.Setenv("REDKITE_COMPOSE_PROJECT", "redkite-port-recovery-test")
+	t.Setenv("REDKITE_STACK_NAME", "port-recovery-test")
 	t.Setenv("NEO4J_HTTP_PORT", "7474")
 	// Use an existing listener, or occupy 7474 ourselves on a free host.
 	if listener, err := net.Listen("tcp4", "127.0.0.1:7474"); err == nil {
@@ -142,7 +142,7 @@ func TestLiveDockerPortRecovery(t *testing.T) {
 	}
 	yaml := `services:
   neo4j:
-    image: ghcr.io/bittersecurity/decepticon-langgraph:1.6.0
+    image: ghcr.io/franciscogfsm/redkite-langgraph:1.6.0
     entrypoint: ["python", "-m", "http.server", "7474"]
     ports:
       - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
@@ -191,9 +191,9 @@ func TestLiveDockerPortRecovery(t *testing.T) {
 
 func TestPortRecoveryRejectsHardcodedOverlayWithoutEditingEnv(t *testing.T) {
 	t.Setenv("LANGGRAPH_PORT", "23456")
-	t.Setenv("DECEPTICON_PORT_TEST_ORIGINAL", "23456")
-	t.Setenv("DECEPTICON_PORT_TEST_FIXED", "1")
-	t.Setenv("DECEPTICON_PORT_TEST_HELPER", "1")
+	t.Setenv("REDKITE_PORT_TEST_ORIGINAL", "23456")
+	t.Setenv("REDKITE_PORT_TEST_FIXED", "1")
+	t.Setenv("REDKITE_PORT_TEST_HELPER", "1")
 	path := filepath.Join(t.TempDir(), ".env")
 	original := "LANGGRAPH_PORT=23456\n"
 	if err := os.WriteFile(path, []byte(original), 0600); err != nil {
@@ -212,8 +212,8 @@ func TestPortRecoveryRejectsHardcodedOverlayWithoutEditingEnv(t *testing.T) {
 
 func TestPortRecoveryDoesNotWrapPast65535(t *testing.T) {
 	t.Setenv("LANGGRAPH_PORT", "65535")
-	t.Setenv("DECEPTICON_PORT_TEST_ORIGINAL", "65535")
-	t.Setenv("DECEPTICON_PORT_TEST_HELPER", "1")
+	t.Setenv("REDKITE_PORT_TEST_ORIGINAL", "65535")
+	t.Setenv("REDKITE_PORT_TEST_HELPER", "1")
 	path := filepath.Join(t.TempDir(), ".env")
 	original := "LANGGRAPH_PORT=65535\n"
 	if err := os.WriteFile(path, []byte(original), 0600); err != nil {

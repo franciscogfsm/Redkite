@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-06
-- **Related:** [ADR-0010](0010-open-web-acquisition.md), [PR #1233](https://github.com/BitterSecurity/Decepticon/pull/1233)
+- **Related:** [ADR-0010](0010-open-web-acquisition.md), [PR #1233](https://github.com/franciscogfsm/Redkite/pull/1233)
 
 ## Context
 

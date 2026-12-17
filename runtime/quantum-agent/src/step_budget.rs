@@ -1,4 +1,4 @@
-//! Per-turn model-call budget from Decepticon's StepBudgetMiddleware.
+//! Per-turn model-call budget from Redkite's StepBudgetMiddleware.
 
 use quantum_agent_harness::agents::{Fut, Middleware, ModelCall, ModelResult, Next};
 use quantum_agent_harness::prelude::{Fail, messages};

@@ -15,10 +15,10 @@ stack is up.
 
 Red engagements already solve this shape: creation inputs are materialized
 into an enforced `plan/roe.json` by a shared module
-(`decepticon/roe_materialization.py`, used by MCP `start_engagement` and the
-headless `decepticon-cli scan` path), the workspace resolves identically from
-both surfaces (`DECEPTICON_ENGAGEMENT_WORKSPACE` override, else
-`~/.decepticon/workspace/<label>`), invalid scope fails closed before any run,
+(`redkite/roe_materialization.py`, used by MCP `start_engagement` and the
+headless `redkite-cli scan` path), the workspace resolves identically from
+both surfaces (`REDKITE_ENGAGEMENT_WORKSPACE` override, else
+`~/.redkite/workspace/<label>`), invalid scope fails closed before any run,
 and an already-present reviewed file is never overwritten. Blue observation of
 the same operation deserves the same upfront unit: a pentest engagement
 carries its attack authorization and its monitoring side together. PR #1103
@@ -58,9 +58,9 @@ The engagement stays the unit of work through its label. Blue materializes
 into a Blue-owned root:
 
 - `<blue root>/<label>/blue.json` with `<blue root>` resolving from
-  `DECEPTICON_BLUE_WORKSPACE` override, else `~/.decepticon/blue/<label>` —
-  mirroring the Red workspace override pattern (`DECEPTICON_ENGAGEMENT_WORKSPACE`);
-- sibling to `~/.decepticon/workspace/<label>/`, outside the path Red's
+  `REDKITE_BLUE_WORKSPACE` override, else `~/.redkite/blue/<label>` —
+  mirroring the Red workspace override pattern (`REDKITE_ENGAGEMENT_WORKSPACE`);
+- sibling to `~/.redkite/workspace/<label>/`, outside the path Red's
   workspace-scoped file tools enumerate;
 - the label is the only shared element (validated by the same
   engagement-label contract).
@@ -72,13 +72,13 @@ scales to the phase-2 multi-tenant shape; filesystem coincidence does not.
 
 ### Creation-time materialization (mirrors `roe_materialization.py`)
 
-A shared module `packages/decepticon/decepticon/blue_cell/engagement_config.py`
+A shared module `packages/redkite/redkite/blue_cell/engagement_config.py`
 (free of the `mcp` extra, imported by every surface) materializes
 `blue.json` into the Blue workspace root above. Every surface that creates
 engagements can carry an optional blue block:
 
 - MCP `start_engagement` gains an optional `blue` argument.
-- `decepticon-cli scan` gains the same optional block.
+- `redkite-cli scan` gains the same optional block.
 - The TUI gains `/blue engagement create <label> --target 127.0.0.1:3000
   [--logs dir]` as a client-adapter surface that calls the same shared logic
   (operator interaction and scope input belong to the client adapter; the
@@ -127,8 +127,8 @@ applies to authorization.
 ### Consumption
 
 `/blue up [target-id]` resolves the engagement's `blue.json` (Blue root from
-`DECEPTICON_BLUE_WORKSPACE` override, else `~/.decepticon/blue/<label>` keyed
-by `DECEPTICON_ENGAGEMENT`, override envs honored) and maps it to the
+`REDKITE_BLUE_WORKSPACE` override, else `~/.redkite/blue/<label>` keyed
+by `REDKITE_ENGAGEMENT`, override envs honored) and maps it to the
 compose environment the executor already consumes: `BLUE_TARGET_UPSTREAM`,
 `BLUE_TARGET_LOG_DIR`, `BLUE_TARGET_ID`, `BLUE_RULES_FILE` (absolute path
 inside the workspace), plus watch settings. Explicit `/blue up` arguments keep
@@ -146,7 +146,7 @@ current behavior unchanged.
   notifications then survive stack recreation and belong to the engagement
   record.
 - Notification cursors are already engagement-scoped
-  (`blueCursor.ts` hashes `DECEPTICON_ENGAGEMENT` into the cursor path); no
+  (`blueCursor.ts` hashes `REDKITE_ENGAGEMENT` into the cursor path); no
   change needed.
 
 ### Fail-closed startup
@@ -173,12 +173,12 @@ sensor, not silently fall back to previous defaults — the same principle PR
 
 ## What to change
 
-- New `packages/decepticon/decepticon/blue_cell/engagement_config.py` with
-  the Blue workspace resolver (`DECEPTICON_BLUE_WORKSPACE` override, else
-  `~/.decepticon/blue/<label>`), schema validation, materialization and
+- New `packages/redkite/redkite/blue_cell/engagement_config.py` with
+  the Blue workspace resolver (`REDKITE_BLUE_WORKSPACE` override, else
+  `~/.redkite/blue/<label>`), schema validation, materialization and
   fail-closed load (+ unit tests, including never-overwrite and
   creation-error cases).
-- `start_engagement` MCP tool and `decepticon-cli scan` gain the optional
+- `start_engagement` MCP tool and `redkite-cli scan` gain the optional
   blue block; both surfaces share the materialization.
 - `clients/cli` `blue.ts`: `/blue engagement create` (TUI, with confirmation
   step) and `/blue up` consumption of the Blue workspace config.

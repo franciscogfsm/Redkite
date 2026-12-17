@@ -20,9 +20,9 @@ export const convenienceCommands: Command[] = [
   {
     name: "version",
     aliases: ["about"],
-    description: "Show the running Decepticon version and CLI runtime",
+    description: "Show the running Redkite version and CLI runtime",
     execute(_args, context) {
-      context.addSystemEvent(`Decepticon ${CLI_VERSION}\nCLI runtime: Node ${process.version} · ${process.platform}/${process.arch}`);
+      context.addSystemEvent(`Redkite ${CLI_VERSION}\nCLI runtime: Node ${process.version} · ${process.platform}/${process.arch}`);
     },
   },
   {
@@ -30,7 +30,7 @@ export const convenienceCommands: Command[] = [
     aliases: ["cwd"],
     description: "Show the target workspace and CLI process directory",
     execute(_args, context) {
-      context.addSystemEvent(`Target workspace: ${process.env.DECEPTICON_WORKSPACE_PATH || "/workspace"}\nCLI process directory: ${process.cwd()}`);
+      context.addSystemEvent(`Target workspace: ${process.env.REDKITE_WORKSPACE_PATH || "/workspace"}\nCLI process directory: ${process.cwd()}`);
     },
   },
 ];

@@ -1,7 +1,7 @@
 use std::fs;
 
-use decepticon_sandbox_web::fetch_envelope::{INLINE_CONTENT_LIMIT, fetch_envelope};
-use decepticon_sandbox_web::reporting::FetchResult;
+use redkite_sandbox_web::fetch_envelope::{INLINE_CONTENT_LIMIT, fetch_envelope};
+use redkite_sandbox_web::reporting::FetchResult;
 
 fn result(ok: bool, content: String) -> FetchResult {
     FetchResult {

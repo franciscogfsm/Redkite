@@ -5,7 +5,7 @@ import (
 	"os"
 	"regexp"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
 	"github.com/spf13/cobra"
 )
 
@@ -26,8 +26,8 @@ func workflowEnvironment(cmd *cobra.Command) (map[string]string, error) {
 	}
 	selected := map[string]string{}
 	for _, key := range []string{
-		"DECEPTICON_WORKFLOW_ID", "DECEPTICON_WORKFLOW_VERSION",
-		"DECEPTICON_PLANNING_WORKFLOW_ID", "DECEPTICON_PLANNING_WORKFLOW_VERSION",
+		"REDKITE_WORKFLOW_ID", "REDKITE_WORKFLOW_VERSION",
+		"REDKITE_PLANNING_WORKFLOW_ID", "REDKITE_PLANNING_WORKFLOW_VERSION",
 	} {
 		value := env[key]
 		if inherited, exists := os.LookupEnv(key); exists {
@@ -38,7 +38,7 @@ func workflowEnvironment(cmd *cobra.Command) (map[string]string, error) {
 		}
 	}
 	for flag, key := range map[string]string{
-		"workflow": "DECEPTICON_WORKFLOW_ID", "workflow-version": "DECEPTICON_WORKFLOW_VERSION",
+		"workflow": "REDKITE_WORKFLOW_ID", "workflow-version": "REDKITE_WORKFLOW_VERSION",
 	} {
 		if cmd.Flags().Changed(flag) {
 			value, err := cmd.Flags().GetString(flag)
@@ -51,7 +51,7 @@ func workflowEnvironment(cmd *cobra.Command) (map[string]string, error) {
 			selected[key] = value
 		}
 	}
-	for _, prefix := range []string{"DECEPTICON_WORKFLOW", "DECEPTICON_PLANNING_WORKFLOW"} {
+	for _, prefix := range []string{"REDKITE_WORKFLOW", "REDKITE_PLANNING_WORKFLOW"} {
 		id, version := selected[prefix+"_ID"], selected[prefix+"_VERSION"]
 		if version != "" && id == "" {
 			return nil, fmt.Errorf("%s_VERSION requires %s_ID", prefix, prefix)

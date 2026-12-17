@@ -5,7 +5,7 @@ protocol and bundle inventory CLI. It does not establish a desktop session.
 
 ## Shape decision
 
-Two shapes were considered. A new `/_decepticon/local/sessions` operator API
+Two shapes were considered. A new `/_redkite/local/sessions` operator API
 route could enforce an engagement filter on the server, but would duplicate the
 Quantum API's existing `/threads/search` route and need a separate source of
 trusted engagement ownership that the local server does not yet have. The
@@ -23,7 +23,7 @@ request does not start a run or mutate a thread. It accepts only an array of at
 most the requested page size, and rejects any row whose engagement or workspace
 metadata is missing or differs. It also rejects missing/unsupported assistant IDs, empty
 thread IDs or timestamps, duplicate IDs, malformed JSON and responses over
-64 KiB. It accepts top-level `decepticon`, `soundwave` and Rust `autohunt`
+64 KiB. It accepts top-level `redkite`, `soundwave` and Rust `autohunt`
 assistant metadata, plus `autobot` for existing CLI metadata; the current
 Rust graph roster has no `blue_cell` or `autobot` graph. It prints only thread
 ID, supported assistant ID and update time. It
@@ -44,9 +44,9 @@ resume, transcript, SSE, model, sandbox, target action or migration is claimed.
 ## Measurement
 
 Acceptance uses a real in-memory `quantum-agent-api` HTTP router with thread
-records created through its API, combined with the Decepticon operator router.
+records created through its API, combined with the Redkite operator router.
 It checks scoped paging, descending update-time order, foreign engagement and
 workspace, and legacy
 rejection, and that a search does
-not create or modify a thread. The actual Decepticon graph server, Postgres
+not create or modify a thread. The actual Redkite graph server, Postgres
 persistence and installed Manul process boundary remain separate gates.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	containerruntime "github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func TestComposeProbeUsesSelectedPodmanSocket(t *testing.T) {

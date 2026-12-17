@@ -31,7 +31,7 @@ func TestProbeLangGraphRejectsRedirectsAndInvalidPorts(t *testing.T) {
 }
 
 func TestCheckLangGraphRetriesUntilExactGraphIsRegistered(t *testing.T) {
-	t.Setenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS", "")
+	t.Setenv("REDKITE_STARTUP_TIMEOUT_SECONDS", "")
 	previousTimeout, previousPoll := LangGraphTimeout, PollInterval
 	LangGraphTimeout, PollInterval = time.Second, 5*time.Millisecond
 	t.Cleanup(func() { LangGraphTimeout, PollInterval = previousTimeout, previousPoll })
@@ -45,7 +45,7 @@ func TestCheckLangGraphRetriesUntilExactGraphIsRegistered(t *testing.T) {
 			_, _ = w.Write([]byte(`[]`))
 			return
 		}
-		_, _ = w.Write([]byte(`[{"graph_id":"decepticon"}]`))
+		_, _ = w.Write([]byte(`[{"graph_id":"redkite"}]`))
 	}))
 	defer server.Close()
 	port := strings.TrimPrefix(server.URL, "http://127.0.0.1:")
@@ -55,7 +55,7 @@ func TestCheckLangGraphRetriesUntilExactGraphIsRegistered(t *testing.T) {
 }
 
 func TestCheckLangGraphReportsFailurePhase(t *testing.T) {
-	t.Setenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS", "")
+	t.Setenv("REDKITE_STARTUP_TIMEOUT_SECONDS", "")
 	previousTimeout, previousPoll := LangGraphTimeout, PollInterval
 	LangGraphTimeout, PollInterval = 60*time.Millisecond, 5*time.Millisecond
 	t.Cleanup(func() { LangGraphTimeout, PollInterval = previousTimeout, previousPoll })
@@ -63,10 +63,10 @@ func TestCheckLangGraphReportsFailurePhase(t *testing.T) {
 		name, catalog, want         string
 		healthStatus, catalogStatus int
 	}{
-		{"health unavailable", `[{"graph_id":"decepticon"}]`, "/ok returned HTTP 503", 503, 200},
+		{"health unavailable", `[{"graph_id":"redkite"}]`, "/ok returned HTTP 503", 503, 200},
 		{"catalog unauthorized", `[]`, "/assistants/search returned HTTP 401", 200, 401},
-		{"graph missing", `[]`, "decepticon assistant is not registered", 200, 200},
-		{"unrelated metadata", `[{"graph_id":"other","name":"decepticon"}]`, "decepticon assistant is not registered", 200, 200},
+		{"graph missing", `[]`, "redkite assistant is not registered", 200, 200},
+		{"unrelated metadata", `[{"graph_id":"other","name":"redkite"}]`, "redkite assistant is not registered", 200, 200},
 		{"invalid catalog", `not-json`, "invalid assistant catalog", 200, 200},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -89,7 +89,7 @@ func TestCheckLangGraphReportsFailurePhase(t *testing.T) {
 }
 
 func TestCheckLangGraphBoundsUnresponsiveHostRequest(t *testing.T) {
-	t.Setenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS", "")
+	t.Setenv("REDKITE_STARTUP_TIMEOUT_SECONDS", "")
 	previousTimeout := LangGraphTimeout
 	LangGraphTimeout = 60 * time.Millisecond
 	t.Cleanup(func() { LangGraphTimeout = previousTimeout })
@@ -119,7 +119,7 @@ func TestCheckLangGraph_Success(t *testing.T) {
 		}
 		if r.Method == "POST" && r.URL.Path == "/assistants/search" {
 			w.WriteHeader(http.StatusOK)
-			w.Write([]byte(`[{"assistant_id": "abc", "graph_id": "decepticon"}]`))
+			w.Write([]byte(`[{"assistant_id": "abc", "graph_id": "redkite"}]`))
 			return
 		}
 		w.WriteHeader(http.StatusNotFound)
@@ -152,7 +152,7 @@ func TestCheckLangGraph_RejectsEmptyBody(t *testing.T) {
 	env := map[string]string{"LANGGRAPH_PORT": port[len("127.0.0.1:"):]}
 
 	if err := CheckLangGraph(env); err == nil {
-		t.Error("CheckLangGraph() should fail when body lacks decepticon assistant")
+		t.Error("CheckLangGraph() should fail when body lacks redkite assistant")
 	}
 }
 
@@ -194,7 +194,7 @@ func TestProbeLangGraphUsesComposeProcessPort(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
 		if r.URL.Path == "/assistants/search" {
-			_, _ = w.Write([]byte(`[{"graph_id":"decepticon"}]`))
+			_, _ = w.Write([]byte(`[{"graph_id":"redkite"}]`))
 		}
 	}))
 	defer server.Close()

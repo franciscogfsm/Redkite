@@ -1,4 +1,4 @@
-//! Decepticon OSS Rust runtime. Domain boundaries are grouped by feature.
+//! Redkite OSS Rust runtime. Domain boundaries are grouped by feature.
 
 pub mod agent;
 pub mod artifact;

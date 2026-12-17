@@ -2,12 +2,12 @@
 [![한국어](https://img.shields.io/badge/Language-한국어-red?style=for-the-badge)](README_KO.md)
 
 <div align="center">
-  <img src="assets/logo_banner.png" alt="Decepticon Logo">
+  <img src="assets/logo_banner.png" alt="Redkite Logo">
 </div>
 
-<h1 align="center">Decepticon — 자율 레드팀 에이전트</h1>
+<h1 align="center">Redkite — 자율 레드팀 에이전트</h1>
 
-> **프로젝트 상태:** Decepticon 전체를 Rust로 옮기고 있습니다. Windows,
+> **프로젝트 상태:** Redkite 전체를 Rust로 옮기고 있습니다. Windows,
 > Linux, macOS용 데스크톱 앱을 준비 중입니다. 현재 OSS CLI/TUI는
 > Docker Compose를 통해 로컬에서 사용할 수 있습니다.
 
@@ -15,14 +15,14 @@
 
 <div align="center">
 
-<a href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">
-  <img src="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&color=blue" alt="License: Apache 2.0">
+<a href="https://github.com/franciscogfsm/Redkite/blob/main/LICENSE">
+  <img src="https://img.shields.io/github/license/franciscogfsm/Redkite?style=for-the-badge&color=blue" alt="License: Apache 2.0">
 </a>
-<a href="https://github.com/BitterSecurity/Decepticon/stargazers">
-  <img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&color=yellow" alt="Stargazers">
+<a href="https://github.com/franciscogfsm/Redkite/stargazers">
+  <img src="https://img.shields.io/github/stars/franciscogfsm/Redkite?style=for-the-badge&color=yellow" alt="Stargazers">
 </a>
-<a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors">
-  <img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&color=orange" alt="Contributors">
+<a href="https://github.com/franciscogfsm/Redkite/graphs/contributors">
+  <img src="https://img.shields.io/github/contributors/franciscogfsm/Redkite?style=for-the-badge&color=orange" alt="Contributors">
 </a>
 
 <br/>
@@ -30,11 +30,11 @@
 <a href="https://discord.gg/TZUYsZgrRG">
   <img src="https://img.shields.io/badge/Discord-참여하기-7289DA?logo=discord&logoColor=white&style=for-the-badge" alt="Discord">
 </a>
-<a href="https://decepticon.red">
-  <img src="https://img.shields.io/badge/웹사이트-decepticon.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge" alt="Website">
+<a href="https://github.com/franciscogfsm/Redkite">
+  <img src="https://img.shields.io/badge/웹사이트-redkite.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge" alt="Website">
 </a>
-<a href="https://docs.decepticon.red">
-  <img src="https://img.shields.io/badge/문서-docs.decepticon.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge" alt="Docs">
+<a href="https://github.com/franciscogfsm/Redkite/tree/main/docs">
+  <img src="https://img.shields.io/badge/문서-docs.redkite.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge" alt="Docs">
 </a>
 </div>
 
@@ -43,13 +43,13 @@
 ## OSS 에이전트의 핵심 기능
 
 - **범위 검토 후 바로 Red 실행:** CLI에서 인게이지먼트 이름과 대상·제외 범위를
-  검토하고 확인하면 기계 판독 RoE가 저장되고 Red / Decepticon으로 진입합니다.
+  검토하고 확인하면 기계 판독 RoE가 저장되고 Red / Redkite으로 진입합니다.
   사전에 scope 파일을 준비하거나 별도 승인 명령을 실행할 필요가 없습니다.
   Soundwave의 Plan은 선택 사항이며 `/mode`로 자유롭게 전환할 수 있습니다.
   Blue에서는 연결된 로컬 센서 이벤트를 조사합니다. [인게이지먼트 흐름](docs/engagement-workflow.md).
 - **터미널 사용 흐름:** 검색 가능한 모드·모델·세션 선택기, 여러 줄 입력, 초안·입력 이력 보존,
   대기 메시지 관리, 독립적인 Blue 감시 상태와 사건 상세, 대화 내보내기,
-  읽기 전용 `decepticon doctor`를 제공합니다.
+  읽기 전용 `redkite doctor`를 제공합니다.
   [CLI 레퍼런스](docs/cli-reference.md) · [업그레이드 안내](docs/cli-experience.md).
 - **전문 에이전트 운영:** 정찰, 취약점 연구, 익스플로잇, Active Directory,
   클라우드 등 도메인별 에이전트가 격리된 샌드박스에서 작업합니다.
@@ -85,17 +85,17 @@
 **macOS / Linux / WSL2**
 
 ```bash
-curl -fsSL https://decepticon.red/install | bash
-decepticon onboard   # 대화형 설정 위자드 (프로바이더, API 키, 모델 프로필)
-decepticon           # 코어 서비스와 터미널 CLI 실행
+curl -fsSL https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.sh | bash
+redkite onboard   # 대화형 설정 위자드 (프로바이더, API 키, 모델 프로필)
+redkite           # 코어 서비스와 터미널 CLI 실행
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://decepticon.red/install.ps1 | iex
-decepticon onboard
-decepticon
+irm https://raw.githubusercontent.com/franciscogfsm/Redkite/main/scripts/install.ps1 | iex
+redkite onboard
+redkite
 ```
 
 → **[빠른 시작](docs/getting-started.md)** · **[전체 셋업 가이드](docs/setup-guide.md)**
@@ -105,17 +105,17 @@ decepticon
 에이전트 위에 무언가를 만드시나요 — 제품, 연구 통합, 커스텀 오케스트레이터? SDK 를 PyPI 에서 설치하세요:
 
 ```bash
-pip install decepticon              # 코어 SDK
-pip install "decepticon[neo4j]"     # + 지식그래프 공격체인 도구
+pip install redkite              # 코어 SDK
+pip install "redkite[neo4j]"     # + 지식그래프 공격체인 도구
 ```
 
-`decepticon` 은 **클라이언트 SDK** 입니다 — 에이전트 팩토리·미들웨어·도구·스킬을 담고 있고, LLM 호출과 샌드박스 실행은 런타임 서비스로 HTTP 라우팅합니다 (`DECEPTICON_LLM__PROXY_URL`, `SANDBOX_URL`). 에이전트를 실제로 돌리려면 그 서비스들이 필요합니다 — 위 Docker 스택을 쓰거나 URL 을 직접 가리키세요. 팩토리 오버라이드 surface, 선언적 `PluginBundle` 플러그인, 안전 게이트는 **[라이브러리로서의 Decepticon](docs/library-usage.md)** 참고.
+`redkite` 은 **클라이언트 SDK** 입니다 — 에이전트 팩토리·미들웨어·도구·스킬을 담고 있고, LLM 호출과 샌드박스 실행은 런타임 서비스로 HTTP 라우팅합니다 (`REDKITE_LLM__PROXY_URL`, `SANDBOX_URL`). 에이전트를 실제로 돌리려면 그 서비스들이 필요합니다 — 위 Docker 스택을 쓰거나 URL 을 직접 가리키세요. 팩토리 오버라이드 surface, 선언적 `PluginBundle` 플러그인, 안전 게이트는 **[라이브러리로서의 Redkite](docs/library-usage.md)** 참고.
 
 ---
 
-## 💖 Decepticon 후원
+## 💖 Redkite 후원
 
-[![Sponsor](https://img.shields.io/badge/후원하기-Decepticon-red?style=for-the-badge&logo=github)](https://github.com/sponsors/PurpleCHOIms)
+[![Sponsor](https://img.shields.io/badge/후원하기-Redkite-red?style=for-the-badge&logo=github)](https://github.com/sponsors/PurpleCHOIms)
 
 AI 기반 위협 환경에 맞선 **공격형 백신**을 지향하고 있습니다. 자율 레드팀이 더 강한 방어로 이어진다고 믿으신다면 후원으로 함께해 주세요.
 
@@ -124,7 +124,7 @@ AI 기반 위협 환경에 맞선 **공격형 백신**을 지향하고 있습니
 ## 벤치마크
 
 <div align="center">
-  <img src="assets/benchmark/decepticon_donut.png" alt="Decepticon — XBOW pass rate 102/104 (98.08%)" width="560">
+  <img src="assets/benchmark/redkite_donut.png" alt="Redkite — XBOW pass rate 102/104 (98.08%)" width="560">
 </div>
 
 | 벤치마크 | 난이도 | 통과율 |
@@ -139,11 +139,11 @@ AI 기반 위협 환경에 맞선 **공격형 백신**을 지향하고 있습니
 
 ---
 
-## Decepticon이란?
+## Redkite이란?
 
-AI + 해킹 도구들은 대부분 nmap 돌리고 리포트 출력하는 데모입니다. Decepticon은 다릅니다.
+AI + 해킹 도구들은 대부분 nmap 돌리고 리포트 출력하는 데모입니다. Redkite은 다릅니다.
 
-**Decepticon은 전문 자율 레드팀 에이전트입니다.** 실제 공격자처럼 현실적인 공격 체인을 실행합니다 — 정찰, 초기 침투, 권한 상승, 횡이동, C2 — 스캐너가 아닌 실제 공격자의 방식으로.
+**Redkite은 전문 자율 레드팀 에이전트입니다.** 실제 공격자처럼 현실적인 공격 체인을 실행합니다 — 정찰, 초기 침투, 권한 상승, 횡이동, C2 — 스캐너가 아닌 실제 공격자의 방식으로.
 
 Red는 생성 시 운영자가 검토한 `plan/roe.json`의 기계 판독 범위를 적용합니다. 누락된 범위는 `/scope import <file> --confirm`으로 가져올 수 있으며, 별도 `/mode red approve` 명령이나 승인 마커는 없습니다. Plan은 선택 사항입니다. Soundwave는 ConOps·디컨플릭션 등 계획 문서를 작성하고, OPPLAN은 Red 실행 오케스트레이터가 구성합니다.
 
@@ -151,13 +151,13 @@ Red는 생성 시 운영자가 검토한 `plan/roe.json`의 기계 판독 범위
 
 ---
 
-## 왜 Decepticon인가?
+## 왜 Redkite인가?
 
-**체크리스트 스캔이 아닌 실제 킬체인.** Decepticon은 OPPLAN을 읽고 열린 경로를 통해 목표를 추적합니다 — 피벗, 적응, 기술 체이닝.
+**체크리스트 스캔이 아닌 실제 킬체인.** Redkite은 OPPLAN을 읽고 열린 경로를 통해 목표를 추적합니다 — 피벗, 적응, 기술 체이닝.
 
-**진짜 인터랙티브 셸.** 실제 공격 도구들은 인터랙티브합니다 (`msfconsole`, `sliver-client`, `evil-winrm`). Decepticon은 영구 tmux 세션에서 명령을 실행하고 인터랙티브 프롬프트를 자동 감지합니다 — 도구가 프롬프트를 띄우면 우회책 없이 후속 명령을 보냅니다.
+**진짜 인터랙티브 셸.** 실제 공격 도구들은 인터랙티브합니다 (`msfconsole`, `sliver-client`, `evil-winrm`). Redkite은 영구 tmux 세션에서 명령을 실행하고 인터랙티브 프롬프트를 자동 감지합니다 — 도구가 프롬프트를 띄우면 우회책 없이 후속 명령을 보냅니다.
 
-**하드닝된 샌드박스 격리.** 모든 명령은 운영 네트워크(`sandbox-net`)의 Kali Linux 샌드박스에서 실행되며, 관리망(`decepticon-net`)과 분리되어 있습니다. LangGraph는 샌드박스 HTTP API로 도구 실행을 제어합니다. → **[아키텍처](docs/architecture.md)**
+**하드닝된 샌드박스 격리.** 모든 명령은 운영 네트워크(`sandbox-net`)의 Kali Linux 샌드박스에서 실행되며, 관리망(`redkite-net`)과 분리되어 있습니다. LangGraph는 샌드박스 HTTP API로 도구 실행을 제어합니다. → **[아키텍처](docs/architecture.md)**
 
 **공격이 방어를 만든다.** 계획 중인 [공격형 백신](docs/offensive-vaccine.md) 루프는 발견된 취약점을 공격 → 방어 → 검증 사이클로 전환하는 방향입니다.
 
@@ -166,7 +166,7 @@ Red는 생성 시 운영자가 검토한 `plan/roe.json`의 기계 판독 범위
 ## 아키텍처
 
 <div align="center">
-  <img src="assets/decepticon_infra.svg" alt="Decepticon Infrastructure" width="680">
+  <img src="assets/redkite_infra.svg" alt="Redkite Infrastructure" width="680">
 </div>
 
 두 개의 네트워크로 분리된 설계입니다. 기본 관리 서비스(LiteLLM, PostgreSQL, Skillogy, LangGraph)와 샌드박스는 유지하고, BloodHound CE·Sliver C2·REA/Ghidra 등 전문 워크로드는 필요할 때 시작합니다. Neo4j는 관리망과 샌드박스망에 연결되어 발견 사항을 영속화합니다.
@@ -198,7 +198,7 @@ Tier 기반 자격증명-aware 폴백 체인. 사용 가능한 자격증명을 �
 **Tier가 매핑된 프로바이더**: Anthropic, OpenAI, Google Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, Ollama (로컬).
 **구독 OAuth**: Claude Max/Pro/Team, ChatGPT Pro/Plus/Team, Gemini Advanced, Copilot Pro, SuperGrok, Perplexity Pro.
 
-`decepticon onboard`로 설정. → **[모델 전체 레퍼런스 및 폴백 예시](docs/models.md)**
+`redkite onboard`로 설정. → **[모델 전체 레퍼런스 및 폴백 예시](docs/models.md)**
 
 ---
 
@@ -208,7 +208,7 @@ Tier 기반 자격증명-aware 폴백 체인. 사용 가능한 자격증명을 �
 |------|------|
 | 설치 및 첫 인게이지먼트 | [시작하기](docs/getting-started.md) |
 | 셋업 / OAuth / 프로바이더 / 대시보드 전체 | [셋업 가이드](docs/setup-guide.md) |
-| 코딩 에이전트용 CLI 래퍼 | [Decepticon 스킬](skills/decepticon/SKILL.md) |
+| 코딩 에이전트용 CLI 래퍼 | [Redkite 스킬](skills/redkite/SKILL.md) |
 | 문서 및 저장소 구조 | [문서 인덱스](docs/README.md) |
 | 모든 CLI 커맨드와 단축키 | [CLI 레퍼런스](docs/cli-reference.md) |
 | 모든 `make` 타깃 | [Makefile 레퍼런스](docs/makefile-reference.md) |
@@ -222,15 +222,15 @@ Tier 기반 자격증명-aware 폴백 체인. 사용 가능한 자격증명을 �
 | 엔드투엔드 인게이지먼트 워크플로 | [인게이지먼트 워크플로](docs/engagement-workflow.md) |
 | 공격형 백신 루프 | [공격형 백신](docs/offensive-vaccine.md) |
 | 릴리즈 변경 내역 | [Changelog](CHAGELOG.md) |
-| Decepticon 기여하기 | [기여 가이드](docs/contributing.md) |
+| Redkite 기여하기 | [기여 가이드](docs/contributing.md) |
 
 ---
 
 ## 기여하기
 
 ```bash
-git clone https://github.com/BitterSecurity/Decepticon.git
-cd Decepticon
+git clone https://github.com/franciscogfsm/Redkite.git
+cd Redkite
 make dev     # 핫 리로드로 시작
 make cli     # 인터랙티브 CLI 열기 (별도 터미널)
 ```
@@ -258,5 +258,5 @@ make cli     # 인터랙티브 CLI 열기 (별도 터미널)
 ---
 
 <div align="center">
-  <img src="assets/main.png" alt="Decepticon">
+  <img src="assets/main.png" alt="Redkite">
 </div>

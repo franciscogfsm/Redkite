@@ -5,7 +5,7 @@ verification records describe their own revision; they are not installation
 instructions or evidence that a change has shipped. Released behavior is recorded
 in the root [CHAGELOG.md](../CHAGELOG.md).
 
-## Use Decepticon
+## Use Redkite
 
 | Task | Guide |
 | --- | --- |
@@ -32,7 +32,7 @@ in the root [CHAGELOG.md](../CHAGELOG.md).
 | Qualify a release | [Release policy](../RELEASE.md), [release evidence](releases/) |
 
 Runtime knowledge lives under
-`packages/decepticon/decepticon/skills/**/SKILL.md` and is indexed by Skillogy.
+`packages/redkite/redkite/skills/**/SKILL.md` and is indexed by Skillogy.
 The external-agent skill teaches a host coding agent to operate the installed
 CLI; it is a separate distribution surface, documented in the integration guide.
 Business processes use `WORKFLOW.md` under the framework workflow catalog.
@@ -41,9 +41,9 @@ Business processes use `WORKFLOW.md` under the framework workflow catalog.
 
 | Directory | Responsibility |
 | --- | --- |
-| `packages/decepticon-core/` | Shared types and contracts |
-| `packages/decepticon/` | Agent framework, tools, runtime knowledge, workflow catalog |
-| `packages/decepticon-sdk/` | Client SDK |
+| `packages/redkite-core/` | Shared types and contracts |
+| `packages/redkite/` | Agent framework, tools, runtime knowledge, workflow catalog |
+| `packages/redkite-sdk/` | Client SDK |
 | `clients/launcher/` | Installed Go launcher |
 | `clients/cli/` | Interactive Ink terminal UI |
 | `clients/shared/` | Shared client libraries |
@@ -54,7 +54,7 @@ Business processes use `WORKFLOW.md` under the framework workflow catalog.
 | `docs/` | Guides, decisions, research, and verification records |
 
 The deprecated Electron shell has been retired. Start the terminal with
-`decepticon start`.
+`redkite start`.
 Host Desktop integration contracts in the launcher are separate from that
 retired Electron package and remain supported.
 

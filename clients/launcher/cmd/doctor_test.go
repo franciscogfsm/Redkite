@@ -44,9 +44,9 @@ func TestResumeEnvironmentRoutesSelection(t *testing.T) {
 		latest                   bool
 	}{
 		{name: "new"},
-		{name: "picker", thread: "picker", key: "DECEPTICON_RESUME_PICKER", value: "true"},
-		{name: "id", thread: "thread-123", key: "DECEPTICON_THREAD_ID", value: "thread-123"},
-		{name: "latest", latest: true, key: "DECEPTICON_RESUME_LATEST", value: "true"},
+		{name: "picker", thread: "picker", key: "REDKITE_RESUME_PICKER", value: "true"},
+		{name: "id", thread: "thread-123", key: "REDKITE_THREAD_ID", value: "thread-123"},
+		{name: "latest", latest: true, key: "REDKITE_RESUME_LATEST", value: "true"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			// Given the user's resume selection.

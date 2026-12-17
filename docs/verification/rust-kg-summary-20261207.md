@@ -28,8 +28,8 @@ rendered text exclude the foreign data.
 
 ## Verification
 
-The first focused Cargo attempt stopped before the Decepticon crate compiled
-because the shared `/dev/shm/decepticon-scanner-ranker-target` filled while
+The first focused Cargo attempt stopped before the Redkite crate compiled
+because the shared `/dev/shm/redkite-scanner-ranker-target` filled while
 compiling public Quantum/OpenShell dependencies. No shared cache was deleted.
 The accepted rerun used this worktree's ignored, on-disk Cargo target through
 the shared build coordinator with two jobs, incremental compilation disabled,
@@ -49,9 +49,9 @@ container with loopback Bolt port 17689 and tmpfs `/data` (1 GiB) and `/logs`
 zero; a null vulnerability label falls back to its key; foreign nodes and
 cross-partition relationships do not enter counts, unexplored-entrypoint
 classification, or viable paths. The container was stopped and removed after
-the test. The opt-in test requires `DECEPTICON_KG_SUMMARY_LIVE_TEST=1`, an
-exact loopback Bolt URI in `DECEPTICON_KG_SUMMARY_TEST_BOLT`, and
-`DECEPTICON_KG_SUMMARY_TEST_PASSWORD` for a disposable Neo4j database.
+the test. The opt-in test requires `REDKITE_KG_SUMMARY_LIVE_TEST=1`, an
+exact loopback Bolt URI in `REDKITE_KG_SUMMARY_TEST_BOLT`, and
+`REDKITE_KG_SUMMARY_TEST_PASSWORD` for a disposable Neo4j database.
 
 ## Remaining release work
 

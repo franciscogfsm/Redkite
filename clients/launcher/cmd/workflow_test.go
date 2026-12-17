@@ -13,7 +13,7 @@ import (
 
 func clearWorkflowEnvironment(t *testing.T) {
 	t.Helper()
-	for _, key := range []string{"DECEPTICON_WORKFLOW_ID", "DECEPTICON_WORKFLOW_VERSION", "DECEPTICON_PLANNING_WORKFLOW_ID", "DECEPTICON_PLANNING_WORKFLOW_VERSION"} {
+	for _, key := range []string{"REDKITE_WORKFLOW_ID", "REDKITE_WORKFLOW_VERSION", "REDKITE_PLANNING_WORKFLOW_ID", "REDKITE_PLANNING_WORKFLOW_VERSION"} {
 		t.Setenv(key, "")
 		if err := os.Unsetenv(key); err != nil {
 			t.Fatal(err)
@@ -30,29 +30,29 @@ func TestWorkflowEnvironment_ResolvesTrustedSelectors(t *testing.T) {
 	}{
 		{"default", "", nil, map[string]string{}},
 		{
-			"configured", "DECEPTICON_WORKFLOW_ID=pentest\nDECEPTICON_WORKFLOW_VERSION=1\nDECEPTICON_PLANNING_WORKFLOW_ID=planning\nDECEPTICON_PLANNING_WORKFLOW_VERSION=1\n", nil,
-			map[string]string{"DECEPTICON_WORKFLOW_ID": "pentest", "DECEPTICON_WORKFLOW_VERSION": "1", "DECEPTICON_PLANNING_WORKFLOW_ID": "planning", "DECEPTICON_PLANNING_WORKFLOW_VERSION": "1"},
+			"configured", "REDKITE_WORKFLOW_ID=pentest\nREDKITE_WORKFLOW_VERSION=1\nREDKITE_PLANNING_WORKFLOW_ID=planning\nREDKITE_PLANNING_WORKFLOW_VERSION=1\n", nil,
+			map[string]string{"REDKITE_WORKFLOW_ID": "pentest", "REDKITE_WORKFLOW_VERSION": "1", "REDKITE_PLANNING_WORKFLOW_ID": "planning", "REDKITE_PLANNING_WORKFLOW_VERSION": "1"},
 		},
 		{
-			"flag override", "DECEPTICON_WORKFLOW_ID=pentest\nDECEPTICON_WORKFLOW_VERSION=1\n",
+			"flag override", "REDKITE_WORKFLOW_ID=pentest\nREDKITE_WORKFLOW_VERSION=1\n",
 			[]string{"--workflow", "custom_process", "--workflow-version", "v2.1+build-3"},
-			map[string]string{"DECEPTICON_WORKFLOW_ID": "custom_process", "DECEPTICON_WORKFLOW_VERSION": "v2.1+build-3"},
+			map[string]string{"REDKITE_WORKFLOW_ID": "custom_process", "REDKITE_WORKFLOW_VERSION": "v2.1+build-3"},
 		},
 		{
-			"configured ID with flag version", "DECEPTICON_WORKFLOW_ID=pentest\n",
+			"configured ID with flag version", "REDKITE_WORKFLOW_ID=pentest\n",
 			[]string{"--workflow-version", "2"},
-			map[string]string{"DECEPTICON_WORKFLOW_ID": "pentest", "DECEPTICON_WORKFLOW_VERSION": "2"},
+			map[string]string{"REDKITE_WORKFLOW_ID": "pentest", "REDKITE_WORKFLOW_VERSION": "2"},
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			clearWorkflowEnvironment(t)
 			// Given trusted configuration and optional operator flags.
 			home := t.TempDir()
-			t.Setenv("DECEPTICON_HOME", home)
+			t.Setenv("REDKITE_HOME", home)
 			if err := os.WriteFile(filepath.Join(home, ".env"), []byte(tc.env), 0o600); err != nil {
 				t.Fatal(err)
 			}
-			command := &cobra.Command{Use: "decepticon"}
+			command := &cobra.Command{Use: "redkite"}
 			command.Flags().String("workflow", "", "")
 			command.Flags().String("workflow-version", "", "")
 			if err := command.ParseFlags(tc.args); err != nil {
@@ -83,21 +83,21 @@ func TestWorkflowEnvironment_RejectsInvalidSelectionsBeforeStartup(t *testing.T)
 		{"long ID", "", []string{"--workflow", strings.Repeat("a", 129)}},
 		{"path version", "", []string{"--workflow", "pentest", "--workflow-version", "../1"}},
 		{"long version", "", []string{"--workflow", "pentest", "--workflow-version", strings.Repeat("1", 129)}},
-		{"configured version without ID", "DECEPTICON_WORKFLOW_VERSION=1\n", nil},
-		{"configured invalid ID", "DECEPTICON_WORKFLOW_ID=../pentest\n", nil},
-		{"planning version without ID", "DECEPTICON_PLANNING_WORKFLOW_VERSION=1\n", nil},
+		{"configured version without ID", "REDKITE_WORKFLOW_VERSION=1\n", nil},
+		{"configured invalid ID", "REDKITE_WORKFLOW_ID=../pentest\n", nil},
+		{"planning version without ID", "REDKITE_PLANNING_WORKFLOW_VERSION=1\n", nil},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			clearWorkflowEnvironment(t)
 			// Given an invalid selector, without any service configuration.
 			home := t.TempDir()
-			t.Setenv("DECEPTICON_HOME", home)
+			t.Setenv("REDKITE_HOME", home)
 			if tc.env != "" {
 				if err := os.WriteFile(filepath.Join(home, ".env"), []byte(tc.env), 0o600); err != nil {
 					t.Fatal(err)
 				}
 			}
-			command := &cobra.Command{Use: "decepticon"}
+			command := &cobra.Command{Use: "redkite"}
 			command.Flags().String("workflow", "", "")
 			command.Flags().String("workflow-version", "", "")
 			if err := command.ParseFlags(tc.args); err != nil {
@@ -119,15 +119,15 @@ func TestWorkflowEnvironment_ProcessEnvironmentOverridesFileUnlessFlagProvided(t
 			// Given file defaults and explicit process environment selectors.
 			clearWorkflowEnvironment(t)
 			home := t.TempDir()
-			t.Setenv("DECEPTICON_HOME", home)
-			t.Setenv("DECEPTICON_WORKFLOW_ID", "process_workflow")
-			t.Setenv("DECEPTICON_WORKFLOW_VERSION", "2")
-			t.Setenv("DECEPTICON_PLANNING_WORKFLOW_ID", "process_planning")
-			t.Setenv("DECEPTICON_PLANNING_WORKFLOW_VERSION", "3")
-			if err := os.WriteFile(filepath.Join(home, ".env"), []byte("DECEPTICON_WORKFLOW_ID=pentest\nDECEPTICON_WORKFLOW_VERSION=1\nDECEPTICON_PLANNING_WORKFLOW_ID=planning\n"), 0o600); err != nil {
+			t.Setenv("REDKITE_HOME", home)
+			t.Setenv("REDKITE_WORKFLOW_ID", "process_workflow")
+			t.Setenv("REDKITE_WORKFLOW_VERSION", "2")
+			t.Setenv("REDKITE_PLANNING_WORKFLOW_ID", "process_planning")
+			t.Setenv("REDKITE_PLANNING_WORKFLOW_VERSION", "3")
+			if err := os.WriteFile(filepath.Join(home, ".env"), []byte("REDKITE_WORKFLOW_ID=pentest\nREDKITE_WORKFLOW_VERSION=1\nREDKITE_PLANNING_WORKFLOW_ID=planning\n"), 0o600); err != nil {
 				t.Fatal(err)
 			}
-			command := &cobra.Command{Use: "decepticon"}
+			command := &cobra.Command{Use: "redkite"}
 			command.Flags().String("workflow", "", "")
 			command.Flags().String("workflow-version", "", "")
 			if useFlag {
@@ -145,7 +145,7 @@ func TestWorkflowEnvironment_ProcessEnvironmentOverridesFileUnlessFlagProvided(t
 			if useFlag {
 				id, version = "flag_workflow", "4"
 			}
-			want := map[string]string{"DECEPTICON_WORKFLOW_ID": id, "DECEPTICON_WORKFLOW_VERSION": version, "DECEPTICON_PLANNING_WORKFLOW_ID": "process_planning", "DECEPTICON_PLANNING_WORKFLOW_VERSION": "3"}
+			want := map[string]string{"REDKITE_WORKFLOW_ID": id, "REDKITE_WORKFLOW_VERSION": version, "REDKITE_PLANNING_WORKFLOW_ID": "process_planning", "REDKITE_PLANNING_WORKFLOW_VERSION": "3"}
 			if !reflect.DeepEqual(selected, want) {
 				t.Fatalf("got %v, want %v", selected, want)
 			}

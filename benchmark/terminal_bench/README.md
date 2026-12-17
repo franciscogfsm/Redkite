@@ -1,12 +1,12 @@
 # Terminal-Bench 2.1
 
-This adapter measures Decepticon's production bash harness against
+This adapter measures Redkite's production bash harness against
 [Terminal-Bench 2.1](https://www.tbench.ai/docs/run-terminal-bench-2-1).
-Harbor owns task provisioning and verification. Decepticon owns the model loop,
+Harbor owns task provisioning and verification. Redkite owns the model loop,
 system prompt, and terminal tool surface.
 
 The adapter intentionally imports the same four `BASH_TOOLS` objects and
-`BASH_PROMPT` used by Decepticon agents. It also builds the model through
+`BASH_PROMPT` used by Redkite agents. It also builds the model through
 `LLMFactory` and writes the existing runtime JSONL record. The only benchmark-
 specific execution component is `HarborSandboxAdapter`, which translates the
 Harbor environment API into the sandbox protocol expected by those bash tools.
@@ -14,22 +14,22 @@ It does not implement a second shell tool or bypass Harbor's task container.
 Use the Make target from the repository root; it preserves that root on
 `PYTHONPATH` when Harbor changes into each trial directory.
 The canonical Harbor entry is
-`benchmark.terminal_bench:DecepticonTerminalBenchAgent`. Its package initializer
-sets Decepticon's single-component import guard before importing the agent,
+`benchmark.terminal_bench:RedkiteTerminalBenchAgent`. Its package initializer
+sets Redkite's single-component import guard before importing the agent,
 preventing the unrelated 16-agent graph from entering the run. The obsolete
 root-level compatibility module has been removed. Update saved Harbor job
-configs from `decepticon_tbench_agent:DecepticonTerminalBenchAgent` to
-`benchmark.terminal_bench:DecepticonTerminalBenchAgent`.
+configs from `redkite_tbench_agent:RedkiteTerminalBenchAgent` to
+`benchmark.terminal_bench:RedkiteTerminalBenchAgent`.
 
 ## Prerequisites
 
 - Docker
-- A reachable Decepticon LiteLLM proxy, normally `http://localhost:4000`
-- Provider credentials already configured through Decepticon
+- A reachable Redkite LiteLLM proxy, normally `http://localhost:4000`
+- Provider credentials already configured through Redkite
 - Development dependencies installed with `uv sync --dev`
 
 Harbor is a root development dependency because it is benchmark infrastructure,
-not a dependency of any published Decepticon package.
+not a dependency of any published Redkite package.
 
 ## Smoke run
 
@@ -68,11 +68,11 @@ Every successful agent run includes:
 ```text
 agent/
   trajectory.json             # ATIF-v1.7, consumed by leaderboard submission
-  decepticon-runtime.jsonl    # Decepticon model/tool record
+  redkite-runtime.jsonl    # Redkite model/tool record
 ```
 
 `trajectory.json` identifies the tool surface as
-`decepticon.tools.bash.BASH_TOOLS` and preserves model messages, bash tool calls,
+`redkite.tools.bash.BASH_TOOLS` and preserves model messages, bash tool calls,
 their observations, reasoning effort, and aggregate input/cache/output tokens.
 Harbor's trial `result.json` also records environment setup, agent setup, agent
 execution, verifier start/end timestamps, and the verifier reward. Inspect all
@@ -99,7 +99,7 @@ API-equivalent cost estimates.
 ## Measurement boundary
 
 This benchmark measures a fresh, single-purpose terminal agent. It does not run
-the 16-agent Decepticon orchestrator, OPPLAN approval, knowledge graph, or Red
+the 16-agent Redkite orchestrator, OPPLAN approval, knowledge graph, or Red
 Team engagement middleware. Those systems would change the question from “how
 well does our bash harness operate a terminal?” to “how well does the complete
 red-team product solve general tasks?”

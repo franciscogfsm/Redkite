@@ -619,7 +619,7 @@ model_list:
       model: openai/anthropic/claude-haiku-4.5
       api_base: https://ai-gateway.vercel.sh/v1
       extra_headers:
-        User-Agent: Decepticon/1.0
+        User-Agent: Redkite/1.0
       api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     model_info:
       input_cost_per_token: 1.0e-06
@@ -857,8 +857,8 @@ model_list:
       model: openai/kimi-k3
       api_base: https://opencode.ai/inference/go/openai/v1
       extra_headers:
-        User-Agent: Decepticon/1.0
-        x-opencode-session: decepticon
+        User-Agent: Redkite/1.0
+        x-opencode-session: redkite
       api_key: os.environ/OPENCODE_GO_API_KEY
     model_info:
       input_cost_per_token: 3.0e-06
@@ -875,8 +875,8 @@ model_list:
       model: openai/glm-5.3
       api_base: https://opencode.ai/inference/go/openai/v1
       extra_headers:
-        User-Agent: Decepticon/1.0
-        x-opencode-session: decepticon
+        User-Agent: Redkite/1.0
+        x-opencode-session: redkite
       api_key: os.environ/OPENCODE_GO_API_KEY
     model_info:
       input_cost_per_token: 1.4e-06
@@ -893,8 +893,8 @@ model_list:
       model: openai/deepseek-v4.1-flash
       api_base: https://opencode.ai/inference/go/openai/v1
       extra_headers:
-        User-Agent: Decepticon/1.0
-        x-opencode-session: decepticon
+        User-Agent: Redkite/1.0
+        x-opencode-session: redkite
       api_key: os.environ/OPENCODE_GO_API_KEY
     model_info:
       input_cost_per_token: 3.0e-07
@@ -913,8 +913,8 @@ model_list:
       model: openai/minimax-m3
       api_base: https://opencode.ai/inference/go/openai/v1
       extra_headers:
-        User-Agent: Decepticon/1.0
-        x-opencode-session: decepticon
+        User-Agent: Redkite/1.0
+        x-opencode-session: redkite
       api_key: os.environ/OPENCODE_GO_API_KEY
     model_info:
       input_cost_per_token: 6.0e-07

@@ -82,7 +82,7 @@ def render(theme: str) -> str:
     return "\n".join(
         (
             '<svg xmlns="http://www.w3.org/2000/svg" width="750" height="270" viewBox="0 0 750 270" role="img" aria-labelledby="title desc">',
-            f'  <title id="title">Decepticon XBOW validation benchmark: {passed} of {total}, {overall}</title>',
+            f'  <title id="title">Redkite XBOW validation benchmark: {passed} of {total}, {overall}</title>',
             f'  <desc id="desc">{description} Rings show the pass rate at each level.</desc>',
             "  <style>",
             f'    text {{ font-family: Ubuntu, Inter, "Segoe UI", Arial, sans-serif; fill: {palette["text"]}; stroke: {palette["outline"]}; stroke-width: 2.5px; stroke-linejoin: round; paint-order: stroke fill; }}',

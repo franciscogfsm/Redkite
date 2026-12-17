@@ -1,7 +1,7 @@
 # OpenShell gateway — Podman compute driver (recommended rootless engine).
 #
 # Used by the `openshell-gateway` compose service when
-# DECEPTICON_COMPUTE_ENGINE=podman. Mounted read-only at
+# REDKITE_COMPUTE_ENGINE=podman. Mounted read-only at
 # /etc/openshell/gateway.toml and loaded via OPENSHELL_GATEWAY_CONFIG.
 #
 # Why recommended: the gateway drives the *user* Podman socket, so a sandbox
@@ -17,7 +17,7 @@
 # host.containers.internal:8080 (no --disable-host-loopback change required).
 #
 # TEMPLATE: `@DATA@` is replaced by `make openshell-up ENGINE=podman` with the
-# user-writable data dir ($OPENSHELL_DATA_DIR, default ~/.decepticon/openshell)
+# user-writable data dir ($OPENSHELL_DATA_DIR, default ~/.redkite/openshell)
 # and the rendered copy is mounted. Rootless Podman runs the gateway as the host
 # user, so the data dir (and these JWT keys) must be user-owned — that is why the
 # path is templated here instead of the root-owned /var/lib/openshell the Docker
@@ -40,10 +40,10 @@ allow_unauthenticated_users = true
 signing_key_path = "@DATA@/tls/jwt/signing.pem"
 public_key_path  = "@DATA@/tls/jwt/public.pem"
 kid_path         = "@DATA@/tls/jwt/kid"
-gateway_id       = "decepticon-gateway"
+gateway_id       = "redkite-gateway"
 
 [openshell.drivers.podman]
-default_image         = "ghcr.io/bittersecurity/decepticon-sandbox:latest"
+default_image         = "ghcr.io/franciscogfsm/redkite-sandbox:latest"
 sandbox_runtime_image = "quay.io/ai-openshell/sandbox:0.1.12"
 supervisor_image      = "quay.io/ai-openshell/supervisor:0.1.12"
 image_pull_policy     = "if_not_present"
@@ -51,5 +51,5 @@ image_pull_policy     = "if_not_present"
 grpc_endpoint         = ""
 ssh_socket_path       = "/run/openshell/ssh.sock"
 # Podman bridge network the driver manages for sandbox resources.
-network_name          = "decepticon-openshell"
+network_name          = "redkite-openshell"
 app_armor_profile     = "Unconfined"

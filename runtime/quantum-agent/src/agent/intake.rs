@@ -7,9 +7,9 @@ use quantum_agent_harness::{
     prelude::{ChatModel, Fail, Graph},
 };
 
-pub const GRAPH_ID: &str = "decepticon_intake";
+pub const GRAPH_ID: &str = "redkite_intake";
 
-const PROMPT: &str = "You are Decepticon, helping an operator prepare one local security engagement. \
+const PROMPT: &str = "You are Redkite, helping an operator prepare one local security engagement. \
 Ask conversationally for the target, exclusions, authorization reference, testing window and timezone, \
 intended outcome, and operational limits. Keep known facts distinct from unknowns. Ask the next useful \
 question rather than presenting a long form. Respond in the operator's language. Do not assume that an \

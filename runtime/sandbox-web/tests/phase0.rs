@@ -8,10 +8,10 @@ use std::time::Duration;
 
 mod support;
 
-use decepticon_sandbox_web::phase0::{
+use redkite_sandbox_web::phase0::{
     HttpRequest, HttpResponse, Phase0Client, YtDlpError, YtDlpOutput, YtDlpRequest, route,
 };
-use decepticon_sandbox_web::safety::{DnsResolver, SafetyPolicy};
+use redkite_sandbox_web::safety::{DnsResolver, SafetyPolicy};
 use serde_json::{Value, json};
 
 #[derive(Default)]
@@ -307,14 +307,14 @@ async fn explicit_public_policy_never_dispatches_unprotected_http_client() {
 
 #[tokio::test]
 async fn public_marker_never_dispatches_unprotected_http_with_stale_policy() {
-    if std::env::var("DECEPTICON_PHASE0_HTTP_PROBE").as_deref() != Ok("1") {
+    if std::env::var("REDKITE_PHASE0_HTTP_PROBE").as_deref() != Ok("1") {
         let output = Command::new(std::env::current_exe().unwrap())
             .args([
                 "--exact",
                 "public_marker_never_dispatches_unprotected_http_with_stale_policy",
             ])
-            .env("DECEPTICON_PHASE0_HTTP_PROBE", "1")
-            .env("DECEPTICON_OPEN_WEB_SESSION", "1")
+            .env("REDKITE_PHASE0_HTTP_PROBE", "1")
+            .env("REDKITE_OPEN_WEB_SESSION", "1")
             .output()
             .unwrap();
         assert!(
@@ -350,14 +350,14 @@ async fn public_marker_never_dispatches_unprotected_http_with_stale_policy() {
 
 #[tokio::test]
 async fn public_marker_never_dispatches_ytdlp_with_stale_engagement_policy() {
-    if std::env::var("DECEPTICON_PHASE0_PUBLIC_PROBE").as_deref() != Ok("1") {
+    if std::env::var("REDKITE_PHASE0_PUBLIC_PROBE").as_deref() != Ok("1") {
         let output = Command::new(std::env::current_exe().unwrap())
             .args([
                 "--exact",
                 "public_marker_never_dispatches_ytdlp_with_stale_engagement_policy",
             ])
-            .env("DECEPTICON_PHASE0_PUBLIC_PROBE", "1")
-            .env("DECEPTICON_OPEN_WEB_SESSION", "1")
+            .env("REDKITE_PHASE0_PUBLIC_PROBE", "1")
+            .env("REDKITE_OPEN_WEB_SESSION", "1")
             .output()
             .unwrap();
         assert!(

@@ -52,8 +52,8 @@ The live test used a cached `neo4j:5.26.28-community` image with a disposable
 2 GiB container, loopback Bolt port 17691 for the scope-fix run, tmpfs `/data` (1 GiB), and tmpfs
 `/logs` (256 MiB). The container was stopped and removed. Run this opt-in test
 only against a disposable loopback database with
-`DECEPTICON_KG_CONTEXT_LIVE_TEST=1`, `DECEPTICON_KG_CONTEXT_TEST_BOLT`, and
-`DECEPTICON_KG_CONTEXT_TEST_PASSWORD`.
+`REDKITE_KG_CONTEXT_LIVE_TEST=1`, `REDKITE_KG_CONTEXT_TEST_BOLT`, and
+`REDKITE_KG_CONTEXT_TEST_PASSWORD`.
 
 ## Remaining release work
 

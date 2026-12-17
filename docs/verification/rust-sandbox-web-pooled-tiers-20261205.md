@@ -33,8 +33,8 @@ cover its actual HTTP headers and redirect checks. This unit does not claim
 a live platform-host route.
 
 The test reused
-`/home/catow/GIT/decepticon-sandbox-web-cookie-scope/runtime/sandbox-web/target`
-and the existing `/dev/shm/decepticon-wreq-build-deps` libclang bundle. The
+`/home/catow/GIT/redkite-sandbox-web-cookie-scope/runtime/sandbox-web/target`
+and the existing `/dev/shm/redkite-wreq-build-deps` libclang bundle. The
 build environment set `LIBCLANG_PATH`, `LD_LIBRARY_PATH` and
 `BINDGEN_EXTRA_CLANG_ARGS=-I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/include/x86_64-linux-gnu`.
 The full `cargo +1.100 test --locked --all-targets` crate gate passed. The

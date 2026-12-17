@@ -59,7 +59,7 @@ pub fn selected_cache_root(root: Option<&Path>) -> Result<PathBuf, String> {
     let selected = root
         .map(Path::to_path_buf)
         .or_else(default_cache_root)
-        .ok_or_else(|| "HOME or DECEPTICON_REFERENCES_ROOT must be set".to_owned())?;
+        .ok_or_else(|| "HOME or REDKITE_REFERENCES_ROOT must be set".to_owned())?;
     if selected.exists() {
         return selected
             .canonicalize()

@@ -14,7 +14,7 @@ it("reports session-list authentication failure instead of an empty history", as
     throw new TypeError("Expected the fixture to listen on a TCP port");
   }
   vi.resetModules();
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
 
   try {
     const { listThreads } = await import("./threadStore.js");
@@ -46,8 +46,8 @@ it("retrieves scoped history beyond twenty and refuses foreign or legacy resumes
   const address = server.address();
   if (!address || typeof address === "string") throw new TypeError("Expected TCP port");
   vi.resetModules();
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "A");
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "A");
   try {
     const { listThreads, validateThread } = await import("./threadStore.js");
     // When the default listing traverses every page.
@@ -67,7 +67,7 @@ it("retrieves scoped history beyond twenty and refuses foreign or legacy resumes
 
 it("adopts a legacy session only after explicit confirmation and refuses foreign checkpoint state", async () => {
   // Given old metadata with a supported assistant and a matching checkpoint.
-  let metadata: Record<string, unknown> = { decepticon_assistant: "soundwave", title: "old history" };
+  let metadata: Record<string, unknown> = { redkite_assistant: "soundwave", title: "old history" };
   let checkpointEngagement = "A";
   let updates = 0;
   const server = createServer(async (request, response) => {
@@ -83,9 +83,9 @@ it("adopts a legacy session only after explicit confirmation and refuses foreign
   const address = server.address();
   if (!address || typeof address === "string") throw new TypeError("Expected TCP port");
   vi.resetModules();
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "A");
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", "/workspace");
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "A");
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", "/workspace");
   try {
     const { claimLegacyThread } = await import("./threadStore.js");
     // When the operator explicitly adopts that session.
@@ -115,17 +115,17 @@ it("resumes only sessions bound to the current engagement and runtime workspace"
       for await (const chunk of request) body += chunk;
       writes.push(JSON.parse(body));
     }
-    response.end(JSON.stringify(request.url?.endsWith("/state") ? { values: { engagement_name: "owned-case", workspace_path: path } } : { thread_id: "session", updated_at: "2026-10-25", metadata: { engagement_name: "owned-case", assistantId: "decepticon", workspace_path: path } }));
+    response.end(JSON.stringify(request.url?.endsWith("/state") ? { values: { engagement_name: "owned-case", workspace_path: path } } : { thread_id: "session", updated_at: "2026-10-25", metadata: { engagement_name: "owned-case", assistantId: "redkite", workspace_path: path } }));
   });
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("Expected TCP port");
   vi.resetModules();
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "owned-case");
-  vi.stubEnv("DECEPTICON_WORKSPACE_PATH", "/host-view/owned-case");
-  vi.stubEnv("DECEPTICON_RUNTIME_WORKSPACE_PATH", "/workspace");
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "owned-case");
+  vi.stubEnv("REDKITE_WORKSPACE_PATH", "/host-view/owned-case");
+  vi.stubEnv("REDKITE_RUNTIME_WORKSPACE_PATH", "/workspace");
   try {
     const { validateThread, readThreadSnapshot, saveThread } = await import("./threadStore.js");
     expect((await validateThread("canonical")).workspacePath).toBe("/workspace");
@@ -133,9 +133,9 @@ it("resumes only sessions bound to the current engagement and runtime workspace"
     // A session bound to another path is refused, even under the same engagement.
     await expect(validateThread("nested")).rejects.toThrow("different engagement or workspace");
     await expect(validateThread("foreign")).rejects.toThrow("different engagement or workspace");
-    await saveThread("canonical", "decepticon", "new");
+    await saveThread("canonical", "redkite", "new");
     expect(writes.map(write => (write.metadata as Record<string, unknown>).workspace_path)).toEqual(["/workspace"]);
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "sibling");
+    vi.stubEnv("REDKITE_ENGAGEMENT", "sibling");
     await expect(validateThread("canonical")).rejects.toThrow("different engagement or workspace");
   } finally {
     vi.unstubAllEnvs();
@@ -145,7 +145,7 @@ it("resumes only sessions bound to the current engagement and runtime workspace"
 });
 
 it("reopens a saved current intake thread after restart without adopting legacy intake", async () => {
-  let metadata: Record<string, unknown> = { engagement_name: "owned", workspace_path: "/workspace", assistantId: "decepticon_intake", title: "Scope interview" };
+  let metadata: Record<string, unknown> = { engagement_name: "owned", workspace_path: "/workspace", assistantId: "redkite_intake", title: "Scope interview" };
   const server = createServer(async (request, response) => {
     response.setHeader("Content-Type", "application/json");
     if (request.method === "PATCH") {
@@ -156,7 +156,7 @@ it("reopens a saved current intake thread after restart without adopting legacy 
     response.end(JSON.stringify({
       thread_id: request.url?.includes("legacy-intake") ? "legacy-intake" : "current-intake",
       updated_at: "2026-12-16T00:00:00Z",
-      metadata: request.url?.includes("legacy-intake") ? { decepticon_assistant: "decepticon_intake" } : metadata,
+      metadata: request.url?.includes("legacy-intake") ? { redkite_assistant: "redkite_intake" } : metadata,
     }));
   });
   server.listen(0, "127.0.0.1");
@@ -164,16 +164,16 @@ it("reopens a saved current intake thread after restart without adopting legacy 
   const address = server.address();
   if (!address || typeof address === "string") throw new TypeError("Expected TCP port");
   vi.resetModules();
-  vi.stubEnv("DECEPTICON_API_URL", `http://127.0.0.1:${address.port}`);
-  vi.stubEnv("DECEPTICON_ENGAGEMENT", "owned");
-  vi.stubEnv("DECEPTICON_RUNTIME_WORKSPACE_PATH", "/workspace");
+  vi.stubEnv("REDKITE_API_URL", `http://127.0.0.1:${address.port}`);
+  vi.stubEnv("REDKITE_ENGAGEMENT", "owned");
+  vi.stubEnv("REDKITE_RUNTIME_WORKSPACE_PATH", "/workspace");
   try {
     const initial = await import("./threadStore.js");
-    await initial.saveThread("current-intake", "decepticon_intake", "Scope interview");
+    await initial.saveThread("current-intake", "redkite_intake", "Scope interview");
     vi.resetModules();
     const restarted = await import("./threadStore.js");
     await expect(restarted.validateThread("current-intake")).resolves.toMatchObject({
-      assistantId: "decepticon_intake", engagementName: "owned", workspacePath: "/workspace",
+      assistantId: "redkite_intake", engagementName: "owned", workspacePath: "/workspace",
     });
     await expect(restarted.claimLegacyThread("legacy-intake")).rejects.toThrow("no supported assistant");
   } finally {

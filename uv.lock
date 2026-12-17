@@ -9,10 +9,10 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "decepticon",
-    "decepticon-core",
-    "decepticon-sdk",
-    "decepticon-workspace",
+    "redkite",
+    "redkite-core",
+    "redkite-sdk",
+    "redkite-workspace",
 ]
 excludes = ["orjson"]
 
@@ -352,7 +352,7 @@ name = "bs-autobot"
 version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "decepticon-core" },
+    { name = "redkite-core" },
     { name = "deepagents" },
     { name = "httpx" },
     { name = "langchain" },
@@ -674,15 +674,15 @@ wheels = [
 ]
 
 [[package]]
-name = "decepticon"
+name = "redkite"
 version = "0.0.0"
-source = { editable = "packages/decepticon" }
+source = { editable = "packages/redkite" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "certifi" },
     { name = "click" },
     { name = "cryptography" },
-    { name = "decepticon-core" },
+    { name = "redkite-core" },
     { name = "deepagents" },
     { name = "defusedxml" },
     { name = "fastapi" },
@@ -743,8 +743,8 @@ requires-dist = [
     { name = "certifi", specifier = ">=2026.10.19" },
     { name = "click", specifier = ">=8.3.3" },
     { name = "cryptography", specifier = ">=50.0.0" },
-    { name = "decepticon", extras = ["neo4j", "telemetry", "mcp", "blue", "openshell"], marker = "extra == 'all'", editable = "packages/decepticon" },
-    { name = "decepticon-core", editable = "packages/decepticon-core" },
+    { name = "redkite", extras = ["neo4j", "telemetry", "mcp", "blue", "openshell"], marker = "extra == 'all'", editable = "packages/redkite" },
+    { name = "redkite-core", editable = "packages/redkite-core" },
     { name = "deepagents", specifier = ">=0.7.32,<0.8" },
     { name = "defusedxml", specifier = ">=0.7.0" },
     { name = "fastapi", specifier = ">=0.115.0" },
@@ -778,9 +778,9 @@ requires-dist = [
 provides-extras = ["neo4j", "telemetry", "mcp", "blue", "openshell", "all"]
 
 [[package]]
-name = "decepticon-core"
+name = "redkite-core"
 version = "0.0.0"
-source = { editable = "packages/decepticon-core" }
+source = { editable = "packages/redkite-core" }
 dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
@@ -795,20 +795,20 @@ requires-dist = [
 ]
 
 [[package]]
-name = "decepticon-sdk"
+name = "redkite-sdk"
 version = "0.0.0"
-source = { editable = "packages/decepticon-sdk" }
+source = { editable = "packages/redkite-sdk" }
 dependencies = [
-    { name = "decepticon-core" },
+    { name = "redkite-core" },
     { name = "typer" },
 ]
 
 [package.optional-dependencies]
 fixtures = [
-    { name = "decepticon" },
+    { name = "redkite" },
 ]
 host = [
-    { name = "decepticon" },
+    { name = "redkite" },
 ]
 testing = [
     { name = "pytest" },
@@ -817,9 +817,9 @@ testing = [
 
 [package.metadata]
 requires-dist = [
-    { name = "decepticon", marker = "extra == 'fixtures'", editable = "packages/decepticon" },
-    { name = "decepticon", marker = "extra == 'host'", editable = "packages/decepticon" },
-    { name = "decepticon-core", editable = "packages/decepticon-core" },
+    { name = "redkite", marker = "extra == 'fixtures'", editable = "packages/redkite" },
+    { name = "redkite", marker = "extra == 'host'", editable = "packages/redkite" },
+    { name = "redkite-core", editable = "packages/redkite-core" },
     { name = "pytest", marker = "extra == 'testing'", specifier = ">=8.0.0" },
     { name = "pytest-asyncio", marker = "extra == 'testing'", specifier = ">=0.23.0" },
     { name = "typer", specifier = ">=0.9.0" },
@@ -827,25 +827,25 @@ requires-dist = [
 provides-extras = ["testing", "fixtures", "host"]
 
 [[package]]
-name = "decepticon-workspace"
+name = "redkite-workspace"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "decepticon" },
-    { name = "decepticon-core" },
-    { name = "decepticon-sdk" },
+    { name = "redkite" },
+    { name = "redkite-core" },
+    { name = "redkite-sdk" },
     { name = "meteorjson", extra = ["orjson"] },
 ]
 
 [package.optional-dependencies]
 mcp = [
-    { name = "decepticon", extra = ["mcp"] },
+    { name = "redkite", extra = ["mcp"] },
 ]
 neo4j = [
-    { name = "decepticon", extra = ["neo4j"] },
+    { name = "redkite", extra = ["neo4j"] },
 ]
 openshell = [
-    { name = "decepticon", extra = ["openshell"] },
+    { name = "redkite", extra = ["openshell"] },
 ]
 
 [package.dev-dependencies]
@@ -872,12 +872,12 @@ lint = [
 
 [package.metadata]
 requires-dist = [
-    { name = "decepticon", editable = "packages/decepticon" },
-    { name = "decepticon", extras = ["mcp"], marker = "extra == 'mcp'", editable = "packages/decepticon" },
-    { name = "decepticon", extras = ["neo4j"], marker = "extra == 'neo4j'", editable = "packages/decepticon" },
-    { name = "decepticon", extras = ["openshell"], marker = "extra == 'openshell'", editable = "packages/decepticon" },
-    { name = "decepticon-core", editable = "packages/decepticon-core" },
-    { name = "decepticon-sdk", editable = "packages/decepticon-sdk" },
+    { name = "redkite", editable = "packages/redkite" },
+    { name = "redkite", extras = ["mcp"], marker = "extra == 'mcp'", editable = "packages/redkite" },
+    { name = "redkite", extras = ["neo4j"], marker = "extra == 'neo4j'", editable = "packages/redkite" },
+    { name = "redkite", extras = ["openshell"], marker = "extra == 'openshell'", editable = "packages/redkite" },
+    { name = "redkite-core", editable = "packages/redkite-core" },
+    { name = "redkite-sdk", editable = "packages/redkite-sdk" },
     { name = "meteorjson", extras = ["orjson"], specifier = ">=3.13.0,<4" },
 ]
 provides-extras = ["neo4j", "mcp", "openshell"]

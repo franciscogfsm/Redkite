@@ -13,7 +13,7 @@ use uuid::Uuid;
 
 use super::{OwnerMarker, Result, WorkPaths, WorkStoreError};
 
-const MARKER_NAME: &str = ".decepticon-work.json";
+const MARKER_NAME: &str = ".redkite-work.json";
 const MAX_MARKER_BYTES: u64 = 4096;
 const DIRECTORY_FLAGS: OFlags = OFlags::RDONLY
     .union(OFlags::DIRECTORY)

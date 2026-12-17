@@ -29,7 +29,7 @@ export async function readSessionDoctor(threadId: string | null): Promise<Sessio
   catch { scope = "machine scope unavailable or invalid; Red remains gated"; }
   const [stateResult, bundlesResult] = await Promise.allSettled([
     threadId ? readThreadSnapshot(threadId) : Promise.resolve(null),
-    fetch(`${process.env.DECEPTICON_API_URL || "http://localhost:2024"}/_decepticon/bundles`, { signal: AbortSignal.timeout(10_000) }).then(async response => {
+    fetch(`${process.env.REDKITE_API_URL || "http://localhost:2024"}/_redkite/bundles`, { signal: AbortSignal.timeout(10_000) }).then(async response => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = record(await response.json());
       if (!Array.isArray(data.bundles)) throw new Error("Invalid bundle response");

@@ -36,7 +36,7 @@ class Document(BaseModel):
 
 
 class UpstreamLock(Document):
-    repository: Literal["https://github.com/BitterSecurity/Decepticon.git"]
+    repository: Literal["https://github.com/franciscogfsm/Redkite.git"]
     commit: str = Field(pattern=r"^[0-9a-f]{40}$")
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     path: Literal["model-catalog/catalog.json"]

@@ -5,10 +5,10 @@ current run uses. `kg_ingest(scanner_kind="sarif", path=...)` downloads from
 that sandbox before parsing with the built-in adapter. Registered SARIF adapter
 overrides and other scanner adapters retain their existing process-local IO.
 This fixes the separated-filesystem mismatch described in
-[#910](https://github.com/BitterSecurity/Decepticon/issues/910).
+[#910](https://github.com/franciscogfsm/Redkite/issues/910).
 
 The implementation follows the direction proposed by @ChazyTheBest in
-[#911](https://github.com/BitterSecurity/Decepticon/pull/911), with independent
+[#911](https://github.com/franciscogfsm/Redkite/pull/911), with independent
 qualification through the maintained HTTP client, FastAPI routes and daemon.
 It does not depend on the dedicated-root proposal in #909 or change the daemon
 transport, deployment topology, dependencies, or public model arguments.
@@ -44,7 +44,7 @@ This change does not establish hostile-link confinement or compare-and-swap.
 
 ## Local qualification
 
-`packages/decepticon/tests/unit/reporting/test_sarif_remote.py` executes real
+`packages/redkite/tests/unit/reporting/test_sarif_remote.py` executes real
 ToolNode injection, HTTPSandbox serialization, FastAPI upload/download routes,
 and DaemonSandbox file methods. Only the network endpoint, container mount
 namespace and graph-store environment are fixtures; files live under owned

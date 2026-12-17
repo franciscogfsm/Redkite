@@ -152,7 +152,7 @@ class ReaSession:
         if self.source == source and self.source_sha256 == source_sha256:
             return
         await self._close()
-        pinned = tempfile.TemporaryDirectory(prefix="decepticon-rea-source-")
+        pinned = tempfile.TemporaryDirectory(prefix="redkite-rea-source-")
         copy = Path(pinned.name) / source.name
         try:
             with source.open("rb") as original, copy.open("xb") as target:
@@ -206,7 +206,7 @@ class ReaSession:
         output.mkdir(parents=True, exist_ok=True)
         if not output.resolve().is_relative_to(WORKSPACE):
             raise ValueError("REA Evidence output escaped the workspace")
-        with tempfile.TemporaryDirectory(prefix="decepticon-rea-export-") as staging:
+        with tempfile.TemporaryDirectory(prefix="redkite-rea-export-") as staging:
             staged = Path(staging) / "bundle.json"
             exported = await self.client.call_tool(
                 "export_evidence_bundle",

@@ -52,7 +52,7 @@ function inlineAnalysis(analysis: string | undefined): string {
   return analysis && analysis.length > 400 ? `${text} (/alerts)` : text;
 }
 
-export function formatBlueNotification(notification: BlueNotification, language = process.env.DECEPTICON_LANGUAGE || "en"): string {
+export function formatBlueNotification(notification: BlueNotification, language = process.env.REDKITE_LANGUAGE || "en"): string {
   const { payload } = notification;
   const id = blueDisplayText(payload.id, 128);
   if (language.toLowerCase().startsWith("ko")) {

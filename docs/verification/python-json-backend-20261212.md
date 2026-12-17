@@ -1,7 +1,7 @@
 # Python JSON backend security verification
 
 Measured on 2026-12-12 KST from `fix/replace-vulnerable-orjson`, based on
-Decepticon `main` `f5321cc2c64e706adbb51c4271e2e114a4109314`.
+Redkite `main` `f5321cc2c64e706adbb51c4271e2e114a4109314`.
 
 The new `pip-audit` finding on PR #1312 reported PYSEC-2026-4403,
 PYSEC-2026-4405, and PYSEC-2026-4406 in locked `orjson 3.11.9`. Trail of Bits

@@ -25,7 +25,7 @@ export function editorArguments(command: string): readonly string[] {
 export function editExternally(value: string): string {
   const [command, ...args] = editorArguments(process.env.VISUAL || process.env.EDITOR || "vi");
   if (!command) throw new TypeError("EDITOR/VISUAL must name an executable");
-  const directory = mkdtempSync(join(tmpdir(), "decepticon-draft-"));
+  const directory = mkdtempSync(join(tmpdir(), "redkite-draft-"));
   const path = join(directory, "draft.md");
   try {
     writeFileSync(path, value, { mode: 0o600 });

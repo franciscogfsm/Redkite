@@ -442,10 +442,10 @@ mod tests {
 
     #[test]
     fn public_marker_rejects_a_client_cached_in_private_mode() {
-        if std::env::var("DECEPTICON_STALE_CLIENT_PROBE").as_deref() == Ok("1") {
+        if std::env::var("REDKITE_STALE_CLIENT_PROBE").as_deref() == Ok("1") {
             let client = WreqHttpGet::with_private_addresses("safari", true).unwrap();
             // This isolated child runs one test and creates no runtime threads before the switch.
-            unsafe { std::env::set_var("DECEPTICON_OPEN_WEB_SESSION", "1") };
+            unsafe { std::env::set_var("REDKITE_OPEN_WEB_SESSION", "1") };
             let runtime = tokio::runtime::Runtime::new().unwrap();
             let error = runtime
                 .block_on(client.get("http://127.0.0.1/", &[], Duration::from_secs(1)))
@@ -460,8 +460,8 @@ mod tests {
                 "--exact",
                 "transport::tests::public_marker_rejects_a_client_cached_in_private_mode",
             ])
-            .env("DECEPTICON_STALE_CLIENT_PROBE", "1")
-            .env("DECEPTICON_OPEN_WEB_SESSION", "0")
+            .env("REDKITE_STALE_CLIENT_PROBE", "1")
+            .env("REDKITE_OPEN_WEB_SESSION", "0")
             .output()
             .unwrap();
         assert!(

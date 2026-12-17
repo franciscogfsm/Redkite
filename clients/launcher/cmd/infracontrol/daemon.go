@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"syscall"
 
-	internal "github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
+	internal "github.com/franciscogfsm/Redkite/clients/launcher/internal/infracontrol"
 	"github.com/spf13/cobra"
 )
 
@@ -18,11 +18,11 @@ var daemonCmd = &cobra.Command{
 	Use:   "daemon",
 	Short: "Run the infracontrol daemon in the foreground",
 	Long: `Runs the infracontrol HTTP server on the Unix domain socket at
-$DECEPTICON_HOME/run/ops.sock. Intended to be supervised by
-` + "`decepticon start`" + ` (which spawns it detached and writes the
+$REDKITE_HOME/run/ops.sock. Intended to be supervised by
+` + "`redkite start`" + ` (which spawns it detached and writes the
 PID file). Operators can also invoke it directly for debugging:
 
-    DECEPTICON_HOME=/tmp/dogfood decepticon infracontrol daemon
+    REDKITE_HOME=/tmp/dogfood redkite infracontrol daemon
 
 ADR-0006 §1' is the authoritative spec.`,
 	RunE: runDaemon,
@@ -52,7 +52,7 @@ func runDaemon(_ *cobra.Command, _ []string) error {
 		backend.ExtraFiles = append(backend.ExtraFiles, overridePath)
 	}
 
-	// The overlay templates ${DECEPTICON_OPSCONTROL_SOCK_HOST} into
+	// The overlay templates ${REDKITE_OPSCONTROL_SOCK_HOST} into
 	// langgraph's bind mount. Export it BEFORE the first compose call
 	// so the daemon's spawn of bhce / c2-sliver / … produces the same
 	// langgraph mount the launcher would have produced. Without this
@@ -60,14 +60,14 @@ func runDaemon(_ *cobra.Command, _ []string) error {
 	// or, with the old `:-/dev/null` fallback, silently mounts
 	// /dev/null and the agent-side OpsControlClient hits ECONNREFUSED
 	// at runtime.
-	if err := os.Setenv("DECEPTICON_OPSCONTROL_SOCK_HOST", internal.HostSocketPath()); err != nil {
+	if err := os.Setenv("REDKITE_OPSCONTROL_SOCK_HOST", internal.HostSocketPath()); err != nil {
 		return fmt.Errorf("infracontrol: export socket path: %w", err)
 	}
 
 	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
 	server := internal.NewServer(backend, allow, logger)
 
-	// Write the PID file so `decepticon stop` knows who to signal.
+	// Write the PID file so `redkite stop` knows who to signal.
 	// We write our own PID (not the parent shell's) so that a
 	// foreground run still places a valid marker.
 	pidPath := internal.PIDFilePath()

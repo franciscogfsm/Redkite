@@ -26,28 +26,28 @@ describe("CLI run modes", () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); setAssistantOverride(""); });
 
   it("keeps Plan explicit and switches to Red with an enforced scope", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-mode-command-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-mode-command-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), JSON.stringify({
       engagement_name: "direct",
       machine_enforcement: { mode: "enforce", in_scope: ["example.com"], out_of_scope: [] },
     }));
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "direct");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "direct");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     const { ctx, selected } = context();
     await mode.execute("plan", ctx);
     expect(getAssistantOverride()).toBe("soundwave");
     expect(selected).toEqual(["soundwave"]);
     await mode.execute("red", ctx);
-    expect(getAssistantOverride()).toBe("decepticon");
-    expect(selected).toEqual(["soundwave", "decepticon"]);
+    expect(getAssistantOverride()).toBe("redkite");
+    expect(selected).toEqual(["soundwave", "redkite"]);
   });
 
   it("selects Red directly without a prior Plan conversation", async () => {
     const { ctx, messages, selected } = context();
     await mode.execute("red", ctx);
-    expect(getAssistantOverride()).toBe("decepticon");
-    expect(selected).toEqual(["decepticon"]);
+    expect(getAssistantOverride()).toBe("redkite");
+    expect(selected).toEqual(["redkite"]);
     expect(messages.at(-2)).toContain("enforces the engagement scope");
   });
 
@@ -68,9 +68,9 @@ describe("CLI run modes", () => {
   });
 
   it("attempts the sensor boot on Blue entry and stays out on failure", async () => {
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "tui-live");
+    vi.stubEnv("REDKITE_ENGAGEMENT", "tui-live");
     const configRoot = mkdtempSync(path.join(tmpdir(), "mode-blue-config-"));
-    vi.stubEnv("DECEPTICON_BLUE_WORKSPACE", configRoot);
+    vi.stubEnv("REDKITE_BLUE_WORKSPACE", configRoot);
     writeFileSync(
       path.join(configRoot, "blue.json"),
       JSON.stringify({ version: 1, targets: [{ id: "local-target", upstream: "http://127.0.0.1:3000", enabled: true }] }),
@@ -87,17 +87,17 @@ describe("CLI run modes", () => {
   });
 
   it("selects Red even without a scope file", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-unapproved-mode-"));
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "unapproved");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-unapproved-mode-"));
+    vi.stubEnv("REDKITE_ENGAGEMENT", "unapproved");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     const { ctx, selected } = context();
     await mode.execute("red", ctx);
-    expect(selected).toEqual(["decepticon"]);
-    expect(getAssistantOverride()).toBe("decepticon");
+    expect(selected).toEqual(["redkite"]);
+    expect(getAssistantOverride()).toBe("redkite");
   });
 
   it("reports the current intake conversation as intake rather than Red", async () => {
-    setAssistantOverride("decepticon_intake");
+    setAssistantOverride("redkite_intake");
     const { ctx, messages } = context();
     await mode.execute("", ctx);
     expect(messages.at(-1)).toContain("Current mode: intake");
@@ -107,8 +107,8 @@ describe("CLI run modes", () => {
   it("selects a distinct intake conversation without claiming RoE approval", async () => {
     const { ctx, messages, selected } = context();
     await mode.execute("intake", ctx);
-    expect(getAssistantOverride()).toBe("decepticon_intake");
-    expect(selected).toEqual(["decepticon_intake"]);
+    expect(getAssistantOverride()).toBe("redkite_intake");
+    expect(selected).toEqual(["redkite_intake"]);
     expect(messages.join("\n")).toContain("trusted operator action must approve RoE");
     expect(messages.join("\n")).not.toContain("Red enforces");
   });

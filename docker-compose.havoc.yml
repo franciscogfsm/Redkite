@@ -1,10 +1,10 @@
 services:
   c2-havoc:
-    image: ghcr.io/bittersecurity/decepticon-c2-havoc:${DECEPTICON_VERSION:-stable}
+    image: ghcr.io/franciscogfsm/redkite-c2-havoc:${REDKITE_VERSION:-stable}
     build:
       context: .
       dockerfile: containers/c2-havoc.Dockerfile
-    container_name: decepticon${DECEPTICON_STACK_NAME:+-${DECEPTICON_STACK_NAME}}-c2-havoc
+    container_name: redkite${REDKITE_STACK_NAME:+-${REDKITE_STACK_NAME}}-c2-havoc
     profiles: ["c2-havoc"]
     networks:
       - sandbox-net
@@ -13,8 +13,8 @@ services:
     environment:
       - HAVOC_PROFILE=/opt/havoc/profiles/havoc.yaotl
     labels:
-      - "decepticon.workload=c2-havoc"
-      - "decepticon.dynamic=true"
+      - "redkite.workload=c2-havoc"
+      - "redkite.dynamic=true"
     healthcheck:
       test: ["CMD", "curl", "-fsk", "https://localhost:40056/"]
       interval: 15s

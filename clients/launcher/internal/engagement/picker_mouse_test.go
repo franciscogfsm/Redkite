@@ -3,12 +3,12 @@ package engagement
 import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 	"testing"
 )
 
 func TestPickerMouseSelectsWithoutOpeningAndWheelClamps(t *testing.T) {
-	t.Setenv("DECEPTICON_MOUSE", "1")
+	t.Setenv("REDKITE_MOUSE", "1")
 	m := newPickerModel(t.TempDir(), []EngagementEntry{{Slug: "alpha"}, {Slug: "beta"}})
 	next, _ := m.Update(tea.WindowSizeMsg{Width: 120, Height: 40})
 	m = next.(pickerModel)
@@ -25,7 +25,7 @@ func TestPickerMouseSelectsWithoutOpeningAndWheelClamps(t *testing.T) {
 	if m.list.Index() != 2 {
 		t.Fatalf("wheel must stop at last entry, got %d", m.list.Index())
 	}
-	t.Setenv("DECEPTICON_MOUSE", "0")
+	t.Setenv("REDKITE_MOUSE", "0")
 	next, _ = m.Update(tea.MouseClickMsg{X: 4, Y: top, Button: tea.MouseLeft})
 	m = next.(pickerModel)
 	if m.list.Index() != 2 || m.View().MouseMode != tea.MouseModeNone {

@@ -58,7 +58,7 @@ See [planning workflow](design/planning-workflow.md).
 
 The trusted launch adapter supplies a registered execution workflow: `red-team`,
 `bug-bounty`, `pentest` or `vulnerability-research`. For example, launch with
-`decepticon start --workflow pentest --workflow-version 1` (the `start` word is
+`redkite start --workflow pentest --workflow-version 1` (the `start` word is
 optional). The runtime pins its full
 source, version and hash. Resumes preserve that selection; a different workflow
 requires a new execution thread. Workflows do not broaden authorized scope.

@@ -4,7 +4,7 @@ The launcher accepts optional session overrides when starting or attaching to an
 engagement:
 
 ```sh
-decepticon attach example --model openai/gpt-5.5 \
+redkite attach example --model openai/gpt-5.5 \
   --fallback-model openai/gpt-5.4,anthropic/claude-sonnet-4-6 \
   --effort low --autocompact 32000
 ```
@@ -15,10 +15,10 @@ provider. Model selection never grants tools or changes approved scope.
 
 | Option | Environment / `.env` key | Values |
 | --- | --- | --- |
-| `--model` | `DECEPTICON_MODEL_OVERRIDE` | Existing per-session model ID override |
-| `--fallback-model` | `DECEPTICON_LLM__FALLBACK_MODELS` | Up to 8 unique comma-separated IDs or a JSON array; `auto` restores the configured chain; `none` disables fallbacks |
-| `--effort` | `DECEPTICON_LLM__EFFORT` | `auto`, `low`, `medium`, `high`, `max` |
-| `--autocompact` | `DECEPTICON_LLM__AUTOCOMPACT` | `auto` or a token threshold from 1024 to 10000000 |
+| `--model` | `REDKITE_MODEL_OVERRIDE` | Existing per-session model ID override |
+| `--fallback-model` | `REDKITE_LLM__FALLBACK_MODELS` | Up to 8 unique comma-separated IDs or a JSON array; `auto` restores the configured chain; `none` disables fallbacks |
+| `--effort` | `REDKITE_LLM__EFFORT` | `auto`, `low`, `medium`, `high`, `max` |
+| `--autocompact` | `REDKITE_LLM__AUTOCOMPACT` | `auto` or a token threshold from 1024 to 10000000 |
 
 Flags take precedence over the invoking process environment, then the installation
 `.env`. These overrides travel with the CLI run input and persist in that thread's
@@ -44,7 +44,7 @@ existing cached spend read, including usage below the warning threshold. Hard
 caps and untracked spend remain fail-closed and visible in the conversation.
 
 `/doctor` reports saved session controls alongside scoped checkpoint and workflow
-facts. `decepticon doctor --deep --engagement example` reports the configured role
+facts. `redkite doctor --deep --engagement example` reports the configured role
 model/fallback chains and budget configuration without exposing credentials.
 No controls means the existing defaults; no credential or conversation migration
 is required. Existing web terminals can observe the same runtime events; launcher

@@ -19,12 +19,12 @@ provider adapters that run **inside the engagement sandbox**.
 
 ```
 langgraph (provider-neutral)                    engagement sandbox (OpenShell policy)
- browser_* typed tools ──sandbox.execute──▶  python3 -I /usr/local/lib/decepticon-sandbox/decepticon/sandbox_browser/__main__.py call
+ browser_* typed tools ──sandbox.execute──▶  python3 -I /usr/local/lib/redkite-sandbox/redkite/sandbox_browser/__main__.py call
  untrusted-output quarantine                   └ provider adapter (obscura | <entry point>)
                                                     └ obscura mcp --http 127.0.0.1:<port>
 ```
 
-* **Contract** — `decepticon/sandbox_browser/contract.py` defines the action
+* **Contract** — `redkite/sandbox_browser/contract.py` defines the action
   set (navigate, snapshot with element refs, click/fill/type by ref or
   selector, forms, wait, evaluate, network/console lists, cookies, storage
   export/import, tabs, screenshot/PDF, close, capabilities) and the result
@@ -33,11 +33,11 @@ langgraph (provider-neutral)                    engagement sandbox (OpenShell po
   `capabilities() -> frozenset[str]`, `invoke(request) -> BrowserResult`,
   `shutdown()`. Actions a provider does not declare fail with
   `unsupported_action`; nothing is emulated.
-* **Selection** — `DECEPTICON_BROWSER_PROVIDER` on the langgraph service
+* **Selection** — `REDKITE_BROWSER_PROVIDER` on the langgraph service
   (default `obscura`). `none` removes the tools. Built-ins live in
   `provider._BUILTIN`; external providers register a factory
   `(workspace: Path) -> BrowserProvider` under the
-  `decepticon.browser_providers` entry-point group and must be importable in
+  `redkite.browser_providers` entry-point group and must be importable in
   the sandbox image.
 * **Agent surface** — `tools/browser/agent_tools.py` exposes 33 typed
   `browser_*` tools (names in `tools/browser/names.py`), bound to `recon`,
@@ -58,7 +58,7 @@ from `plan/roe.json` (`middleware/policy_compiler.py`) applies to every
 connection it opens — top-level navigation, redirects, subresources, `fetch`
 and form posts — exactly like `curl` or `nmap` in the same sandbox. The
 default rule binaries glob `**` covers the provider binary; operators who
-narrow `DECEPTICON_OPENSHELL_ROE_BINARIES` must include it
+narrow `REDKITE_OPENSHELL_ROE_BINARIES` must include it
 (`/usr/local/bin/obscura`). There is no separate application-layer scope
 check for browser URLs; all browser output is quarantined
 (`UNTRUSTED_TOOL_NAMES`). Providers must not route traffic to a
@@ -83,11 +83,11 @@ runtime injects proxy variables, the adapter passes them to `--proxy`. The
 loopback control channel never uses a proxy.
 
 The runner is executed as an isolated script from the immutable image
-bundle (`python3 -I /usr/local/lib/decepticon-sandbox/.../__main__.py`):
+bundle (`python3 -I /usr/local/lib/redkite-sandbox/.../__main__.py`):
 managed OpenShell sessions do not inherit the image `PYTHONPATH` or
-`DECEPTICON_SKIP_BOOT`, and `-I` keeps workspace files from shadowing
-imports. In script mode the runner sets `DECEPTICON_SKIP_BOOT=1` itself
-because the sandbox ships only part of the `decepticon` package.
+`REDKITE_SKIP_BOOT`, and `-I` keeps workspace files from shadowing
+imports. In script mode the runner sets `REDKITE_SKIP_BOOT=1` itself
+because the sandbox ships only part of the `redkite` package.
 
 Known engine limits relevant to findings (verify with another method before
 reporting): `alert`/`confirm`/`prompt` are no-ops and raise no dialog events;
@@ -102,7 +102,7 @@ no file upload, hover or request interception.
    implement.
 3. Register it (built-in table or the entry-point group) and install its
    binary in `containers/sandbox.Dockerfile` with a pinned, verified source.
-4. Set `DECEPTICON_BROWSER_PROVIDER=<name>`.
+4. Set `REDKITE_BROWSER_PROVIDER=<name>`.
 
 Candidates evaluated for later slices: agent-browser (Rust CLI + Chrome),
 Ego Lite, Aside. A dedicated browser sandbox carrying the same compiled RoE

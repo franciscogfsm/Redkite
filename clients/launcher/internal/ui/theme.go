@@ -159,9 +159,9 @@ func (w NeutralWriter) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-// DecepticonTheme gives forms recessed graphite fields and raised silver focus.
+// RedkiteTheme gives forms recessed graphite fields and raised silver focus.
 // A light-terminal ramp preserves legibility when Huh detects a light canvas.
-func DecepticonTheme(isDark bool) *huh.Styles {
+func RedkiteTheme(isDark bool) *huh.Styles {
 	t := huh.ThemeBase(isDark)
 	text, focus, muted := ColorText, ColorFocus, ColorMuted
 	surface, raised, border, ink := ColorSurface, ColorRaised, ColorBorder, ColorGround
@@ -222,5 +222,5 @@ func Printf(format string, args ...any) {
 
 // RunField keeps startup/update/consent prompts on the same theme as onboarding.
 func RunField(field huh.Field) error {
-	return huh.NewForm(huh.NewGroup(field)).WithTheme(huh.ThemeFunc(DecepticonTheme)).Run()
+	return huh.NewForm(huh.NewGroup(field)).WithTheme(huh.ThemeFunc(RedkiteTheme)).Run()
 }

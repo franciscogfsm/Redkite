@@ -1,11 +1,11 @@
 # Agent File & Reporting Conventions
 
-> How Decepticon's agents write to disk, hand work off to each other, and
+> How Redkite's agents write to disk, hand work off to each other, and
 > report back to the orchestrator. For process and authorization ownership,
 > use the [extension contract](design/extension-contract.md). Live objective
 > schemas and pinned workflow artifacts govern each execution.
 
-Decepticon's multi-agent loop is **file-mediated, not memory-mediated**.
+Redkite's multi-agent loop is **file-mediated, not memory-mediated**.
 Each specialist agent is spawned with a fresh context window (no parent
 transcript), does its work, writes its results to agreed-upon paths in the
 engagement workspace, and returns a short summary. The orchestrator reads
@@ -48,13 +48,13 @@ Inside the sandbox container, the daemon (`sandbox_server/app.py` wrapping
 `/workspace` is **bind-mounted** from the host:
 
 ```
-~/.decepticon/workspace/<engagement-slug>/   (host)
+~/.redkite/workspace/<engagement-slug>/   (host)
         ⇅  docker volume bind
 /workspace/                                   (container, what the agent sees)
 ```
 
 So a write to `/workspace/findings/FIND-001.md` lands at
-`~/.decepticon/workspace/<slug>/findings/FIND-001.md` on the host, where
+`~/.redkite/workspace/<slug>/findings/FIND-001.md` on the host, where
 operators and host tools can read it directly.
 
 **Engagement isolation is physical, not state-level.** Each engagement is
@@ -167,7 +167,7 @@ drift when sub-shells, background jobs, or tool wrappers change the working
 directory mid-task. Agents must not assume `pwd` equals the engagement root
 after any `cd`.
 
-**The orchestrator (decepticon) has no bash tool at all.** It only has
+**The orchestrator (redkite) has no bash tool at all.** It only has
 versioned OPPLAN tools (`commit_opplan`, `update_objective`, `get_objective`,
 `list_objectives`, plan-fact operations) plus the workspace file tools (`read_file`, `write_file`,
 `ls`) for reading sub-agent artifacts. All offensive work is delegated via
@@ -352,15 +352,15 @@ The host-mounted workspace tree is what the clients render.
   flushing for callers that explicitly install its handler/state provider. It
   is not wired into the current server startup; do not assume every SIGINT or
   SIGTERM produces a partial report or flushes in-flight evidence.
-- **Orphan reaping** — on daemon startup, decepticon-named tmux sockets from
+- **Orphan reaping** — on daemon startup, redkite-named tmux sockets from
   a crashed prior run are reaped before new sessions start.
 
 ---
 
 ## 14. Writing a plugin agent that fits the contract
 
-A community/downstream plugin agent (registered under the `decepticon.subagents`
-entry-point group, declaring `parent_agents=("decepticon",)`) inherits the
+A community/downstream plugin agent (registered under the `redkite.subagents`
+entry-point group, declaring `parent_agents=("redkite",)`) inherits the
 file contract for free if it:
 
 1. **Mounts `FilesystemMiddleware`** so it gets the scoped `/workspace`

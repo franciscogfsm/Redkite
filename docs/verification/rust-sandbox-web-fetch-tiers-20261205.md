@@ -41,8 +41,8 @@ Elapsed time is omitted because the original measures wall-clock duration.
 
 On 2026-12-05, with Rust 1.100 and the shared build slot:
 
-- `PYTHONPATH=packages/decepticon python3 runtime/sandbox-web/tests/generate_fetch_tiers_fixtures.py | cmp - runtime/sandbox-web/tests/fixtures/fetch_tiers.json` passed for nine source cases.
-- `PYTHONPATH=packages/decepticon python3 -m pytest -q packages/decepticon/tests/unit/sandbox_web/test_fetch_chain.py` passed eight tests. Pytest emitted the environment's `asyncio_mode` configuration warning.
+- `PYTHONPATH=packages/redkite python3 runtime/sandbox-web/tests/generate_fetch_tiers_fixtures.py | cmp - runtime/sandbox-web/tests/fixtures/fetch_tiers.json` passed for nine source cases.
+- `PYTHONPATH=packages/redkite python3 -m pytest -q packages/redkite/tests/unit/sandbox_web/test_fetch_chain.py` passed eight tests. Pytest emitted the environment's `asyncio_mode` configuration warning.
 - `cargo +1.100 test --locked --manifest-path runtime/sandbox-web/Cargo.toml --test fetch_tiers` passed three new tests.
 - `cargo +1.100 test --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets` passed 72 tests across the library and integration targets at the final source head.
 - `cargo +1.100 clippy --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets -- -D warnings` passed.

@@ -17,11 +17,11 @@ use std::path::{Path, PathBuf};
 use quantum_agent_harness::prelude::ToolRef;
 
 fn default_cache_root() -> Option<PathBuf> {
-    std::env::var_os("DECEPTICON_REFERENCES_ROOT")
+    std::env::var_os("REDKITE_REFERENCES_ROOT")
         .filter(|value| !value.is_empty())
         .map(PathBuf::from)
         .or_else(|| {
-            std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".decepticon/references"))
+            std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".redkite/references"))
         })
 }
 

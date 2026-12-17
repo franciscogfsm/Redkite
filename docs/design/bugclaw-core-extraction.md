@@ -30,7 +30,7 @@ names; no implicit string guessing belongs in a core prompt.
 | Recon records exact `where` for endpoints, identities and flows | Core recon; technical recon methods | Every observation has a response/source/DNS/browser locator. Distinguish an existing boundary from a broken one and a reflected value from execution. |
 | Concrete hosts versus wildcard zones; no invented localhost target | Core recon | Names remain candidates until evidence establishes resolution/reachability. A failed guessed label does not exhaust a zone. Do not assume every task is production web; honor the supplied environment. |
 | Recon target-model JSON, mandatory final write, program brief first | Workflow/adapter artifact contract | Bounty-specific paths and sequencing are not universal recon identity. Core preserves its SUMMARY.md contract; adapters may request an additional structured model. |
-| Mechanism hypothesis, benign alternative, minimal oracle/control | Core decepticon and exploit | Dispatch a testable mechanism, not just a class label. Failed controls revise the hypothesis; variant search requires shared-cause evidence. No mandatory HYP numbering in core. |
+| Mechanism hypothesis, benign alternative, minimal oracle/control | Core redkite and exploit | Dispatch a testable mechanism, not just a class label. Failed controls revise the hypothesis; variant search requires shared-cause evidence. No mandatory HYP numbering in core. |
 | Hunter stops at exactly one PoC with no C2 or lateral activity | Bug-bounty workflow/RoE | Stop at the assigned proof boundary. Core remains usable for other authorized objectives; one PoC does not terminate unrelated assessment coverage. |
 | Reusable executable probes and prior-attempt context | Core exploit and finding_verifier | Save reproducible inputs/environment and review received scripts before execution. Independence means an independent judgment, not rebuilding the hunt from scratch. |
 | Validator challenges positive and negative conclusions | Core finding_verifier | Attempt the dispatched claim, including refuted/negative candidates. Fresh proof can overturn a false negative with explicit provenance and result-kind correction. |
@@ -62,7 +62,7 @@ adds a discovery prerequisite; proof → independent verification → report is 
 
 ## Modified core agent inventory
 
-Nineteen standard prompts changed: `decepticon`, `recon`, `exploit`, `postexploit`,
+Nineteen standard prompts changed: `redkite`, `recon`, `exploit`, `postexploit`,
 `analyst`, `cloud_hunter`, `ad_operator`, `reverser`, `contract_auditor`,
 `finding_verifier`, `finding_reporter`, `forensicator`, `ics_operator`, `iot_operator`,
 `mobile_operator`, `osint_operator`, `phisher`, `supply_chain_operator`,
@@ -116,10 +116,10 @@ record. No technical specialist is required to load a business-stage sequence.
 
 | Original skill | Retained reusable knowledge | Procedure destination / correction |
 |---|---|---|
-| bug-bounty-startup | None: exclusively launch and orchestration procedure | MIGRATION.md; bounty Decepticon section owns seeded launch checks, objectives, dispatch and review. Existing exact-path catalog retirement also blocks persisted copies. |
-| program-policy-interpretation | Asset-selector semantics, independent authorization/submission/reward dimensions, policy conflicts and provenance | Bounty Decepticon owns first-turn reads and scope artifact. Eligibility flags no longer automatically determine authorization or technical validity. |
-| cwe-bounty-roi | Reward-table fields, sampling bias, uncertain/correlated estimates and effort inputs | Bounty Decepticon owns budget prioritization. Removed universal payout ranking, unconditional crown-jewel priority and low-reward evidence suppression. |
-| dedup-against-disclosed | Mechanism/component/version/privilege signatures, variant/regression comparison and corpus confidence | Bounty Decepticon owns duplicate disposition and human-review routing. No-match does not mean globally novel or submittable. |
+| bug-bounty-startup | None: exclusively launch and orchestration procedure | MIGRATION.md; bounty Redkite section owns seeded launch checks, objectives, dispatch and review. Existing exact-path catalog retirement also blocks persisted copies. |
+| program-policy-interpretation | Asset-selector semantics, independent authorization/submission/reward dimensions, policy conflicts and provenance | Bounty Redkite owns first-turn reads and scope artifact. Eligibility flags no longer automatically determine authorization or technical validity. |
+| cwe-bounty-roi | Reward-table fields, sampling bias, uncertain/correlated estimates and effort inputs | Bounty Redkite owns budget prioritization. Removed universal payout ranking, unconditional crown-jewel priority and low-reward evidence suppression. |
+| dedup-against-disclosed | Mechanism/component/version/privilege signatures, variant/regression comparison and corpus confidence | Bounty Redkite owns duplicate disposition and human-review routing. No-match does not mean globally novel or submittable. |
 | platform-severity-floors | Policy-vs-impact distinction and context-dependent evidence gaps | Bounty workflow owns eligibility decisions. Removed universal kill list and validity-ratio pressure. |
 | submission-protocol | Portable report field meanings, taxonomy mapping, attachment and destination-schema fidelity | Bounty reporter owns preparation/review/export boundaries. No universal title/attachment limits or platform-version assumptions remain in the reference. |
 | cvss-scoping | Versioned metric concepts, compatible calculator use, evidence limits and provenance | Bounty reporter owns scoring/report lifecycle. Removed universal side-channel cap, automatic C:H for any cross-account read and destructive-proof implication. |

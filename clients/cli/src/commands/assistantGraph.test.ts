@@ -28,7 +28,7 @@ async function withServer(
 
 describe("assistantGraphRegistered", () => {
   it("returns true when the server lists the requested graph", async () => {
-    await withServer(200, [{ graph_id: "decepticon" }, { graph_id: "autobot" }], async (apiUrl, seen) => {
+    await withServer(200, [{ graph_id: "redkite" }, { graph_id: "autobot" }], async (apiUrl, seen) => {
       await expect(assistantGraphRegistered("autobot", apiUrl)).resolves.toBe(true);
       expect(seen.path).toBe("/assistants/search");
       expect(JSON.parse(seen.body).graph_id).toBe("autobot");
@@ -36,7 +36,7 @@ describe("assistantGraphRegistered", () => {
   });
 
   it("returns false when the server has no such graph", async () => {
-    await withServer(200, [{ graph_id: "decepticon" }, { graph_id: "soundwave" }], async (apiUrl) => {
+    await withServer(200, [{ graph_id: "redkite" }, { graph_id: "soundwave" }], async (apiUrl) => {
       await expect(assistantGraphRegistered("autobot", apiUrl)).resolves.toBe(false);
     });
   });

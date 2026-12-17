@@ -13,14 +13,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
 )
 
 func TestMigrateLegacyCredentialsPreservesConfiguredDatabasePasswords(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("REDKITE_HOME", home)
 	path := filepath.Join(home, ".env")
-	seed := "LITELLM_MASTER_KEY=sk-decepticon-master\nLITELLM_SALT_KEY=sk-decepticon-salt-change-me\nPOSTGRES_PASSWORD=custom-postgres\nNEO4J_PASSWORD=custom-neo4j\nDECEPTICON_AUTH_PRIORITY=openai_oauth\n"
+	seed := "LITELLM_MASTER_KEY=sk-redkite-master\nLITELLM_SALT_KEY=sk-redkite-salt-change-me\nPOSTGRES_PASSWORD=custom-postgres\nNEO4J_PASSWORD=custom-neo4j\nREDKITE_AUTH_PRIORITY=openai_oauth\n"
 	if err := os.WriteFile(path, []byte(seed), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +34,7 @@ func TestMigrateLegacyCredentialsPreservesConfiguredDatabasePasswords(t *testing
 	if err := migrateLegacyCredentials(env); err != nil {
 		t.Fatalf("second start should not repeat migration: %v", err)
 	}
-	if env["LITELLM_MASTER_KEY"] == "sk-decepticon-master" || env[legacySaltMarker] != "true" {
+	if env["LITELLM_MASTER_KEY"] == "sk-redkite-master" || env[legacySaltMarker] != "true" {
 		t.Fatal("master key was not rotated or legacy salt was not marked")
 	}
 	if env["POSTGRES_PASSWORD"] != "custom-postgres" || env["NEO4J_PASSWORD"] != "custom-neo4j" {
@@ -51,7 +51,7 @@ func TestMigrateLegacyCredentialsPreservesConfiguredDatabasePasswords(t *testing
 
 func TestFreshCredentialsStartWithoutLegacyBackup(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("REDKITE_HOME", home)
 	path := filepath.Join(home, ".env")
 	seed := "LITELLM_MASTER_KEY=fresh-master\nLITELLM_SALT_KEY=fresh-salt\nPOSTGRES_PASSWORD=fresh-postgres\nNEO4J_PASSWORD=fresh-neo4j\n"
 	if err := os.WriteFile(path, []byte(seed), 0o600); err != nil {
@@ -72,7 +72,7 @@ func TestFreshCredentialsStartWithoutLegacyBackup(t *testing.T) {
 
 func TestFreshCredentialsRejectUnreadableLegacyBackup(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("REDKITE_HOME", home)
 	if err := os.Mkdir(filepath.Join(home, ".env.before-credential-migration"), 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -89,11 +89,11 @@ func TestFreshCredentialsRejectUnreadableLegacyBackup(t *testing.T) {
 
 func TestLegacyCredentialsUpgradeEveryStackSharingOneHome(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
-	t.Setenv("DECEPTICON_COMPOSE_PROJECT", "")
-	t.Setenv("DECEPTICON_STACK_NAME", "first")
+	t.Setenv("REDKITE_HOME", home)
+	t.Setenv("REDKITE_COMPOSE_PROJECT", "")
+	t.Setenv("REDKITE_STACK_NAME", "first")
 	path := filepath.Join(home, ".env")
-	seed := "LITELLM_MASTER_KEY=sk-decepticon-master\nLITELLM_SALT_KEY=sk-decepticon-salt-change-me\nPOSTGRES_PASSWORD=decepticon\nNEO4J_PASSWORD=decepticon-graph\n"
+	seed := "LITELLM_MASTER_KEY=sk-redkite-master\nLITELLM_SALT_KEY=sk-redkite-salt-change-me\nPOSTGRES_PASSWORD=redkite\nNEO4J_PASSWORD=redkite-graph\n"
 	if err := os.WriteFile(path, []byte(seed), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -102,11 +102,11 @@ func TestLegacyCredentialsUpgradeEveryStackSharingOneHome(t *testing.T) {
 		t.Fatal(err)
 	}
 	var calls []string
-	oldPassword := "decepticon-graph"
+	oldPassword := "redkite-graph"
 	db := credentialDatabaseOps{
 		up: func() error { calls = append(calls, "up"); return nil },
 		postgres: func(password string) error {
-			if password == "" || password == "decepticon" {
+			if password == "" || password == "redkite" {
 				t.Errorf("PostgreSQL password was not upgraded")
 			}
 			calls = append(calls, "postgres")
@@ -131,7 +131,7 @@ func TestLegacyCredentialsUpgradeEveryStackSharingOneHome(t *testing.T) {
 		t.Fatalf("first stack database migration: %v", calls)
 	}
 
-	t.Setenv("DECEPTICON_STACK_NAME", "second")
+	t.Setenv("REDKITE_STACK_NAME", "second")
 	env, err = config.LoadEnv(path)
 	if err != nil {
 		t.Fatal(err)
@@ -158,14 +158,14 @@ func TestLegacyCredentialsUpgradeEveryStackSharingOneHome(t *testing.T) {
 
 func TestStackCredentialMigrationRetriesAfterDatabaseFailure(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
-	t.Setenv("DECEPTICON_COMPOSE_PROJECT", "")
-	t.Setenv("DECEPTICON_STACK_NAME", "retry")
+	t.Setenv("REDKITE_HOME", home)
+	t.Setenv("REDKITE_COMPOSE_PROJECT", "")
+	t.Setenv("REDKITE_STACK_NAME", "retry")
 	path := filepath.Join(home, ".env")
 	if err := os.WriteFile(path, []byte("POSTGRES_PASSWORD=new-postgres\nNEO4J_PASSWORD=new-neo4j\nLITELLM_MASTER_KEY=new-master\nLITELLM_SALT_KEY=old-salt\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(path+".before-credential-migration", []byte("POSTGRES_PASSWORD=decepticon\nNEO4J_PASSWORD=decepticon-graph\n"), 0o600); err != nil {
+	if err := os.WriteFile(path+".before-credential-migration", []byte("POSTGRES_PASSWORD=redkite\nNEO4J_PASSWORD=redkite-graph\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	env, err := config.LoadEnv(path)
@@ -198,10 +198,10 @@ func TestStackCredentialMigrationRetriesAfterDatabaseFailure(t *testing.T) {
 func TestLegacyCredentialStateSurvivesInterruptedUpgrade(t *testing.T) {
 	path := filepath.Join(t.TempDir(), ".credential-migration.json")
 	env := map[string]string{
-		"LITELLM_MASTER_KEY": "sk-decepticon-master",
-		"LITELLM_SALT_KEY":   "sk-decepticon-salt-change-me",
-		"POSTGRES_PASSWORD":  "decepticon",
-		"NEO4J_PASSWORD":     "decepticon-graph",
+		"LITELLM_MASTER_KEY": "sk-redkite-master",
+		"LITELLM_SALT_KEY":   "sk-redkite-salt-change-me",
+		"POSTGRES_PASSWORD":  "redkite",
+		"NEO4J_PASSWORD":     "redkite-graph",
 	}
 	first, err := loadOrCreateCredentialState(path, env)
 	if err != nil {
@@ -238,7 +238,7 @@ func TestLegacyCredentialStateMaterializesMissingSaltFallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if state.Updates["LITELLM_SALT_KEY"] != "sk-decepticon-salt-change-me" || state.Updates[legacySaltMarker] != "true" {
+	if state.Updates["LITELLM_SALT_KEY"] != "sk-redkite-salt-change-me" || state.Updates[legacySaltMarker] != "true" {
 		t.Fatal("missing salt must be materialized before the credential gate")
 	}
 }
@@ -246,7 +246,7 @@ func TestLegacyCredentialStateMaterializesMissingSaltFallback(t *testing.T) {
 func TestLegacySaltMarkerAllowsRestartAfterUpgrade(t *testing.T) {
 	env := map[string]string{
 		"LITELLM_MASTER_KEY": "sk-custom-master",
-		"LITELLM_SALT_KEY":   "sk-decepticon-salt-change-me",
+		"LITELLM_SALT_KEY":   "sk-redkite-salt-change-me",
 		"POSTGRES_PASSWORD":  "custom-postgres",
 		"NEO4J_PASSWORD":     "custom-neo4j",
 		legacySaltMarker:     "true",
@@ -269,7 +269,7 @@ func TestLegacySaltMarkerAllowsRestartAfterUpgrade(t *testing.T) {
 }
 
 func TestRotateNeo4jPasswordChecksResultAndResumes(t *testing.T) {
-	oldPassword, newPassword := "decepticon-graph", "new-secret"
+	oldPassword, newPassword := "redkite-graph", "new-secret"
 	currentPassword := oldPassword
 	rotations := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -333,7 +333,7 @@ func TestNeo4jStatementRejectsSuccessHTTPWithCypherError(t *testing.T) {
 
 func TestBackupLegacyEnvKeepsFirstCopyPrivate(t *testing.T) {
 	path := filepath.Join(t.TempDir(), ".env")
-	if err := os.WriteFile(path, []byte("POSTGRES_PASSWORD=decepticon\n"), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte("POSTGRES_PASSWORD=redkite\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := backupLegacyEnv(path); err != nil {
@@ -346,7 +346,7 @@ func TestBackupLegacyEnvKeepsFirstCopyPrivate(t *testing.T) {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(path + ".before-credential-migration")
-	if err != nil || !strings.Contains(string(data), "decepticon") {
+	if err != nil || !strings.Contains(string(data), "redkite") {
 		t.Fatal("backup was overwritten during retry")
 	}
 	info, err := os.Stat(path + ".before-credential-migration")

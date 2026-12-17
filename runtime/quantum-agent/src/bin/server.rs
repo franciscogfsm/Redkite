@@ -1,8 +1,8 @@
 use std::{collections::BTreeMap, sync::Arc};
 
 #[cfg(unix)]
-use decepticon_quantum_runtime::opscontrol::{self, OpsClient, OpsNotificationMiddleware};
-use decepticon_quantum_runtime::{
+use redkite_quantum_runtime::opscontrol::{self, OpsClient, OpsNotificationMiddleware};
+use redkite_quantum_runtime::{
     AgentBuild,
     agent::{intake, prompt},
     bash::admitted_bash_tools,
@@ -104,10 +104,10 @@ fn kg_prompt_notice(
 
 fn kg_graph_services() -> Result<Option<Arc<KgGraphServices>>, String> {
     let configured = [
-        "DECEPTICON_NEO4J_URI",
-        "DECEPTICON_NEO4J_USER",
-        "DECEPTICON_NEO4J_PASSWORD",
-        "DECEPTICON_NEO4J_DATABASE",
+        "REDKITE_NEO4J_URI",
+        "REDKITE_NEO4J_USER",
+        "REDKITE_NEO4J_PASSWORD",
+        "REDKITE_NEO4J_DATABASE",
     ]
     .iter()
     .any(|name| std::env::var_os(name).is_some());
@@ -128,10 +128,10 @@ fn optional_kg<T>(result: Result<Option<T>, String>) -> Option<T> {
         Ok(kg) => kg,
         Err(error) => {
             let reason = match error.as_str() {
-                "missing required DECEPTICON_NEO4J_URI" => "DECEPTICON_NEO4J_URI is missing",
-                "missing required DECEPTICON_NEO4J_USER" => "DECEPTICON_NEO4J_USER is missing",
-                "missing required DECEPTICON_NEO4J_PASSWORD" => {
-                    "DECEPTICON_NEO4J_PASSWORD is missing"
+                "missing required REDKITE_NEO4J_URI" => "REDKITE_NEO4J_URI is missing",
+                "missing required REDKITE_NEO4J_USER" => "REDKITE_NEO4J_USER is missing",
+                "missing required REDKITE_NEO4J_PASSWORD" => {
+                    "REDKITE_NEO4J_PASSWORD is missing"
                 }
                 _ => "Neo4j initialization failed",
             };
@@ -196,7 +196,7 @@ fn role_model(
     let mut config = template.clone();
     config.model = assignment.primary.clone();
     config.temperature = Some(assignment.temperature);
-    let (model, info) = decepticon_quantum_runtime::model_override::instantiate_openai(
+    let (model, info) = redkite_quantum_runtime::model_override::instantiate_openai(
         &config,
         &assignment.primary,
     )
@@ -325,7 +325,7 @@ impl SpecialistEnvironment {
 }
 
 fn claude_compat_enabled() -> bool {
-    !std::env::var("DECEPTICON_CLAUDE4_COMPAT")
+    !std::env::var("REDKITE_CLAUDE4_COMPAT")
         .ok()
         .is_some_and(|value| {
             matches!(
@@ -336,16 +336,16 @@ fn claude_compat_enabled() -> bool {
 }
 
 fn system_prompt(model_name: &str) -> Result<String, String> {
-    if let Some(path) = std::env::var("DECEPTICON_QUANTUM_PROMPT_FILE")
+    if let Some(path) = std::env::var("REDKITE_QUANTUM_PROMPT_FILE")
         .ok()
         .filter(|value| !value.trim().is_empty())
     {
         return std::fs::read_to_string(&path)
             .map_err(|error| format!("cannot read {path}: {error}"));
     }
-    let language = std::env::var("DECEPTICON_LANGUAGE").unwrap_or_default();
+    let language = std::env::var("REDKITE_LANGUAGE").unwrap_or_default();
     prompt::render_at(
-        "decepticon",
+        "redkite",
         false,
         chrono::Utc::now(),
         &language,
@@ -362,7 +362,7 @@ fn required(name: &str) -> Result<String, String> {
 }
 
 fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
-    let endpoint = std::env::var("DECEPTICON_OPENSHELL_ENDPOINT")
+    let endpoint = std::env::var("REDKITE_OPENSHELL_ENDPOINT")
         .unwrap_or_default()
         .trim()
         .to_owned();
@@ -394,14 +394,14 @@ fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
             Ok(client)
         })
     })?;
-    let workspace = std::env::var("DECEPTICON_OPENSHELL_WORKSPACE")
+    let workspace = std::env::var("REDKITE_OPENSHELL_WORKSPACE")
         .ok()
         .filter(|value| !value.trim().is_empty())
         .unwrap_or_else(|| "default".into());
-    let image = std::env::var("DECEPTICON_OPENSHELL_IMAGE")
+    let image = std::env::var("REDKITE_OPENSHELL_IMAGE")
         .ok()
         .filter(|value| !value.trim().is_empty());
-    let public_web_image = std::env::var("DECEPTICON_PUBLIC_WEB_IMAGE")
+    let public_web_image = std::env::var("REDKITE_PUBLIC_WEB_IMAGE")
         .ok()
         .filter(|value| !value.trim().is_empty());
     let public_web = Arc::new(PublicWebSandbox::new(
@@ -423,7 +423,7 @@ fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
         verification: verification::admitted_tool(resolver.clone()),
         browser: admitted_browser_tools(
             resolver.clone(),
-            &std::env::var("DECEPTICON_BROWSER_PROVIDER").unwrap_or_default(),
+            &std::env::var("REDKITE_BROWSER_PROVIDER").unwrap_or_default(),
         ),
 
         notification: Arc::new(SandboxNotificationMiddleware::admitted(resolver)),
@@ -432,7 +432,7 @@ fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
 
 fn main() {
     let step_limit =
-        step_budget::configured_steps(std::env::var("DECEPTICON_RECURSION_LIMIT").ok().as_deref());
+        step_budget::configured_steps(std::env::var("REDKITE_RECURSION_LIMIT").ok().as_deref());
     // Quantum API reads this process default for runs without an explicit
     // recursion_limit. Set it before the server starts any worker threads.
     unsafe {
@@ -442,38 +442,38 @@ fn main() {
         );
     }
     quantum_agent_api::launch::main_with(|setup: &mut Setup| {
-        let base_url = required("DECEPTICON_QUANTUM_MODEL_BASE_URL")?;
-        let key_file = required("DECEPTICON_QUANTUM_MODEL_KEY_FILE")?;
+        let base_url = required("REDKITE_QUANTUM_MODEL_BASE_URL")?;
+        let key_file = required("REDKITE_QUANTUM_MODEL_KEY_FILE")?;
         if std::fs::read_to_string(&key_file)
             .ok()
             .is_none_or(|key| key.trim().is_empty())
         {
             return Err(format!(
-                "DECEPTICON_QUANTUM_MODEL_KEY_FILE is missing, unreadable or empty: {key_file}"
+                "REDKITE_QUANTUM_MODEL_KEY_FILE is missing, unreadable or empty: {key_file}"
             ));
         }
         if [
-            "DECEPTICON_FORCED_MODEL",
-            "DECEPTICON_DESKTOP_MODEL",
-            "DECEPTICON_QUANTUM_MODEL",
+            "REDKITE_FORCED_MODEL",
+            "REDKITE_DESKTOP_MODEL",
+            "REDKITE_QUANTUM_MODEL",
         ]
         .iter()
         .all(|key| {
             std::env::var(key)
                 .ok()
                 .is_none_or(|model| model.trim().is_empty())
-        }) && std::env::var("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE").as_deref() != Ok("litellm")
+        }) && std::env::var("REDKITE_QUANTUM_MODEL_ROUTE_MODE").as_deref() != Ok("litellm")
         {
-            return Err("role profile aliases require DECEPTICON_QUANTUM_MODEL_ROUTE_MODE=litellm with a LiteLLM proxy endpoint and registered routes".into());
+            return Err("role profile aliases require REDKITE_QUANTUM_MODEL_ROUTE_MODE=litellm with a LiteLLM proxy endpoint and registered routes".into());
         }
         let assignments =
             Arc::new(RoleModelCatalog::builtin().resolve(&|key| std::env::var(key).ok())?);
         let budget = BudgetEnvironment::new(&base_url, &key_file)?;
         let template = OpenAiConfig::new(base_url, "unused-template-model").api_key_file(key_file);
         let (model, model_info, model_config, coordinator_assignment) =
-            role_model(&assignments, &template, "decepticon")?;
+            role_model(&assignments, &template, "redkite")?;
         let prompt = system_prompt(&coordinator_assignment.primary)?;
-        let language = std::env::var("DECEPTICON_LANGUAGE").unwrap_or_default();
+        let language = std::env::var("REDKITE_LANGUAGE").unwrap_or_default();
         let intake_model = model.clone();
         let intake_model_info = model_info.clone();
         setup.graph(intake::GRAPH_ID, move || {
@@ -481,7 +481,7 @@ fn main() {
         })?;
         setup.describe(
             intake::GRAPH_ID,
-            "Decepticon engagement intake without execution tools",
+            "Redkite engagement intake without execution tools",
         );
 
         #[cfg(unix)]
@@ -535,7 +535,7 @@ fn main() {
             kg,
             budget: budget.clone(),
         };
-        let planning_root = std::env::var("DECEPTICON_QUANTUM_PLANNING_ROOT")
+        let planning_root = std::env::var("REDKITE_QUANTUM_PLANNING_ROOT")
             .unwrap_or_else(|_| "/workspace".into());
         let planning_assignments = assignments.clone();
         let planning_template = template.clone();
@@ -597,7 +597,7 @@ fn main() {
         setup.graph("soundwave", move || planning_graph("soundwave"))?;
         setup.graph("autohunt", move || autohunt_graph("autohunt"))?;
         let roster = roles::builtin_roster();
-        for spec in roles::for_parent(&roster.specs, "decepticon", &["standard"]) {
+        for spec in roles::for_parent(&roster.specs, "redkite", &["standard"]) {
             let graph_id = spec.name.clone();
             let role_name = graph_id.clone();
             let environment = specialist_environment.clone();
@@ -610,7 +610,7 @@ fn main() {
         });
         #[cfg(not(unix))]
         let ops_notification: Option<MiddlewareRef> = None;
-        setup.graph("decepticon", move || {
+        setup.graph("redkite", move || {
             let subagents = roles::compile_standard_subagents(|spec| {
                 specialist_environment.build_delegated(&spec.name)
             })?;
@@ -622,17 +622,17 @@ fn main() {
             #[cfg(not(unix))]
             let ops_tools = Vec::new();
             let mut coordinator_tools =
-                decepticon_quantum_runtime::attack_lookup::tools_for_role("decepticon");
+                redkite_quantum_runtime::attack_lookup::tools_for_role("redkite");
             coordinator_tools.extend(ops_tools);
             let coordinator_budget = budget.for_role(
-                "decepticon",
+                "redkite",
                 coordinator_assignment.primary.clone(),
                 coordinator_assignment.fallbacks.clone(),
             );
             build_agent_with_ops(
                 AgentBuild {
                     model: model.clone(),
-                    role: "decepticon".into(),
+                    role: "redkite".into(),
                     system_prompt: prompt.clone(),
                     backend: backend.clone(),
                     subagents,
@@ -642,11 +642,11 @@ fn main() {
                     budget: coordinator_budget,
                     sandbox_notification: sandbox_notification.clone(),
                     model_override: Some(Arc::new(ModelOverrideMiddleware::openai(
-                        "decepticon".into(),
+                        "redkite".into(),
                         model_config.clone(),
                     ))),
                     run_controls: Some(Arc::new(RunControlsMiddleware::openai_with_defaults(
-                        "decepticon".into(),
+                        "redkite".into(),
                         model_config.clone(),
                         coordinator_assignment.fallbacks.clone(),
                     ))),
@@ -685,7 +685,7 @@ mod tests {
             .find(|key| key.ends_with("/plan/note.txt"))
             .expect("first work file key")
             .clone();
-        assert!(first_key.starts_with("/workspace/.decepticon-dev-state/"));
+        assert!(first_key.starts_with("/workspace/.redkite-dev-state/"));
         assert!(!first.pending.contains_key("/workspace/plan/note.txt"));
 
         let mut second = BackendCx::new(
@@ -712,7 +712,7 @@ mod tests {
             .find(|key| key.ends_with("/plan/note.txt"))
             .expect("second work file key")
             .clone();
-        assert!(second_key.starts_with("/workspace/.decepticon-dev-state/"));
+        assert!(second_key.starts_with("/workspace/.redkite-dev-state/"));
         assert_ne!(first_key, second_key);
         let own = backend
             .read(&mut second, "/workspace/plan/note.txt", 0, 2000)
@@ -867,7 +867,7 @@ mod tests {
             assert!(has_kg_slot(role), "missing KG slot for {role}");
         }
         for role in [
-            "decepticon",
+            "redkite",
             "recon",
             "soundwave",
             "scanner",
@@ -900,7 +900,7 @@ mod tests {
             );
         }
         for role in [
-            "decepticon",
+            "redkite",
             "recon",
             "scanner",
             "vulnresearch",
@@ -913,7 +913,7 @@ mod tests {
 
     #[test]
     fn unavailable_neo4j_omits_kg_tools_and_context_for_slot_roles() {
-        let kg = optional_kg::<()>(Err("missing required DECEPTICON_NEO4J_USER".into()));
+        let kg = optional_kg::<()>(Err("missing required REDKITE_NEO4J_USER".into()));
         assert!(kg.is_none());
         for role in ["analyst", "contract_auditor", "ad_operator"] {
             assert!(kg_tool_manifest(role, kg.is_some(), true).is_empty());

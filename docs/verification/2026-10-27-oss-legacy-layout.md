@@ -9,11 +9,11 @@ The already-deprecated Electron shell in `clients/desktop/` is removed with its
 two npm scripts, workspace lock entries, Electron dependencies, CI path filter,
 three-OS test matrix, and aggregator dependency. The installed Go launcher's
 host Desktop integration contracts are a separate consumer surface and remain.
-Use `decepticon start` for the terminal and `/web` for the optional dashboard.
+Use `redkite start` for the terminal and `/web` for the optional dashboard.
 No retained source imports the retired Electron package.
 
-The root `decepticon_tbench_agent.py` shim is removed. Make and the full-run
-script already use `benchmark.terminal_bench:DecepticonTerminalBenchAgent`.
+The root `redkite_tbench_agent.py` shim is removed. Make and the full-run
+script already use `benchmark.terminal_bench:RedkiteTerminalBenchAgent`.
 Saved external Harbor job configs using the old module path require that update.
 
 Completed Phase 0 skill cleanup notes are retained under `docs/archive/`, with
@@ -35,15 +35,15 @@ release qualifications, and security evidence are preserved.
 - `npm ls --workspaces --depth=0 --omit=dev`: exit 0, retained CLI/shared/web
   workspaces resolve. Optional platform dependencies and pre-existing extraneous
   optional packages are reported by npm; no Electron package remains.
-- `npm run build --workspace=@decepticon/streaming`: passed.
-- `npm run typecheck --workspace=@decepticon/cli`: passed.
-- Initial `npm test --workspace=@decepticon/cli`: 299/300 passed; scoped-session
+- `npm run build --workspace=@redkite/streaming`: passed.
+- `npm run typecheck --workspace=@redkite/cli`: passed.
+- Initial `npm test --workspace=@redkite/cli`: 299/300 passed; scoped-session
   HTTP diagnostics exceeded its unchanged 5-second timeout with 41 workers.
-- `npm test --workspace=@decepticon/cli -- --maxWorkers=4`: all 41 files and
+- `npm test --workspace=@redkite/cli -- --maxWorkers=4`: all 41 files and
   300 tests passed in 18.34 seconds. No timeout, assertion, or test selection
   was changed. Resource contention is a possible cause of the initial timeout,
   not a proven product regression.
-- `python -m pytest packages/decepticon/tests/unit/benchmark/test_terminal_bench.py
+- `python -m pytest packages/redkite/tests/unit/benchmark/test_terminal_bench.py
   -q` using the existing workspace Python environment: 10 passed. Two existing
   deprecated knowledge-graph import warnings were emitted.
 - `go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 -shellcheck=

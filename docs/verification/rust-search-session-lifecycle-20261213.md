@@ -25,7 +25,7 @@ and treats unknown tool calls as search work.
   failed 2/5 because `search_state` was absent on both ordinary and explicit
   coordinator turns. The three existing channel/reducer tests passed. The
   command was `bash scripts/dev-rust.sh --focused test -p
-  decepticon-quantum-runtime --lib search::runtime::tests:: -- --nocapture`
+  redkite-quantum-runtime --lib search::runtime::tests:: -- --nocapture`
   through the shared build slot; exit 101.
 - An initial implementation added a separate search `before_agent` graph
   node. Its focused suite passed 10/10, but the full library run failed two
@@ -41,14 +41,14 @@ and treats unknown tool calls as search work.
   under its 20 ms timeout (432 passed, 1 failed, 15 ignored). The final
   no-clone source then passed the full library suite: 433 passed, 0 failed,
   15 ignored. Both recursion tests and the CVE cache test passed in that run.
-  `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --lib`
+  `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --lib`
   used the shared Git-common target and build slot; compilation took 2m 34s,
   tests 3.86s. The ignored tests require live services or credentials.
 - Rustfmt and `git diff --check` passed. The first Clippy run with `-D warnings`
   reported one `collapsible_if` lint in the new workflow composition. After
   changing only that conditional syntax, final source `1f26e905` passed
   `bash scripts/dev-rust.sh --focused clippy -p
-  decepticon-quantum-runtime --lib -- -D warnings` in 48.44s. The shared
+  redkite-quantum-runtime --lib -- -D warnings` in 48.44s. The shared
   build slot and Git-common target were used throughout; C: remained above
   the operator's 5 GiB build admission threshold.
 

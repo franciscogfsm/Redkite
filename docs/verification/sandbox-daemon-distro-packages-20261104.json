@@ -13,10 +13,10 @@
       "--label",
       "org.opencontainers.image.revision=6aceb3081427b86ddee39d608c0960859c1f4bbe",
       "-t",
-      "decepticon-oss-sandbox:distro-daemon-fix-20261104",
+      "redkite-oss-sandbox:distro-daemon-fix-20261104",
       "."
     ],
-    "tag": "decepticon-oss-sandbox:distro-daemon-fix-20261104",
+    "tag": "redkite-oss-sandbox:distro-daemon-fix-20261104",
     "status": "finished",
     "started_utc": "2026-11-03T16:22:24.879714+00:00",
     "qa_prod_changed": false,
@@ -86,14 +86,14 @@
   "unchanged_image_input_objects_after_parent_integration": {
     "containers/sandbox.Dockerfile": "82c3f33f8083c8f39ac72c3bbca2d5f967923958",
     "containers/sandbox-entrypoint.sh": "1eb167d047d9f0a3301ebac550b522fee95405bd",
-    "packages/decepticon/decepticon/__init__.py": "a83d2f2a105a598b910ffdde512f9f01eb9b4f97",
-    "packages/decepticon/decepticon/sandbox_kernel": "2a330639a55facaf906370cdf756520255b281e5",
-    "packages/decepticon/decepticon/sandbox_server": "0e9f020f412b87d5ae71c5d76e15be1f139e6074",
-    "packages/decepticon/decepticon/sandbox_web": "210602b4fa7e361d6116be19d8432b774ec50613",
-    "packages/decepticon-core/decepticon_core": "3cb8e09d1e854c20a79bb819b9a63fc3f00ffa71"
+    "packages/redkite/redkite/__init__.py": "a83d2f2a105a598b910ffdde512f9f01eb9b4f97",
+    "packages/redkite/redkite/sandbox_kernel": "2a330639a55facaf906370cdf756520255b281e5",
+    "packages/redkite/redkite/sandbox_server": "0e9f020f412b87d5ae71c5d76e15be1f139e6074",
+    "packages/redkite/redkite/sandbox_web": "210602b4fa7e361d6116be19d8432b774ec50613",
+    "packages/redkite-core/redkite_core": "3cb8e09d1e854c20a79bb819b9a63fc3f00ffa71"
   },
   "initial_failures_preserved": {
-    "actual_github_sandbox_job": "https://github.com/BitterSecurity/Decepticon/actions/runs/41671886792/job/126042279121",
+    "actual_github_sandbox_job": "https://github.com/franciscogfsm/Redkite/actions/runs/41671886792/job/126042279121",
     "first_local_build_exit": 1,
     "first_local_build_seconds": 17.071,
     "first_local_reason": "Go-tool-stage missing CA before redirected HTTPS APT; final-stage direct-mirror signed-APT bootstrap already existed"

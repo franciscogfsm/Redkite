@@ -4,21 +4,21 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use decepticon_sandbox_web::fetch_envelope::fetch_envelope;
-use decepticon_sandbox_web::learning::{LearningStore, is_real_failure};
-use decepticon_sandbox_web::planner::{DeviceClass, PriorityRoute};
-use decepticon_sandbox_web::pooled_grid::{run_pooled_fetch_tiers, run_pooled_grid};
-use decepticon_sandbox_web::reporting::FetchResult;
-use decepticon_sandbox_web::safety::SafetyPolicy;
-use decepticon_sandbox_web::scheduler::GridOptions;
-use decepticon_sandbox_web::search_envelope::{SearchOptions, search_envelope};
-use decepticon_sandbox_web::session_pool::SessionPool;
-use decepticon_sandbox_web::waf_detector::ProfileCatalog;
+use redkite_sandbox_web::fetch_envelope::fetch_envelope;
+use redkite_sandbox_web::learning::{LearningStore, is_real_failure};
+use redkite_sandbox_web::planner::{DeviceClass, PriorityRoute};
+use redkite_sandbox_web::pooled_grid::{run_pooled_fetch_tiers, run_pooled_grid};
+use redkite_sandbox_web::reporting::FetchResult;
+use redkite_sandbox_web::safety::SafetyPolicy;
+use redkite_sandbox_web::scheduler::GridOptions;
+use redkite_sandbox_web::search_envelope::{SearchOptions, search_envelope};
+use redkite_sandbox_web::session_pool::SessionPool;
+use redkite_sandbox_web::waf_detector::ProfileCatalog;
 use serde_json::{Map, Value, json};
 
 #[derive(Parser)]
 #[command(
-    name = "decepticon-sandbox-web",
+    name = "redkite-sandbox-web",
     about = "Guarded public web fetch and search"
 )]
 struct Cli {
@@ -89,7 +89,7 @@ struct FetchRequest<'a> {
 }
 
 fn workspace(cli_path: Option<PathBuf>) -> Option<PathBuf> {
-    cli_path.or_else(|| std::env::var_os("DECEPTICON_WORKSPACE_PATH").map(PathBuf::from))
+    cli_path.or_else(|| std::env::var_os("REDKITE_WORKSPACE_PATH").map(PathBuf::from))
 }
 
 fn learning_store(workspace: Option<&Path>) -> Option<LearningStore> {
@@ -178,7 +178,7 @@ fn winning_route(result: &FetchResult) -> Option<Map<String, Value>> {
 
 async fn fetch(
     pool: &SessionPool,
-    policy: &SafetyPolicy<decepticon_sandbox_web::safety::SystemResolver>,
+    policy: &SafetyPolicy<redkite_sandbox_web::safety::SystemResolver>,
     catalog: &ProfileCatalog,
     learning: Option<&LearningStore>,
     request: FetchRequest<'_>,
@@ -246,8 +246,8 @@ fn print_result(envelope: &Value, exit_code: i32) -> ! {
 #[tokio::main]
 async fn main() {
     let cli = Cli::parse();
-    if std::env::var("DECEPTICON_MANAGED_SESSION").is_ok_and(|value| value == "1")
-        && !std::env::var("DECEPTICON_OPEN_WEB_SESSION").is_ok_and(|value| value == "1")
+    if std::env::var("REDKITE_MANAGED_SESSION").is_ok_and(|value| value == "1")
+        && !std::env::var("REDKITE_OPEN_WEB_SESSION").is_ok_and(|value| value == "1")
     {
         eprintln!("sandbox web CLI requires a public-web session in a managed sandbox");
         std::process::exit(2);

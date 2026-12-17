@@ -3,8 +3,8 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/engagement"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/engagement"
 	"github.com/spf13/cobra"
 )
 
@@ -13,13 +13,13 @@ var cancelCmd = &cobra.Command{
 	Short: "Cancel an engagement's active run",
 	Long: `Cancel the active run of a (possibly background) engagement. The services
 stay up — this stops the engagement's agent turn, not the stack; use
-'decepticon stop' for the whole stack and 'decepticon cancel' again later
+'redkite stop' for the whole stack and 'redkite cancel' again later
 for a restarted run.
 
 Read-only aside from the cancel itself. No active run is reported, not
 treated as an error.`,
-	Example: `  decepticon cancel my-engagement
-  decepticon cancel 01a16679-e6af-4d09-a238-57ae6af4e79c`,
+	Example: `  redkite cancel my-engagement
+  redkite cancel 01a16679-e6af-4d09-a238-57ae6af4e79c`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		env, envErr := config.LoadEnv(config.EnvPath())
@@ -47,7 +47,7 @@ treated as an error.`,
 		}
 		cmd.Printf("Cancelling engagement %s (thread %s, run %s, was %s).\n",
 			args[0], threadID, run.RunID, run.Status)
-		cmd.Println("Services are still up — 'decepticon attach' to inspect, 'decepticon stop' to shut down.")
+		cmd.Println("Services are still up — 'redkite attach' to inspect, 'redkite stop' to shut down.")
 		return nil
 	},
 }

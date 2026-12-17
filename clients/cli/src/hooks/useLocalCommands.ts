@@ -40,13 +40,13 @@ export function useLocalCommands({ agent, blue, connection, onSessionSelected }:
       return;
     }
     setPicker({
-      title: `Sessions · ${scope === "current" ? process.env.DECEPTICON_ENGAGEMENT || "current workspace" : scope}`,
+      title: `Sessions · ${scope === "current" ? process.env.REDKITE_ENGAGEMENT || "current workspace" : scope}`,
       options: saved.map((entry) => ({ value: entry.threadId, label: entry.title,
         description: `${entry.engagementName || (entry.legacyMetadata ? "legacy: workspace unverified" : "unscoped")} · ${entry.assistantId} · ${entry.lastUsed}` })),
       onSelect: (id) => {
         const selected = saved.find((entry) => entry.threadId === id);
         if (selected?.legacyMetadata) {
-          setPicker({ title: `Link legacy conversation to ${process.env.DECEPTICON_ENGAGEMENT || "this workspace"}?`,
+          setPicker({ title: `Link legacy conversation to ${process.env.REDKITE_ENGAGEMENT || "this workspace"}?`,
             options: [
               { value: "cancel", label: "Cancel", description: "Keep the legacy conversation unchanged" },
               { value: "claim", label: "Link and open this conversation", description: "Only choose this if the conversation belongs to the current engagement" },
@@ -67,29 +67,29 @@ export function useLocalCommands({ agent, blue, connection, onSessionSelected }:
       switch (name) {
         case "status":
           agent.addSystemEvent([
-            `Decepticon ${CLI_VERSION}`,
-            `Engagement: ${process.env.DECEPTICON_ENGAGEMENT || "not selected"}`,
+            `Redkite ${CLI_VERSION}`,
+            `Engagement: ${process.env.REDKITE_ENGAGEMENT || "not selected"}`,
             `Agent: ${agent.assistantId} · Run: ${agent.runState}`,
             `Model: ${getModelOverride() || "automatic provider routing (no session override)"}`,
             `Session: ${agent.threadId || "not started"} · LangGraph: ${connection}`,
             `Blue: ${blue.status} · Collector: ${blue.collectorStatus} · AI: ${blue.aiStatus} · Unread: ${blue.unreadCount}`,
             ...(blue.error ? [`Blue connection: ${blue.error}`] : []),
-            ...(connection === "disconnected" ? ["Run decepticon doctor on the host, then /resume and select the saved session."] : []),
-            "Leaving the chat keeps services running. Use decepticon stop on the host to stop them.",
+            ...(connection === "disconnected" ? ["Run redkite doctor on the host, then /resume and select the saved session."] : []),
+            "Leaving the chat keeps services running. Use redkite stop on the host to stop them.",
           ].join("\n"));
           return;
         case "doctor":
           agent.addSystemEvent(formatDoctorReport({
             live: await readSessionDoctor(agent.threadId),
             version: CLI_VERSION,
-            engagement: process.env.DECEPTICON_ENGAGEMENT,
-            target: process.env.DECEPTICON_TARGET,
-            targetType: process.env.DECEPTICON_TARGET_TYPE,
-            authorizationConfirmed: process.env.DECEPTICON_AUTHORIZATION_CONFIRMED === "true",
-            workflowId: process.env.DECEPTICON_WORKFLOW_ID,
-            workflowVersion: process.env.DECEPTICON_WORKFLOW_VERSION,
-            planningWorkflowId: process.env.DECEPTICON_PLANNING_WORKFLOW_ID,
-            planningWorkflowVersion: process.env.DECEPTICON_PLANNING_WORKFLOW_VERSION,
+            engagement: process.env.REDKITE_ENGAGEMENT,
+            target: process.env.REDKITE_TARGET,
+            targetType: process.env.REDKITE_TARGET_TYPE,
+            authorizationConfirmed: process.env.REDKITE_AUTHORIZATION_CONFIRMED === "true",
+            workflowId: process.env.REDKITE_WORKFLOW_ID,
+            workflowVersion: process.env.REDKITE_WORKFLOW_VERSION,
+            planningWorkflowId: process.env.REDKITE_PLANNING_WORKFLOW_ID,
+            planningWorkflowVersion: process.env.REDKITE_PLANNING_WORKFLOW_VERSION,
             assistantId: agent.assistantId,
             runState: agent.runState,
             modelOverride: getModelOverride() || undefined,
@@ -106,7 +106,7 @@ export function useLocalCommands({ agent, blue, connection, onSessionSelected }:
           await openSessions(scope); return;
         }
         case "export": {
-          const filename = await exportSession(args, { engagement: process.env.DECEPTICON_ENGAGEMENT || "unscoped",
+          const filename = await exportSession(args, { engagement: process.env.REDKITE_ENGAGEMENT || "unscoped",
             assistant: agent.assistantId, threadId: agent.threadId, events: agent.events });
           agent.addSystemEvent(`Conversation exported to ${filename} (owner-only permissions).`); return;
         }

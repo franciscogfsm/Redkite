@@ -27,7 +27,7 @@ Windows 호스트 자원 경쟁 제거를 뜻하지 않는다.
 
 동일한 SQLite 공유 라이브러리 3.45.1, WAL/FULL, 같은 table schema와 transaction 경계를
 사용한다. 본 실험의 Python은 3.12.3이고 Rust는 1.97.1 release다. Python 3.13을 요구하는
-Decepticon 제품 환경 전체의 재현 결과가 아니다. asyncio/HTTPX, Tokio/reqwest, JSON과
+Redkite 제품 환경 전체의 재현 결과가 아니다. asyncio/HTTPX, Tokio/reqwest, JSON과
 인터프리터 초기화도 함께 달라진다. 같은 알고리즘의 구현 비용 비교로 해석한다.
 
 ## 실제 LLM 실행: 후보당 3회

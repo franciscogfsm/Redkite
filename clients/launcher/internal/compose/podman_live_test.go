@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 // Run with PODMAN_LIVE=1 on a disposable Podman host to exercise Compose up/down.
@@ -16,9 +16,9 @@ func TestLivePodmanComposeUpDown(t *testing.T) {
 	if os.Getenv("PODMAN_LIVE") != "1" {
 		t.Skip("requires a disposable Podman host")
 	}
-	t.Setenv("DECEPTICON_CONTAINER_RUNTIME", "podman")
-	t.Setenv("DECEPTICON_COMPOSE_PROJECT", "decepticon-podman-"+strconv.FormatInt(time.Now().UnixNano(), 36))
-	t.Setenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS", "45")
+	t.Setenv("REDKITE_CONTAINER_RUNTIME", "podman")
+	t.Setenv("REDKITE_COMPOSE_PROJECT", "redkite-podman-"+strconv.FormatInt(time.Now().UnixNano(), 36))
+	t.Setenv("REDKITE_STARTUP_TIMEOUT_SECONDS", "45")
 	rt, err := runtime.Detect()
 	if err != nil {
 		t.Fatal(err)

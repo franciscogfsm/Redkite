@@ -1,4 +1,4 @@
-use decepticon_quantum_runtime::work_store::{WorkId, WorkState, WorkStore, WorkStoreError};
+use redkite_quantum_runtime::work_store::{WorkId, WorkState, WorkStore, WorkStoreError};
 use sqlx::{SqlitePool, sqlite::SqliteConnectOptions};
 use std::fs;
 

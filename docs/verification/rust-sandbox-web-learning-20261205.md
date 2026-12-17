@@ -1,7 +1,7 @@
 # Rust sandbox web learning store verification
 
-Source baseline: Decepticon OSS `6b15092d`,
-`packages/decepticon/decepticon_sandbox/web/learning.py`. The new Rust module
+Source baseline: Redkite OSS `6b15092d`,
+`packages/redkite/redkite_sandbox/web/learning.py`. The new Rust module
 is `runtime/sandbox-web/src/learning.rs` and stays outside the active sandbox
 image. This PR is a proposed library port, with no release or Python removal.
 

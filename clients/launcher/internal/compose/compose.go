@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/infracontrol"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
-// Compose wraps Docker Compose commands for Decepticon services.
+// Compose wraps Docker Compose commands for Redkite services.
 type Compose struct {
 	Home        string
 	ComposeFile string
@@ -28,7 +28,7 @@ type Compose struct {
 	Runtime runtime.Runtime
 }
 
-// New creates a Compose instance using the Decepticon home directory.
+// New creates a Compose instance using the Redkite home directory.
 // The container runtime is detected at construction time so every
 // subsequent call uses the same binary. Falls back to "docker" if no
 // runtime is reachable so existing tests and dev workflows that don't
@@ -48,7 +48,7 @@ func New() *Compose {
 // NewWithRuntime keeps the runtime selected by startup preflight for every
 // subsequent Compose operation, including the Quantum Rust service profile.
 func NewWithRuntime(rt runtime.Runtime) *Compose {
-	home := config.DecepticonHome()
+	home := config.RedkiteHome()
 	return &Compose{
 		Home:        home,
 		ComposeFile: filepath.Join(home, "docker-compose.yml"),
@@ -59,7 +59,7 @@ func NewWithRuntime(rt runtime.Runtime) *Compose {
 
 // Profiles defines the Docker Compose profile names this launcher
 // recognizes. The shipped catalog (cli + every specialist workload)
-// is the union — `cli` is always activated by `decepticon start`;
+// is the union — `cli` is always activated by `redkite start`;
 // the specialist workloads come up on demand through ADR-0006's
 // opscontrol daemon. The launcher keeps the names here as constants
 // only so `down` / `stop` can sweep every container regardless of
@@ -76,7 +76,7 @@ var Profiles = struct {
 	AD:        "ad",
 	Reversing: "reversing",
 	// OpenShell is the standing sandbox-admission gateway. Unlike the
-	// specialist workloads, `decepticon start` activates it alongside
+	// specialist workloads, `redkite start` activates it alongside
 	// `cli` so the default `openshell` sandbox provider can admit
 	// engagements out of the box (see internal/openshell).
 	OpenShell: "openshell",
@@ -114,13 +114,13 @@ func (c *Compose) baseArgs() []string {
 	// `-p` is explicit so the launcher's project name matches what the
 	// opscontrol daemon uses on its own compose calls (DockerComposeBackend
 	// reads the same helper). Without `-p`, compose defaults to the
-	// sanitized basename of $DECEPTICON_HOME — that agrees by accident in
+	// sanitized basename of $REDKITE_HOME — that agrees by accident in
 	// normal flows but breaks the moment any caller passes a different
 	// `-p` (CI, manual debugging, …) and produces a "container_name in
 	// use by another project" conflict on the next ops_start.
 	args = append(args, "-p", infracontrol.ComposeProjectName())
 	args = append(args, "-f", c.ComposeFile, "--env-file", c.EnvFile)
-	// Documented user override ($DECEPTICON_HOME/docker-compose.override.yml).
+	// Documented user override ($REDKITE_HOME/docker-compose.override.yml).
 	// Explicit `-f` disables Compose auto-discovery, so list it here or
 	// it is silently ignored. It merges over the base file; launcher
 	// overlays below stay last so launcher scalar/map invariants keep precedence.
@@ -132,7 +132,7 @@ func (c *Compose) baseArgs() []string {
 	}
 	// ADR-0006 Sprint 1: include the opscontrol overlay only when
 	// the file exists AND the host socket has been bound. Attaching
-	// the overlay without DECEPTICON_OPSCONTROL_SOCK_HOST exported
+	// the overlay without REDKITE_OPSCONTROL_SOCK_HOST exported
 	// would mount /dev/null into langgraph (the old `:-/dev/null`
 	// fallback in the overlay) — that's a wiring bug masquerading
 	// as a "daemon unreachable" diagnostic at agent runtime,
@@ -141,7 +141,7 @@ func (c *Compose) baseArgs() []string {
 	// fallback (no service manager + spawn failed) keeps the overlay
 	// out so the boot doesn't silently regress to the broken state.
 	if override := filepath.Join(c.Home, "docker-compose.opscontrol.yml"); fileExists(override) &&
-		os.Getenv("DECEPTICON_OPSCONTROL_SOCK_HOST") != "" {
+		os.Getenv("REDKITE_OPSCONTROL_SOCK_HOST") != "" {
 		args = append(args, "-f", override)
 	}
 	return args
@@ -152,22 +152,22 @@ func fileExists(path string) bool {
 	return err == nil
 }
 
-// ContainerName builds the docker container name for a Decepticon
-// service, mirroring the “${DECEPTICON_STACK_NAME:+-${DECEPTICON_STACK_NAME}}“
+// ContainerName builds the docker container name for a Redkite
+// service, mirroring the “${REDKITE_STACK_NAME:+-${REDKITE_STACK_NAME}}“
 // template used by docker-compose.yml (#216). Unset/empty → today's
-// “decepticon-<svc>“ name verbatim; “stack2“ → “decepticon-stack2-<svc>“.
+// “redkite-<svc>“ name verbatim; “stack2“ → “redkite-stack2-<svc>“.
 // Keeps the Go launcher and YAML naming convention in lockstep so
 // “docker exec“/“logs“/“stop“ resolve the right container in
 // dual-stack runs.
 func ContainerName(svc string) string {
-	stack := strings.TrimSpace(os.Getenv("DECEPTICON_STACK_NAME"))
+	stack := strings.TrimSpace(os.Getenv("REDKITE_STACK_NAME"))
 	if stack == "" {
-		return "decepticon-" + svc
+		return "redkite-" + svc
 	}
-	return "decepticon-" + stack + "-" + svc
+	return "redkite-" + stack + "-" + svc
 }
 
-// readVersion returns the installed version from $DECEPTICON_HOME/.version,
+// readVersion returns the installed version from $REDKITE_HOME/.version,
 // or an empty string if the file is missing or unreadable. The launcher
 // (install + explicit update) is the single writer; compose falls back to
 // :latest (the default channel tag) when the marker is absent.
@@ -179,7 +179,7 @@ func (c *Compose) readVersion() string {
 	return strings.TrimSpace(string(data))
 }
 
-// composeEnv returns the parent environment with DECEPTICON_VERSION pinned
+// composeEnv returns the parent environment with REDKITE_VERSION pinned
 // from the .version file plus any runtime-derived env (DOCKER_HOST for
 // Podman, etc.). docker compose treats the process environment as
 // higher precedence than --env-file, so this overrides any stale value the
@@ -193,7 +193,7 @@ func (c *Compose) composeEnv() []string {
 	// infracontrol.ComposeCommandEnv() for the rationale.
 	env := infracontrol.ComposeCommandEnv()
 	if v := c.readVersion(); v != "" {
-		env = append(env, "DECEPTICON_VERSION="+imageTag(v))
+		env = append(env, "REDKITE_VERSION="+imageTag(v))
 	}
 	// Inject DOCKER_HOST for Podman so nested Docker-API clients in
 	// containers (testcontainers, kubectl-with-docker-shim) find the
@@ -236,7 +236,7 @@ func (c *Compose) runWithStderr(args []string, interactive bool, stderr io.Write
 // re-implement HTTP polling.
 //
 // `--wait-timeout` is the single user-facing patience knob. Override via
-// DECEPTICON_STARTUP_TIMEOUT_SECONDS for slower hardware. Default 600s
+// REDKITE_STARTUP_TIMEOUT_SECONDS for slower hardware. Default 600s
 // covers most environments after measuring 136s LiteLLM cold start in CI.
 func (c *Compose) Up(profiles ...string) error {
 	args := []string{}
@@ -258,7 +258,7 @@ func (c *Compose) UpDesktop() error {
 }
 
 // startupTimeoutSeconds returns the --wait-timeout value as a string.
-// User override via DECEPTICON_STARTUP_TIMEOUT_SECONDS; falls back to 600s.
+// User override via REDKITE_STARTUP_TIMEOUT_SECONDS; falls back to 600s.
 func startupTimeoutSeconds() string {
 	return config.StartupTimeoutSeconds()
 }
@@ -271,7 +271,7 @@ func (c *Compose) Down() error {
 }
 
 // DownAndPurge tears down containers, networks, and named volumes. Used by
-// `decepticon remove` so a full uninstall doesn't leave gigabytes of
+// `redkite remove` so a full uninstall doesn't leave gigabytes of
 // postgres/neo4j data behind.
 func (c *Compose) DownAndPurge() error {
 	args := AllProfiles()
@@ -286,10 +286,10 @@ func (c *Compose) Pull(version string) error {
 	cmd := exec.Command(c.Runtime.Bin, append(c.baseArgs(), "pull")...)
 	// Base off composeEnv so the stack-name + runtime injections apply
 	// here too; an explicit version arg overrides the .version-derived
-	// DECEPTICON_VERSION (later entries win in the child process env).
+	// REDKITE_VERSION (later entries win in the child process env).
 	env := c.composeEnv()
 	if version != "" {
-		env = append(env, "DECEPTICON_VERSION="+imageTag(version))
+		env = append(env, "REDKITE_VERSION="+imageTag(version))
 	}
 	cmd.Env = env
 	cmd.Stdout = os.Stdout
@@ -326,8 +326,8 @@ func (c *Compose) Exec(service string, command ...string) error {
 
 func (c *Compose) RunMCPStdio() error {
 	return c.run([]string{
-		"exec", "-T", "-e", "DECEPTICON_SKIP_BOOT=1",
-		"langgraph", "decepticon-mcp", "--transport", "stdio",
+		"exec", "-T", "-e", "REDKITE_SKIP_BOOT=1",
+		"langgraph", "redkite-mcp", "--transport", "stdio",
 	}, true)
 }
 
@@ -387,10 +387,10 @@ func (c *Compose) RemoveOrphanedCLI() {
 	// Anchor the filter to the stack naming convention used by ContainerName
 	// so we don't accidentally match unrelated containers. Use the detected
 	// runtime binary (docker / podman / nerdctl) and its env.
-	stack := strings.TrimSpace(os.Getenv("DECEPTICON_STACK_NAME"))
-	prefix := "decepticon"
+	stack := strings.TrimSpace(os.Getenv("REDKITE_STACK_NAME"))
+	prefix := "redkite"
 	if stack != "" {
-		prefix = "decepticon-" + stack
+		prefix = "redkite-" + stack
 	}
 	ps := exec.Command(c.Runtime.ContainerBin(), "ps", "-aq", "--filter", fmt.Sprintf("name=^%s-cli", prefix))
 	ps.Env = c.composeEnv()

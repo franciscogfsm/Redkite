@@ -91,7 +91,7 @@ runtime/storage libraries: a serializable run state machine, typed effects,
 durable suspension, child dispatch/join and explicit reducers. Keep model
 wire implementations, MCP and terminal rendering reusable. Do not build a new
 database, inference engine, generic workflow language or universal plugin ABI.
-Decepticon's OPPLAN, artifact and evidence rules remain product domain logic;
+Redkite's OPPLAN, artifact and evidence rules remain product domain logic;
 the kernel provides their execution mechanism. Scope both efforts separately
 so the framework is not declared mature because the product demo completes.
 
@@ -106,7 +106,7 @@ replaceable prompt and knowledge components.
 Use SQLite on a local filesystem for execution/authority records and ordinary
 files for knowledge, work products and large evidence. The model interacts
 through file tools, bounded search and domain operations, not arbitrary SQL.
-This recommendation is an inference from Decepticon's concurrent revisions
+This recommendation is an inference from Redkite's concurrent revisions
 and recovery needs, supported by the [comparative research](../research/2026-11-16-agent-storage-frameworks.md).
 
 | Data | Authority | Human-facing representation |
@@ -132,7 +132,7 @@ A proposed engagement layout is:
 
 ```text
 engagement/
-  .decepticon/             # host-only; never mounted into the workload
+  .redkite/             # host-only; never mounted into the workload
     state.sqlite
     objects/sha256/
     runtime-manifest.json
@@ -264,7 +264,7 @@ runtime tools, with scoped grants and isolated execution where appropriate.
 Do not make unstable Rust dynamic-library ABI the public plugin contract.
 An optional WASM mechanism needs a concrete requirement before adoption.
 
-Python entry points and `decepticon_sdk.host` cannot retain callable-level
+Python entry points and `redkite_sdk.host` cannot retain callable-level
 compatibility in a Python-free process. Offer a new Rust SDK and explicit
 host/tool wire contracts. Any temporary Python adapter is labeled migration
 compatibility and excluded from the final Rust-native installation profile.

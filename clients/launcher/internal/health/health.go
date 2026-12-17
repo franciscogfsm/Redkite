@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
 const (
@@ -25,7 +25,7 @@ const (
 // Timeouts are var (not const) so tests can shrink them.
 var (
 	// LangGraph healthcheck (compose) only verifies /ok responds. The graph may
-	// still be compiling — this functional probe waits for the decepticon
+	// still be compiling — this functional probe waits for the redkite
 	// assistant to appear in /assistants/search.
 	LangGraphTimeout = 60 * time.Second
 
@@ -37,11 +37,11 @@ var (
 )
 
 // CheckLangGraph polls /assistants/search until the response references the
-// decepticon assistant. Compose's healthcheck only verifies that /ok serves;
+// redkite assistant. Compose's healthcheck only verifies that /ok serves;
 // graph compilation can still be in progress, so this functional probe is the
 // only signal that the agent is actually callable.
 //
-// DECEPTICON_STARTUP_TIMEOUT_SECONDS overrides LangGraphTimeout for slow
+// REDKITE_STARTUP_TIMEOUT_SECONDS overrides LangGraphTimeout for slow
 // environments where graph compile is the long pole.
 func CheckLangGraph(env map[string]string) error {
 	return WaitForReadiness(context.Background(), func(ctx context.Context) error {
@@ -52,7 +52,7 @@ func CheckLangGraph(env map[string]string) error {
 // WaitForReadiness bounds retries and requests for the selected consumer route.
 func WaitForReadiness(parent context.Context, probe func(context.Context) error) error {
 	timeout := LangGraphTimeout
-	if v := os.Getenv("DECEPTICON_STARTUP_TIMEOUT_SECONDS"); v != "" {
+	if v := os.Getenv("REDKITE_STARTUP_TIMEOUT_SECONDS"); v != "" {
 		if n, err := strconv.Atoi(v); err == nil && n > 0 {
 			timeout = time.Duration(n) * time.Second
 		}
@@ -72,7 +72,7 @@ func WaitForReadiness(parent context.Context, probe func(context.Context) error)
 		select {
 		case <-ctx.Done():
 			timer.Stop()
-			return fmt.Errorf("LangGraph readiness timed out after %s; last observation: %w; inspect the selected consumer route and `decepticon doctor --json`", timeout, lastErr)
+			return fmt.Errorf("LangGraph readiness timed out after %s; last observation: %w; inspect the selected consumer route and `redkite doctor --json`", timeout, lastErr)
 		case <-timer.C:
 		}
 	}
@@ -98,7 +98,7 @@ func ProbeLangGraph(ctx context.Context, env map[string]string) error {
 	}}
 	for _, probe := range []struct{ method, path, body string }{
 		{http.MethodGet, "/ok", ""},
-		{http.MethodPost, "/assistants/search", `{"graph_id":"decepticon","limit":1}`},
+		{http.MethodPost, "/assistants/search", `{"graph_id":"redkite","limit":1}`},
 	} {
 		endpoint := baseURL + probe.path
 		request, err := http.NewRequestWithContext(ctx, probe.method, endpoint, bytes.NewBufferString(probe.body))
@@ -148,11 +148,11 @@ func ValidateAssistantCatalog(body []byte) error {
 		return fmt.Errorf("invalid assistant catalog: %w", err)
 	}
 	for _, assistant := range assistants {
-		if assistant.GraphID == "decepticon" {
+		if assistant.GraphID == "redkite" {
 			return nil
 		}
 	}
-	return fmt.Errorf("/ok responds but decepticon assistant is not registered")
+	return fmt.Errorf("/ok responds but redkite assistant is not registered")
 }
 
 // CheckLiteLLM polls the LiteLLM health endpoint. Kept for diagnostics.
@@ -205,7 +205,7 @@ func CheckNeo4j(env map[string]string) error {
 // is delegated to Docker Compose healthchecks via `compose up --wait`,
 // so by the time this runs every container is already healthy. The remaining
 // gap is graph-compile readiness inside LangGraph: /ok answers before the
-// decepticon graph finishes compiling, so we probe /assistants/search until
+// redkite graph finishes compiling, so we probe /assistants/search until
 // the assistant is registered.
 func WaitForServices(ctx context.Context, probe func(context.Context) error) error {
 	ui.Info("Verifying agent stack...")

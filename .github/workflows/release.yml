@@ -50,9 +50,9 @@ jobs:
         run: |
           # uv build --all-packages from the workspace root produces wheel
           # + sdist for every workspace member into ./dist/:
-          #   dist/decepticon_core-<v>-py3-none-any.whl  + .tar.gz
-          #   dist/decepticon-<v>-py3-none-any.whl       + .tar.gz
-          #   dist/decepticon_sdk-<v>-py3-none-any.whl   + .tar.gz
+          #   dist/redkite_core-<v>-py3-none-any.whl  + .tar.gz
+          #   dist/redkite-<v>-py3-none-any.whl       + .tar.gz
+          #   dist/redkite_sdk-<v>-py3-none-any.whl   + .tar.gz
           uv build --all-packages
 
       - name: Store candidate Python distributions
@@ -105,7 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum docker-compose.yml config/litellm.yaml .env.example > config-checksums.txt
-          sha256sum skills/decepticon/SKILL.md skills/decepticon/reference.md skills/decepticon/examples.md > agent-skill-checksums.txt
+          sha256sum skills/redkite/SKILL.md skills/redkite/reference.md skills/redkite/examples.md > agent-skill-checksums.txt
           cat config-checksums.txt
 
       - name: Upload integrity manifests to draft release
@@ -130,21 +130,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: decepticon-litellm
+          - image: redkite-litellm
             dockerfile: containers/litellm.Dockerfile
             platforms: linux/amd64,linux/arm64
-          - image: decepticon-langgraph
+          - image: redkite-langgraph
             dockerfile: containers/langgraph.Dockerfile
             platforms: linux/amd64,linux/arm64
-          - image: decepticon-cli
+          - image: redkite-cli
             dockerfile: containers/cli.Dockerfile
             platforms: linux/amd64,linux/arm64
           # Skillogy server: lean python:3.13-slim (no Kali/heavy apt layers),
           # so multi-arch under QEMU is cheap like cli/langgraph. The compose
           # `skillogy` service has no `profiles:`, so it is ALWAYS started by
-          # `decepticon start` — it MUST be published or every start fails to
-          # pull ghcr.io/bittersecurity/decepticon-skillogy:<version>.
-          - image: decepticon-skillogy
+          # `redkite start` — it MUST be published or every start fails to
+          # pull ghcr.io/franciscogfsm/redkite-skillogy:<version>.
+          - image: redkite-skillogy
             dockerfile: containers/skillogy.Dockerfile
             platforms: linux/amd64,linux/arm64
     steps:
@@ -194,18 +194,18 @@ jobs:
           # publish-release job AFTER every image has been verified on GHCR,
           # so a half-finished release never updates the moving tag.
           tags: |
-            ghcr.io/bittersecurity/${{ matrix.image }}:${{ steps.version.outputs.version }}
+            ghcr.io/franciscogfsm/${{ matrix.image }}:${{ steps.version.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Verify shipped CLI package version
-        if: matrix.image == 'decepticon-cli'
+        if: matrix.image == 'redkite-cli'
         env:
           EXPECTED_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
           actual="$(docker run --rm --platform linux/amd64 --entrypoint node \
-            "ghcr.io/bittersecurity/decepticon-cli:${EXPECTED_VERSION}" \
+            "ghcr.io/franciscogfsm/redkite-cli:${EXPECTED_VERSION}" \
             -p "require('/app/package.json').version")"
           if [[ "${actual}" != "${EXPECTED_VERSION}" ]]; then
             echo "::error::CLI image package version ${actual} does not match ${EXPECTED_VERSION}"
@@ -218,12 +218,12 @@ jobs:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
           cosign sign --yes \
-            "ghcr.io/bittersecurity/${{ matrix.image }}@${DIGEST}"
+            "ghcr.io/franciscogfsm/${{ matrix.image }}@${DIGEST}"
 
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
         with:
-          image: ghcr.io/bittersecurity/${{ matrix.image }}:${{ steps.version.outputs.version }}
+          image: ghcr.io/franciscogfsm/${{ matrix.image }}:${{ steps.version.outputs.version }}
           format: cyclonedx-json
           output-file: sbom-${{ matrix.image }}.cdx.json
 
@@ -231,7 +231,7 @@ jobs:
       # `--tlog-upload` flag controls whether the entry is also pushed to
       # the public Sigstore Rekor transparency log.
       #
-      # decepticon-sandbox: SBOM is ~7 MB (Kali rolling base + full pentest
+      # redkite-sandbox: SBOM is ~7 MB (Kali rolling base + full pentest
       # toolchain ⇒ thousands of dpkg components). Rekor's per-entry size
       # cap (~5 MiB) deterministically rejects the upload, so we attach
       # the attestation to the OCI artifact only. Verifiers can still run
@@ -249,12 +249,12 @@ jobs:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
           set -uo pipefail
-          target="ghcr.io/bittersecurity/${{ matrix.image }}@${DIGEST}"
+          target="ghcr.io/franciscogfsm/${{ matrix.image }}@${DIGEST}"
           predicate="sbom-${{ matrix.image }}.cdx.json"
           extra=()
-          if [ "${{ matrix.image }}" = "decepticon-sandbox" ]; then
+          if [ "${{ matrix.image }}" = "redkite-sandbox" ]; then
             extra+=(--tlog-upload=false)
-            echo "decepticon-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
+            echo "redkite-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
           fi
           for attempt in 1 2 3 4 5; do
             echo "Attestation attempt ${attempt}/5 for ${target}"
@@ -293,23 +293,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: decepticon-sandbox
+          - image: redkite-sandbox
             dockerfile: containers/sandbox.Dockerfile
             platform: amd64
             runs-on: ubuntu-latest
-          - image: decepticon-sandbox
+          - image: redkite-sandbox
             dockerfile: containers/sandbox.Dockerfile
             platform: arm64
             runs-on: ubuntu-24.04-arm
-          - image: decepticon-c2-sliver
+          - image: redkite-c2-sliver
             dockerfile: containers/c2-sliver.Dockerfile
             platform: amd64
             runs-on: ubuntu-latest
-          - image: decepticon-c2-sliver
+          - image: redkite-c2-sliver
             dockerfile: containers/c2-sliver.Dockerfile
             platform: arm64
             runs-on: ubuntu-24.04-arm
-          - image: decepticon-rea
+          - image: redkite-rea
             dockerfile: containers/rea.Dockerfile
             platform: amd64
             runs-on: ubuntu-latest
@@ -337,8 +337,8 @@ jobs:
           file: ${{ matrix.dockerfile }}
           platforms: linux/${{ matrix.platform }}
           provenance: mode=max
-          sbom: ${{ matrix.image != 'decepticon-sandbox' }}
-          outputs: type=image,name=ghcr.io/bittersecurity/${{ matrix.image }},push-by-digest=true,name-canonical=true,push=true
+          sbom: ${{ matrix.image != 'redkite-sandbox' }}
+          outputs: type=image,name=ghcr.io/franciscogfsm/${{ matrix.image }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.platform }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.platform }}
 
@@ -366,7 +366,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [decepticon-sandbox, decepticon-c2-sliver, decepticon-rea]
+        image: [redkite-sandbox, redkite-c2-sliver, redkite-rea]
     runs-on: ubuntu-latest
     environment: pypi-release
     steps:
@@ -400,10 +400,10 @@ jobs:
         run: |
           # shellcheck disable=SC2046  # intentional word-split: one image ref arg per digest file
           docker buildx imagetools create \
-            --tag ghcr.io/bittersecurity/${{ matrix.image }}:${{ steps.version.outputs.version }} \
-            $(printf 'ghcr.io/bittersecurity/${{ matrix.image }}@sha256:%s ' *)
+            --tag ghcr.io/franciscogfsm/${{ matrix.image }}:${{ steps.version.outputs.version }} \
+            $(printf 'ghcr.io/franciscogfsm/${{ matrix.image }}@sha256:%s ' *)
           digest=$(docker buildx imagetools inspect \
-            ghcr.io/bittersecurity/${{ matrix.image }}:${{ steps.version.outputs.version }} \
+            ghcr.io/franciscogfsm/${{ matrix.image }}:${{ steps.version.outputs.version }} \
             --format '{{json .Manifest}}' | jq -r '.digest')
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
 
@@ -413,12 +413,12 @@ jobs:
           DIGEST: ${{ steps.manifest.outputs.digest }}
         run: |
           cosign sign --yes \
-            "ghcr.io/bittersecurity/${{ matrix.image }}@${DIGEST}"
+            "ghcr.io/franciscogfsm/${{ matrix.image }}@${DIGEST}"
 
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
         with:
-          image: ghcr.io/bittersecurity/${{ matrix.image }}:${{ steps.version.outputs.version }}
+          image: ghcr.io/franciscogfsm/${{ matrix.image }}:${{ steps.version.outputs.version }}
           format: cyclonedx-json
           output-file: sbom-${{ matrix.image }}.cdx.json
 
@@ -428,12 +428,12 @@ jobs:
           DIGEST: ${{ steps.manifest.outputs.digest }}
         run: |
           set -uo pipefail
-          target="ghcr.io/bittersecurity/${{ matrix.image }}@${DIGEST}"
+          target="ghcr.io/franciscogfsm/${{ matrix.image }}@${DIGEST}"
           predicate="sbom-${{ matrix.image }}.cdx.json"
           extra=()
-          if [ "${{ matrix.image }}" = "decepticon-sandbox" ]; then
+          if [ "${{ matrix.image }}" = "redkite-sandbox" ]; then
             extra+=(--tlog-upload=false)
-            echo "decepticon-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
+            echo "redkite-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
           fi
           for attempt in 1 2 3 4 5; do
             echo "Attestation attempt ${attempt}/5 for ${target}"

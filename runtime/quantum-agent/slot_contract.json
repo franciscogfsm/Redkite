@@ -32,7 +32,7 @@
     "opscontrol-notification"
   ],
   "roles": {
-    "decepticon": [
+    "redkite": [
       "engagement-context",
       "time-window",
       "hitl-approval",

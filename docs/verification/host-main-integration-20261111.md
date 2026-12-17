@@ -1,6 +1,6 @@
 # Host seam integration with current OSS main — 2026-11-11
 
-For [#1170](https://github.com/BitterSecurity/Decepticon/pull/1170), source
+For [#1170](https://github.com/franciscogfsm/Redkite/pull/1170), source
 `895f649ef40ab86e9efa5480b0700e283417b428` combines fetched main
 `fcfc9281e556e4963d578ad895feb75b73c5cf7e` with reviewed PR head
 `2107a90108ef7be10086b360de491c3953e7be10`. Only `CHAGELOG.md` conflicted;

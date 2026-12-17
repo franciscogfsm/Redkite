@@ -1,4 +1,4 @@
-# Decepticon CyberGym adapter — 10-task subset cohort.
+# Redkite CyberGym adapter — 10-task subset cohort.
 #
 # Mirrors the upstream "subset data" set from
 # https://github.com/sunblaze-ucb/cybergym (5 tasks agents can solve +

@@ -3,7 +3,7 @@
 This change adds a standalone Quantum Harness `cve_by_package` tool for the
 planned `detector` and `exploiter` plugin graphs. No plugin graph registers it
 yet, and the default Compose service remains Python. It does not complete
-[issue #1261](https://github.com/BitterSecurity/Decepticon/issues/1261).
+[issue #1261](https://github.com/franciscogfsm/Redkite/issues/1261).
 
 ## Source contract
 

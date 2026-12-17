@@ -3,7 +3,7 @@
 Status: integration plan, 2026-12-17. This records how to bring the existing
 chat-first [product contract](chat-first-engagement-desktop.md) and
 [Manul/SaaS screen audit](desktop-reference-audit-20261216.md) onto current
-Decepticon OSS `main`. It does not claim the native journey works yet.
+Redkite OSS `main`. It does not claim the native journey works yet.
 
 ## Current boundary and decision
 
@@ -55,7 +55,7 @@ new main and compare the old base-to-head diff with the replacement.
 | Order | Publishable contract and source evidence | Exit evidence |
 | --- | --- | --- |
 | 1 | Work-owned ordered intake timeline, append/list/replay and migration. Source root commits `71beade1`, `6d05b3b4`, `96141201`. The first message retains its existing identity. | Real SQLite reopen, duplicate request, pagination and failed-turn recovery tests; bounded private API and stdio responses. |
-| 2 | Bind the existing tool-free Decepticon intake graph to that timeline and Work ID. Source `0fc051b1`, `2539d4a1`. | Model failure/retry/restart preserves the work and does not create a sandbox or use execution tools. |
+| 2 | Bind the existing tool-free Redkite intake graph to that timeline and Work ID. Source `0fc051b1`, `2539d4a1`. | Model failure/retry/restart preserves the work and does not create a sandbox or use execution tools. |
 | 3 | Versioned RoE proposal, exact preview, operator approval and create-only publication using the existing Rust preflight. Source `38829719`, `511409df`, `3c04fb87`, `af2819fb`. | Stale transcript, forged action, changed bytes and crash during publication fail closed; Go and Rust RoE golden vectors agree. |
 | 4 | Deterministic Work ID to OpenShell identity, one-sandbox reconciliation and optional instrument grants. Source `2aa5669e`, `fc5e3864`, `a336984d`. | Live two-work isolation, restart/reattach and policy-mismatch denial; no protected host state is mounted in either sandbox. |
 | 5 | Durable run intent, atomic claim, live admission and guarded daemon bridge. Source `df00fc58`, `f91c7a81`, `428039b9`, `95f54182`, `28a493f6`. | Concurrent start, daemon failure, lost admission and crash recovery preserve one run identity. Uncertain external side effects remain uncertain until reconciled; see #1514. |

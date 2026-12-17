@@ -1,10 +1,10 @@
 # Rust sandbox web CLI verification — 2026-12-06
 
-Issue: [#1249](https://github.com/BitterSecurity/Decepticon/issues/1249). PR: [#1250](https://github.com/BitterSecurity/Decepticon/pull/1250).
+Issue: [#1249](https://github.com/franciscogfsm/Redkite/issues/1249). PR: [#1250](https://github.com/franciscogfsm/Redkite/pull/1250).
 
 ## Scope and behavior
 
-The standalone `decepticon-sandbox-web` binary parses `fetch` and `search` with
+The standalone `redkite-sandbox-web` binary parses `fetch` and `search` with
 common options after the subcommand. It invokes the existing guarded
 `SessionPool`/`SafetyPolicy`/`ProfileCatalog` and the pooled Phase 0 or curl
 grid; both commands reuse one fetch helper. `search_envelope` validates the
@@ -27,7 +27,7 @@ safe. These limits differ from Python's unrestricted integer parsing.
 - `cargo +1.100 test --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets --quiet`: 118 passed, 0 failed.
 - `cargo +1.100 clippy --locked --manifest-path runtime/sandbox-web/Cargo.toml --all-targets -- -D warnings`: passed.
 - `cargo +1.100 fmt --manifest-path runtime/sandbox-web/Cargo.toml --check`: passed after formatting.
-- `PYTHONPATH=packages/decepticon python3 -m pytest -q packages/decepticon/tests/unit/sandbox_web/test_main.py`: 6 passed, with one environment warning for an unrecognized `asyncio_mode` pytest setting. Direct Python invalid-provider invocation returned the same JSON error and exit 1 as the Rust command.
+- `PYTHONPATH=packages/redkite python3 -m pytest -q packages/redkite/tests/unit/sandbox_web/test_main.py`: 6 passed, with one environment warning for an unrecognized `asyncio_mode` pytest setting. Direct Python invalid-provider invocation returned the same JSON error and exit 1 as the Rust command.
 
 Cargo commands ran through `/home/catow/.local/bin/with-build-slot` with the
 local Rust 1.100 toolchain and libclang build environment. Clap 4.6.10 is

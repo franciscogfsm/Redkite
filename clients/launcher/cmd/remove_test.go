@@ -6,19 +6,19 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 )
 
 func TestRemovalComposeHelperProcess(t *testing.T) {
-	if os.Getenv("DECEPTICON_REMOVE_TEST_HELPER") != "1" {
+	if os.Getenv("REDKITE_REMOVE_TEST_HELPER") != "1" {
 		return
 	}
 	if slices.Contains(os.Args, "--volumes") {
-		if err := os.Remove(os.Getenv("DECEPTICON_REMOVE_TEST_VOLUME")); err != nil {
+		if err := os.Remove(os.Getenv("REDKITE_REMOVE_TEST_VOLUME")); err != nil {
 			os.Exit(2)
 		}
-	} else if os.Getenv("DECEPTICON_REMOVE_TEST_STOP_FAIL") == "1" {
+	} else if os.Getenv("REDKITE_REMOVE_TEST_STOP_FAIL") == "1" {
 		os.Exit(1)
 	}
 	os.Exit(0)
@@ -41,9 +41,9 @@ func removalFixture(t *testing.T) (*compose.Compose, string, string, string) {
 			t.Fatal(err)
 		}
 	}
-	t.Setenv("DECEPTICON_REMOVE_TEST_HELPER", "1")
-	t.Setenv("DECEPTICON_REMOVE_TEST_VOLUME", volume)
-	t.Setenv("DECEPTICON_REMOVE_TEST_STOP_FAIL", "0")
+	t.Setenv("REDKITE_REMOVE_TEST_HELPER", "1")
+	t.Setenv("REDKITE_REMOVE_TEST_VOLUME", volume)
+	t.Setenv("REDKITE_REMOVE_TEST_STOP_FAIL", "0")
 	stack := &compose.Compose{
 		Home: dir, ComposeFile: filepath.Join(dir, "compose.yaml"), EnvFile: filepath.Join(dir, ".env"),
 		Runtime: runtime.Runtime{Bin: os.Args[0], ComposeArgs: []string{"-test.run=TestRemovalComposeHelperProcess", "--"}},
@@ -69,7 +69,7 @@ func TestBackupFailurePreservesDatabaseVolumes(t *testing.T) {
 
 func TestStopFailurePreservesDatabaseAndWorkspace(t *testing.T) {
 	stack, workspace, backup, volume := removalFixture(t)
-	t.Setenv("DECEPTICON_REMOVE_TEST_STOP_FAIL", "1")
+	t.Setenv("REDKITE_REMOVE_TEST_STOP_FAIL", "1")
 	if err := stopAndBackupWorkspace(stack, workspace, backup); err == nil {
 		t.Fatal("service-stop failure was ignored")
 	}

@@ -8,8 +8,8 @@ from pathlib import PurePosixPath
 
 import anyio
 from anyio import from_thread
-from decepticon_sandbox.kernel.jobs import BackgroundJob, BackgroundJobTracker
-from decepticon_sandbox.kernel.tmux import strip_terminal_noise
+from redkite_sandbox.kernel.jobs import BackgroundJob, BackgroundJobTracker
+from redkite_sandbox.kernel.tmux import strip_terminal_noise
 from deepagents.backends.protocol import ExecuteResponse, FileUploadResponse
 from harbor.agents.terminus_2.tmux_session import TmuxSession
 from harbor.environments.base import BaseEnvironment
@@ -43,7 +43,7 @@ class HarborSandboxAdapter:
         tmux = TmuxSession(
             session_name=self._tmux_name(safe),
             environment=self._environment,
-            logging_path=PurePosixPath(f"/tmp/decepticon-{safe}.log"),
+            logging_path=PurePosixPath(f"/tmp/redkite-{safe}.log"),
             local_asciinema_recording_path=None,
             remote_asciinema_recording_path=None,
             extra_env=self._environment_env,
@@ -55,7 +55,7 @@ class HarborSandboxAdapter:
 
     @property
     def _environment_env(self) -> dict[str, str]:
-        return {"DECEPTICON_BENCHMARK": "terminal-bench-2.1"}
+        return {"REDKITE_BENCHMARK": "terminal-bench-2.1"}
 
     async def execute_tmux_async(
         self,
@@ -75,7 +75,7 @@ class HarborSandboxAdapter:
             return strip_terminal_noise(await tmux.capture_pane(capture_entire=False))
 
         baseline = await tmux.capture_pane(capture_entire=True)
-        marker = f"/tmp/decepticon-command-{uuid.uuid4().hex}.done"
+        marker = f"/tmp/redkite-command-{uuid.uuid4().hex}.done"
         wrapped = _command_with_exit_marker(command, marker)
         await tmux.send_keys([wrapped, "Enter"])
         effective_timeout = timeout if timeout is not None else 120
@@ -153,7 +153,7 @@ class HarborSandboxAdapter:
         workspace_path: str | None = None,
     ) -> None:
         del workspace_path
-        marker = f"/tmp/decepticon-job-{uuid.uuid4().hex}.done"
+        marker = f"/tmp/redkite-job-{uuid.uuid4().hex}.done"
 
         async def start() -> None:
             tmux = await self._get_session(session)
@@ -217,7 +217,7 @@ class HarborSandboxAdapter:
 
     def session_log_path(self, session: str, workspace_path: str | None = None) -> str:
         del workspace_path
-        return f"/tmp/decepticon-{self._safe_session(session)}.log"
+        return f"/tmp/redkite-{self._safe_session(session)}.log"
 
 
 __all__ = ["HarborSandboxAdapter"]

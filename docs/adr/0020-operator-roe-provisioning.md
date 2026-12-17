@@ -1,7 +1,7 @@
 # ADR-0020: Operator provisioning of a missing RoE
 
 - Status: Proposed
-- Issue: [#998](https://github.com/BitterSecurity/Decepticon/issues/998)
+- Issue: [#998](https://github.com/franciscogfsm/Redkite/issues/998)
 
 ## Context
 
@@ -11,7 +11,7 @@ engagements. Existing engagements therefore lack an operator import path.
 
 ## Decision
 
-Expose `python -m decepticon.provision_roe` as an operator command inside the
+Expose `python -m redkite.provision_roe` as an operator command inside the
 existing LangGraph installation. Reuse the canonical planning RoE schema,
 require an explicit authorization attestation, and atomically create only a
 missing document. Preserve source bytes and other planning documents. Clear
@@ -41,7 +41,7 @@ seven optional planning files. The Python importer has an explicit
 Approval of an existing file requires matching reviewed source bytes and never
 overwrites scope.
 
-A validation-only `POST /_decepticon/roe/validate` shares the canonical model with
+A validation-only `POST /_redkite/roe/validate` shares the canonical model with
 portable clients. It writes no authority or workspace state. Import and approval
 writes remain in the operator CLI; no agent tool or HTTP mutation route acquires
 this authority. See [operator procedure](../roe-provisioning.md) and the

@@ -4,8 +4,8 @@ Branch `feat/blue-pipeline-upgrades` (based on main `3d6bf4e`, after the five
 merged Blue PRs) delivers the remaining follow-ups:
 
 1. **Optional blue block on engagement-creation surfaces** — the
-   `decepticon_start_engagement` MCP tool (`blue_target`/`blue_logs`) and
-   `decepticon-cli scan --blue-target/--blue-logs` materialize the reviewed
+   `redkite_start_engagement` MCP tool (`blue_target`/`blue_logs`) and
+   `redkite-cli scan --blue-target/--blue-logs` materialize the reviewed
    `blue.json` through the shared fail-closed module (never overwrites a
    reviewed configuration; a broken configuration fails the start while the
    engagement itself runs fine without Blue — Blue stays an option).

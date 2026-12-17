@@ -7,7 +7,7 @@ performed. Measurements were taken on November 4 UTC / November 5 KST.
 
 Fresh remote main is `0a8518f00e38766dfaf87536c9e482949aa74752`.
 GitHub's latest final and all three PyPI packages are still **2.2.2**;
-[#1144](https://github.com/BitterSecurity/Decepticon/pull/1144) is merged but
+[#1144](https://github.com/franciscogfsm/Redkite/pull/1144) is merged but
 unreleased. Publishing a package alone would not change a downstream SaaS image
 pinned to an older package or install its trusted OpenShell admission adapter.
 App consolidation on a VM does not itself require publishing OSS.
@@ -31,7 +31,7 @@ model and a tool whose invocation was recorded. Both `invoke` and `ainvoke`
 raised:
 
 ```text
-RoE requires an admitted OpenShell kernel boundary; configure DECEPTICON_SANDBOX_PROVIDER=openshell
+RoE requires an admitted OpenShell kernel boundary; configure REDKITE_SANDBOX_PROVIDER=openshell
 ```
 
 There were **zero model and zero tool calls**. The backend was not mocked. This
@@ -45,13 +45,13 @@ without starting services or contacting a model/target. Run after the frozen
 development install; the expected exception demonstrates the unresolved gate:
 
 ```bash
-env -u DECEPTICON_SANDBOX_PROVIDER -u DECEPTICON_OPENSHELL_LOCAL \
+env -u REDKITE_SANDBOX_PROVIDER -u REDKITE_OPENSHELL_LOCAL \
   uv run --frozen --extra mcp --extra openshell python - <<'PY'
 import json
 import tempfile
 from pathlib import Path
-from decepticon.backends.factory import build_sandbox_backend
-from decepticon.middleware.roe import RoEGuardrailMiddleware
+from redkite.backends.factory import build_sandbox_backend
+from redkite.middleware.roe import RoEGuardrailMiddleware
 
 with tempfile.TemporaryDirectory() as directory:
     workspace = Path(directory)
@@ -96,7 +96,7 @@ cases. They are not passes. No slow-marker exclusion was supplied to this run.
 The package artifacts are local source candidates; they have no published
 version and do not satisfy candidate-distribution verification.
 
-The exact-head [CI run](https://github.com/BitterSecurity/Decepticon/actions/runs/41764832551)
+The exact-head [CI run](https://github.com/franciscogfsm/Redkite/actions/runs/41764832551)
 completed its required aggregate check, CLI, launcher, Web, Compose and security
 jobs. Its Python, Docker build/arm64 smoke and telemetry jobs were **skipped**.
 This is not an all-components executed CI result. The local Python measurement

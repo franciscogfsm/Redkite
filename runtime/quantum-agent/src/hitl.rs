@@ -253,7 +253,7 @@ fn workspace(state: &Value) -> String {
         .and_then(Value::as_str)
         .filter(|s| !s.is_empty())
         .map(str::to_string)
-        .or_else(|| std::env::var("DECEPTICON_WORKSPACE_PATH").ok())
+        .or_else(|| std::env::var("REDKITE_WORKSPACE_PATH").ok())
         .unwrap_or_else(|| "/workspace".into())
 }
 
@@ -265,7 +265,7 @@ fn now_epoch() -> f64 {
 }
 
 pub fn enabled_from_env() -> bool {
-    let value = std::env::var("DECEPTICON_HITL__ENABLED").unwrap_or_default();
+    let value = std::env::var("REDKITE_HITL__ENABLED").unwrap_or_default();
     !matches!(
         value.trim().to_ascii_lowercase().as_str(),
         "" | "0" | "false" | "no" | "off"
@@ -282,7 +282,7 @@ impl HitlApprovalMiddleware {
     pub fn new(agent_name: String) -> Self {
         Self {
             agent_name,
-            engagement_name: std::env::var("DECEPTICON_ENGAGEMENT_ID")
+            engagement_name: std::env::var("REDKITE_ENGAGEMENT_ID")
                 .unwrap_or_else(|_| "default-engagement".into()),
             rules: Arc::new(compile_rules(default_rules())),
         }

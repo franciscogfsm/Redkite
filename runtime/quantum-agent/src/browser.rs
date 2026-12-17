@@ -11,7 +11,7 @@ use crate::sandbox::client::{SandboxDaemonClient, normalize_workspace};
 use crate::sandbox::local::LocalBindingResolver;
 use crate::sandbox::shell::shell_quote;
 
-const RUNNER: &str = "python3 -I -m decepticon_sandbox.browser call";
+const RUNNER: &str = "python3 -I -m redkite_sandbox.browser call";
 const SANDBOX_WORKSPACE: &str = "/workspace";
 const DEFAULT_PROVIDER: &str = "obscura";
 const BASE_TIMEOUT_S: i64 = 90;
@@ -283,16 +283,16 @@ mod tests {
     use std::sync::Mutex;
 
     #[tokio::test]
-    #[ignore = "requires an OpenShell gateway and current-source Decepticon sandbox image"]
+    #[ignore = "requires an OpenShell gateway and current-source Redkite sandbox image"]
     async fn live_openshell_starts_browser_provider_through_stdin_bridge() {
         use std::{collections::HashMap, time::Duration};
 
         use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient};
 
-        let endpoint = std::env::var("DECEPTICON_OPENSHELL_ENDPOINT")
-            .expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        let endpoint = std::env::var("REDKITE_OPENSHELL_ENDPOINT")
+            .expect("set REDKITE_OPENSHELL_ENDPOINT");
         let image =
-            std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+            std::env::var("REDKITE_OPENSHELL_IMAGE").expect("set REDKITE_OPENSHELL_IMAGE");
         let client = OpenShellClient::connect(ClientConfig::new(endpoint))
             .await
             .expect("connect to isolated OpenShell gateway");
@@ -305,7 +305,7 @@ mod tests {
         .expect("explicitly scoped benign browser target");
         let path = fixture.path().to_str().expect("UTF-8 workspace path");
         let options = PolicyOptions::from_values(&HashMap::from([(
-            "DECEPTICON_OSINT_EGRESS_HOSTS".into(),
+            "REDKITE_OSINT_EGRESS_HOSTS".into(),
             String::new(),
         )]))
         .expect("local policy options");
@@ -489,7 +489,7 @@ mod tests {
         let command = calls[0].1["command"].as_str().expect("command");
         assert_eq!(
             command,
-            "python3 -I -m decepticon_sandbox.browser call --workspace /workspace --provider obscura --request-stdin"
+            "python3 -I -m redkite_sandbox.browser call --workspace /workspace --provider obscura --request-stdin"
         );
         let request: Value = serde_json::from_slice(
             &STANDARD

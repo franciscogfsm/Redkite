@@ -73,7 +73,7 @@
         "opencode_go": {
           "api_key": "os.environ/OPENCODE_GO_API_KEY",
           "extra_headers": {
-            "x-opencode-session": "decepticon"
+            "x-opencode-session": "redkite"
           }
         }
       },
@@ -973,7 +973,7 @@
         "opencode_go": {
           "api_key": "os.environ/OPENCODE_GO_API_KEY",
           "extra_headers": {
-            "x-opencode-session": "decepticon"
+            "x-opencode-session": "redkite"
           }
         },
         "kimi_code": {

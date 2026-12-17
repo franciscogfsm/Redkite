@@ -18,14 +18,14 @@ import (
 	"charm.land/huh/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/inventory"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/inventory"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
 )
 
 const AssistantSoundwave = "soundwave"
 
 const (
-	AssistantDecepticon = "decepticon"
+	AssistantRedkite = "redkite"
 	AssistantBlueCell   = "blue_cell"
 )
 
@@ -364,7 +364,7 @@ func (m *pickerModel) resizeList() {
 func (m pickerModel) renderConfirmOverlay() string {
 	body := lipgloss.JoinVertical(lipgloss.Left,
 		confirmTextStyle.Render(fmt.Sprintf("Permanently delete '%s'?", m.deleteTarget)),
-		confirmHintStyle.Render("Removes ~/.decepticon/workspace/"+m.deleteTarget+"/ and all contents."),
+		confirmHintStyle.Render("Removes ~/.redkite/workspace/"+m.deleteTarget+"/ and all contents."),
 		confirmHintStyle.Render("Press [y] to confirm, [n] / [esc] to cancel."),
 	)
 	return confirmStyle.Render(body)
@@ -378,7 +378,7 @@ func newPickerModel(home string, entries []EngagementEntry) pickerModel {
 	delegate.Styles.NormalTitle = delegate.Styles.NormalTitle.Foreground(lipgloss.Color(ui.ColorText))
 	delegate.Styles.NormalDesc = delegate.Styles.NormalDesc.Foreground(lipgloss.Color(ui.ColorMuted))
 	l := list.New(items, delegate, 0, 0)
-	l.Title = fmt.Sprintf("Decepticon · engagements (%d)", len(entries))
+	l.Title = fmt.Sprintf("Redkite · engagements (%d)", len(entries))
 	l.SetShowHelp(true)
 	l.SetShowStatusBar(false)
 	l.SetFilteringEnabled(false)
@@ -415,7 +415,7 @@ func (m pickerModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.resizeList()
 		return m, nil
 	case tea.MouseWheelMsg:
-		if !m.confirmDelete && !ui.DisableMouse && os.Getenv("DECEPTICON_MOUSE") != "0" {
+		if !m.confirmDelete && !ui.DisableMouse && os.Getenv("REDKITE_MOUSE") != "0" {
 			switch msg.Button {
 			case tea.MouseWheelUp:
 				m.list.Select(max(0, m.list.Index()-1))
@@ -425,7 +425,7 @@ func (m pickerModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 	case tea.MouseClickMsg:
-		if !m.confirmDelete && !ui.DisableMouse && os.Getenv("DECEPTICON_MOUSE") != "0" && msg.Button == tea.MouseLeft {
+		if !m.confirmDelete && !ui.DisableMouse && os.Getenv("REDKITE_MOUSE") != "0" && msg.Button == tea.MouseLeft {
 			// Default list delegate: two content rows plus one spacing row.
 			// TitleBar adds one bottom-padding row. A click selects only;
 			// Enter remains the explicit action that opens an engagement.
@@ -511,7 +511,7 @@ func (m pickerModel) View() tea.View {
 	}
 	v := tea.NewView(content)
 	v.AltScreen = true
-	if !ui.DisableMouse && os.Getenv("DECEPTICON_MOUSE") != "0" {
+	if !ui.DisableMouse && os.Getenv("REDKITE_MOUSE") != "0" {
 		v.MouseMode = tea.MouseModeCellMotion
 	}
 	return v
@@ -571,7 +571,7 @@ func Select(home, inventoryDSN string) (Choice, error) {
 					Negative("Keep").
 					Value(&edit),
 			),
-		).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+		).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 		// On non-interactive stdin the confirm errors → keep as-is (safe).
 		if err := confirm.Run(); err == nil && edit {
 			lists, opts, err := promptEditDraftScope(home, slug, inv)
@@ -632,14 +632,14 @@ func ResolveExistingAt(home, slug, documentRoot string) (Choice, error) {
 		return Choice{}, fmt.Errorf("engagement %q is not a regular directory", slug)
 	}
 	summary := readScopeSummary(dir)
-	return Choice{AssistantID: AssistantDecepticon, Engagement: slug, WorkspacePath: dir, Mode: "red", Target: summary.Target, AuthorizationConfirmed: summary.Target != ""}, nil
+	return Choice{AssistantID: AssistantRedkite, Engagement: slug, WorkspacePath: dir, Mode: "red", Target: summary.Target, AuthorizationConfirmed: summary.Target != ""}, nil
 }
 
 func choiceForEngagement(home, slug string) Choice {
 	workspace := filepath.Join(home, "workspace", slug)
 	summary := readScopeSummary(workspace)
 	return Choice{
-		AssistantID:            AssistantDecepticon,
+		AssistantID:            AssistantRedkite,
 		Engagement:             slug,
 		WorkspacePath:          workspace,
 		Mode:                   "red",
@@ -682,10 +682,10 @@ func promptScopeSuggestions(recommendations []string) (accepted []string, additi
 			huh.NewInput().
 				Title("Additional in-scope (optional)").
 				Description("Anything the discovery missed — same format as the target scope.").
-				Placeholder("admin.decepticon.red, 10.0.0.0/24").
+				Placeholder("admin.redkite.example, 10.0.0.0/24").
 				Value(&additional),
 		).Title("Scope suggestions"),
-	).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+	).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 	if err := form.Run(); err != nil {
 		return nil, "", fmt.Errorf("scope suggestions cancelled: %w", err)
 	}
@@ -707,7 +707,7 @@ func promptNewEngagement(home string, inv *inventory.Store) (string, scopeLists,
 				Validate(func(s string) error { return validateSlug(home, s) }),
 			huh.NewInput().Title("Target scope").
 				Description("Targets you are authorized to test — URLs, hostnames, CIDRs, or *.domain globs; commas or spaces separate entries. Creating the engagement with a scope is the authorization.").
-				Placeholder("example.com, 10.0.0.0/24, *.decepticon.red").
+				Placeholder("example.com, 10.0.0.0/24, *.redkite.example").
 				Value(&targets).
 				Validate(func(s string) error {
 					in, _, err := dedupeScopeTargets(splitScopeTargets([]string{s}))
@@ -731,7 +731,7 @@ func promptNewEngagement(home string, inv *inventory.Store) (string, scopeLists,
 					return err
 				}),
 		).Title("New engagement"),
-	).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+	).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 	if err := form.Run(); err != nil {
 		return "", scopeLists{}, scopeOptions{}, fmt.Errorf("engagement setup cancelled: %w", err)
 	}
@@ -831,7 +831,7 @@ func collectScope(slug, targets, outOfScope, verb string, seed scopeOptions, inv
 				Negative("Cancel").
 				Value(&confirmed),
 		),
-	).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+	).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 	if err := preview.Run(); err != nil {
 		return scopeLists{}, scopeOptions{}, fmt.Errorf("scope review cancelled: %w", err)
 	}
@@ -879,7 +879,7 @@ func promptScopeOptions(seed scopeOptions) (scopeOptions, error) {
 				Description("Default: blocked (recommended).").
 				Affirmative("Allow").Negative("Block").Value(&allowTLD),
 		).Title("Scope options (optional)"),
-	).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+	).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 	if err := form.Run(); err != nil {
 		// EOF/cancel → keep the seed (defaults on create).
 		return seed, nil
@@ -932,7 +932,7 @@ func promptEditDraftScope(home, slug string, inv *inventory.Store) (scopeLists, 
 					return err
 				}),
 		).Title("Edit draft scope — "+slug),
-	).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+	).WithTheme(huh.ThemeFunc(ui.RedkiteTheme))
 	if err := form.Run(); err != nil {
 		return scopeLists{}, scopeOptions{}, fmt.Errorf("scope edit cancelled: %w", err)
 	}

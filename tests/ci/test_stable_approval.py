@@ -16,7 +16,7 @@ SHELL = {step["id"]: step["run"] for step in STEPS if "id" in step}
 APPROVED = {
     "version": "1.2.3",
     "status": "approved",
-    "evidence": "https://github.com/BitterSecurity/Decepticon/pull/123",
+    "evidence": "https://github.com/franciscogfsm/Redkite/pull/123",
 }
 
 
@@ -43,7 +43,7 @@ class StableApprovalTests(TestCase):
                     "PATH": f"{tmp}:{os.environ['PATH']}",
                     "GITHUB_OUTPUT": str(output),
                     "GITHUB_STEP_SUMMARY": str(Path(tmp) / "summary"),
-                    "GITHUB_REPOSITORY": "BitterSecurity/Decepticon",
+                    "GITHUB_REPOSITORY": "franciscogfsm/Redkite",
                     "SOAK_DAYS_INPUT": days,
                     "FIXTURE": str(fixture),
                     "VERSION": "1.2.3",

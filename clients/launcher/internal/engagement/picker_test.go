@@ -323,7 +323,7 @@ func TestChoiceForEngagement_OpensRedWithScopeState(t *testing.T) {
 			// When the picker translates that engagement into launch context.
 			choice := choiceForEngagement(home, state)
 			// Then Red is selected independently from the scope shape.
-			if choice.AssistantID != AssistantDecepticon || choice.Mode != "red" {
+			if choice.AssistantID != AssistantRedkite || choice.Mode != "red" {
 				t.Fatalf("expected Red, got %+v", choice)
 			}
 			if choice.AuthorizationConfirmed != (state != "empty") {

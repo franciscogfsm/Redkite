@@ -1,6 +1,6 @@
 #![cfg(target_os = "linux")]
 
-use decepticon_quantum_runtime::work_store::{
+use redkite_quantum_runtime::work_store::{
     WorkStore, WorkStoreError, provisioning::prepare_work_paths,
 };
 

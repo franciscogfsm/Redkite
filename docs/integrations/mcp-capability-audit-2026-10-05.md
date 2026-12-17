@@ -1,7 +1,7 @@
 # OSS MCP capability audit — 2026-10-05
 
 **Verdict:** The MCP bridge is an engagement control and observation surface,
-not a complete remote interface for Decepticon OSS. It registers 21 tools
+not a complete remote interface for Redkite OSS. It registers 21 tools
 after the Blue observation and plugin bundle additions. The installed CLI
 still owns service lifecycle, engagement selection and approval, Blue Cell
 sensor control, and web startup.
@@ -20,18 +20,18 @@ sensor control, and web startup.
 
 ## Evidence
 
-- `decepticon.mcp_server.server.build_server` registers the original 10
+- `redkite.mcp_server.server.build_server` registers the original 10
   engagement tools plus `tools_blue.py` and `tools_plugins.py`.
 - `mcp_server.engagements.EngagementClient.start` puts the engagement name and
   scan mode in `configurable`, but no `workspace_path`, target mount, or CLI
-  selected engagement. `tools_lifecycle.decepticon_start_engagement` accepts
+  selected engagement. `tools_lifecycle.redkite_start_engagement` accepts
   `instruction=""` and does not check the CLI planning marker.
 - `clients/cli/src/hooks/useAgent.ts` supplies the CLI-selected engagement
   name and `/workspace` in every run config. `clients/cli/src/commands/planMode.ts`
   verifies the planning bundle before creating `.red-approved` for Red mode.
 - Compose mounts the selected host engagement at `/workspace` in `sandbox`.
   Rendered Compose config has no `/workspace` mount in `langgraph`, where
-  `decepticon mcp serve` executes the bridge.
+  `redkite mcp serve` executes the bridge.
 - `mcp_server.findings` and the status tool only check `graph.json`. Current
   agent prompts write canonical `findings/FIND-*.md` and `report/` artifacts.
 - `clients/cli/src/commands/blue.ts` implements `/blue up`, `verify`, sources,

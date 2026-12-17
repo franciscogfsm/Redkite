@@ -7,10 +7,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
 )
 
-// deepRuntimeReport mirrors packages/decepticon/decepticon/diagnostics.py.
+// deepRuntimeReport mirrors packages/redkite/redkite/diagnostics.py.
 type deepRuntimeReport struct {
 	OK         bool `json:"ok"`
 	Components map[string]struct {
@@ -24,7 +24,7 @@ type deepRuntimeReport struct {
 }
 
 // addDeepRuntimeChecks runs the read-only diagnostics module inside the
-// langgraph container (python -m decepticon.diagnostics) and folds the
+// langgraph container (python -m redkite.diagnostics) and folds the
 // result into the doctor report. Missing stack is not an error here: the
 // base checks already report service status.
 func addDeepRuntimeChecks(ctx context.Context, report *doctorReport) {
@@ -42,7 +42,7 @@ func addDeepRuntimeChecksForEngagement(ctx context.Context, report *doctorReport
 	}
 	probeCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
-	args := []string{"python", "-m", "decepticon.diagnostics"}
+	args := []string{"python", "-m", "redkite.diagnostics"}
 	if engagement != "" {
 		args = append(args, "--engagement", engagement)
 	}
@@ -54,7 +54,7 @@ func addDeepRuntimeChecksForEngagement(ctx context.Context, report *doctorReport
 		report.Checks = append(report.Checks, doctorCheck{
 			Name: "runtime_deep", Required: false, OK: false,
 			Detail:   fmt.Sprintf("runtime diagnostics failed: %v", execErr),
-			Recovery: "Start services with `decepticon start --no-update` and retry `decepticon doctor --deep`",
+			Recovery: "Start services with `redkite start --no-update` and retry `redkite doctor --deep`",
 		})
 		return
 	}
@@ -102,17 +102,17 @@ func trimJSON(out []byte) []byte {
 func recoveryHintFor(name string) string {
 	switch name {
 	case "kg":
-		return "Set DECEPTICON_NEO4J_* in .env and verify the stack with `decepticon start --no-update`; the KG slot stays absent until reachable"
+		return "Set REDKITE_NEO4J_* in .env and verify the stack with `redkite start --no-update`; the KG slot stays absent until reachable"
 	case "skillogy":
-		return "Check the skillogy service (`decepticon logs skillogy`); with DECEPTICON_USE_SKILLOGY off the filesystem fallback is active"
+		return "Check the skillogy service (`redkite logs skillogy`); with REDKITE_USE_SKILLOGY off the filesystem fallback is active"
 	case "hitl":
-		return "Set DECEPTICON_HITL__ENABLED=1 to enable human-in-the-loop approvals"
+		return "Set REDKITE_HITL__ENABLED=1 to enable human-in-the-loop approvals"
 	case "model_fallback":
 		return "Configure provider credential chains in .env and check the role model mapping to enable model fallback"
 	case "sandbox":
 		return "Check SANDBOX_URL and the sandbox service healthz/OpenAPI endpoints; no sandbox command is executed by this probe"
 	case "mcp_auth":
-		return "Set DECEPTICON_MCP_TOKEN to require shared-secret auth on the MCP bridge"
+		return "Set REDKITE_MCP_TOKEN to require shared-secret auth on the MCP bridge"
 	default:
 		return ""
 	}

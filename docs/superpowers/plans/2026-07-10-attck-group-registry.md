@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - Ponytail intensity is **Full** for every step: understand the complete path, then stop at the first ladder rung that works.
-- Reuse `decepticon.skillogy.builder.mitre_stix.emit_mitre_records`; its signature remains `emit_mitre_records(bundle_path: Path) -> tuple[list[Node], list[Edge]]`.
+- Reuse `redkite.skillogy.builder.mitre_stix.emit_mitre_records`; its signature remains `emit_mitre_records(bundle_path: Path) -> tuple[list[Node], list[Edge]]`.
 - Add no runtime dependency and no public API.
 - Production changes are limited to `mitre_stix.py`; tests stay in one new test module.
 - Keep the C1 runtime diff below 400 lines, total changed files at or below 10, and one logical concern.
@@ -23,8 +23,8 @@
 
 ## File Structure
 
-- Modify `packages/decepticon/decepticon/skillogy/builder/mitre_stix.py`: parse MITRE groups, derive lifecycle status, emit `ThreatActor` nodes, and map live group `uses` relationships to techniques.
-- Create `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`: one small STIX-shaped input builder plus the node, relationship, filtering, and deterministic-output checks.
+- Modify `packages/redkite/redkite/skillogy/builder/mitre_stix.py`: parse MITRE groups, derive lifecycle status, emit `ThreatActor` nodes, and map live group `uses` relationships to techniques.
+- Create `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`: one small STIX-shaped input builder plus the node, relationship, filtering, and deterministic-output checks.
 
 ## C1 Graph Contract
 
@@ -59,7 +59,7 @@ Only live STIX `relationship` objects with `relationship_type == "uses"`, a pars
 ### Task 1: Commit the Failing Threat-Actor Node Contract
 
 **Files:**
-- Create: `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`
+- Create: `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`
 
 **Interfaces:**
 - Consumes: `emit_mitre_records(bundle_path: Path) -> tuple[list[Node], list[Edge]]`.
@@ -67,7 +67,7 @@ Only live STIX `relationship` objects with `relationship_type == "uses"`, a pars
 
 - [ ] **Step 1: Create the one-file STIX test input and failing node test**
 
-Create `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py` with:
+Create `packages/redkite/tests/unit/skillogy/test_mitre_stix.py` with:
 
 ```python
 from __future__ import annotations
@@ -76,7 +76,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from decepticon.skillogy.builder.mitre_stix import emit_mitre_records
+from redkite.skillogy.builder.mitre_stix import emit_mitre_records
 
 
 def _write_bundle(path: Path) -> Path:
@@ -210,7 +210,7 @@ def test_emit_mitre_records_emits_threat_actor_contract(tmp_path: Path) -> None:
 Run:
 
 ```bash
-uv run pytest packages/decepticon/tests/unit/skillogy/test_mitre_stix.py::test_emit_mitre_records_emits_threat_actor_contract -v
+uv run pytest packages/redkite/tests/unit/skillogy/test_mitre_stix.py::test_emit_mitre_records_emits_threat_actor_contract -v
 ```
 
 Expected: FAIL because `actors` is empty and does not contain `G0016`, `G9998`, or `G9999`.
@@ -218,7 +218,7 @@ Expected: FAIL because `actors` is empty and does not contain `G0016`, `G9998`, 
 - [ ] **Step 3: Commit the red test**
 
 ```bash
-git add packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
+git add packages/redkite/tests/unit/skillogy/test_mitre_stix.py
 git commit -m "test(skillogy): define threat actor import contract"
 ```
 
@@ -229,8 +229,8 @@ Expected: one commit containing only the failing contract test.
 ### Task 2: Emit Minimal Threat-Actor Nodes
 
 **Files:**
-- Modify: `packages/decepticon/decepticon/skillogy/builder/mitre_stix.py`
-- Test: `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`
+- Modify: `packages/redkite/redkite/skillogy/builder/mitre_stix.py`
+- Test: `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`
 
 **Interfaces:**
 - Consumes: `_attck_id(obj)` and the existing `Node` graph record.
@@ -305,7 +305,7 @@ for attck_id, group in sorted(group_by_id.items()):
 Run:
 
 ```bash
-uv run pytest packages/decepticon/tests/unit/skillogy/test_mitre_stix.py::test_emit_mitre_records_emits_threat_actor_contract -v
+uv run pytest packages/redkite/tests/unit/skillogy/test_mitre_stix.py::test_emit_mitre_records_emits_threat_actor_contract -v
 ```
 
 Expected: PASS.
@@ -315,8 +315,8 @@ Expected: PASS.
 Run:
 
 ```bash
-uv run ruff check packages/decepticon/decepticon/skillogy/builder/mitre_stix.py packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
-uv run ruff format --check packages/decepticon/decepticon/skillogy/builder/mitre_stix.py packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
+uv run ruff check packages/redkite/redkite/skillogy/builder/mitre_stix.py packages/redkite/tests/unit/skillogy/test_mitre_stix.py
+uv run ruff format --check packages/redkite/redkite/skillogy/builder/mitre_stix.py packages/redkite/tests/unit/skillogy/test_mitre_stix.py
 ```
 
 Expected: both commands exit 0.
@@ -324,7 +324,7 @@ Expected: both commands exit 0.
 - [ ] **Step 6: Commit the green implementation**
 
 ```bash
-git add packages/decepticon/decepticon/skillogy/builder/mitre_stix.py
+git add packages/redkite/redkite/skillogy/builder/mitre_stix.py
 git commit -m "feat(skillogy): import MITRE threat actors"
 ```
 
@@ -335,7 +335,7 @@ Expected: the previously committed node test now passes without changing its ass
 ### Task 3: Commit the Failing Actor-to-Technique Relationship Contract
 
 **Files:**
-- Modify: `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`
+- Modify: `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`
 
 **Interfaces:**
 - Consumes: the `ThreatActor` nodes from Task 2 and existing live `Technique` nodes.
@@ -367,7 +367,7 @@ def test_emit_mitre_records_links_only_live_group_technique_usage(tmp_path: Path
 Run:
 
 ```bash
-uv run pytest packages/decepticon/tests/unit/skillogy/test_mitre_stix.py::test_emit_mitre_records_links_only_live_group_technique_usage -v
+uv run pytest packages/redkite/tests/unit/skillogy/test_mitre_stix.py::test_emit_mitre_records_links_only_live_group_technique_usage -v
 ```
 
 Expected: FAIL because `uses` is empty.
@@ -375,7 +375,7 @@ Expected: FAIL because `uses` is empty.
 - [ ] **Step 3: Commit the red relationship test**
 
 ```bash
-git add packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
+git add packages/redkite/tests/unit/skillogy/test_mitre_stix.py
 git commit -m "test(skillogy): define actor technique relationships"
 ```
 
@@ -386,8 +386,8 @@ Expected: one commit containing only the failing edge assertion.
 ### Task 4: Emit Live `USES_TECHNIQUE` Edges
 
 **Files:**
-- Modify: `packages/decepticon/decepticon/skillogy/builder/mitre_stix.py`
-- Test: `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`
+- Modify: `packages/redkite/redkite/skillogy/builder/mitre_stix.py`
+- Test: `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`
 
 **Interfaces:**
 - Consumes: `uuid_to_attck`, `group_by_id`, `technique_by_id`, and live STIX `uses` relationships.
@@ -440,7 +440,7 @@ for rel in uses_relationships:
 Run:
 
 ```bash
-uv run pytest packages/decepticon/tests/unit/skillogy/test_mitre_stix.py -v
+uv run pytest packages/redkite/tests/unit/skillogy/test_mitre_stix.py -v
 ```
 
 Expected: 2 tests pass. The revoked relationship to `T1190` produces no edge.
@@ -450,9 +450,9 @@ Expected: 2 tests pass. The revoked relationship to `T1190` produces no edge.
 Run:
 
 ```bash
-uv run ruff check packages/decepticon/decepticon/skillogy/builder/mitre_stix.py packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
-uv run ruff format --check packages/decepticon/decepticon/skillogy/builder/mitre_stix.py packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
-uv run basedpyright packages/decepticon/decepticon/skillogy/builder/mitre_stix.py packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
+uv run ruff check packages/redkite/redkite/skillogy/builder/mitre_stix.py packages/redkite/tests/unit/skillogy/test_mitre_stix.py
+uv run ruff format --check packages/redkite/redkite/skillogy/builder/mitre_stix.py packages/redkite/tests/unit/skillogy/test_mitre_stix.py
+uv run basedpyright packages/redkite/redkite/skillogy/builder/mitre_stix.py packages/redkite/tests/unit/skillogy/test_mitre_stix.py
 ```
 
 Expected: all commands exit 0 with no errors.
@@ -460,7 +460,7 @@ Expected: all commands exit 0 with no errors.
 - [ ] **Step 5: Commit the green relationship implementation**
 
 ```bash
-git add packages/decepticon/decepticon/skillogy/builder/mitre_stix.py
+git add packages/redkite/redkite/skillogy/builder/mitre_stix.py
 git commit -m "feat(skillogy): link actors to ATT&CK techniques"
 ```
 
@@ -471,7 +471,7 @@ Expected: the red relationship test from Task 3 passes unchanged.
 ### Task 5: Add the Determinism Check and Verify the Real Builder Path
 
 **Files:**
-- Modify: `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`
+- Modify: `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`
 
 **Interfaces:**
 - Consumes: `emit_mitre_records()` and the production `emit_cypher()` renderer.
@@ -482,7 +482,7 @@ Expected: the red relationship test from Task 3 passes unchanged.
 Add this import:
 
 ```python
-from decepticon.skillogy.builder.emit import emit_cypher
+from redkite.skillogy.builder.emit import emit_cypher
 ```
 
 Append:
@@ -505,7 +505,7 @@ def test_threat_actor_cypher_is_independent_of_stix_object_order(tmp_path: Path)
 Run:
 
 ```bash
-uv run pytest packages/decepticon/tests/unit/skillogy/test_mitre_stix.py -v
+uv run pytest packages/redkite/tests/unit/skillogy/test_mitre_stix.py -v
 ```
 
 Expected: 3 tests pass.
@@ -515,12 +515,12 @@ Expected: 3 tests pass.
 Run:
 
 ```bash
-uv run python -m decepticon.skillogy.builder \
+uv run python -m redkite.skillogy.builder \
   --stix-bundle "${SKILLOGY_STIX_BUNDLE:-$HOME/.cache/skillogy/mitre/enterprise-attack-19.1.json}" \
   --frozen-built-at \
-  --out /tmp/decepticon-c1-skills.cypher
-rg -n "MERGE \(n:ThreatActor \{id: 'G0016'\}\)|USES_TECHNIQUE" /tmp/decepticon-c1-skills.cypher | head
-rm /tmp/decepticon-c1-skills.cypher
+  --out /tmp/redkite-c1-skills.cypher
+rg -n "MERGE \(n:ThreatActor \{id: 'G0016'\}\)|USES_TECHNIQUE" /tmp/redkite-c1-skills.cypher | head
+rm /tmp/redkite-c1-skills.cypher
 ```
 
 Expected: the builder exits 0; the first `rg` output includes the `G0016` `ThreatActor` merge and at least one `USES_TECHNIQUE` edge. If the pinned bundle is unavailable, stop and acquire the exact v19.1 bundle; do not substitute a moving `master` snapshot or claim end-to-end verification from unit tests alone.
@@ -528,7 +528,7 @@ Expected: the builder exits 0; the first `rg` output includes the `G0016` `Threa
 - [ ] **Step 4: Commit the deterministic regression check**
 
 ```bash
-git add packages/decepticon/tests/unit/skillogy/test_mitre_stix.py
+git add packages/redkite/tests/unit/skillogy/test_mitre_stix.py
 git commit -m "test(skillogy): lock actor import determinism"
 ```
 
@@ -539,8 +539,8 @@ Expected: one test-only commit; branch head remains green.
 ### Task 6: Run Project Gates and Ponytail Full Review
 
 **Files:**
-- Review only: `packages/decepticon/decepticon/skillogy/builder/mitre_stix.py`
-- Review only: `packages/decepticon/tests/unit/skillogy/test_mitre_stix.py`
+- Review only: `packages/redkite/redkite/skillogy/builder/mitre_stix.py`
+- Review only: `packages/redkite/tests/unit/skillogy/test_mitre_stix.py`
 
 **Interfaces:**
 - Consumes: the complete C1 diff.
@@ -566,8 +566,8 @@ git diff --check main...HEAD
 git diff --stat main...HEAD
 git diff --numstat main...HEAD
 rg -n "except Exception: pass|except:|# type: ignore($| )|# pyright: ignore($| )|# noqa($| )|T[O]DO|F[I]XME|NotImplementedError|pytest.mark.(skip|xfail)" \
-  packages/decepticon/decepticon/skillogy/builder/mitre_stix.py \
-  packages/decepticon/tests/unit/skillogy/test_mitre_stix.py || true
+  packages/redkite/redkite/skillogy/builder/mitre_stix.py \
+  packages/redkite/tests/unit/skillogy/test_mitre_stix.py || true
 ```
 
 Expected: no whitespace errors, at most 2 changed implementation/test files, runtime diff below 400 lines, and no banned-pattern match introduced by C1.

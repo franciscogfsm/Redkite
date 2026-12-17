@@ -24,7 +24,7 @@ use crate::work_store::windows_security::{
     protect_path, same_chain, verify_private_path,
 };
 
-const MARKER_NAME: &str = ".decepticon-work.json";
+const MARKER_NAME: &str = ".redkite-work.json";
 const MAX_MARKER_BYTES: u64 = 4096;
 
 pub(super) struct PublishedWorkPaths {

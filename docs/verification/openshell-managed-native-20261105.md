@@ -25,8 +25,8 @@ This actual native boundary uses local Docker29.6.1/WSL2 Linux6.18.54.1. It does
 Prepare an isolated gateway with mTLS and exact reviewed image digests. The gateway must pin `host.docker.internal` to the owned Docker bridge address and run no unrelated workloads. Supply a new state directory and report path:
 
 ```sh
-DECEPTICON_SKIP_BOOT=1 uv run --frozen --extra mcp --extra openshell python \
-  packages/decepticon/tests/validation/managed_native.py \
+REDKITE_SKIP_BOOT=1 uv run --frozen --extra mcp --extra openshell python \
+  packages/redkite/tests/validation/managed_native.py \
   --endpoint 127.0.0.1:18782 --tls-dir /private/owned/tls \
   --image sha256:<exact-local-sandbox-image-id> \
   --fixture-address <owned-docker-bridge-ipv4> \

@@ -16,13 +16,13 @@ malformed, blockless, or empty-`in_scope` RoE refuses their egress with
 
 | Control | Enforced by |
 | --- | --- |
-| Network scope (`in_scope`, `out_of_scope`, `forbidden_destinations`, `allow_cloud_metadata`, `allow_sensitive_tlds`) | The engagement sandbox's OpenShell policy, compiled by [`policy_compiler`](../../packages/decepticon/decepticon/middleware/policy_compiler.py) |
-| Execution time (`authorized_windows`, `blackout_windows`) | [`TimeWindowMiddleware`](../../packages/decepticon/decepticon/middleware/time_window.py) |
+| Network scope (`in_scope`, `out_of_scope`, `forbidden_destinations`, `allow_cloud_metadata`, `allow_sensitive_tlds`) | The engagement sandbox's OpenShell policy, compiled by [`policy_compiler`](../../packages/redkite/redkite/middleware/policy_compiler.py) |
+| Execution time (`authorized_windows`, `blackout_windows`) | [`TimeWindowMiddleware`](../../packages/redkite/redkite/middleware/time_window.py) |
 
 There is no application-layer target or command check for sandboxed tools. The former RoE guardrail
 middleware (target extraction, `forbidden_command_patterns`, request pacing,
 concurrency limits, the `.abort` marker and the `audit/roe-decisions.jsonl`
-decision ledger) was removed; `decepticon.middleware.roe` remains importable for
+decision ledger) was removed; `redkite.middleware.roe` remains importable for
 one release as an inert, deprecated shim.
 
 ## Supported fields
@@ -42,8 +42,8 @@ one release as an inert, deprecated shim.
 
 Scope lists accept strings or `{ "target": "...", "type": "..." }` objects. `*`
 matches one DNS label, not the apex or deeper descendants. Endpoint ports are
-pinned by `DECEPTICON_OPENSHELL_ROE_PORTS`; binaries by
-`DECEPTICON_OPENSHELL_ROE_BINARIES` (default: any binary).
+pinned by `REDKITE_OPENSHELL_ROE_PORTS`; binaries by
+`REDKITE_OPENSHELL_ROE_BINARIES` (default: any binary).
 
 Window entries accept `{ "start": "<ISO datetime>", "end": "<ISO datetime>" }`
 or a two-element pair; intervals include the start and exclude the end.
@@ -67,17 +67,17 @@ checks the current time at the very start of a run (`before_agent`) and before
 every model call (`before_model`).
 
 Outside the window the run **pauses** with a LangGraph `interrupt` whose payload
-is `{"kind": "decepticon.time_window", "phase", "code", "detail", "resume_at"}`.
+is `{"kind": "redkite.time_window", "phase", "code", "detail", "resume_at"}`.
 `resume_at` is the next instant the window allows work: the start of the next
 authorized window or the end of the current blackout. A tool call that is
 already executing finishes first, and no model call happens while paused.
 
-`decepticon-cli time-window-resume` resumes paused threads once `resume_at` has
+`redkite-cli time-window-resume` resumes paused threads once `resume_at` has
 passed (`--watch` keeps it running; `--list` shows paused runs). Compose runs it
 as the `time-window-resumer` service. A resumed run re-enters the same hook: if
 the window is open it continues exactly where it stopped, otherwise it pauses
 again. Without a checkpointer, or when no future window exists, the run ends
-instead and its final `AIMessage` carries `decepticon_time_window_stop`. Codes
+instead and its final `AIMessage` carries `redkite_time_window_stop`. Codes
 are `OUTSIDE_TESTING_WINDOW` and `BLACKOUT_WINDOW`.
 
 Planning, reporting and source-analysis roles (soundwave, finding_reporter,
@@ -86,7 +86,7 @@ be planned and reported outside its testing window.
 
 ## Scheduled engagements
 
-`decepticon-cli schedule` starts engagement runs on the LangGraph server's
+`redkite-cli schedule` starts engagement runs on the LangGraph server's
 cron (the server owns the scheduler). Two modes:
 
 - `--mode reassess` (default): each tick starts a fresh thread — periodic
@@ -98,10 +98,10 @@ cron (the server owns the scheduler). Two modes:
   resumes across pauses.
 
 ```sh
-decepticon-cli schedule create --assistant recon --schedule "0 2 * * 1" \
+redkite-cli schedule create --assistant recon --schedule "0 2 * * 1" \
   --engagement acme --workspace /workspace/acme --prompt "weekly external recon"
-decepticon-cli schedule list
-decepticon-cli schedule delete <cron_id>
+redkite-cli schedule list
+redkite-cli schedule delete <cron_id>
 ```
 
 `--multitask reject` (default) skips a tick while the previous run is still

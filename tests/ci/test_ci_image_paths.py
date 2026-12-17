@@ -92,11 +92,11 @@ class ImagePathTests(unittest.TestCase):
     def test_new_unmatched_copy_fails_source_coverage(self) -> None:
         image = "skillogy"
         dockerfile = (ROOT / "containers" / f"{image}.Dockerfile").read_text()
-        dockerfile += "\nCOPY packages/decepticon-core/decepticon_core/__init__.py /app/new.py\n"
+        dockerfile += "\nCOPY packages/redkite-core/redkite_core/__init__.py /app/new.py\n"
         uncovered = [
             source for source in copied_files(dockerfile) if not matches(self.docker[image], source)
         ]
-        self.assertEqual(uncovered, ["packages/decepticon-core/decepticon_core/__init__.py"])
+        self.assertEqual(uncovered, ["packages/redkite-core/redkite_core/__init__.py"])
 
     def test_python_and_compose_changes_select_their_lanes(self) -> None:
         for changed in ("scripts/changelog/sync.py", "config/litellm.yaml"):
@@ -112,9 +112,9 @@ class ImagePathTests(unittest.TestCase):
         self.assertIn("docker-compose.havoc.yml", commands)
         self.assertIn("docker-compose.quantum.yml", commands)
         for name in (
-            "DECEPTICON_QUANTUM_UID",
-            "DECEPTICON_QUANTUM_GID",
-            "DECEPTICON_QUANTUM_MODEL",
+            "REDKITE_QUANTUM_UID",
+            "REDKITE_QUANTUM_GID",
+            "REDKITE_QUANTUM_MODEL",
         ):
             self.assertIn(name, commands)
 

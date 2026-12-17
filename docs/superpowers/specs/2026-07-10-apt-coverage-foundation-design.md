@@ -4,15 +4,15 @@
 
 **Date:** 2026-07-10
 
-**Scope:** `BitterSecurity/Decepticon`, with later consumer PRs in `decepticon-saas`, documentation, and `decepticon-landing`
+**Scope:** `franciscogfsm/Redkite`, with later consumer PRs in `decepticon-saas`, documentation, and `redkite-landing`
 
 **Development policy:** Ponytail Full; one concern per PR; no direct pushes to `main`
 
 ## Summary
 
-Decepticon will provide measurable catalog and profile coverage for every active MITRE ATT&CK Enterprise group while keeping executable adversary-emulation playbooks curated, reviewed, and evidence-gated.
+Redkite will provide measurable catalog and profile coverage for every active MITRE ATT&CK Enterprise group while keeping executable adversary-emulation playbooks curated, reviewed, and evidence-gated.
 
-The implementation extends the existing Skillogy MITRE STIX builder instead of creating a second threat-intelligence subsystem. A pinned MITRE bundle supplies canonical group and technique facts. Small curated overlays add source-scoped vendor aliases, priority, review metadata, and links to deeper Decepticon artifacts. Deterministic generated artifacts feed Skillogy, Soundwave, coverage reports, ATT&CK Navigator, and public documentation.
+The implementation extends the existing Skillogy MITRE STIX builder instead of creating a second threat-intelligence subsystem. A pinned MITRE bundle supplies canonical group and technique facts. Small curated overlays add source-scoped vendor aliases, priority, review metadata, and links to deeper Redkite artifacts. Deterministic generated artifacts feed Skillogy, Soundwave, coverage reports, ATT&CK Navigator, and public documentation.
 
 "100% APT coverage" means 100% coverage of the defined MITRE denominator at the catalog and retrievable-profile levels. It does not claim that every actor has a fully executable or evaluated emulation playbook.
 
@@ -44,7 +44,7 @@ The design preserves the existing skill and builder architecture. It removes the
 
 - Claiming complete coverage of every vendor's private or short-lived actor taxonomy.
 - Generating executable procedures for every group from MITRE descriptions.
-- Running live CTI fetches in Decepticon runtime paths.
+- Running live CTI fetches in Redkite runtime paths.
 - Shipping real actor malware or bypassing existing Rules of Engagement.
 - Replacing operational skills, the knowledge graph, or the existing Skillogy retrieval API.
 - Mixing registry, runtime, UI, landing, and long-form documentation changes into one PR.
@@ -82,8 +82,8 @@ The initial foundation is complete when all active MITRE groups reach L1 and L2.
 ### Sources
 
 1. **Pinned MITRE Enterprise STIX bundle:** authoritative for group IDs, MITRE names and aliases, lifecycle state, technique relationships, and upstream modification dates.
-2. **Curated overlay records:** authoritative only for Decepticon judgments and explicitly sourced vendor mappings.
-3. **Existing Decepticon actor profiles and playbooks:** linked deeper artifacts, never silently treated as canonical identity data.
+2. **Curated overlay records:** authoritative only for Redkite judgments and explicitly sourced vendor mappings.
+3. **Existing Redkite actor profiles and playbooks:** linked deeper artifacts, never silently treated as canonical identity data.
 
 Runtime components never fetch threat intelligence from the network. Updating upstream data is a maintainer operation that produces a semantic diff in a dedicated PR.
 
@@ -114,8 +114,8 @@ pinned MITRE STIX + curated overlays
 
 ### Ownership
 
-- **Decepticon Core:** source schema, builder, overlays, generated artifacts, Skillogy ingestion, Soundwave routing, playbooks, validation, and evaluation.
-- **Decepticon SaaS:** consumes a versioned Core artifact or API; owns customer-visible actor selection, maturity, freshness, and evidence UX.
+- **Redkite Core:** source schema, builder, overlays, generated artifacts, Skillogy ingestion, Soundwave routing, playbooks, validation, and evaluation.
+- **Redkite SaaS:** consumes a versioned Core artifact or API; owns customer-visible actor selection, maturity, freshness, and evidence UX.
 - **Documentation:** publishes methodology, denominator, snapshot, maturity definitions, coverage tables, authoring rules, and limitations.
 - **Landing:** consumes approved coverage claims and links to methodology. It never maintains an independent actor count.
 
@@ -125,7 +125,7 @@ The canonical generated actor record contains:
 
 | Field | Meaning |
 |---|---|
-| `schema_version` | Version of the Decepticon actor contract. |
+| `schema_version` | Version of the Redkite actor contract. |
 | `group_id` | MITRE external ID such as `G0016`; absent only for explicitly unmapped overlay clusters. |
 | `stix_id` | Stable upstream STIX object ID. |
 | `name` | Canonical MITRE group name. |
@@ -268,7 +268,7 @@ Every PR follows this ladder:
 4. reuse installed dependencies before proposing a new one;
 5. implement the smallest diff satisfying the PR's success criteria.
 
-Each PR records a Ponytail Full review covering reused code, rejected abstractions, dependency changes, and remaining unavoidable complexity. The existing Decepticon quality bar remains authoritative when it is stricter.
+Each PR records a Ponytail Full review covering reused code, rejected abstractions, dependency changes, and remaining unavoidable complexity. The existing Redkite quality bar remains authoritative when it is stricter.
 
 ## PR Delivery Sequence
 
@@ -306,4 +306,4 @@ The foundation milestone is accepted when:
 
 ## Known Delivery Constraint
 
-The connected GitHub app currently has access to `BitterSecurity/Decepticon` and `BitterSecurity/decepticon-saas` but returns 404 for `BitterSecurity/decepticon-landing`. Landing PRs remain blocked until the repository name is corrected or that repository is added to the GitHub app installation. This does not block Core or SaaS work.
+The connected GitHub app currently has access to `franciscogfsm/Redkite` and `BitterSecurity/decepticon-saas` but returns 404 for `BitterSecurity/redkite-landing`. Landing PRs remain blocked until the repository name is corrected or that repository is added to the GitHub app installation. This does not block Core or SaaS work.

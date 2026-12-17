@@ -2,9 +2,9 @@
 
 import os
 
-# Set the single-component guard before importing the Decepticon agent.
-os.environ.setdefault("DECEPTICON_SKIP_BOOT", "1")
+# Set the single-component guard before importing the Redkite agent.
+os.environ.setdefault("REDKITE_SKIP_BOOT", "1")
 
-from benchmark.terminal_bench.agent import DecepticonTerminalBenchAgent  # noqa: E402
+from benchmark.terminal_bench.agent import RedkiteTerminalBenchAgent  # noqa: E402
 
-__all__ = ["DecepticonTerminalBenchAgent"]
+__all__ = ["RedkiteTerminalBenchAgent"]

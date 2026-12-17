@@ -1,6 +1,6 @@
-> First contribution? [Request a vouch](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request)
+> First contribution? [Request a vouch](https://github.com/franciscogfsm/Redkite/discussions/new?category=vouch-request)
 > in your own words and wait for maintainer approval **before submitting**, including drafts.
-> [Unvouched PRs close automatically](https://github.com/BitterSecurity/Decepticon/blob/main/CONTRIBUTING.md#first-time-contributors).
+> [Unvouched PRs close automatically](https://github.com/franciscogfsm/Redkite/blob/main/CONTRIBUTING.md#first-time-contributors).
 
 ## Summary
 

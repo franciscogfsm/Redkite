@@ -300,7 +300,7 @@ wheels = [
 ]
 
 [[package]]
-name = "decepticon-agent-runtime-experiment"
+name = "redkite-agent-runtime-experiment"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

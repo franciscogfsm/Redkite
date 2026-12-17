@@ -281,10 +281,10 @@ impl Neo4jStore {
                         .ok_or_else(|| format!("missing required {key}"))
                 };
                 let config = ConfigBuilder::default()
-                    .uri(required("DECEPTICON_NEO4J_URI")?)
-                    .user(required("DECEPTICON_NEO4J_USER")?)
-                    .password(required("DECEPTICON_NEO4J_PASSWORD")?)
-                    .db(std::env::var("DECEPTICON_NEO4J_DATABASE")
+                    .uri(required("REDKITE_NEO4J_URI")?)
+                    .user(required("REDKITE_NEO4J_USER")?)
+                    .password(required("REDKITE_NEO4J_PASSWORD")?)
+                    .db(std::env::var("REDKITE_NEO4J_DATABASE")
                         .ok()
                         .filter(|value| !value.trim().is_empty())
                         .unwrap_or_else(|| "neo4j".into()))
@@ -785,7 +785,7 @@ mod live_tests {
     use super::*;
 
     #[tokio::test]
-    #[ignore = "requires DECEPTICON_NEO4J_* and an isolated live Neo4j database"]
+    #[ignore = "requires REDKITE_NEO4J_* and an isolated live Neo4j database"]
     async fn two_engagements_cannot_read_or_link_each_others_ids() {
         let store = Neo4jStore::default();
         let suffix = uuid::Uuid::new_v4().simple().to_string();

@@ -1,6 +1,6 @@
 # Independent host integration consumer review — 2026-11-11
 
-For [OSS #1170](https://github.com/BitterSecurity/Decepticon/pull/1170), tested
+For [OSS #1170](https://github.com/franciscogfsm/Redkite/pull/1170), tested
 head820858495f9705cd278d35bde496ba34357fd192 against freshly fetched main
 d26ddaa1e3b0ccaffd50b982fcc2debeb650c840. The complete60-path status/hash
 manifest and process/artifact hashes are in [the receipt](host-provider-consumer-review-20261111.json).

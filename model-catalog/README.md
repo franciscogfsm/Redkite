@@ -1,6 +1,6 @@
 # Shared public model catalog
 
-`catalog.json` is the single public data authority for Decepticon OSS and SaaS:
+`catalog.json` is the single public data authority for Redkite OSS and SaaS:
 model identity, LiteLLM upstream routing, public capabilities/cost metadata and
 optional picker labels/reasoning choices. Add a public model here once. Never
 copy a SaaS model inventory into a product runtime by hand.

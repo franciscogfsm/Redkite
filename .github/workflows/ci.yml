@@ -67,9 +67,9 @@ jobs:
               - 'containers/quantum-agent.Dockerfile'
               - '.github/workflows/ci.yml'
             python:
-              - 'packages/decepticon/**'
-              - 'packages/decepticon-core/**'
-              - 'packages/decepticon-sdk/**'
+              - 'packages/redkite/**'
+              - 'packages/redkite-core/**'
+              - 'packages/redkite-sdk/**'
               - 'pyproject.toml'
               - 'uv.lock'
               - 'scripts/export_audit_requirements.py'
@@ -106,9 +106,9 @@ jobs:
           filters: |
             langgraph:
               - 'containers/langgraph.Dockerfile'
-              - 'packages/decepticon/**'
-              - 'packages/decepticon-core/**'
-              - 'packages/decepticon-sdk/**'
+              - 'packages/redkite/**'
+              - 'packages/redkite-core/**'
+              - 'packages/redkite-sdk/**'
               - 'pyproject.toml'
               - 'uv.lock'
               - '.github/workflows/ci.yml'
@@ -119,10 +119,10 @@ jobs:
             sandbox:
               - 'containers/sandbox.Dockerfile'
               # Skills no longer ship in the sandbox image — they live under
-              # packages/decepticon/src/decepticon/skills and are read
+              # packages/redkite/src/redkite/skills and are read
               # in-process by the langgraph service (see
-              # packages/decepticon/src/decepticon/backends/__init__.py).
-              # Skill changes rebuild langgraph (via the packages/decepticon/**
+              # packages/redkite/src/redkite/backends/__init__.py).
+              # Skill changes rebuild langgraph (via the packages/redkite/**
               # filter above), not the sandbox.
               - '.github/workflows/ci.yml'
             cli:
@@ -137,9 +137,9 @@ jobs:
               - '.github/workflows/ci.yml'
             skillogy:
               - 'containers/skillogy.Dockerfile'
-              - 'packages/decepticon/decepticon/skillogy/**'
-              - 'packages/decepticon/decepticon/skill_audit/**'
-              - 'packages/decepticon/decepticon/skills/.graph/**'
+              - 'packages/redkite/redkite/skillogy/**'
+              - 'packages/redkite/redkite/skill_audit/**'
+              - 'packages/redkite/redkite/skills/.graph/**'
               - '.github/workflows/ci.yml'
             c2-havoc:
               - 'containers/c2-havoc.Dockerfile'
@@ -148,7 +148,7 @@ jobs:
             quantum-agent:
               - 'containers/quantum-agent.Dockerfile'
               - 'runtime/quantum-agent/**'
-              - 'packages/decepticon/decepticon/skills/**'
+              - 'packages/redkite/redkite/skills/**'
               - '.github/workflows/ci.yml'
             rea:
               - 'containers/rea.Dockerfile'
@@ -197,7 +197,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       # The compose files reference a project-local ``.env`` for the
       # runtime stack. CI doesn't ship one (and shouldn't — keys live
-      # in the user's $DECEPTICON_HOME), so the validator runs against
+      # in the user's $REDKITE_HOME), so the validator runs against
       # an empty .env so it only catches YAML/structure drift.
       - name: Stub empty .env for config-only validation
         run: touch .env
@@ -210,12 +210,12 @@ jobs:
       - name: Validate base + Havoc
         run: docker compose -f docker-compose.yml -f docker-compose.havoc.yml config > /dev/null
       - name: Validate base + Quantum
-        run: DECEPTICON_QUANTUM_UID=1000 DECEPTICON_QUANTUM_GID=1000 DECEPTICON_QUANTUM_MODEL=ci-validation docker compose -f docker-compose.yml -f docker-compose.quantum.yml config > /dev/null
+        run: REDKITE_QUANTUM_UID=1000 REDKITE_QUANTUM_GID=1000 REDKITE_QUANTUM_MODEL=ci-validation docker compose -f docker-compose.yml -f docker-compose.quantum.yml config > /dev/null
 
   python:
     # ubuntu-only by design: the Python backend ships and runs inside the
     # langgraph Docker image (python:3.13-slim — Linux), never natively on
-    # a developer's macOS/Windows host. The pip-installable `decepticon`
+    # a developer's macOS/Windows host. The pip-installable `redkite`
     # SDK is a thin client that routes execution to those Linux services
     # over HTTP, so there is no macOS/Windows Python runtime to validate.
     # Testing Python on macOS only bought 10x CI minutes, flakiness, and a
@@ -269,7 +269,7 @@ jobs:
       - name: Skill corpus audit (strict mode)
         run: make audit-skills-strict
       - name: Capability contracts and held-out scorecards
-        run: uv run pytest -q packages/decepticon/tests/unit/capabilities
+        run: uv run pytest -q packages/redkite/tests/unit/capabilities
       # Phase 1a graph builder — assert the checked-in skills.cypher
       # matches what the builder produces from the current SKILL.md +
       # seed YAML + pinned MITRE STIX bundle. Authors who edit a
@@ -283,8 +283,8 @@ jobs:
           ec=$?
           if [ $ec -ne 0 ]; then
             echo "::group::Diff against checked-in dump"
-            uv run python -m decepticon.skillogy.builder --frozen-built-at --out /tmp/built.cypher
-            diff -u packages/decepticon/decepticon/skills/.graph/skills.cypher /tmp/built.cypher | head -200 || true
+            uv run python -m redkite.skillogy.builder --frozen-built-at --out /tmp/built.cypher
+            diff -u packages/redkite/redkite/skills/.graph/skills.cypher /tmp/built.cypher | head -200 || true
             echo "::endgroup::"
             exit $ec
           fi
@@ -449,12 +449,12 @@ jobs:
             macOS-X64)   npm install --no-save @rollup/rollup-darwin-x64 ;;
             Windows-X64) npm install --no-save @rollup/rollup-win32-x64-msvc ;;
           esac
-      # @decepticon/streaming now ships as a built ESM package
+      # @redkite/streaming now ships as a built ESM package
       # (package.json main → dist/index.js). cli's tsc resolves the
       # workspace by walking that main, so the dist has to exist before
       # the downstream build runs.
       - name: Build shared streaming workspace
-        run: npm run build --workspace=@decepticon/streaming
+        run: npm run build --workspace=@redkite/streaming
       - run: cd clients/cli && npm run typecheck
       - name: Run CLI tests
         run: cd clients/cli && npm test --if-present
@@ -515,7 +515,7 @@ jobs:
           file: containers/${{ matrix.image }}.Dockerfile
           push: false
           load: true
-          tags: decepticon-${{ matrix.image }}:ci
+          tags: redkite-${{ matrix.image }}:ci
           cache-from: type=gha
           cache-to: type=gha,mode=${{ github.event_name == 'push' && 'max' || 'min' }}
       # Informational scan. The hotfix scope (1.0.27) keeps this as a
@@ -528,7 +528,7 @@ jobs:
       - name: Trivy image scan
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
-          image-ref: decepticon-${{ matrix.image }}:ci
+          image-ref: redkite-${{ matrix.image }}:ci
           format: sarif
           output: trivy-${{ matrix.image }}.sarif
           severity: CRITICAL,HIGH
@@ -581,7 +581,7 @@ jobs:
           # Dockerfile path on the target arch.
           load: false
           platforms: linux/arm64
-          tags: decepticon-${{ matrix.image }}:ci-arm64
+          tags: redkite-${{ matrix.image }}:ci-arm64
           cache-from: type=gha,scope=arm64
           cache-to: type=gha,mode=${{ github.event_name == 'push' && 'max' || 'min' }},scope=arm64
 

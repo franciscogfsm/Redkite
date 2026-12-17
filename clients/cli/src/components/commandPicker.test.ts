@@ -26,9 +26,9 @@ it("refuses Blue through the no-argument mode picker without a sensor", async ()
 
 it("selects a model through the no-argument model picker", async () => {
   // Given a CLI context that presents choices
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", "/nonexistent/decepticon-test.env");
+  vi.stubEnv("REDKITE_COMPOSE_ENV_FILE", "/nonexistent/redkite-test.env");
   vi.stubEnv("LITELLM_MASTER_KEY", "fixture-master-key");
-  vi.stubEnv("DECEPTICON_AUTH_CHATGPT", "true");
+  vi.stubEnv("REDKITE_AUTH_CHATGPT", "true");
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ data: [{ id: "auth/gpt-6-astra" }] }), { status: 200 })));
   const requests: ChoicePickerRequest[] = [];
   await model.execute("", context(requests));

@@ -73,15 +73,15 @@ config/*.local.*
 reference/
 demo.tape
 
-# Decepticon runtime data
-.decepticon/
+# Redkite runtime data
+.redkite/
 .dogfood/
 workspace/
 .bg-shell/
 
 # Local reference corpus — dev-only, ~34 MB (PayloadsAllTheThings + OWASP WSTG).
-# Runtime corpora are fetched into ~/.decepticon/references/ by
-# decepticon/tools/references/fetch.py. Real skill bundles live in decepticon/skills/.
+# Runtime corpora are fetched into ~/.redkite/references/ by
+# redkite/tools/references/fetch.py. Real skill bundles live in redkite/skills/.
 skills/_corpus/
 
 .langgraph_api/
@@ -95,7 +95,7 @@ skills/_corpus/
 # Project-specific Claude Code instructions (private)
 CLAUDE.md
 references/octogent
-clients/launcher/decepticon
+clients/launcher/redkite
 
 # basedpyright JSON output from `make ci-lint` (CI uploads as artifact on failure)
 bp.json

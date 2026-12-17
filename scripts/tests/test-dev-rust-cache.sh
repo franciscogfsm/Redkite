@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root=$(git rev-parse --show-toplevel)
 temp_parent=${TMPDIR:-/dev/shm}
 if [[ ! -d $temp_parent ]]; then temp_parent=/tmp; fi
-fixture=$(mktemp -d "$temp_parent/decepticon-cargo-cache.XXXXXX")
+fixture=$(mktemp -d "$temp_parent/redkite-cargo-cache.XXXXXX")
 trap 'rm -rf "$fixture"' EXIT
 
 mkdir -p "$fixture/dependency/src" "$fixture/a/runtime/quantum-agent/src" "$fixture/a/scripts"
@@ -36,7 +36,7 @@ touch -t 200001010000 "$fixture/a/runtime/quantum-agent/src/lib.rs"
 
 export CARGO_TARGET_DIR=$fixture/shared-target
 export CARGO_INCREMENTAL=0
-slot=${DECEPTICON_BUILD_SLOT:-${HOME:-}/.local/bin/with-build-slot}
+slot=${REDKITE_BUILD_SLOT:-${HOME:-}/.local/bin/with-build-slot}
 run_cargo() {
     if [[ -f $slot ]]; then
         bash "$slot" --focused cargo +1.100 "$@"

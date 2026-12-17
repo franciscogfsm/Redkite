@@ -2,10 +2,10 @@ use std::time::Duration;
 
 mod support;
 
-use decepticon_sandbox_web::safety::{DnsResolver, SafetyPolicy};
-use decepticon_sandbox_web::session_pool::{PoolStats, RequestSpec, SessionPool};
-use decepticon_sandbox_web::transport::BrowserCookie;
-use decepticon_sandbox_web::transport::FetchError;
+use redkite_sandbox_web::safety::{DnsResolver, SafetyPolicy};
+use redkite_sandbox_web::session_pool::{PoolStats, RequestSpec, SessionPool};
+use redkite_sandbox_web::transport::BrowserCookie;
+use redkite_sandbox_web::transport::FetchError;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
@@ -375,7 +375,7 @@ async fn blocked_request_does_not_create_a_session() {
         .expect("private URL must fail");
     assert!(matches!(
         error,
-        decepticon_sandbox_web::transport::FetchError::SsrfBlocked(_)
+        redkite_sandbox_web::transport::FetchError::SsrfBlocked(_)
     ));
     assert_eq!(pool.stats().sessions, 0);
 }

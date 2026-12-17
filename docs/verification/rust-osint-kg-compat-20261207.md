@@ -1,6 +1,6 @@
 # Rust OSINT knowledge-graph compatibility (2026-12-07)
 
-Issue: [#1284](https://github.com/BitterSecurity/Decepticon/issues/1284). Draft PR: [#1285](https://github.com/BitterSecurity/Decepticon/pull/1285).
+Issue: [#1284](https://github.com/franciscogfsm/Redkite/issues/1284). Draft PR: [#1285](https://github.com/franciscogfsm/Redkite/pull/1285).
 
 ## Contract and implementation
 
@@ -12,7 +12,7 @@ Independent source review found observable edge cases. The Rust parser now separ
 
 ## Verification record
 
-- Source comparison: Python `tools/research/tools.py`, `_state.py`, `decepticon_core/types/kg.py`, `reporting/kg_adapter.py`; Rust `kg_record`, `kg_candidate`, `roles`.
+- Source comparison: Python `tools/research/tools.py`, `_state.py`, `redkite_core/types/kg.py`, `reporting/kg_adapter.py`; Rust `kg_record`, `kg_candidate`, `roles`.
 - `cargo +1.100 fmt --all -- --check` from `runtime/quantum-agent`: passed after the review fixes.
 - `git diff --check`: passed.
 - Independent source review: no cross-engagement read or Cypher identifier injection found; three edge cases above were identified and corrected. The revised source has not yet received a second independent verdict.
@@ -84,7 +84,7 @@ All-targets Clippy with `-D warnings` also passed on the same source in
 The current-source Docker release image built through the shared slot from
 `e291b7ff`. Its image ID is
 `sha256:53d4db5790c8396c7f3541e80d74d6f1319fe9748df027789150f877479e398c`,
-inspect size 57,428,435 bytes, and default user `decepticon` (UID 10001).
+inspect size 57,428,435 bytes, and default user `redkite` (UID 10001).
 An isolated container used the local loopback Neo4j and an HTTP model test
 fixture through the production OpenAI-compatible model route. `/ok` returned
 HTTP 200; `/assistants/search` returned 21 registered assistants. Stateless

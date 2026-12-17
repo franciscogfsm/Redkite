@@ -111,10 +111,10 @@ func TestDesktopBrowserOverlayMountsOnlyLanggraph(t *testing.T) {
 	if strings.Count(text, "    volumes:\n") != 1 || strings.Index(text, "    volumes:\n") < strings.Index(text, "  langgraph:\n") {
 		t.Fatal("mounts not isolated to langgraph")
 	}
-	if strings.Count(text, "read_only: true") != 2 || !strings.Contains(text, "target: /run/decepticon/browser.json") || !strings.Contains(text, "target: /run/decepticon/browser.sock") {
+	if strings.Count(text, "read_only: true") != 2 || !strings.Contains(text, "target: /run/redkite/browser.json") || !strings.Contains(text, "target: /run/redkite/browser.sock") {
 		t.Fatal("invalid browser mounts")
 	}
-	if strings.Count(text, "DECEPTICON_MODEL:") != 2 {
+	if strings.Count(text, "REDKITE_MODEL:") != 2 {
 		t.Fatal("lost model configuration")
 	}
 	if strings.Contains(string(raw), strings.Repeat("b", 64)) {
@@ -173,7 +173,7 @@ func TestDesktopBrowserDirectoryAllowsColdStartWithoutCredentials(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(raw), "target: /run/decepticon/browser-runs") || strings.Count(string(raw), "read_only: true") != 1 {
+	if !strings.Contains(string(raw), "target: /run/redkite/browser-runs") || strings.Count(string(raw), "read_only: true") != 1 {
 		t.Fatalf("invalid directory mount: %s", raw)
 	}
 	if err := os.Chmod(path, 0o755); err != nil {

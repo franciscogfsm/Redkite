@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/updater"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/compose"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/ui"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/updater"
 	"github.com/spf13/cobra"
 )
 
@@ -19,27 +19,27 @@ var (
 var updateCmd = &cobra.Command{
 	Use:   "update",
 	Short: "Check for updates and apply them",
-	Long: `Check GitHub for a newer Decepticon release and apply it.
+	Long: `Check GitHub for a newer Redkite release and apply it.
 
 Applies the new launcher binary, re-syncs configuration files
 (docker-compose.yml, litellm config, etc.) and pulls updated Docker
 images. With --force it refreshes configuration files and Docker
 images even when the version is unchanged.
 
-The channel defaults to DECEPTICON_CHANNEL in .env (falling back to
+The channel defaults to REDKITE_CHANNEL in .env (falling back to
 latest); --channel overrides it for this run only. Set AUTO_UPDATE in
-~/.decepticon/.env or use --no-update to control the launch-time
+~/.redkite/.env or use --no-update to control the launch-time
 update check.`,
-	Example: `  decepticon update                Check for updates and apply them
-  decepticon update --force        Re-sync config files and Docker images
-  decepticon update --channel stable
+	Example: `  redkite update                Check for updates and apply them
+  redkite update --force        Re-sync config files and Docker images
+  redkite update --channel stable
                                    Track the stable (soaked) channel for this run`,
 	RunE: runUpdate,
 }
 
 func init() {
 	updateCmd.Flags().BoolVarP(&forceUpdate, "force", "f", false, "Refresh config files and Docker images even if version unchanged")
-	updateCmd.Flags().StringVar(&updateChannel, "channel", "", "Update channel for this run: stable (soaked final) or latest (newest final). Default: DECEPTICON_CHANNEL in .env, else latest")
+	updateCmd.Flags().StringVar(&updateChannel, "channel", "", "Update channel for this run: stable (soaked final) or latest (newest final). Default: REDKITE_CHANNEL in .env, else latest")
 	rootCmd.AddCommand(updateCmd)
 }
 
@@ -53,7 +53,7 @@ func runUpdate(cmd *cobra.Command, args []string) error {
 	// --channel overrides .env for this invocation only.
 	rawChannel := updateChannel
 	if rawChannel == "" {
-		rawChannel = config.Get(env, "DECEPTICON_CHANNEL", "")
+		rawChannel = config.Get(env, "REDKITE_CHANNEL", "")
 	}
 	ch := updater.ResolveChannel(rawChannel)
 
@@ -77,7 +77,7 @@ func runUpdate(cmd *cobra.Command, args []string) error {
 	}
 
 	ref := release.TagName
-	if branch := strings.TrimSpace(env["DECEPTICON_BRANCH"]); branch != "" {
+	if branch := strings.TrimSpace(env["REDKITE_BRANCH"]); branch != "" {
 		ref = branch
 	}
 
@@ -93,7 +93,7 @@ func runUpdate(cmd *cobra.Command, args []string) error {
 		ui.Info("Syncing configuration files...")
 		// Mirror ApplyUpdate's release/branch split: pass the Release
 		// through when ref tracks the tag so the manifest verifies, nil
-		// when DECEPTICON_BRANCH is overriding the ref (branch mode).
+		// when REDKITE_BRANCH is overriding the ref (branch mode).
 		syncRelease := release
 		if ref != release.TagName && ref != strings.TrimPrefix(release.TagName, "v") {
 			syncRelease = nil
@@ -110,6 +110,6 @@ func runUpdate(cmd *cobra.Command, args []string) error {
 	}
 
 	ui.Success("Update complete")
-	ui.DimText("Restart Decepticon to use the new version")
+	ui.DimText("Restart Redkite to use the new version")
 	return nil
 }

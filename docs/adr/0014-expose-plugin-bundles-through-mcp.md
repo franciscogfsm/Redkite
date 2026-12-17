@@ -8,7 +8,7 @@
 ## Context
 
 The interactive CLI can list, enable, and disable agent plugin bundles through
-the LangGraph server's `/_decepticon/bundles` API. Coding agents using MCP can
+the LangGraph server's `/_redkite/bundles` API. Coding agents using MCP can
 discover graphs but cannot activate an optional bundle before using one.
 
 ## Decision
@@ -18,7 +18,7 @@ The bridge calls the existing API and propagates its errors. Bundle names are
 validated before constructing a URL; the core `standard` bundle cannot be
 disabled. MCP metadata marks listing read-only and disabling destructive.
 Changes affect the running server session; persistence across restart remains
-the existing `DECEPTICON_PLUGINS` setting.
+the existing `REDKITE_PLUGINS` setting.
 
 ## Consequences
 

@@ -4,17 +4,17 @@ import { getAssistantOverride, setAssistantOverride } from "./assistantOverride.
 import { blueConfigPath, blueMonitorReady, blueUp, engagementLabel } from "./blue.js";
 
 const ASSISTANTS = {
-  intake: "decepticon_intake",
+  intake: "redkite_intake",
   plan: "soundwave",
-  red: "decepticon",
+  red: "redkite",
   blue: "autobot",
 } as const;
 
 type RunMode = keyof typeof ASSISTANTS;
 
 function currentMode(): RunMode {
-  const assistant = getAssistantOverride() || process.env.DECEPTICON_ASSISTANT_ID;
-  if (assistant === "decepticon_intake") return "intake";
+  const assistant = getAssistantOverride() || process.env.REDKITE_ASSISTANT_ID;
+  if (assistant === "redkite_intake") return "intake";
   if (assistant === "soundwave") return "plan";
   if (assistant === "autobot") return "blue";
   return "red";
@@ -32,9 +32,9 @@ const mode: Command = {
         ctx.openPicker({
           title: `Mode (current: ${currentMode()})`,
           options: [
-            { label: "Intake", value: "intake", description: "Draft scope with Decepticon; no approval or execution" },
+            { label: "Intake", value: "intake", description: "Draft scope with Redkite; no approval or execution" },
             { label: "Plan", value: "plan", description: "Draft scope with Soundwave" },
-            { label: "Red", value: "red", description: "Decepticon; enforces the engagement scope" },
+            { label: "Red", value: "red", description: "Redkite; enforces the engagement scope" },
             { label: "Blue", value: "blue", description: "Blue Cell; connect a local sensor for telemetry" },
           ],
           onSelect: async (value) => { await mode.execute(value, ctx); },

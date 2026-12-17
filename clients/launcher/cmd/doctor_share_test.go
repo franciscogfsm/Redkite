@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	containerruntime "github.com/franciscogfsm/Redkite/clients/launcher/internal/runtime"
 	"github.com/spf13/cobra"
 )
 
@@ -80,11 +80,11 @@ func TestDoctorShareInspectsOnlyTheSelectedStack(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("inspect fixture uses a Unix shell")
 	}
-	t.Setenv("DECEPTICON_STACK_NAME", "share-fixture")
-	t.Setenv("DECEPTICON_COMPOSE_PROJECT", "support-fixture")
+	t.Setenv("REDKITE_STACK_NAME", "share-fixture")
+	t.Setenv("REDKITE_COMPOSE_PROJECT", "support-fixture")
 	bin := filepath.Join(t.TempDir(), "fake-engine")
 	if err := os.WriteFile(bin, []byte(`#!/bin/sh
-[ "$1" = inspect ] && [ "$6" = decepticon-share-fixture-langgraph ] || exit 2
+[ "$1" = inspect ] && [ "$6" = redkite-share-fixture-langgraph ] || exit 2
 printf '%s\n' "$DOCTOR_SHARE_FIXTURE"
 `), 0o700); err != nil {
 		t.Fatal(err)

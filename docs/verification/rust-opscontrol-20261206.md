@@ -38,7 +38,7 @@ commands used the shared build
 coordinator with the existing target directory. `cargo fmt --check` and
 `git diff --check` passed.
 
-The installed Decepticon 2.0.0 launcher daemon was also started in an
+The installed Redkite 2.0.0 launcher daemon was also started in an
 isolated `/tmp` home. The Rust client's ignored live test passed 1/1 by
 connecting to its Unix socket and reading `/v1/health` and `/v1/profiles`.
 No workload was started or stopped. The daemon exited normally and the
@@ -58,7 +58,7 @@ the live test intentionally ignored after a 2m 09s dependency rebuild. The
 full library suite passed 292 tests with 2 intentional live-test ignores.
 Package Clippy and library/test-target Clippy passed with `-D warnings`;
 format and diff checks passed. A package-wide `cargo +1.100 test --locked -p
-decepticon-quantum-runtime` also exited successfully after 47.65s of
+redkite-quantum-runtime` also exited successfully after 47.65s of
 incremental compilation, covering the library, server binary, integration
 tests and doctests on this merged head.
 
@@ -72,7 +72,7 @@ release. The full production Docker build was not run because the shared
 build coordinator required at least 25 GiB free on C: and the machine had
 about 20 GiB free at this check.
 
-The local launcher socket at `$HOME/.decepticon/run/ops.sock` was a stale
+The local launcher socket at `$HOME/.redkite/run/ops.sock` was a stale
 inode: `stat` reported mode `0600`, owner UID/GID `1000:1000`, and `nc -zU`
 returned connection refused. The Rust image runs as UID/GID `10001:10001`.
 An existing non-root Rust image mounted this socket read-only. Inside the
@@ -149,7 +149,7 @@ The locked, serial all-targets Rust package suite passed. Rustfmt,
 `git diff --check`, and all-targets Clippy with `-D warnings` passed through
 the shared build slot.
 
-An installed Decepticon 2.0.0 launcher daemon was started with an isolated
+An installed Redkite 2.0.0 launcher daemon was started with an isolated
 temporary home. Its Unix socket was mode `0600`, owned by UID/GID `1000:1000`,
 and returned `ok: true` and backend `docker-compose` from `/v1/health`.
 The current-source ignored Rust read-only integration test then passed 1/1

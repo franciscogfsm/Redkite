@@ -193,11 +193,11 @@ impl SafetyPolicy<SystemResolver> {
 }
 
 pub fn kernel_enforced() -> bool {
-    env::var("DECEPTICON_MANAGED_SESSION").is_ok_and(|value| value == "1")
+    env::var("REDKITE_MANAGED_SESSION").is_ok_and(|value| value == "1")
 }
 
 pub fn public_web_session() -> bool {
-    env::var("DECEPTICON_OPEN_WEB_SESSION").is_ok_and(|value| value == "1")
+    env::var("REDKITE_OPEN_WEB_SESSION").is_ok_and(|value| value == "1")
 }
 
 pub fn allow_private_default() -> bool {

@@ -6,7 +6,7 @@ reusable Skillogy leaves; business sequencing is in runtime WORKFLOW.md catalogs
 
 | Standard role | Decision and preserved capability |
 | --- | --- |
-| decepticon | Removed fixed recon→exploit and universal final-report process. Kept fresh-context delegation, live task/OPPLAN schema, fault handling, credential preservation and optional workload lifecycle. |
+| redkite | Removed fixed recon→exploit and universal final-report process. Kept fresh-context delegation, live task/OPPLAN schema, fault handling, credential preservation and optional workload lifecycle. |
 | recon | Removed first-observation exit and arbitrary file caps. Kept observation fidelity, bounded enumeration, workspace anchoring, session/proxy evidence and SUMMARY.md handoff. |
 | exploit | Removed foothold-only success, fixed terminal templates and automatic beacon handoff. Kept bounded proof/controls, version-specific research, productive harness state, and session provenance. |
 | postexploit | Removed mandatory expanding credential→escalation→lateral loop. Kept capability, proof per access hop, credential handling, kill-switch and cleanup evidence. |
@@ -33,7 +33,7 @@ The 16 new leaves are `skills/standard/<domain>/specialist-methods/SKILL.md` for
 ad, analyst, cloud, contracts, dfir, exploit, ics, iot, mobile, osint, phisher,
 post-exploit, recon, reverser, supply-chain and wireless. Existing technique leaves
 remain authoritative and are reused. Removed seven operational role workflow files
-(decepticon, recon, exploit, postexploit, mobile_operator, phisher, wireless_operator)
+(redkite, recon, exploit, postexploit, mobile_operator, phisher, wireless_operator)
 after preserving useful session, harness, access-proof and domain methods. No generic
 role-name workflow loader remains. Adding another role fragment cannot silently
 change a core prompt.

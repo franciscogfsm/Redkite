@@ -22,78 +22,78 @@ const LEGACY_SCOPE = JSON.stringify({
 describe("Red scope gate", () => {
   afterEach(() => vi.unstubAllEnvs());
   it("refuses Red outside an engagement workspace", async () => {
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "");
+    vi.stubEnv("REDKITE_ENGAGEMENT", "");
     await expect(assertRedApproved()).rejects.toThrow("engagement workspace");
   });
 
   it("refuses a symlinked or non-regular scope path", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-symlink-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-symlink-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "outside"), MACHINE_SCOPE);
     await symlink(path.join(root, "outside"), path.join(root, "plan", "roe.json"));
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).rejects.toThrow("non-regular scope path");
   });
 
   it("accepts an enforced machine scope", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-machine-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-machine-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), MACHINE_SCOPE);
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).resolves.toBeUndefined();
   });
 
   it("accepts a legacy dual-form document with a machine block", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-legacy-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-legacy-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), LEGACY_SCOPE);
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).resolves.toBeUndefined();
   });
 
   it("refuses a scope without an enforced machine block", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-human-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-human-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), JSON.stringify({
       engagement_name: "test",
       in_scope: [{ target: "https://example.com" }],
       authorization_reference: "signed contract 123",
     }));
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).rejects.toThrow("no enforced machine block");
   });
 
   it.each(["enforce", "audit", "warn"])("accepts legacy mode %s because runtime enforcement is unconditional", async (mode) => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-audit-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-audit-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), JSON.stringify({
       engagement_name: "test",
       machine_enforcement: { mode, in_scope: ["example.com"] },
     }));
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).resolves.toBeUndefined();
   });
 
   it.each([null, {}, { in_scope: "example.com" }, { in_scope: [] }, { in_scope: [null, {}, 42, "", "   "] }])("refuses unusable machine scope %j", async (block) => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-invalid-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-invalid-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), JSON.stringify({ machine_enforcement: block }));
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).rejects.toThrow("no enforced machine block");
   });
 
   it("refuses an unparsable scope document with a clear message", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "decepticon-garbage-scope-"));
+    const root = await mkdtemp(path.join(tmpdir(), "redkite-garbage-scope-"));
     await mkdir(path.join(root, "plan"));
     await writeFile(path.join(root, "plan", "roe.json"), "not json");
-    vi.stubEnv("DECEPTICON_ENGAGEMENT", "test");
-    vi.stubEnv("DECEPTICON_WORKSPACE_PATH", root);
+    vi.stubEnv("REDKITE_ENGAGEMENT", "test");
+    vi.stubEnv("REDKITE_WORKSPACE_PATH", root);
     await expect(assertRedApproved()).rejects.toThrow("not a valid scope document");
   });
 });

@@ -5,7 +5,7 @@ export interface ChoicePickerRequest {
 }
 
 /**
- * Command type definitions for the Decepticon CLI slash command system.
+ * Command type definitions for the Redkite CLI slash command system.
  *
  * Simplified from Claude Code's three-type system (prompt/local/local-jsx)
  * to a single `Command` interface — all commands execute locally.

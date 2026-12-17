@@ -12,7 +12,7 @@ import (
 )
 
 func TestComposeProbeProcess(t *testing.T) {
-	switch os.Getenv("DECEPTICON_COMPOSE_PROBE_TEST") {
+	switch os.Getenv("REDKITE_COMPOSE_PROBE_TEST") {
 	case "slow":
 		time.Sleep(3200 * time.Millisecond)
 		fmt.Println("Docker Compose version v5.3.1")
@@ -29,7 +29,7 @@ func TestComposeProbeProcess(t *testing.T) {
 func composeProbeProcess(mode string) func(context.Context) ([]byte, error) {
 	return func(ctx context.Context) ([]byte, error) {
 		child := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestComposeProbeProcess$")
-		child.Env = append(os.Environ(), "DECEPTICON_COMPOSE_PROBE_TEST="+mode)
+		child.Env = append(os.Environ(), "REDKITE_COMPOSE_PROBE_TEST="+mode)
 		return child.CombinedOutput()
 	}
 }

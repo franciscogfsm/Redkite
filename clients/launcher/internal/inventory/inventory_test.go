@@ -7,8 +7,8 @@ import (
 )
 
 func TestDSN(t *testing.T) {
-	got := DSN("", 0, "decepticon", "pw", "litellm")
-	want := "postgres://decepticon:pw@127.0.0.1:5432/litellm?sslmode=disable&connect_timeout=3"
+	got := DSN("", 0, "redkite", "pw", "litellm")
+	want := "postgres://redkite:pw@127.0.0.1:5432/litellm?sslmode=disable&connect_timeout=3"
 	if got != want {
 		t.Errorf("DSN = %q, want %q", got, want)
 	}

@@ -1,6 +1,6 @@
 # Opt-in OpenShell session transport
 
-This source candidate ([#1120](https://github.com/BitterSecurity/Decepticon/pull/1120))
+This source candidate ([#1120](https://github.com/franciscogfsm/Redkite/pull/1120))
 builds on the agent-stack refresh (#1119), which must merge first. The PR targets
 main so the repository's required CI triggers for the combined candidate. It does not
 switch the default backend, change SaaS pins or provide an E2B compute driver.
@@ -13,7 +13,7 @@ Deep Agents 0.7.32 and OpenShell SDK 0.1.5. A live stock OpenShell 0.1.5 Gateway
 also passed execute and exact empty/binary file round trips through that adapter.
 Use that upstream surface when only those operations are needed.
 
-Decepticon additionally consumes named tmux sessions, persistent cwd/environment,
+Redkite additionally consumes named tmux sessions, persistent cwd/environment,
 interactive input, background jobs, completion notifications and incremental
 session logs. The upstream adapter does not provide those contracts. This PR
 adds an opt-in `OpenShellSandbox` transport for the existing session service,
@@ -34,7 +34,7 @@ The callback must actually verify policy ACK, ownership and revocation; this
 adapter does not discover or implement that control plane by itself.
 
 The guest image must install the stdlib helper at
-`/opt/decepticon/sandbox_server/session_client.py`. The host must start and check
+`/opt/redkite/sandbox_server/session_client.py`. The host must start and check
 the session daemon **through OpenShell**, with explicit environment and the
 engagement workspace. Docker image ENTRYPOINT/ENV were not a sufficient startup
 contract in the tested managed runtime. The live fixture starts the service
@@ -45,7 +45,7 @@ deliberately does not enable pipe-pane logging for the generic `/workspace` root
 ## Verified locally, 2026-10-27
 
 The runtime fixture uses stock OpenShell 0.1.5, the local host's ABI 7 kernel and
-a disposable reference container based on an immutable Decepticon sandbox image.
+a disposable reference container based on an immutable Redkite sandbox image.
 The loopback development Gateway uses unauthenticated plaintext locally, solely
 for these disposable tests. This is not the production authentication design.
 Test HTTP servers are fixture-owned listeners, never engagement targets.
@@ -72,10 +72,10 @@ with one expected skip for the unconfigured live module. Ruff lint/format passed
 the affected-file type check reported zero errors. These checks use the upgraded
 Deep Agents 0.7.32 environment.
 
-Reproduction: build `packages/decepticon/tests/live/openshell/Dockerfile`
+Reproduction: build `packages/redkite/tests/live/openshell/Dockerfile`
 through the shared build coordinator, run an explicit disposable stock Gateway,
-then set `DECEPTICON_OPENSHELL_TEST_ENDPOINT` and
-`DECEPTICON_OPENSHELL_TEST_HOST_IP` when running `pytest --live packages/decepticon/tests/live/openshell`.
+then set `REDKITE_OPENSHELL_TEST_ENDPOINT` and
+`REDKITE_OPENSHELL_TEST_HOST_IP` when running `pytest --live packages/redkite/tests/live/openshell`.
 Install OpenShell SDK 0.1.5 and `langchain-nvidia-openshell` 0.1.1 in the test
 environment. Ordinary collection excludes the live directory. Explicit live selection requires
 `--live`; missing configuration or a failed service fails that selected lane.
@@ -99,7 +99,7 @@ qualified by these short local tests.
 
 ## Host-required provider and notification isolation, 2026-10-27
 
-A trusted host may set `DECEPTICON_SANDBOX_PROVIDER=openshell`. This requires
+A trusted host may set `REDKITE_SANDBOX_PROVIDER=openshell`. This requires
 an installed admission resolver, rejects an explicit HTTP downgrade, and routes
 the legacy bash URL shortcut through the resolver. Static graph construction
 receives an unbound backend that cannot execute or open HTTP; a real run must

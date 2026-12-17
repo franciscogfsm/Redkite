@@ -24,7 +24,7 @@ unique per host-owned run), `endpoint` (exact `http://127.0.0.1:<port>` origin),
 descriptor and token never enter renderer state, chat, workspace or logs.
 
 `loopback` is for host-native execution in the same network namespace only.
-`unix` carries the same HTTP protocol through `/run/decepticon/browser.sock`;
+`unix` carries the same HTTP protocol through `/run/redkite/browser.sock`;
 the endpoint becomes the HTTP authority, never a DNS/network destination.
 Docker must bind an owned host Unix socket and descriptor only into langgraph,
 outside `/workspace`; do not mount into the Kali sandbox. No host-gateway DNS,
@@ -32,7 +32,7 @@ arbitrary URL, proxy environment or redirect is accepted. Windows/Docker needs
 a separately qualified owned forwarding transport; container loopback is not
 the Windows host. Until that exists, startup must reject that configuration.
 
-The launcher `decepticon serve --engagement <slug> --browser-descriptor <path>`
+The launcher `redkite serve --engagement <slug> --browser-descriptor <path>`
 accepts only a private regular file directly under the Local home's `run/`,
 with `transport: "unix"` and `endpoint: "http://127.0.0.1:1"`. The sibling
 `browser.sock` must exist. It adds read-only langgraph mounts, retaining the
@@ -49,15 +49,15 @@ start that exceeds it must obtain a fresh registration, never extend a token.
 
 ## API run lifecycle (proposed per-run directory mode)
 
-For an API server, prefer `decepticon serve --engagement <slug>
+For an API server, prefer `redkite serve --engagement <slug>
 --browser-registrations <local-home>/run/browser-runs`. Create that directory with
 mode 0700 before starting the server. The launcher mounts the entire dedicated
-directory read-only at `/run/decepticon/browser-runs`, only in langgraph. It needs
+directory read-only at `/run/redkite/browser-runs`, only in langgraph. It needs
 no descriptor or running browser during cold startup. Never mount the entire
 Local `run/` directory or publish credentials in the engagement workspace.
 
 Once the API is ready, the authenticated, scope-approved host caller invokes
-`decepticon.tools.browser.native_run.run_with_native_browser`. This concrete SDK
+`redkite.tools.browser.native_run.run_with_native_browser`. This concrete SDK
 lifecycle creates a run, obtains and validates the server-generated UUID, waits
 for a queued run to become active, starts the supplied
 `NativeHost` context with `(engagement_id, run_id, private_run_directory)`, and
@@ -96,7 +96,7 @@ Trusted caller shape (the host-specific context comes from the native runtime):
 ```python
 from pathlib import Path
 from langgraph_sdk import get_client
-from decepticon.tools.browser.native_run import run_with_native_browser
+from redkite.tools.browser.native_run import run_with_native_browser
 
 # launch_owned_host is the approved native runtime's async context manager.
 client = get_client(url="http://127.0.0.1:2024")
@@ -104,7 +104,7 @@ thread = await client.threads.create()
 result = await run_with_native_browser(
     client,
     thread_id=thread["thread_id"],
-    assistant_id="decepticon",
+    assistant_id="redkite",
     engagement_id=approved_engagement_id,
     registrations=Path(local_home) / "run" / "browser-runs",
     host=launch_owned_host,
@@ -194,12 +194,12 @@ Run the real browser fixture with Playwright 1.60.0 and its Chromium revision
 ```sh
 NATIVE_BROWSER_EVIDENCE_DIR=.omo/evidence/oss-browser-adapter \
   uv run --with playwright==1.60.0 pytest -q \
-  packages/decepticon/tests/integration/test_browser_native.py \
-  packages/decepticon/tests/unit/tools/test_browser_native_startup.py \
-  packages/decepticon/tests/unit/tools/test_browser.py \
-  packages/decepticon/tests/unit/tools/test_browser_cleanup.py \
-  packages/decepticon/tests/unit/middleware/test_roe.py \
-  packages/decepticon/tests/unit/middleware/test_hitl.py
+  packages/redkite/tests/integration/test_browser_native.py \
+  packages/redkite/tests/unit/tools/test_browser_native_startup.py \
+  packages/redkite/tests/unit/tools/test_browser.py \
+  packages/redkite/tests/unit/tools/test_browser_cleanup.py \
+  packages/redkite/tests/unit/middleware/test_roe.py \
+  packages/redkite/tests/unit/middleware/test_hitl.py
 ```
 
 All three browser-dependent slow tests must run, not skip, for qualification.

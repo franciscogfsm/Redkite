@@ -10,18 +10,18 @@ export type RunControls = z.infer<typeof runControlsSchema>;
 
 export function readRunControls(): RunControls | undefined {
   const result: Record<string, unknown> = {};
-  const fallback = process.env.DECEPTICON_LLM__FALLBACK_MODELS?.trim();
+  const fallback = process.env.REDKITE_LLM__FALLBACK_MODELS?.trim();
   if (fallback) {
     if (fallback === "auto" || fallback === "null") result.fallback_models = null;
     else if (fallback === "none") result.fallback_models = [];
     else if (fallback.startsWith("[")) {
       try { result.fallback_models = JSON.parse(fallback); }
-      catch { throw new Error("DECEPTICON_LLM__FALLBACK_MODELS must be a model list, auto or none."); }
+      catch { throw new Error("REDKITE_LLM__FALLBACK_MODELS must be a model list, auto or none."); }
     } else result.fallback_models = fallback.split(",").map(value => value.trim());
   }
-  const effort = process.env.DECEPTICON_LLM__EFFORT?.trim();
+  const effort = process.env.REDKITE_LLM__EFFORT?.trim();
   if (effort) result.effort = effort;
-  const compact = process.env.DECEPTICON_LLM__AUTOCOMPACT?.trim();
+  const compact = process.env.REDKITE_LLM__AUTOCOMPACT?.trim();
   if (compact) result.autocompact = compact === "auto" ? "auto" : /^\d+$/.test(compact) ? Number(compact) : compact;
   const parsed = runControlsSchema.safeParse(result);
   if (!parsed.success) throw new Error("Invalid runtime controls: use up to 8 unique fallback model IDs, effort auto/low/medium/high/max, and autocompact auto or 1024–10000000 tokens.");

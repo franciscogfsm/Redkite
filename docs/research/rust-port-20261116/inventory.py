@@ -19,10 +19,10 @@ with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
     }
 
 groups = {
-    "core": "packages/decepticon-core/decepticon_core/",
-    "framework": "packages/decepticon/decepticon/",
-    "sandbox": "packages/decepticon/decepticon_sandbox/",
-    "sdk": "packages/decepticon-sdk/decepticon_sdk/",
+    "core": "packages/redkite-core/redkite_core/",
+    "framework": "packages/redkite/redkite/",
+    "sandbox": "packages/redkite/redkite_sandbox/",
+    "sdk": "packages/redkite-sdk/redkite_sdk/",
     "launcher": "clients/launcher/",
     "cli": "clients/cli/src/",
     "streaming": "clients/shared/streaming/src/",

@@ -3,8 +3,8 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/migrate"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/config"
+	"github.com/franciscogfsm/Redkite/clients/launcher/internal/migrate"
 )
 
 func bootstrapDesktopEnv() error {
@@ -16,8 +16,8 @@ func bootstrapDesktopEnv() error {
 		return fmt.Errorf("generate service credentials: %w", err)
 	}
 	values := map[string]string{
-		"DECEPTICON_MODEL_PROFILE": "eco",
-		"DECEPTICON_TELEMETRY":     "off",
+		"REDKITE_MODEL_PROFILE": "eco",
+		"REDKITE_TELEMETRY":     "off",
 		"LANGSMITH_TRACING":        "false",
 		"LITELLM_MASTER_KEY":       secrets.LiteLLMMasterKey,
 		"LITELLM_SALT_KEY":         secrets.LiteLLMSaltKey,
@@ -27,7 +27,7 @@ func bootstrapDesktopEnv() error {
 	if err := config.WriteEnvFromEmbed(config.EnvPath(), values); err != nil {
 		return fmt.Errorf("write private service config: %w", err)
 	}
-	if err := migrate.MarkAcked(config.DecepticonHome(), migrate.TelemetryPolicyID); err != nil {
+	if err := migrate.MarkAcked(config.RedkiteHome(), migrate.TelemetryPolicyID); err != nil {
 		return fmt.Errorf("record telemetry setting: %w", err)
 	}
 	return nil

@@ -94,7 +94,7 @@
       "Borrow tool idioms and prompt patterns"
     ],
     "fetch_hint": "git",
-    "description": "Competing multi-agent pentest platform — useful to compare Decepticon's orchestrator + sub-agent architecture against."
+    "description": "Competing multi-agent pentest platform — useful to compare Redkite's orchestrator + sub-agent architecture against."
   },
   {
     "slug": "pentestgpt",
@@ -235,7 +235,7 @@
       "Borrow workflow ideas + tool wrappers"
     ],
     "fetch_hint": "git",
-    "description": "Usestrix's autonomous security agent — compare workflow decomposition against Decepticon's orchestrator."
+    "description": "Usestrix's autonomous security agent — compare workflow decomposition against Redkite's orchestrator."
   },
   {
     "slug": "hexstrike-ai",

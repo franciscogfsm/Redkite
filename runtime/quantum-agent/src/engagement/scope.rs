@@ -156,7 +156,7 @@ mod tests {
     #[test]
     fn shared_go_python_vectors() {
         let vectors: Vectors = serde_json::from_str(include_str!(
-            "../../../../packages/decepticon-core/tests/testdata/roe-target-vectors.json"
+            "../../../../packages/redkite-core/tests/testdata/roe-target-vectors.json"
         ))
         .unwrap();
         assert_eq!(vectors.cases.len(), 12);

@@ -2,7 +2,7 @@
  * Canonical Tier-A telemetry contract.
  *
  * This Zod schema is the *runtime* enforcement of the wire format the
- * Decepticon client emits to the gateway. The language-neutral mirror lives in
+ * Redkite client emits to the gateway. The language-neutral mirror lives in
  * `schema.json` (JSON Schema) so the Python client can validate against the
  * same shape — the two MUST stay in sync (see README §Schema).
  *
@@ -14,7 +14,7 @@
  */
 import { z } from "zod";
 
-/** Event types mirror `decepticon.runtime.event_log.EventType` (the dotted values). */
+/** Event types mirror `redkite.runtime.event_log.EventType` (the dotted values). */
 export const EVENT_TYPES = [
   "engagement.start",
   "engagement.end",
@@ -119,7 +119,7 @@ export type TelemetryEvent = z.infer<typeof TelemetryEvent>;
 /** Non-identifying client/runtime descriptor. */
 export const ClientInfo = z
   .object({
-    decepticon_version: z
+    redkite_version: z
       .string()
       .max(32)
       .regex(/^[0-9A-Za-z.+_-]+$/),

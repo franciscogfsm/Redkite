@@ -84,7 +84,7 @@ async fn graph_commit_persists_file_before_advancing_state() {
     ));
     let graph = build_agent(AgentBuild {
         model: Arc::new(CommittingModel(AtomicUsize::new(0))),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend,
         subagents: vec![],
@@ -127,7 +127,7 @@ async fn state_backend_commit_carries_file_write_into_graph_checkpoint() {
     let backend: BackendRef = Arc::new(EngagementBackend::new(Arc::new(StateBackend), false));
     let graph = build_agent(AgentBuild {
         model: Arc::new(CommittingModel(AtomicUsize::new(0))),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend,
         subagents: vec![],
@@ -168,7 +168,7 @@ async fn failed_disk_revision_does_not_advance_graph_state() {
     ));
     let graph = build_agent(AgentBuild {
         model: Arc::new(CommittingModel(AtomicUsize::new(0))),
-        role: "decepticon".into(),
+        role: "redkite".into(),
         system_prompt: "Coordinator".into(),
         backend,
         subagents: vec![],

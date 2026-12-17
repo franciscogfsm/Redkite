@@ -1,10 +1,10 @@
 # Prompt asset provenance
 
-These files are a byte-preserving copy of the Decepticon OSS prompt inputs at
+These files are a byte-preserving copy of the Redkite OSS prompt inputs at
 `6b15092d2e0b41f2ef5af79a16333582cc3fb353`. The 21 `standard/` and six
 `plugins/` Markdown fragments, plus `language.md`, came from
-`packages/decepticon/decepticon/agents/prompts/`. `bash.md` is the evaluated
-`BASH_PROMPT` constant in `packages/decepticon/decepticon/tools/bash/prompt.py`.
+`packages/redkite/redkite/agents/prompts/`. `bash.md` is the evaluated
+`BASH_PROMPT` constant in `packages/redkite/redkite/tools/bash/prompt.py`.
 The five common policy fragments, Claude terms/persona, and language data were
 extracted from `builder.py`, `claude4_compat.py`, and `registry.py` respectively.
 

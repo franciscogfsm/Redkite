@@ -1,12 +1,12 @@
-# Contributing to Decepticon
+# Contributing to Redkite
 
-Thank you for your interest in contributing to Decepticon! Whether you're a security researcher, AI engineer, or documentation enthusiast, we welcome your contributions.
+Thank you for your interest in contributing to Redkite! Whether you're a security researcher, AI engineer, or documentation enthusiast, we welcome your contributions.
 
 ## First-Time Contributors
 
 We use a vouch system. This exists because AI makes it trivial to generate plausible-looking but low-quality contributions, and we can no longer trust by default.
 
-1. Open a [Vouch Request](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request) discussion.
+1. Open a [Vouch Request](https://github.com/franciscogfsm/Redkite/discussions/new?category=vouch-request) discussion.
 2. Describe what you want to change and why.
 3. Write in your own words. AI-generated vouch requests will be denied.
 4. A maintainer will comment `/vouch` if approved, and the request discussion
@@ -33,8 +33,8 @@ and follow-up questions in the original discussion until a maintainer replies.
 # The benchmark suite uses git submodules (xbow-validation-benchmarks,
 # MHBench). Clone with --recursive to fetch them; they are optional —
 # the main tool builds and runs without them.
-git clone --recursive https://github.com/BitterSecurity/Decepticon.git
-cd Decepticon
+git clone --recursive https://github.com/franciscogfsm/Redkite.git
+cd Redkite
 
 # Start with hot-reload (builds Docker images + watches for source changes)
 make dev
@@ -57,7 +57,7 @@ make lint-fix      # Auto-fix lint issues
 ### Reporting Bugs
 
 Report vulnerabilities [privately](SECURITY.md). For ordinary defects, use
-the [public bug form](https://github.com/BitterSecurity/Decepticon/issues/new?template=bug_report.yml).
+the [public bug form](https://github.com/franciscogfsm/Redkite/issues/new?template=bug_report.yml).
 Include the installed version, channel, platform and upgrade history. Use
 synthetic reproduction steps. If available, preview `doctor --share` locally
 and review each field before posting. Never attach raw logs or environment files.
@@ -83,7 +83,7 @@ Do not put private incident details into public labels or comments.
 
 ### Suggesting Features
 
-Use the [Feature Request](https://github.com/BitterSecurity/Decepticon/issues/new?template=feature_request.yml) issue template.
+Use the [Feature Request](https://github.com/franciscogfsm/Redkite/issues/new?template=feature_request.yml) issue template.
 
 ### Submitting Pull Requests
 
@@ -107,8 +107,8 @@ Use the [Feature Request](https://github.com/BitterSecurity/Decepticon/issues/ne
 - **Python**: Pydantic v2, Ruff for formatting/linting, basedpyright for type checking
 - **Line length**: 100 characters
 - **Imports**: Absolute imports, public API re-exported through `__init__.py`
-- **Logging**: `from decepticon_core.utils.logging import get_logger; log = get_logger("module.sub")`
-- **Runtime knowledge skills**: `packages/decepticon/decepticon/skills/**/SKILL.md`
+- **Logging**: `from redkite_core.utils.logging import get_logger; log = get_logger("module.sub")`
+- **Runtime knowledge skills**: `packages/redkite/redkite/skills/**/SKILL.md`
 - **External CLI wrapper skills**: see [external-agent integration](docs/integrations/external-agents.md)
 - **CLI (TypeScript)**: Ink.js components in `clients/cli/src/`
 
@@ -116,7 +116,7 @@ Use the [Feature Request](https://github.com/BitterSecurity/Decepticon/issues/ne
 
 ```
 packages/            Python core, framework, and SDK packages
-clients/launcher/    Go launcher (installed decepticon command)
+clients/launcher/    Go launcher (installed redkite command)
 clients/cli/         Ink.js terminal UI (TypeScript)
 clients/shared/      Shared TypeScript streaming support
 benchmark/           Benchmark harnesses and adapters
@@ -131,7 +131,7 @@ the distinction between runtime knowledge and external-agent CLI wrappers.
 
 ## Authoring Skills
 
-Every `packages/decepticon/decepticon/skills/**/SKILL.md` file must
+Every `packages/redkite/redkite/skills/**/SKILL.md` file must
 conform to the schema in [docs/skill-schema.md](docs/skill-schema.md).
 Before opening a PR, run `make audit-skills` locally and fix any
 reported violations. CI runs the same check on every PR.

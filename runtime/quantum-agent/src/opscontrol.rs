@@ -12,7 +12,7 @@ use quantum_agent_harness::agents::{
 use quantum_agent_harness::prelude::{Fail, NodeCtx, ToolRef, messages, tool_fn};
 use serde_json::{Map, Value, json};
 
-const DEFAULT_SOCKET: &str = "/var/run/decepticon-ops.sock";
+const DEFAULT_SOCKET: &str = "/var/run/redkite-ops.sock";
 const POLICY: &str = "<OPSCONTROL_POLICY>\n- ops_start returns immediately with state starting. A later system-reminder reports running, stopped, or unknown; do not poll ops_status waiting for it.\n- A stopped or unknown reminder blocks the dependent specialist objective.\n- ops_status is for reachability checks, lost notifications, or an operator status request.\n</OPSCONTROL_POLICY>";
 
 #[derive(Clone)]
@@ -22,7 +22,7 @@ pub struct OpsClient {
 
 impl OpsClient {
     pub fn from_env() -> Result<Option<Self>, String> {
-        let configured = std::env::var_os("DECEPTICON_OPSCONTROL_SOCK");
+        let configured = std::env::var_os("REDKITE_OPSCONTROL_SOCK");
         let path = configured
             .as_ref()
             .map(PathBuf::from)
@@ -149,7 +149,7 @@ fn engagement(context: Option<&Value>) -> Option<String> {
         .filter(|value| !value.is_empty())
         .map(str::to_owned);
     configured.or_else(|| {
-        std::env::var("DECEPTICON_ENGAGEMENT")
+        std::env::var("REDKITE_ENGAGEMENT")
             .ok()
             .map(|value| value.trim().to_owned())
             .filter(|value| !value.is_empty())

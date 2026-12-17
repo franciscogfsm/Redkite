@@ -24,7 +24,7 @@ overlays.
 - The existing base, base plus dev, and base plus dev plus watch Compose
   configurations passed `docker compose config --quiet`.
 - `docker compose -f docker-compose.yml -f docker-compose.havoc.yml config --quiet`: passed with an empty, gitignored `.env`.
-- `DECEPTICON_QUANTUM_UID=1000 DECEPTICON_QUANTUM_GID=1000 DECEPTICON_QUANTUM_MODEL=ci-validation docker compose -f docker-compose.yml -f docker-compose.quantum.yml config --quiet`: passed with the same `.env`.
+- `REDKITE_QUANTUM_UID=1000 REDKITE_QUANTUM_GID=1000 REDKITE_QUANTUM_MODEL=ci-validation docker compose -f docker-compose.yml -f docker-compose.quantum.yml config --quiet`: passed with the same `.env`.
 - `yaml.safe_load` parsed `.github/workflows/ci.yml`. Ruff check and format
   passed for the new test file; `git diff --check` passed.
 

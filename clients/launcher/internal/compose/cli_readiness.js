@@ -6,7 +6,7 @@ const timer = setTimeout(() => {
   process.exit(1);
 }, timeout);
 (async () => {
-  const base = (process.env.DECEPTICON_API_URL || "http://localhost:2024").replace(/\/$/, "");
+  const base = (process.env.REDKITE_API_URL || "http://localhost:2024").replace(/\/$/, "");
   for (const path of ["/ok", "/assistants/search"]) {
     let response;
     try {
@@ -15,7 +15,7 @@ const timer = setTimeout(() => {
         redirect: "manual",
         ...(path === "/ok" ? {} : {
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ graph_id: "decepticon", limit: 1 }),
+          body: JSON.stringify({ graph_id: "redkite", limit: 1 }),
         }),
       });
     } catch (error) {

@@ -197,7 +197,7 @@ wheels = [
 ]
 
 [[package]]
-name = "decepticon-llm-http-comparison"
+name = "redkite-llm-http-comparison"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

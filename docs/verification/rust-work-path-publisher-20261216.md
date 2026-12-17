@@ -14,8 +14,8 @@ target, create a sandbox or run a model.
 
 | Local check | Result |
 | --- | --- |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_path_publisher` | 4 passed: owned publication/recheck, parent substitution, marker mismatch, unmarked-path refusal, altered full paths and read-only verification mode. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings` | Passed on Linux. |
+| `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_path_publisher` | 4 passed: owned publication/recheck, parent substitution, marker mismatch, unmarked-path refusal, altered full paths and read-only verification mode. |
+| `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings` | Passed on Linux. |
 | `bash scripts/dev-rust.sh fmt --all` and `git diff --check` | Passed. |
 
 Linux rename and metadata semantics were exercised on the local filesystem.

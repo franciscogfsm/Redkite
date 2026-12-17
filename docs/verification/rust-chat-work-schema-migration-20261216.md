@@ -14,8 +14,8 @@ publish a path, start OpenShell, or move a work into `Interviewing`.
 
 ## Local verification
 
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store`: 11 passed, including v0 rows/messages/foreign keys, concurrent first open, and future-schema rejection.
-- `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings`: passed.
+- `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store`: 11 passed, including v0 rows/messages/foreign keys, concurrent first open, and future-schema rejection.
+- `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings`: passed.
 - `bash scripts/dev-rust.sh fmt --all -- --check` and `git diff --check`: passed.
 
 These Linux local checks do not establish Windows ACL/reparse safety, single

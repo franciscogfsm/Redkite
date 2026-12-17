@@ -10,8 +10,8 @@ creates nor mounts those paths; later provisioning must verify them before use.
 
 | Command | Result |
 | --- | --- |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store` | 8 passed, including rename identity preservation, invalid title rejection, unknown ID behavior and path separation. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --tests -- -D warnings` | Passed. |
+| `bash scripts/dev-rust.sh --focused test -p redkite-quantum-runtime --test work_store` | 8 passed, including rename identity preservation, invalid title rejection, unknown ID behavior and path separation. |
+| `bash scripts/dev-rust.sh --focused clippy -p redkite-quantum-runtime --lib --tests -- -D warnings` | Passed. |
 | `bash scripts/dev-rust.sh fmt --all -- --check` and `git diff --check` | Passed. |
 
 This is a local metadata unit. It is not yet connected to the desktop, does

@@ -14,7 +14,7 @@ export function useServiceStatus(): ServiceStatus {
       controller = new AbortController();
       const timeout = setTimeout(() => controller?.abort(), 3000);
       try {
-        const url = (process.env.DECEPTICON_API_URL || "http://localhost:2024").replace(/\/$/, "");
+        const url = (process.env.REDKITE_API_URL || "http://localhost:2024").replace(/\/$/, "");
         const response = await fetch(`${url}/ok`, { signal: controller.signal });
         if (!stopped) setStatus(response.ok ? "connected" : "disconnected");
       } catch (error: unknown) {

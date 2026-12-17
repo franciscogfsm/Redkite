@@ -5,7 +5,7 @@ package engagement
 // a hostname target. Every recommendation passes through the same
 // normalization + dead-pattern pipeline as manual input (scope_targets.go),
 // and is filtered to the target's own zone — a CT SAN or passive-DNS record
-// for an unrelated domain (or a lookalike like `notdecepticon.red`) never
+// for an unrelated domain (or a lookalike like `notredkite.example`) never
 // becomes an in-scope suggestion.
 //
 // Sources fail soft: a timeout, rate limit, or malformed reply only drops
@@ -149,7 +149,7 @@ func discoverScope(ctx context.Context, zone string, timeout time.Duration, cfg 
 
 // inZone reports whether a host belongs to the target's own DNS zone.
 // Suffix matching is anchored on a label boundary so a lookalike
-// (`notdecepticon.red`, `decepticon.red.evil.com`) never matches.
+// (`notredkite.example`, `redkite.example.evil.com`) never matches.
 func inZone(host, zone string) bool {
 	host = strings.TrimSuffix(strings.ToLower(host), ".")
 	if host == zone {

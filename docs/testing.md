@@ -21,9 +21,9 @@ and release checks remain; separation does not waive release qualification.
 Use per-run engagement/session IDs and owned service resources. Clean up in
 `finally`. Never infer credentials, reuse a developer's service through default
 passwords, or reset a real workspace to make a test pass. The Neo4j live fixture
-requires explicit `DECEPTICON_NEO4J_URI`, `_USER` and `_PASSWORD`, creates unique
+requires explicit `REDKITE_NEO4J_URI`, `_USER` and `_PASSWORD`, creates unique
 engagement records and deletes only those records. OpenShell requires explicit
-`DECEPTICON_OPENSHELL_TEST_ENDPOINT` and `_HOST_IP`, creates a disposable sandbox
+`REDKITE_OPENSHELL_TEST_ENDPOINT` and `_HOST_IP`, creates a disposable sandbox
 and waits for confirmed deletion. It needs the official OpenShell SDK/adapter.
 Do not claim local OpenShell live tests prove E2B's inner-kernel transport.
 

@@ -1,4 +1,4 @@
-//! Virtual workspace paths used by Decepticon's engagement filesystem backend.
+//! Virtual workspace paths used by Redkite's engagement filesystem backend.
 
 use quantum_agent_harness::backends::utils::validate_path;
 use sha2::{Digest, Sha256};
@@ -54,7 +54,7 @@ impl WorkspaceScope {
     pub(crate) fn development_state(workspace_path: Option<&str>) -> Result<Self, &'static str> {
         let mut scope = Self::new(workspace_path, false)?;
         let identity = Sha256::digest(scope.root.as_bytes());
-        scope.root = format!("/workspace/.decepticon-dev-state/{identity:x}");
+        scope.root = format!("/workspace/.redkite-dev-state/{identity:x}");
         Ok(scope)
     }
 

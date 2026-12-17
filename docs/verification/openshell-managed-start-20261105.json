@@ -17,7 +17,7 @@
       "-f",
       "containers/sandbox.Dockerfile",
       "-t",
-      "decepticon-managed-daemon:20261105-r3",
+      "redkite-managed-daemon:20261105-r3",
       "."
     ],
     "exitCode": 0,
@@ -130,15 +130,15 @@
     "seconds": 16.642,
     "realInstalledWheel": true,
     "sourceModules": {
-      "decepticon/backends/openshell_local.py": "ccc476f3df6abab40e9b3b1ef1f96c8d2f43340b7d902851b219b4fe689f3466",
-      "decepticon/backends/openshell_sandbox.py": "190d86021e6bc1f1069a5b41f0146b7b491fe9eeea2588aee8c4d619a310fa8b",
-      "decepticon/sandbox_server/managed_start.py": "e47497c1882757795960252873bf72029bdbb354d39d72ba70e38395153f0502",
-      "decepticon/sandbox_server/session_client.py": "1f244580ee653457cb43f8ed84c02f0e795ad25a283ffc9cd9370a2b2b47cfb9",
-      "decepticon/sandbox_server/app.py": "55ce04bc641e7d1a3e953368919f69f49d7d9e7b59894cc2a0bdf30e5a543d18"
+      "redkite/backends/openshell_local.py": "ccc476f3df6abab40e9b3b1ef1f96c8d2f43340b7d902851b219b4fe689f3466",
+      "redkite/backends/openshell_sandbox.py": "190d86021e6bc1f1069a5b41f0146b7b491fe9eeea2588aee8c4d619a310fa8b",
+      "redkite/sandbox_server/managed_start.py": "e47497c1882757795960252873bf72029bdbb354d39d72ba70e38395153f0502",
+      "redkite/sandbox_server/session_client.py": "1f244580ee653457cb43f8ed84c02f0e795ad25a283ffc9cd9370a2b2b47cfb9",
+      "redkite/sandbox_server/app.py": "55ce04bc641e7d1a3e953368919f69f49d7d9e7b59894cc2a0bdf30e5a543d18"
     },
     "artifacts": {
-      "decepticon-0.0.0-py3-none-any.whl": "ce5a87ed569979d3e1311b316e9951bcc5757d7476ae63bc4d85d742be3a6645",
-      "decepticon-0.0.0.tar.gz": "7cdcdc87294d424a66cabb197c5d0d5fcbec5324210ce232233e64e94147f311"
+      "redkite-0.0.0-py3-none-any.whl": "ce5a87ed569979d3e1311b316e9951bcc5757d7476ae63bc4d85d742be3a6645",
+      "redkite-0.0.0.tar.gz": "7cdcdc87294d424a66cabb197c5d0d5fcbec5324210ce232233e64e94147f311"
     },
     "nativeOpenShellKernel": false,
     "published": false
@@ -224,11 +224,11 @@
   ],
   "sourceHashes": {
     "containers/sandbox.Dockerfile": "7f5c2d34b7bb5c7eb116a99b9c466d420a6895ce09e4b65e09a1b3e1536ccf53",
-    "packages/decepticon/decepticon/backends/openshell_local.py": "ccc476f3df6abab40e9b3b1ef1f96c8d2f43340b7d902851b219b4fe689f3466",
-    "packages/decepticon/decepticon/backends/openshell_sandbox.py": "190d86021e6bc1f1069a5b41f0146b7b491fe9eeea2588aee8c4d619a310fa8b",
-    "packages/decepticon/decepticon/sandbox_server/managed_start.py": "e47497c1882757795960252873bf72029bdbb354d39d72ba70e38395153f0502",
-    "packages/decepticon/decepticon/sandbox_server/app.py": "55ce04bc641e7d1a3e953368919f69f49d7d9e7b59894cc2a0bdf30e5a543d18",
-    "packages/decepticon/decepticon/sandbox_server/session_client.py": "1f244580ee653457cb43f8ed84c02f0e795ad25a283ffc9cd9370a2b2b47cfb9",
+    "packages/redkite/redkite/backends/openshell_local.py": "ccc476f3df6abab40e9b3b1ef1f96c8d2f43340b7d902851b219b4fe689f3466",
+    "packages/redkite/redkite/backends/openshell_sandbox.py": "190d86021e6bc1f1069a5b41f0146b7b491fe9eeea2588aee8c4d619a310fa8b",
+    "packages/redkite/redkite/sandbox_server/managed_start.py": "e47497c1882757795960252873bf72029bdbb354d39d72ba70e38395153f0502",
+    "packages/redkite/redkite/sandbox_server/app.py": "55ce04bc641e7d1a3e953368919f69f49d7d9e7b59894cc2a0bdf30e5a543d18",
+    "packages/redkite/redkite/sandbox_server/session_client.py": "1f244580ee653457cb43f8ed84c02f0e795ad25a283ffc9cd9370a2b2b47cfb9",
     "uv.lock": "f871950ab4e0b524969a33872d96da8c0bfc2c1a784c0922cc33ccaab82ef315"
   },
   "remaining": [
@@ -238,5 +238,5 @@
     "Inherited DS-0002HIGH root default and DS-0013MEDIUM RUNcd findings remain reported; no rule exception/waiver added. Native managed identity/confinement still requires actual proof before release.",
     "VM memory/rollout attribution, final active-run recovery/clock, operator prod connection/catalog/quota and standalone entitlement remain open."
   ],
-  "pullRequest": "https://github.com/BitterSecurity/Decepticon/pull/1162"
+  "pullRequest": "https://github.com/franciscogfsm/Redkite/pull/1162"
 }

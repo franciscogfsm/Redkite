@@ -1,6 +1,6 @@
 use std::{env, fs, time::Duration};
 
-use decepticon_quantum_runtime::role_models::RoleModelCatalog;
+use redkite_quantum_runtime::role_models::RoleModelCatalog;
 use quantum_agent_harness::prelude::{ChatModel, ChatOpenAi, OpenAiConfig};
 use quantum_agent_harness::quantum_agent_llm::chat_model::ModelRequest;
 use serde_json::{Value, json};
@@ -30,34 +30,34 @@ fn has_content(message: &Value) -> bool {
 #[tokio::test]
 #[ignore = "requires a live OpenAI-compatible provider and an API key file"]
 async fn configured_role_completes_with_real_model() {
-    let base_url = required("DECEPTICON_LIVE_MODEL_BASE_URL");
-    let explicit_model = env::var("DECEPTICON_LIVE_MODEL_MODEL")
+    let base_url = required("REDKITE_LIVE_MODEL_BASE_URL");
+    let explicit_model = env::var("REDKITE_LIVE_MODEL_MODEL")
         .ok()
         .filter(|value| !value.trim().is_empty());
-    let key_file = required("DECEPTICON_LIVE_MODEL_KEY_FILE");
-    let role = env::var("DECEPTICON_LIVE_MODEL_ROLE").unwrap_or_else(|_| "decepticon".into());
+    let key_file = required("REDKITE_LIVE_MODEL_KEY_FILE");
+    let role = env::var("REDKITE_LIVE_MODEL_ROLE").unwrap_or_else(|_| "redkite".into());
 
     assert!(
         fs::read_to_string(&key_file).is_ok_and(|key| !key.trim().is_empty()),
-        "DECEPTICON_LIVE_MODEL_KEY_FILE must name a readable nonempty file"
+        "REDKITE_LIVE_MODEL_KEY_FILE must name a readable nonempty file"
     );
     if explicit_model.is_none() {
         assert_eq!(
-            env::var("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE").as_deref(),
+            env::var("REDKITE_QUANTUM_MODEL_ROUTE_MODE").as_deref(),
             Ok("litellm"),
-            "profile-selected aliases require DECEPTICON_QUANTUM_MODEL_ROUTE_MODE=litellm"
+            "profile-selected aliases require REDKITE_QUANTUM_MODEL_ROUTE_MODE=litellm"
         );
     }
     let assignments = RoleModelCatalog::builtin()
         .resolve(&|key| match key {
-            "DECEPTICON_FORCED_MODEL" | "DECEPTICON_DESKTOP_MODEL" => None,
-            "DECEPTICON_QUANTUM_MODEL" => explicit_model.clone(),
+            "REDKITE_FORCED_MODEL" | "REDKITE_DESKTOP_MODEL" => None,
+            "REDKITE_QUANTUM_MODEL" => explicit_model.clone(),
             _ => env::var(key).ok(),
         })
         .expect("role model assignment must resolve");
     let assignment = assignments
         .get(&role)
-        .unwrap_or_else(|| panic!("unknown DECEPTICON_LIVE_MODEL_ROLE: {role}"));
+        .unwrap_or_else(|| panic!("unknown REDKITE_LIVE_MODEL_ROLE: {role}"));
     if let Some(model_name) = &explicit_model {
         assert_eq!(&assignment.primary, model_name);
     }

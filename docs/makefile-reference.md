@@ -1,6 +1,6 @@
 # Makefile Reference
 
-The Makefile is for **local development and pre-release verification**. Build targets use your local checkout; operations/test targets can act on already-running services. End users install via `curl | bash` and run `decepticon` — they don't use `make`.
+The Makefile is for **local development and pre-release verification**. Build targets use your local checkout; operations/test targets can act on already-running services. End users install via `curl | bash` and run `redkite` — they don't use `make`.
 
 Run `make help` for a quick summary. Full reference below.
 
@@ -12,11 +12,11 @@ The primary purpose of this Makefile. Run these before tagging a release.
 
 | Target | Description |
 |--------|-------------|
-| `make dogfood` | Full OSS UX on local code: builds the Go launcher + every service image (`:dev` tag), wires up an isolated `$DECEPTICON_HOME` under `.dogfood/`, then runs the launcher. The onboard wizard, engagement picker, `compose up`, health checks, and CLI all execute exactly as a `curl \| bash` install. |
+| `make dogfood` | Full OSS UX on local code: builds the Go launcher + every service image (`:dev` tag), wires up an isolated `$REDKITE_HOME` under `.dogfood/`, then runs the launcher. The onboard wizard, engagement picker, `compose up`, health checks, and CLI all execute exactly as a `curl \| bash` install. |
 | `make smoke` | Compose-only smoke (no launcher, no onboard wizard) — fastest possible release-shape check. Replicates only the launcher's `compose up` step: clean → build images locally → `up -d --no-build --wait` → health checks. Use when you only changed the compose stack. |
-| `make launcher` | Build the Go launcher binary at `clients/launcher/bin/decepticon`. Embedded version is `dev`, which skips release update notices and versioned config sync inside the launcher. Invoked automatically by `make dogfood`. |
+| `make launcher` | Build the Go launcher binary at `clients/launcher/bin/redkite`. Embedded version is `dev`, which skips release update notices and versioned config sync inside the launcher. Invoked automatically by `make dogfood`. |
 
-`make dogfood` runs against an isolated `.dogfood/` directory so the user's real `~/.decepticon` is never touched. `make clean` purges both the compose volumes and `.dogfood/` when you want a fresh onboard.
+`make dogfood` runs against an isolated `.dogfood/` directory so the user's real `~/.redkite` is never touched. `make clean` purges both the compose volumes and `.dogfood/` when you want a fresh onboard.
 
 ---
 
@@ -61,7 +61,7 @@ make dogfood    # full OSS UX
 | `make test [ARGS=...]` | Run Python tests (`pytest`) inside the Docker container |
 | `make test-local [ARGS=...]` | Run Python tests locally (requires `uv sync --dev`) |
 
-CLI tests are part of `make quality-cli`. To run them in isolation: `npm run test --workspace=@decepticon/cli`.
+CLI tests are part of `make quality-cli`. To run them in isolation: `npm run test --workspace=@redkite/cli`.
 
 ---
 
@@ -71,7 +71,7 @@ CLI tests are part of `make quality-cli`. To run them in isolation: `npm run tes
 |--------|-------------|
 | `make status` | Show running service status (`docker compose ps`) |
 | `make logs [SVC=service]` | Follow logs (default: `langgraph`). Override: `make logs SVC=litellm` |
-| `make health` | KG backend + Neo4j health checks, plus Web when it is running (broader than `decepticon kg-health`, which only checks the KG) |
+| `make health` | KG backend + Neo4j health checks, plus Web when it is running (broader than `redkite kg-health`, which only checks the KG) |
 | `make clean` | Full teardown: stop services, remove volumes, **and remove `.dogfood/`**. Use this when you want the next `make dogfood` to start from a fresh onboard wizard. |
 
 ---
@@ -94,7 +94,7 @@ Release channel policy (see [update-channels.md](./update-channels.md) for the u
 - GHCR version tags (`X.Y.Z`) are immutable release artifacts and should be used by installed deployments.
 - Two moving channel tags (Claude-Code-style soak model — both **final-only**):
   - GHCR `latest` → moved to the newest **final** release **immediately**, by the `publish-release` job (after all version-tagged images exist and the GitHub release is undrafted).
-  - GHCR `stable` → moved to the newest final release **baked ≥ the soak window** (default 7 days), by the **scheduled** `promote-stable.yml` workflow — *not* on release. An explicit opt-in; the `${DECEPTICON_VERSION:-latest}` compose fallback uses the newest final release.
+  - GHCR `stable` → moved to the newest final release **baked ≥ the soak window** (default 7 days), by the **scheduled** `promote-stable.yml` workflow — *not* on release. An explicit opt-in; the `${REDKITE_VERSION:-latest}` compose fallback uses the newest final release.
 - Pre-releases use SemVer suffixes such as `v1.1.0-rc.1`, stay marked as GitHub pre-releases, and move **neither** channel tag (the channels never auto-select them).
 - Bug fixes ship as new patch releases. Do not rebuild or rewrite an existing version tag.
 

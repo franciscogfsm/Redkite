@@ -11,14 +11,14 @@ Two shapes were considered:
 | Link the Quantum runtime into Tauri and call `WorkStore` by IPC | Tauri process | Couples the desktop binary and build to the full agent runtime and its dependencies. |
 | Run a dedicated work service with a private loopback protocol | One long-lived host process | Keeps the desktop on one intended state owner and a narrow contract while the agent lifecycle evolves separately. |
 
-The second shape is implemented. `work_server` takes an absolute Decepticon
+The second shape is implemented. `work_server` takes an absolute Redkite
 home and a port (normally `0`), binds only IPv4 loopback, and reads exactly 32 raw
 secret bytes from stdin before listening. The host must close stdin after
 writing the secret and keep the resulting process and token private. Successful
 startup writes one bounded JSON line such as `{"port":49152}` to stdout after
 the store opens and the listener binds, then flushes it. Port 0 lets the
 service claim its own port without a reserve-and-release race. Every
-request supplies the lowercase hex secret as `x-decepticon-work-auth`; the
+request supplies the lowercase hex secret as `x-redkite-work-auth`; the
 service compares it in constant time. No secret enters an argument, URL,
 environment variable, response or log. The protocol is private to the host,
 not an agent tool or a browser-facing public API.

@@ -20,7 +20,7 @@ const MAX_ROE_BYTES: usize = 1_048_576;
 // part of the CLI inventory response; enabled state comes from Quantum's
 // actual registered graph IDs, never from the manifest or environment alone.
 const STANDARD_GRAPHS: &[&str] = &[
-    "decepticon",
+    "redkite",
     "recon",
     "autohunt",
     "soundwave",
@@ -218,21 +218,21 @@ struct LocalProtocol {
 pub fn routes(graph_ids: impl IntoIterator<Item = String>) -> Router {
     let inventory = Arc::new(bundle_inventory(graph_ids));
     Router::new()
-        .route("/_decepticon/local/protocol", get(local_protocol))
-        .route("/_decepticon/roles/{role}/purpose", get(role_purpose))
+        .route("/_redkite/local/protocol", get(local_protocol))
+        .route("/_redkite/roles/{role}/purpose", get(role_purpose))
         .route(
-            "/_decepticon/bundles",
+            "/_redkite/bundles",
             get(move || {
                 let inventory = Arc::clone(&inventory);
                 async move { Json((*inventory).clone()) }
             }),
         )
         .route(
-            "/_decepticon/roe/validate",
+            "/_redkite/roe/validate",
             post(validate_roe).layer(DefaultBodyLimit::max(MAX_ROE_BYTES + 1)),
         )
         .route(
-            "/_decepticon/roe/preflight",
+            "/_redkite/roe/preflight",
             post(roe_preflight::preflight_roe).layer(DefaultBodyLimit::max(MAX_ROE_BYTES + 1)),
         )
 }
@@ -329,13 +329,13 @@ mod intake_tests {
 
     #[tokio::test]
     async fn intake_purpose_is_distinct_from_execution_and_plan() {
-        let Json(purpose) = role_purpose(Path("decepticon_intake".into()))
+        let Json(purpose) = role_purpose(Path("redkite_intake".into()))
             .await
             .ok()
             .expect("intake purpose");
         assert_eq!(
             serde_json::to_value(purpose).expect("purpose JSON"),
-            serde_json::json!({"role": "decepticon_intake", "purpose": "intake"})
+            serde_json::json!({"role": "redkite_intake", "purpose": "intake"})
         );
         let Json(soundwave) = role_purpose(Path("soundwave".into()))
             .await
