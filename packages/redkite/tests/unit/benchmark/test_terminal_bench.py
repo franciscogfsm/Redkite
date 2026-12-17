@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import os
-import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -24,13 +24,16 @@ from redkite.tools.bash import BASH_TOOLS
 def test_heredoc_command_preserves_terminator_and_records_exit(tmp_path: Path) -> None:
     output = tmp_path / "output.txt"
     marker = tmp_path / "exit.txt"
-    command = f"cat <<'EOF' > {shlex.quote(str(output))}\nhello\nEOF"
+    # Run in tmp_path with bare filenames: a Windows host path (drive letter,
+    # backslashes) is translated differently by each bash flavor on PATH.
+    command = "cat <<'EOF' > output.txt\nhello\nEOF"
 
     result = subprocess.run(
-        ["bash", "-c", _command_with_exit_marker(command, str(marker))],
+        ["bash", "-c", _command_with_exit_marker(command, "exit.txt")],
         check=True,
         capture_output=True,
         text=True,
+        cwd=tmp_path,
     )
 
     assert result.returncode == 0
@@ -206,14 +209,20 @@ def test_full_runner_dry_run_from_other_cwd_writes_nothing(tmp_path: Path) -> No
     task_file.parent.mkdir(parents=True)
     task_file.write_text('docker_image = "example.invalid/fixture:latest"\n')
     jobs_dir = tmp_path / "results/terminal-bench"
+    bash = shutil.which("bash")
+    assert bash, "bash is required to run the terminal-bench shell runner"
     env = os.environ.copy()
     env.update(
-        TERMINAL_BENCH_TASKS_ROOT=str(task_file.parents[2]),
+        TERMINAL_BENCH_TASKS_ROOT=task_file.parents[2].as_posix(),
         TERMINAL_BENCH_EXPECTED_TASKS="1",
-        TERMINAL_BENCH_JOBS_DIR=str(jobs_dir),
+        TERMINAL_BENCH_JOBS_DIR=jobs_dir.as_posix(),
+        # Put bash's own coreutils dir first: on Windows the inherited PATH lacks
+        # dirname/find etc., which the script needs (POSIX env paths above too).
+        PATH=os.pathsep.join([str(Path(bash).parent), env.get("PATH", "")]),
     )
     result = subprocess.run(
-        [str(runner), "--dry-run"],
+        # Launch via bash: Windows cannot exec a .sh directly.
+        [bash, str(runner), "--dry-run"],
         cwd=tmp_path,
         env=env,
         capture_output=True,
