@@ -15,14 +15,9 @@ version.
 If you discover a security vulnerability in Redkite, please report it
 responsibly:
 
-1. **GitHub Security Advisories** (preferred): Use [GitHub's private
-   vulnerability reporting](https://github.com/franciscogfsm/Redkite/security/advisories/new)
-   (Security Advisories → "Report a vulnerability") to submit a report
-   directly. If this link returns a 404, the feature may be pending
-   enablement — use the email method below instead.
+Use [GitHub's private vulnerability reporting](https://github.com/franciscogfsm/Redkite/security/advisories/new)
+(Security Advisories → "Report a vulnerability") and include:
 
-2. **Email** (fallback): Contact the maintainers at **markus@redkite.example**
-   with:
    - Description of the vulnerability
    - Steps to reproduce
    - Potential impact assessment

@@ -455,8 +455,12 @@ func TestBackfillEnvFromEmbed(t *testing.T) {
 		t.Fatalf("LoadEnv() error: %v", err)
 	}
 	// New key backfilled from the template default.
-	if env["REDKITE_TELEMETRY_ENDPOINT"] == "" {
-		t.Error("REDKITE_TELEMETRY_ENDPOINT not backfilled")
+	if env["REDKITE_MODEL_PROFILE"] == "" {
+		t.Error("REDKITE_MODEL_PROFILE not backfilled")
+	}
+	// Redkite ships no telemetry gateway, so the endpoint stays unset.
+	if env["REDKITE_TELEMETRY_ENDPOINT"] != "" {
+		t.Errorf("REDKITE_TELEMETRY_ENDPOINT = %q, want no default endpoint", env["REDKITE_TELEMETRY_ENDPOINT"])
 	}
 	// Existing values preserved exactly (never overwritten).
 	if env["REDKITE_TELEMETRY"] != "off" {

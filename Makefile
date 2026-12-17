@@ -376,7 +376,7 @@ clean:
 clean-dev-images:
 	@echo "[clean-dev-images] Removing :dev-tagged redkite images..."
 	@docker images --format '{{.Repository}}:{{.Tag}}' \
-		| grep -E '^ghcr\.io/bittersecurity/redkite-[a-z-]+:dev$$' \
+		| grep -E '^ghcr\.io/franciscogfsm/redkite-[a-z-]+:dev$$' \
 		| xargs -r -n1 docker rmi 2>/dev/null || true
 	@docker image prune -f
 	@echo "[clean-dev-images] OK — run 'make dogfood' or 'make smoke' to rebuild :dev"

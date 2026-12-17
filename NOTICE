@@ -1,0 +1,7 @@
+Redkite
+Copyright 2026 Francisco Martins
+
+This product is derived from Decepticon
+(https://github.com/BitterSecurity/Decepticon), licensed under the Apache
+License, Version 2.0. Files carried over from Decepticon have been modified,
+including renaming the project, its packages, commands and configuration.

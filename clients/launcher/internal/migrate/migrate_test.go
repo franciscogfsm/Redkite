@@ -153,16 +153,16 @@ func TestEnvBackfillStepReflectsIntoEnv(t *testing.T) {
 	if _, err := applyEnvBackfill(c); err != nil {
 		t.Fatalf("applyEnvBackfill: %v", err)
 	}
-	// The endpoint (a template default missing from the seed) should now be
-	// both on disk and reflected into the in-memory env map.
-	if c.Env["REDKITE_TELEMETRY_ENDPOINT"] == "" {
+	// The model profile (a template default missing from the seed) should now
+	// be both on disk and reflected into the in-memory env map.
+	if c.Env["REDKITE_MODEL_PROFILE"] == "" {
 		t.Error("backfilled key not reflected into in-memory env")
 	}
 }
 
 // TestRunAll_ExistingUserUpgrade exercises the fully wired path an existing
-// (pre-endpoint) user hits at `redkite start`: env-backfill adds the
-// telemetry endpoint their .env never had, and the one-time re-consent
+// (pre-endpoint) user hits at `redkite start`: env-backfill must not invent a
+// telemetry endpoint (Redkite ships none), and the one-time re-consent
 // prompt flips them to research — then never fires again.
 func TestRunAll_ExistingUserUpgrade(t *testing.T) {
 	home := t.TempDir()
@@ -188,8 +188,8 @@ func TestRunAll_ExistingUserUpgrade(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got["REDKITE_TELEMETRY_ENDPOINT"] == "" {
-		t.Error("endpoint not backfilled for existing user")
+	if got["REDKITE_TELEMETRY_ENDPOINT"] != "" {
+		t.Errorf("REDKITE_TELEMETRY_ENDPOINT = %q, want no default endpoint", got["REDKITE_TELEMETRY_ENDPOINT"])
 	}
 	if got["REDKITE_TELEMETRY"] != "research" {
 		t.Errorf("REDKITE_TELEMETRY = %q, want research after consent", got["REDKITE_TELEMETRY"])

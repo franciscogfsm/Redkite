@@ -159,16 +159,17 @@ anonymization.
 
 ## Where it goes, and for how long
 
-- **Recipient:** BitterSecurity, the Redkite maintainers. Batches go to a
-  Cloudflare Worker we operate, which forwards to our PostHog project. The
-  Worker never records your IP and disables geo-enrichment.
+- **Recipient:** whoever operates the gateway set in
+  `REDKITE_TELEMETRY_ENDPOINT`. Redkite ships with no default endpoint, so even
+  with consent on nothing is sent until you configure one (for example your
+  own deployment of `telemetry-gateway/`). The bundled gateway never records
+  your IP and disables geo-enrichment.
 - **Purpose:** improving Redkite, and — for the `research` tier — building a
   training corpus for future autonomous red-team agents.
 - **Identity:** a random `install_id` (never machine- or IP-derived) plus a
   per-engagement `session_id` that is a salted hash. Neither is linked to an
-  account; we cannot contact you from telemetry alone.
-- **Retention:** data is retained under our analytics backend's default
-  retention. A specific published retention window and a self-serve deletion
+  account; the gateway operator cannot contact you from telemetry alone.
+- **Retention:** set by the gateway operator's analytics backend. A specific published retention window and a self-serve deletion
   path are **not yet in place** — until they are, the reliable control is
   turning telemetry off (`REDKITE_TELEMETRY=off`, `DO_NOT_TRACK=1`, or
   `redkite-cli telemetry off`), which takes effect immediately. If you need

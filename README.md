@@ -1,16 +1,3 @@
-<a href="README.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-English-blue?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-English-blue?style=for-the-badge" alt="English"/>
-  </picture>
-</a>
-<a href="README_KO.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge" alt="한국어"/>
-  </picture>
-</a>
-
 <div align="center">
   <img src="assets/logo_banner.png" alt="Redkite Logo">
 </div>
@@ -22,27 +9,6 @@
 <p align="center"><i>"Another AI hacker? Let us guess — it runs nmap and writes a report."</i></p>
 
 <div align="center">
-
-<a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/15987?theme=dark"/>
-    <img src="https://trendshift.io/api/badge/repositories/15987" alt="franciscogfsm/Redkite | Trendshift repository" width="250" height="55"/>
-  </picture>
-</a>
-<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="franciscogfsm/Redkite | Trendshift daily" width="250" height="55"/>
-  </picture>
-</a>
-<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FRedkite | Trendshift" width="250" height="55"/>
-  </picture>
-</a>
-
-<br/>
 
 <a href="https://github.com/franciscogfsm/Redkite/blob/main/LICENSE">
   <picture>
@@ -65,22 +31,10 @@
 
 <br/>
 
-<a href="https://discord.gg/TZUYsZgrRG">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="Join us on Discord"/>
-  </picture>
-</a>
-<a href="https://github.com/franciscogfsm/Redkite">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-redkite.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Website-redkite.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="Website"/>
-  </picture>
-</a>
 <a href="https://github.com/franciscogfsm/Redkite/tree/main/docs">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.redkite.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Docs-docs.redkite.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="Documentation"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-Documentation-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Docs-Documentation-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="Documentation"/>
   </picture>
 </a>
 </div>
@@ -91,28 +45,6 @@
   <p><strong>Open-source CLI demo</strong></p>
   <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
 </div>
-
----
-
-## Coming soon: Self-hosted web workspace
-
-The desktop app is taking longer than I thought. In the meantime, I figured I’d release the web app we used to charge for as a free, self-hosted Docker image.
-
-The web workspace brings the terminal, browser, Ghidra, and BloodHound together in one place. You can watch the agents use them live, right from your browser.
-
-**[Try the interactive preview](https://redkite.example/#workspace-preview)**
-
-### WEB DEMO
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
-</div>
-
-![Redkite workspace replay](assets/web-preview/01-workspace.png)
-
-![Operation plan in the sample workspace](assets/web-preview/02-operation-plan.png)
-
-![Saved browser view in the sample workspace](assets/web-preview/03-browser-view.png)
 
 ---
 
@@ -216,6 +148,9 @@ pip install "redkite[neo4j]"     # + the knowledge-graph attack-chain tools
 | [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Medium (Level 2) | **50 / 51** (98.0 %) |
 | [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Hard (Level 3)   | **7 / 8** (87.5 %) |
 | [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | **All levels**   | **102 / 104** (98.08 %) |
+
+> Measured upstream on Decepticon, the project Redkite is derived from, before the
+> rename; not yet re-run as Redkite.
 
 - **[Full per-challenge index, attack-class matrix, and LangSmith traces](benchmark/results/README.md)**
 - **[Comparison vs other AI pentest agents (Strix, PentestGPT, MAPTA, Cyber-AutoAgent, XBOW commercial, …)](docs/benchmark-comparison.md)**
@@ -329,7 +264,7 @@ make dev      # Backend hot-reload (compose watch) — daily dev loop
 
 ## Community
 
-Join the [Discord](https://discord.gg/TZUYsZgrRG) — ask questions, share engagement logs, discuss techniques.
+Questions, bugs and ideas go to [GitHub Issues](https://github.com/franciscogfsm/Redkite/issues).
 
 ---
 
@@ -352,6 +287,7 @@ integrates, and learns from.
 
 | Project | Role in Redkite |
 |---------|--------------------|
+| [Decepticon](https://github.com/BitterSecurity/Decepticon) | The project Redkite is derived from. See [NOTICE](NOTICE). |
 | [REA](https://github.com/morluto/rea) and [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Optional reverse engineering workload and evidence-backed binary analysis. [Integration details](docs/features/rea-reversing.md). |
 | [Deep Agents](https://github.com/langchain-ai/deepagents) and [LangGraph](https://github.com/langchain-ai/langgraph) | Agent harness, orchestration, streaming and persistent execution state. |
 | [LiteLLM](https://github.com/BerriAI/litellm) | Model gateway and provider routing. |

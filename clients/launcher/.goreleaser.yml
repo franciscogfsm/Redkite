@@ -36,7 +36,7 @@ checksum:
 
 release:
   github:
-    owner: BitterSecurity
+    owner: franciscogfsm
     name: Redkite
   # The candidate is invisible to update checks until an operator qualifies
   # its artifacts and dispatches publication for the exact tag.
